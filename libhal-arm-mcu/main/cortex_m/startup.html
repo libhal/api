@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Startup Functions &#8212; libhal-arm-mcu  documentation</title>
+    <title>Cortex M: startup &#8212; libhal-arm-mcu  documentation</title>
   
   
   
@@ -54,8 +54,8 @@
     <link rel="icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="System Control" href="system_control.html" />
-    <link rel="prev" title="Interrupt Controller" href="interrupt.html" />
+    <link rel="next" title="Cortex M: system_control" href="system_control.html" />
+    <link rel="prev" title="Cortex M: stacktrace" href="stacktrace.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
@@ -238,55 +238,24 @@
     
 <li class="nav-item current active">
   <a class="nav-link nav-internal" href="index.html">
-    Libhal Cortex M
+    Cortex M
   </a>
 </li>
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../lpc40/index.html">
-    Libhal LPC40xx
+  <a class="nav-link nav-internal" href="../stm32_generic/index.html">
+    STM32 Generic
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../stm32f1/index.html">
-    Libhal STM32F1
+    STM32F1
   </a>
 </li>
 
-            <li class="nav-item dropdown">
-                <button class="btn dropdown-toggle nav-item" type="button"
-                data-bs-toggle="dropdown" aria-expanded="false"
-                aria-controls="pst-nav-more-links">
-                    More
-                </button>
-                <ul id="pst-nav-more-links" class="dropdown-menu">
-                    
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../stm32f40/index.html">
-    Libhal STM32F40
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../stm32f411/index.html">
-    Libhal STM32F411
-  </a>
-</li>
-
-
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../stm32_generic/index.html">
-    Libhal STM32 Generic
-  </a>
-</li>
-
-                </ul>
-            </li>
-            
   </ul>
 </nav></div>
       
@@ -387,42 +356,21 @@
     
 <li class="nav-item current active">
   <a class="nav-link nav-internal" href="index.html">
-    Libhal Cortex M
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../lpc40/index.html">
-    Libhal LPC40xx
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../stm32f1/index.html">
-    Libhal STM32F1
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../stm32f40/index.html">
-    Libhal STM32F40
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../stm32f411/index.html">
-    Libhal STM32F411
+    Cortex M
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../stm32_generic/index.html">
-    Libhal STM32 Generic
+    STM32 Generic
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../stm32f1/index.html">
+    STM32F1
   </a>
 </li>
 
@@ -449,13 +397,14 @@
 <nav class="bd-docs-nav bd-links"
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
-  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">ARM MCU drivers</span></p>
-<ul class="current nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="dwt_counter.html">DWT (Debug-Watchdog-Trace) Counter</a></li>
-<li class="toctree-l1"><a class="reference internal" href="interrupt.html">Interrupt Controller</a></li>
-<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Startup Functions</a></li>
-<li class="toctree-l1"><a class="reference internal" href="system_control.html">System Control</a></li>
-<li class="toctree-l1"><a class="reference internal" href="systick_timer.html">SysTick Timer</a></li>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="dwt_counter.html">Cortex M: dwt_counter</a></li>
+<li class="toctree-l1"><a class="reference internal" href="interrupt.html">Cortex M: interrupt</a></li>
+<li class="toctree-l1"><a class="reference internal" href="stacktrace.html">Cortex M: stacktrace</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Cortex M: startup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="system_control.html">Cortex M: system_control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="systick_timer.html">Cortex M: systick_timer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="waiter.html">Cortex M: waiter</a></li>
 </ul>
 </div>
 </nav></div>
@@ -497,9 +446,9 @@
       </a>
     </li>
     
-    <li class="breadcrumb-item"><a href="index.html" class="nav-link">libhal-arm-mcu API Documentation</a></li>
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Cortex M APIs</a></li>
     
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Startup Functions</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Cortex M: startup</span></li>
   </ul>
 </nav>
 </div>
@@ -516,26 +465,21 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="startup-functions">
-<h1>Startup Functions<a class="headerlink" href="#startup-functions" title="Link to this heading">#</a></h1>
-<section id="arm-cortex-m-startup-utilities">
-<h2>ARM Cortex-M Startup Utilities<a class="headerlink" href="#arm-cortex-m-startup-utilities" title="Link to this heading">#</a></h2>
-<p>Defined in namespace <code class="docutils literal notranslate"><span class="pre">hal::cortex_m</span></code></p>
-<p><em>#include &lt;libhal-arm-mcu/startup.hpp&gt;</em></p>
+  <section id="cortex-m-startup">
+<h1>Cortex M: startup<a class="headerlink" href="#cortex-m-startup" title="Link to this heading">#</a></h1>
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hal8cortex_m23initialize_data_sectionEv">
-<span id="_CPPv3N3hal8cortex_m23initialize_data_sectionEv"></span><span id="_CPPv2N3hal8cortex_m23initialize_data_sectionEv"></span><span id="hal::cortex_m::initialize_data_section"></span><span class="target" id="namespacehal_1_1cortex__m_1afac39d4a10412fa8f81c53511e4759ed"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">cortex_m</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">initialize_data_section</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal8cortex_m23initialize_data_sectionEv" title="Link to this definition">#</a><br /></dt>
+<span id="_CPPv3N3hal8cortex_m23initialize_data_sectionEv"></span><span id="_CPPv2N3hal8cortex_m23initialize_data_sectionEv"></span><span id="hal::cortex_m::initialize_data_section"></span><span class="target" id="namespacehal_1_1cortex__m_1afac39d4a10412fa8f81c53511e4759ed"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">cortex_m</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">initialize_data_section</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal8cortex_m23initialize_data_sectionEv" title="Link to this definition">#</a><br /></dt>
 <dd><p>Initialize the data section of RAM. This should be the first thing called in main() before using any global or statically allocated variables. It can also be called in the startup code before main is called. This is not done by crt0.s (C runtime startup code) because with an OS, when the executable is copied to RAM, the data section is also copied and those same locations can be reused for the application, removing the need to copy the data section. This will also happen if one loads an elf file to an MCU using a debugger. Typically the RAM section, but not BSS, is copied over. But in the case of the MCU without a debugger, the MCU will have to manage coping the contents from ROM to RAM itself. Systems should always assume they haven’t been loaded by any means and should set the data section at the start of the application. </p>
 </dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hal8cortex_m22initialize_bss_sectionEv">
-<span id="_CPPv3N3hal8cortex_m22initialize_bss_sectionEv"></span><span id="_CPPv2N3hal8cortex_m22initialize_bss_sectionEv"></span><span id="hal::cortex_m::initialize_bss_section"></span><span class="target" id="namespacehal_1_1cortex__m_1ad21e9c20d772a6d4c9d36cc66cd0a831"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">cortex_m</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">initialize_bss_section</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal8cortex_m22initialize_bss_sectionEv" title="Link to this definition">#</a><br /></dt>
+<span id="_CPPv3N3hal8cortex_m22initialize_bss_sectionEv"></span><span id="_CPPv2N3hal8cortex_m22initialize_bss_sectionEv"></span><span id="hal::cortex_m::initialize_bss_section"></span><span class="target" id="namespacehal_1_1cortex__m_1ad21e9c20d772a6d4c9d36cc66cd0a831"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">cortex_m</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">initialize_bss_section</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal8cortex_m22initialize_bss_sectionEv" title="Link to this definition">#</a><br /></dt>
 <dd><p>Initialize the BSS (uninitialized data section) to all zeros. </p>
 <p>Not required if the C Runtime 0 (crt0.s/.a/.o) is used as a startup routine. </p>
 </dd></dl>
 
-</section>
 </section>
 
 
@@ -549,12 +493,12 @@
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="interrupt.html"
+       href="stacktrace.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Interrupt Controller</p>
+        <p class="prev-next-title">Cortex M: stacktrace</p>
       </div>
     </a>
     <a class="right-next"
@@ -562,7 +506,7 @@
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">System Control</p>
+        <p class="prev-next-title">Cortex M: system_control</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -585,11 +529,8 @@
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#arm-cortex-m-startup-utilities">ARM Cortex-M Startup Utilities</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8cortex_m23initialize_data_sectionEv"><code class="docutils literal notranslate"><span class="pre">initialize_data_section()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8cortex_m22initialize_bss_sectionEv"><code class="docutils literal notranslate"><span class="pre">initialize_bss_section()</span></code></a></li>
-</ul>
-</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8cortex_m23initialize_data_sectionEv"><code class="docutils literal notranslate"><span class="pre">initialize_data_section()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8cortex_m22initialize_bss_sectionEv"><code class="docutils literal notranslate"><span class="pre">initialize_bss_section()</span></code></a></li>
 </ul>
   </nav></div>
 
