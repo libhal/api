@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Cortex M: dwt_counter &#8212; libhal-arm-mcu  documentation</title>
+    <title>DWT (Debug-Watchdog-Trace) Counter &#8212; libhal-arm-mcu  documentation</title>
   
   
   
@@ -54,8 +54,8 @@
     <link rel="icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Cortex M: interrupt" href="interrupt.html" />
-    <link rel="prev" title="Cortex M APIs" href="index.html" />
+    <link rel="next" title="Interrupt Controller" href="interrupt.html" />
+    <link rel="prev" title="libhal-arm-mcu API Documentation" href="index.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
@@ -238,24 +238,55 @@
     
 <li class="nav-item current active">
   <a class="nav-link nav-internal" href="index.html">
-    Cortex M
+    Libhal Cortex M
   </a>
 </li>
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../stm32_generic/index.html">
-    STM32 Generic
+  <a class="nav-link nav-internal" href="../lpc40/index.html">
+    Libhal LPC40xx
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../stm32f1/index.html">
-    STM32F1
+    Libhal STM32F1
   </a>
 </li>
 
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../stm32f40/index.html">
+    Libhal STM32F40
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../stm32f411/index.html">
+    Libhal STM32F411
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../stm32_generic/index.html">
+    Libhal STM32 Generic
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
   </ul>
 </nav></div>
       
@@ -356,21 +387,42 @@
     
 <li class="nav-item current active">
   <a class="nav-link nav-internal" href="index.html">
-    Cortex M
+    Libhal Cortex M
   </a>
 </li>
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../stm32_generic/index.html">
-    STM32 Generic
+  <a class="nav-link nav-internal" href="../lpc40/index.html">
+    Libhal LPC40xx
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../stm32f1/index.html">
-    STM32F1
+    Libhal STM32F1
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../stm32f40/index.html">
+    Libhal STM32F40
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../stm32f411/index.html">
+    Libhal STM32F411
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../stm32_generic/index.html">
+    Libhal STM32 Generic
   </a>
 </li>
 
@@ -397,14 +449,13 @@
 <nav class="bd-docs-nav bd-links"
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
-  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
-<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Cortex M: dwt_counter</a></li>
-<li class="toctree-l1"><a class="reference internal" href="interrupt.html">Cortex M: interrupt</a></li>
-<li class="toctree-l1"><a class="reference internal" href="stacktrace.html">Cortex M: stacktrace</a></li>
-<li class="toctree-l1"><a class="reference internal" href="startup.html">Cortex M: startup</a></li>
-<li class="toctree-l1"><a class="reference internal" href="system_control.html">Cortex M: system_control</a></li>
-<li class="toctree-l1"><a class="reference internal" href="systick_timer.html">Cortex M: systick_timer</a></li>
-<li class="toctree-l1"><a class="reference internal" href="waiter.html">Cortex M: waiter</a></li>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">ARM MCU drivers</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">DWT (Debug-Watchdog-Trace) Counter</a></li>
+<li class="toctree-l1"><a class="reference internal" href="interrupt.html">Interrupt Controller</a></li>
+<li class="toctree-l1"><a class="reference internal" href="startup.html">Startup Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="system_control.html">System Control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="systick_timer.html">SysTick Timer</a></li>
 </ul>
 </div>
 </nav></div>
@@ -446,9 +497,9 @@
       </a>
     </li>
     
-    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Cortex M APIs</a></li>
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">libhal-arm-mcu API Documentation</a></li>
     
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Cortex M: dwt_counter</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">DWT (Debug-Watchdog-Trace) Counter</span></li>
   </ul>
 </nav>
 </div>
@@ -465,18 +516,22 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="cortex-m-dwt-counter">
-<h1>Cortex M: dwt_counter<a class="headerlink" href="#cortex-m-dwt-counter" title="Link to this heading">#</a></h1>
+  <section id="dwt-debug-watchdog-trace-counter">
+<h1>DWT (Debug-Watchdog-Trace) Counter<a class="headerlink" href="#dwt-debug-watchdog-trace-counter" title="Link to this heading">#</a></h1>
+<section id="dwt-counter">
+<h2>DWT Counter<a class="headerlink" href="#dwt-counter" title="Link to this heading">#</a></h2>
+<p>Defined in namespace <code class="docutils literal notranslate"><span class="pre">hal::cortex_m</span></code></p>
+<p><em>#include &lt;libhal-arm-mcu/dwt_counter.hpp&gt;</em></p>
 <dl class="cpp class">
-<dt class="sig sig-object cpp" id="_CPPv4N2v211dwt_counterE">
-<span id="_CPPv3N2v211dwt_counterE"></span><span id="_CPPv2N2v211dwt_counterE"></span><span id="v2::dwt_counter"></span><span class="target" id="classv2_1_1dwt__counter"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dwt_counter</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">steady_clock</span></span><a class="headerlink" href="#_CPPv4N2v211dwt_counterE" title="Link to this definition">#</a><br /></dt>
+<dt class="sig sig-object cpp" id="_CPPv4N3hal8cortex_m11dwt_counterE">
+<span id="_CPPv3N3hal8cortex_m11dwt_counterE"></span><span id="_CPPv2N3hal8cortex_m11dwt_counterE"></span><span id="hal::cortex_m::dwt_counter"></span><span class="target" id="classhal_1_1cortex__m_1_1dwt__counter"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dwt_counter</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">steady_clock</span></span><a class="headerlink" href="#_CPPv4N3hal8cortex_m11dwt_counterE" title="Link to this definition">#</a><br /></dt>
 <dd><p>A counter with a frequency fixed to the CPU clock rate. </p>
 <p>This driver is supported for Cortex M3 devices and above. </p>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
 <dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N2v211dwt_counter11dwt_counterE5hertz">
-<span id="_CPPv3N2v211dwt_counter11dwt_counterE5hertz"></span><span id="_CPPv2N2v211dwt_counter11dwt_counterE5hertz"></span><span id="v2::dwt_counter::dwt_counter__hertz"></span><span class="target" id="classv2_1_1dwt__counter_1a9d0cd2d009be70792b85064f0cd6ec8d"></span><span class="sig-name descname"><span class="n"><span class="pre">dwt_counter</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">hertz</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_cpu_frequency</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N2v211dwt_counter11dwt_counterE5hertz" title="Link to this definition">#</a><br /></dt>
+<dt class="sig sig-object cpp" id="_CPPv4N3hal8cortex_m11dwt_counter11dwt_counterE5hertz">
+<span id="_CPPv3N3hal8cortex_m11dwt_counter11dwt_counterE5hertz"></span><span id="_CPPv2N3hal8cortex_m11dwt_counter11dwt_counterE5hertz"></span><span id="hal::cortex_m::dwt_counter::dwt_counter__hertz"></span><span class="target" id="classhal_1_1cortex__m_1_1dwt__counter_1a2514431a467b680241b3a8bdb78798a8"></span><span class="sig-name descname"><span class="n"><span class="pre">dwt_counter</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">hertz</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_cpu_frequency</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal8cortex_m11dwt_counter11dwt_counterE5hertz" title="Link to this definition">#</a><br /></dt>
 <dd><p>Construct a new dwt counter object. </p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -486,8 +541,8 @@
 </dd></dl>
 
 <dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N2v211dwt_counter22register_cpu_frequencyE5hertz">
-<span id="_CPPv3N2v211dwt_counter22register_cpu_frequencyE5hertz"></span><span id="_CPPv2N2v211dwt_counter22register_cpu_frequencyE5hertz"></span><span id="v2::dwt_counter::register_cpu_frequency__hertz"></span><span class="target" id="classv2_1_1dwt__counter_1a4f85bd6711209c25bec4e4c088c0bed9"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">register_cpu_frequency</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">hertz</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_cpu_frequency</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N2v211dwt_counter22register_cpu_frequencyE5hertz" title="Link to this definition">#</a><br /></dt>
+<dt class="sig sig-object cpp" id="_CPPv4N3hal8cortex_m11dwt_counter22register_cpu_frequencyE5hertz">
+<span id="_CPPv3N3hal8cortex_m11dwt_counter22register_cpu_frequencyE5hertz"></span><span id="_CPPv2N3hal8cortex_m11dwt_counter22register_cpu_frequencyE5hertz"></span><span id="hal::cortex_m::dwt_counter::register_cpu_frequency__hertz"></span><span class="target" id="classhal_1_1cortex__m_1_1dwt__counter_1a6d2d451d0fcb2a2dcc879145657f52eb"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">register_cpu_frequency</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">hertz</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_cpu_frequency</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal8cortex_m11dwt_counter22register_cpu_frequencyE5hertz" title="Link to this definition">#</a><br /></dt>
 <dd><p>Inform the driver of the operating frequency of the CPU in order to generate the correct uptime. </p>
 <p>Use this when the CPU’s operating frequency has changed and no longer matches the frequency supplied to the constructor. Care should be taken when expecting this function when there is the potentially other parts of the system that depend on this counter’s uptime to operate.</p>
 <dl class="field-list simple">
@@ -500,6 +555,7 @@
 </div>
 </dd></dl>
 
+</section>
 </section>
 
 
@@ -518,7 +574,7 @@
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Cortex M APIs</p>
+        <p class="prev-next-title">libhal-arm-mcu API Documentation</p>
       </div>
     </a>
     <a class="right-next"
@@ -526,7 +582,7 @@
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Cortex M: interrupt</p>
+        <p class="prev-next-title">Interrupt Controller</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -549,9 +605,12 @@
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N2v211dwt_counterE"><code class="docutils literal notranslate"><span class="pre">v2::dwt_counter</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N2v211dwt_counter11dwt_counterE5hertz"><code class="docutils literal notranslate"><span class="pre">dwt_counter()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N2v211dwt_counter22register_cpu_frequencyE5hertz"><code class="docutils literal notranslate"><span class="pre">register_cpu_frequency()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dwt-counter">DWT Counter</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8cortex_m11dwt_counterE"><code class="docutils literal notranslate"><span class="pre">hal::cortex_m::dwt_counter</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8cortex_m11dwt_counter11dwt_counterE5hertz"><code class="docutils literal notranslate"><span class="pre">dwt_counter()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8cortex_m11dwt_counter22register_cpu_frequencyE5hertz"><code class="docutils literal notranslate"><span class="pre">register_cpu_frequency()</span></code></a></li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>

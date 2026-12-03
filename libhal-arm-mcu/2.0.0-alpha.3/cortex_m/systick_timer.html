@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Cortex M: systick_timer &#8212; libhal-arm-mcu  documentation</title>
+    <title>SysTick Timer &#8212; libhal-arm-mcu  documentation</title>
   
   
   
@@ -54,8 +54,8 @@
     <link rel="icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Cortex M: waiter" href="waiter.html" />
-    <link rel="prev" title="Cortex M: system_control" href="system_control.html" />
+    <link rel="next" title="libhal-arm-mcu LPC40 API Documentation" href="../lpc40/index.html" />
+    <link rel="prev" title="System Control" href="system_control.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
@@ -238,24 +238,55 @@
     
 <li class="nav-item current active">
   <a class="nav-link nav-internal" href="index.html">
-    Cortex M
+    Libhal Cortex M
   </a>
 </li>
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../stm32_generic/index.html">
-    STM32 Generic
+  <a class="nav-link nav-internal" href="../lpc40/index.html">
+    Libhal LPC40xx
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../stm32f1/index.html">
-    STM32F1
+    Libhal STM32F1
   </a>
 </li>
 
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../stm32f40/index.html">
+    Libhal STM32F40
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../stm32f411/index.html">
+    Libhal STM32F411
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../stm32_generic/index.html">
+    Libhal STM32 Generic
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
   </ul>
 </nav></div>
       
@@ -356,21 +387,42 @@
     
 <li class="nav-item current active">
   <a class="nav-link nav-internal" href="index.html">
-    Cortex M
+    Libhal Cortex M
   </a>
 </li>
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../stm32_generic/index.html">
-    STM32 Generic
+  <a class="nav-link nav-internal" href="../lpc40/index.html">
+    Libhal LPC40xx
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../stm32f1/index.html">
-    STM32F1
+    Libhal STM32F1
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../stm32f40/index.html">
+    Libhal STM32F40
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../stm32f411/index.html">
+    Libhal STM32F411
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../stm32_generic/index.html">
+    Libhal STM32 Generic
   </a>
 </li>
 
@@ -397,14 +449,13 @@
 <nav class="bd-docs-nav bd-links"
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
-  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="dwt_counter.html">Cortex M: dwt_counter</a></li>
-<li class="toctree-l1"><a class="reference internal" href="interrupt.html">Cortex M: interrupt</a></li>
-<li class="toctree-l1"><a class="reference internal" href="stacktrace.html">Cortex M: stacktrace</a></li>
-<li class="toctree-l1"><a class="reference internal" href="startup.html">Cortex M: startup</a></li>
-<li class="toctree-l1"><a class="reference internal" href="system_control.html">Cortex M: system_control</a></li>
-<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Cortex M: systick_timer</a></li>
-<li class="toctree-l1"><a class="reference internal" href="waiter.html">Cortex M: waiter</a></li>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">ARM MCU drivers</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="dwt_counter.html">DWT (Debug-Watchdog-Trace) Counter</a></li>
+<li class="toctree-l1"><a class="reference internal" href="interrupt.html">Interrupt Controller</a></li>
+<li class="toctree-l1"><a class="reference internal" href="startup.html">Startup Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="system_control.html">System Control</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">SysTick Timer</a></li>
 </ul>
 </div>
 </nav></div>
@@ -446,9 +497,9 @@
       </a>
     </li>
     
-    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Cortex M APIs</a></li>
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">libhal-arm-mcu API Documentation</a></li>
     
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Cortex M: systick_timer</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">SysTick Timer</span></li>
   </ul>
 </nav>
 </div>
@@ -465,14 +516,17 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="cortex-m-systick-timer">
-<h1>Cortex M: systick_timer<a class="headerlink" href="#cortex-m-systick-timer" title="Link to this heading">#</a></h1>
+  <section id="systick-timer">
+<h1>SysTick Timer<a class="headerlink" href="#systick-timer" title="Link to this heading">#</a></h1>
+<section id="arm-cortex-m-systick-timer">
+<h2>ARM Cortex-M SysTick Timer<a class="headerlink" href="#arm-cortex-m-systick-timer" title="Link to this heading">#</a></h2>
+<p>Defined in namespace <code class="docutils literal notranslate"><span class="pre">hal::cortex_m</span></code></p>
+<p><em>#include &lt;libhal-arm-mcu/systick_timer.hpp&gt;</em></p>
 <dl class="cpp class">
 <dt class="sig sig-object cpp" id="_CPPv4N3hal8cortex_m13systick_timerE">
-<span id="_CPPv3N3hal8cortex_m13systick_timerE"></span><span id="_CPPv2N3hal8cortex_m13systick_timerE"></span><span id="hal::cortex_m::systick_timer"></span><span class="target" id="classhal_1_1cortex__m_1_1systick__timer"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">systick_timer</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">timed_interrupt</span></span><a class="headerlink" href="#_CPPv4N3hal8cortex_m13systick_timerE" title="Link to this definition">#</a><br /></dt>
+<span id="_CPPv3N3hal8cortex_m13systick_timerE"></span><span id="_CPPv2N3hal8cortex_m13systick_timerE"></span><span id="hal::cortex_m::systick_timer"></span><span class="target" id="classhal_1_1cortex__m_1_1systick__timer"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">systick_timer</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">timer</span></span><a class="headerlink" href="#_CPPv4N3hal8cortex_m13systick_timerE" title="Link to this definition">#</a><br /></dt>
 <dd><p>SysTick driver for the ARM Cortex Mx series chips. </p>
-<p>Available in all ARM Cortex M series processors. Provides a generic and simple timer for every platform using these processor.</p>
-<p>The 24-bit counter reloads itself each time it reaches 0, so a periodic timer keeps its period exactly, without software restarting the counter. A delay longer than the counter runs as several equal counts. Each count rounds up, so such a delay runs less than one cycle per count longer than asked: a minute at 72 MHz runs 258 counts and 246 cycles long. </p>
+<p>Available in all ARM Cortex M series processors. Provides a generic and simple timer for every platform using these processor. </p>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-types">Public Types</p>
 <dl class="cpp enum-class">
@@ -499,7 +553,7 @@
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hal8cortex_m13systick_timer13systick_timerE5hertz12clock_source">
-<span id="_CPPv3N3hal8cortex_m13systick_timer13systick_timerE5hertz12clock_source"></span><span id="_CPPv2N3hal8cortex_m13systick_timer13systick_timerE5hertz12clock_source"></span><span id="hal::cortex_m::systick_timer::systick_timer__hertz.clock_source"></span><span class="target" id="classhal_1_1cortex__m_1_1systick__timer_1a9081457aedc3aaa442eff5498612151d"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">systick_timer</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">hertz</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_frequency</span></span>, <a class="reference internal" href="#_CPPv4N3hal8cortex_m13systick_timer12clock_sourceE" title="hal::cortex_m::systick_timer::clock_source"><span class="n"><span class="pre">clock_source</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_source</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal8cortex_m13systick_timer12clock_sourceE" title="hal::cortex_m::systick_timer::clock_source"><span class="n"><span class="pre">clock_source</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4N3hal8cortex_m13systick_timer12clock_source9processorE" title="hal::cortex_m::systick_timer::clock_source::processor"><span class="n"><span class="pre">processor</span></span></a><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal8cortex_m13systick_timer13systick_timerE5hertz12clock_source" title="Link to this definition">#</a><br /></dt>
+<span id="_CPPv3N3hal8cortex_m13systick_timer13systick_timerE5hertz12clock_source"></span><span id="_CPPv2N3hal8cortex_m13systick_timer13systick_timerE5hertz12clock_source"></span><span id="hal::cortex_m::systick_timer::systick_timer__hertz.clock_source"></span><span class="target" id="classhal_1_1cortex__m_1_1systick__timer_1a9081457aedc3aaa442eff5498612151d"></span><span class="sig-name descname"><span class="n"><span class="pre">systick_timer</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">hertz</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_frequency</span></span>, <a class="reference internal" href="#_CPPv4N3hal8cortex_m13systick_timer12clock_sourceE" title="hal::cortex_m::systick_timer::clock_source"><span class="n"><span class="pre">clock_source</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_source</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal8cortex_m13systick_timer12clock_sourceE" title="hal::cortex_m::systick_timer::clock_source"><span class="n"><span class="pre">clock_source</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4N3hal8cortex_m13systick_timer12clock_source9processorE" title="hal::cortex_m::systick_timer::clock_source::processor"><span class="n"><span class="pre">processor</span></span></a><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal8cortex_m13systick_timer13systick_timerE5hertz12clock_source" title="Link to this definition">#</a><br /></dt>
 <dd><p>Construct a new <a class="reference internal" href="#classhal_1_1cortex__m_1_1systick__timer"><span class="std std-ref">systick_timer</span></a> timer object. </p>
 <p>PRECONDITION: Interrupt vector table must be initialized before creating an instance of this object.</p>
 <dl class="field-list simple">
@@ -517,7 +571,7 @@
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hal8cortex_m13systick_timer22register_cpu_frequencyE5hertz12clock_source">
-<span id="_CPPv3N3hal8cortex_m13systick_timer22register_cpu_frequencyE5hertz12clock_source"></span><span id="_CPPv2N3hal8cortex_m13systick_timer22register_cpu_frequencyE5hertz12clock_source"></span><span id="hal::cortex_m::systick_timer::register_cpu_frequency__hertz.clock_source"></span><span class="target" id="classhal_1_1cortex__m_1_1systick__timer_1a3b9355bbfb019f61dc1296075637b5ec"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">register_cpu_frequency</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">hertz</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_frequency</span></span>, <a class="reference internal" href="#_CPPv4N3hal8cortex_m13systick_timer12clock_sourceE" title="hal::cortex_m::systick_timer::clock_source"><span class="n"><span class="pre">clock_source</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_source</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal8cortex_m13systick_timer12clock_sourceE" title="hal::cortex_m::systick_timer::clock_source"><span class="n"><span class="pre">clock_source</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4N3hal8cortex_m13systick_timer12clock_source9processorE" title="hal::cortex_m::systick_timer::clock_source::processor"><span class="n"><span class="pre">processor</span></span></a><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal8cortex_m13systick_timer22register_cpu_frequencyE5hertz12clock_source" title="Link to this definition">#</a><br /></dt>
+<span id="_CPPv3N3hal8cortex_m13systick_timer22register_cpu_frequencyE5hertz12clock_source"></span><span id="_CPPv2N3hal8cortex_m13systick_timer22register_cpu_frequencyE5hertz12clock_source"></span><span id="hal::cortex_m::systick_timer::register_cpu_frequency__hertz.clock_source"></span><span class="target" id="classhal_1_1cortex__m_1_1systick__timer_1a3b9355bbfb019f61dc1296075637b5ec"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">register_cpu_frequency</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">hertz</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_frequency</span></span>, <a class="reference internal" href="#_CPPv4N3hal8cortex_m13systick_timer12clock_sourceE" title="hal::cortex_m::systick_timer::clock_source"><span class="n"><span class="pre">clock_source</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_source</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal8cortex_m13systick_timer12clock_sourceE" title="hal::cortex_m::systick_timer::clock_source"><span class="n"><span class="pre">clock_source</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4N3hal8cortex_m13systick_timer12clock_source9processorE" title="hal::cortex_m::systick_timer::clock_source::processor"><span class="n"><span class="pre">processor</span></span></a><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal8cortex_m13systick_timer22register_cpu_frequencyE5hertz12clock_source" title="Link to this definition">#</a><br /></dt>
 <dd><p>Inform the driver of the operating frequency of the CPU in order to generate the correct uptime. </p>
 <p>Use this when the CPU’s operating frequency has changed and no longer matches the frequency supplied to the constructor. Care should be taken when expecting this function when there is the potentially other parts of the system that depend on this counter’s uptime to operate.</p>
 <p>This will clear any ongoing scheduled events as the timing will no longer be valid.</p>
@@ -533,7 +587,7 @@
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hal8cortex_m13systick_timerD0Ev">
-<span id="_CPPv3N3hal8cortex_m13systick_timerD0Ev"></span><span id="_CPPv2N3hal8cortex_m13systick_timerD0Ev"></span><span id="hal::cortex_m::systick_timer::~systick_timer"></span><span class="target" id="classhal_1_1cortex__m_1_1systick__timer_1ac75389af0d3caef719aef5e344cbc268"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">~systick_timer</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal8cortex_m13systick_timerD0Ev" title="Link to this definition">#</a><br /></dt>
+<span id="_CPPv3N3hal8cortex_m13systick_timerD0Ev"></span><span id="_CPPv2N3hal8cortex_m13systick_timerD0Ev"></span><span id="hal::cortex_m::systick_timer::~systick_timer"></span><span class="target" id="classhal_1_1cortex__m_1_1systick__timer_1a4691401a4f10a6c41e9fae8daf98f7d4"></span><span class="sig-name descname"><span class="n"><span class="pre">~systick_timer</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">override</span></span><a class="headerlink" href="#_CPPv4N3hal8cortex_m13systick_timerD0Ev" title="Link to this definition">#</a><br /></dt>
 <dd><p>Destroy the system timer object. </p>
 <p>Stop the timer and disable the interrupt service routine. </p>
 </dd></dl>
@@ -541,6 +595,7 @@
 </div>
 </dd></dl>
 
+</section>
 </section>
 
 
@@ -559,15 +614,15 @@
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Cortex M: system_control</p>
+        <p class="prev-next-title">System Control</p>
       </div>
     </a>
     <a class="right-next"
-       href="waiter.html"
+       href="../lpc40/index.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Cortex M: waiter</p>
+        <p class="prev-next-title">libhal-arm-mcu LPC40 API Documentation</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -590,15 +645,18 @@
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8cortex_m13systick_timerE"><code class="docutils literal notranslate"><span class="pre">hal::cortex_m::systick_timer</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8cortex_m13systick_timer12clock_sourceE"><code class="docutils literal notranslate"><span class="pre">clock_source</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8cortex_m13systick_timer12clock_source8externalE"><code class="docutils literal notranslate"><span class="pre">external</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8cortex_m13systick_timer12clock_source9processorE"><code class="docutils literal notranslate"><span class="pre">processor</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#arm-cortex-m-systick-timer">ARM Cortex-M SysTick Timer</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8cortex_m13systick_timerE"><code class="docutils literal notranslate"><span class="pre">hal::cortex_m::systick_timer</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8cortex_m13systick_timer12clock_sourceE"><code class="docutils literal notranslate"><span class="pre">clock_source</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8cortex_m13systick_timer12clock_source8externalE"><code class="docutils literal notranslate"><span class="pre">external</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8cortex_m13systick_timer12clock_source9processorE"><code class="docutils literal notranslate"><span class="pre">processor</span></code></a></li>
 </ul>
 </li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8cortex_m13systick_timer13systick_timerE5hertz12clock_source"><code class="docutils literal notranslate"><span class="pre">systick_timer()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8cortex_m13systick_timer22register_cpu_frequencyE5hertz12clock_source"><code class="docutils literal notranslate"><span class="pre">register_cpu_frequency()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8cortex_m13systick_timerD0Ev"><code class="docutils literal notranslate"><span class="pre">~systick_timer()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8cortex_m13systick_timer13systick_timerE5hertz12clock_source"><code class="docutils literal notranslate"><span class="pre">systick_timer()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8cortex_m13systick_timer22register_cpu_frequencyE5hertz12clock_source"><code class="docutils literal notranslate"><span class="pre">register_cpu_frequency()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8cortex_m13systick_timerD0Ev"><code class="docutils literal notranslate"><span class="pre">~systick_timer()</span></code></a></li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>
