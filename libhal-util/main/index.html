@@ -622,33 +622,55 @@
 <h1>libhal-util v6 API documentation<a class="headerlink" href="#libhal-util-v6-api-documentation" title="Link to this heading">#</a></h1>
 <p>This reference covers the v6 module APIs. Import <code class="docutils literal notranslate"><span class="pre">hal.util</span></code> to use them.
 Inline version namespaces are shown with their public <code class="docutils literal notranslate"><span class="pre">hal::</span></code> spelling.</p>
-<div class="toctree-wrapper compound">
-<p aria-level="2" class="caption" role="heading"><span class="caption-text">Interface utilities</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="can.html">can</a></li>
-<li class="toctree-l1"><a class="reference internal" href="i2c.html">i2c</a></li>
-<li class="toctree-l1"><a class="reference internal" href="interrupts.html">interrupts</a></li>
-<li class="toctree-l1"><a class="reference internal" href="serial.html">serial</a></li>
-<li class="toctree-l1"><a class="reference internal" href="spi.html">spi</a></li>
-<li class="toctree-l1"><a class="reference internal" href="steady_clock.html">steady clock</a></li>
-</ul>
+<section id="interface-utilities">
+<h2>Interface utilities<a class="headerlink" href="#interface-utilities" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><th class="stub"><p>Buses</p></th>
+<td><p><a class="reference internal" href="i2c.html"><span class="doc">I2C</span></a>, <a class="reference internal" href="spi.html"><span class="doc">SPI</span></a></p></td>
+</tr>
+<tr class="row-even"><th class="stub"><p>Messaging</p></th>
+<td><p><a class="reference internal" href="can.html"><span class="doc">CAN</span></a>, <a class="reference internal" href="serial.html"><span class="doc">Serial</span></a></p></td>
+</tr>
+<tr class="row-odd"><th class="stub"><p>Timing and events</p></th>
+<td><p><a class="reference internal" href="steady_clock.html"><span class="doc">Steady clock</span></a>, <a class="reference internal" href="interrupts.html"><span class="doc">Interrupts</span></a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="general-utilities">
+<h2>General utilities<a class="headerlink" href="#general-utilities" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><th class="stub"><p>Bits and fields</p></th>
+<td><p><a class="reference internal" href="bit.html"><span class="doc">Bit operations</span></a>, <a class="reference internal" href="bit_ranges.html"><span class="doc">Bit ranges</span></a></p></td>
+</tr>
+<tr class="row-even"><th class="stub"><p>Data conversion</p></th>
+<td><p><a class="reference internal" href="as_bytes.html"><span class="doc">Byte views</span></a>, <a class="reference internal" href="enum.html"><span class="doc">Enums</span></a>, <a class="reference internal" href="to_array.html"><span class="doc">Arrays</span></a></p></td>
+</tr>
+<tr class="row-odd"><th class="stub"><p>Math and quantities</p></th>
+<td><p><a class="reference internal" href="math.html"><span class="doc">Math</span></a>, <a class="reference internal" href="comparison.html"><span class="doc">Comparison</span></a>, <a class="reference internal" href="rescale.html"><span class="doc">Rescale</span></a>, <a class="reference internal" href="units.html"><span class="doc">Units</span></a></p></td>
+</tr>
+<tr class="row-even"><th class="stub"><p>State and counting</p></th>
+<td><p><a class="reference internal" href="busy_scope.html"><span class="doc">Busy scope</span></a>, <a class="reference internal" href="overflow_counter.html"><span class="doc">Overflow counter</span></a></p></td>
+</tr>
+</tbody>
+</table>
 </div>
 <div class="toctree-wrapper compound">
-<p aria-level="2" class="caption" role="heading"><span class="caption-text">General utilities</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="as_bytes.html">as bytes</a></li>
-<li class="toctree-l1"><a class="reference internal" href="bit.html">bit</a></li>
-<li class="toctree-l1"><a class="reference internal" href="bit_ranges.html">bit ranges</a></li>
-<li class="toctree-l1"><a class="reference internal" href="busy_scope.html">busy scope</a></li>
-<li class="toctree-l1"><a class="reference internal" href="comparison.html">Comparisons</a></li>
-<li class="toctree-l1"><a class="reference internal" href="enum.html">enum</a></li>
-<li class="toctree-l1"><a class="reference internal" href="math.html">Math</a></li>
-<li class="toctree-l1"><a class="reference internal" href="overflow_counter.html">overflow counter</a></li>
-<li class="toctree-l1"><a class="reference internal" href="rescale.html">rescale</a></li>
-<li class="toctree-l1"><a class="reference internal" href="to_array.html">to array</a></li>
-<li class="toctree-l1"><a class="reference internal" href="units.html">Units</a></li>
-</ul>
 </div>
+<div class="toctree-wrapper compound">
+</div>
+</section>
 </section>
 
 
@@ -680,6 +702,21 @@ Inline version namespaces are shown with their public <code class="docutils lite
                 <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
                 <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#interface-utilities">Interface utilities</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#general-utilities">General utilities</a><ul class="nav section-nav flex-column">
+</ul>
+</li>
+</ul>
+  </nav></div>
 
   <div class="sidebar-secondary-item">
 
