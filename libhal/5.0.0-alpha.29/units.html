@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>units &#8212; libhal  documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="_static/extra.css?v=e42c4877" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'units';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://libhal.github.io/api/libhal/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '5.0.0-alpha.29';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="_static/favicon.ico"/>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="usb" href="usb.html" />
+    <link rel="prev" title="subscription" href="subscription.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/logo.png" class="logo__image only-light" alt="libhal  documentation - Home"/>
+    <img src="_static/logo.png" class="logo__image only-dark pst-js-only" alt="libhal  documentation - Home"/>
+  
+  
+</a></div>
+    
+      <div class="navbar-item">
+<nav class="navbar-nav">
+  <p
+    class="sidebar-header-items__title"
+    role="heading"
+    aria-level="2"
+    aria-label="Site Navigation"
+  ></p>
+  <ul class="bd-navbar-elements navbar-nav">
+    <li class="nav-item dropdown">
+      <button
+        class="btn dropdown-toggle nav-item"
+        type="button"
+        data-bs-toggle="dropdown"
+        aria-expanded="false"
+        aria-controls="pst-nav-more-links"
+      >
+        Guides
+      </button>
+      <ul id="pst-nav-more-links" class="dropdown-menu">
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/"
+          >
+            🏡 Introduction
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/getting_started/"
+          >
+            🚀 Getting Started
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/user_guide/fundamentals/"
+          >
+            📖 User Guide
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/contributor_guide/philosophy/"
+          >
+            📚 Contributor Guides
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/project_information/status/"
+          >
+            📊 Project Information
+          </a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</nav></div>
+    
+      <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="analog.html">
+    analog
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="can.html">
+    can
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="containers.html">
+    containers
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="error.html">
+    error
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="functional.html">
+    functional
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="gpio.html">
+    gpio
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="hal.html">
+    hal
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="i2c.html">
+    i2c
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="interrupts.html">
+    interrupts
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="lifetime.html">
+    lifetime
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="lock.html">
+    lock
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="memory.html">
+    memory
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="memory_copier.html">
+    memory copier
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="motor.html">
+    motor
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="pwm.html">
+    pwm
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="sensors.html">
+    sensors
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="serial.html">
+    serial
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="servo.html">
+    servo
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="spi.html">
+    spi
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="steady_clock.html">
+    steady clock
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="subscription.html">
+    subscription
+  </a>
+</li>
+
+
+<li class=" current active">
+  <a class="nav-link dropdown-item nav-internal" href="#" aria-current="page">
+    units
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="usb.html">
+    usb
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="waiter.html">
+    waiter
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+    <div class="navbar-persistent--mobile">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="analog.html">
+    analog
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="can.html">
+    can
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="containers.html">
+    containers
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="error.html">
+    error
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="functional.html">
+    functional
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="gpio.html">
+    gpio
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="hal.html">
+    hal
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="i2c.html">
+    i2c
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="interrupts.html">
+    interrupts
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="lifetime.html">
+    lifetime
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="lock.html">
+    lock
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="memory.html">
+    memory
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="memory_copier.html">
+    memory copier
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="motor.html">
+    motor
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="pwm.html">
+    pwm
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="sensors.html">
+    sensors
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="serial.html">
+    serial
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="servo.html">
+    servo
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="spi.html">
+    spi
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="steady_clock.html">
+    steady clock
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="subscription.html">
+    subscription
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
+    units
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="usb.html">
+    usb
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="waiter.html">
+    waiter
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"></div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">units</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="units">
+<h1>units<a class="headerlink" href="#units" title="Link to this heading">#</a></h1>
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4I0EN3hal5scaleE">
+<span id="_CPPv3I0EN3hal5scaleE"></span><span id="_CPPv2I0EN3hal5scaleE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">T</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal3u16E" title="hal::u16"><span class="n"><span class="pre">u16</span></span></a><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="structhal_1_1scale"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">scale</span></span></span><a class="headerlink" href="#_CPPv4I0EN3hal5scaleE" title="Link to this definition">#</a><br /></dt>
+<dd><p>A value on a scale, from <code class="docutils literal notranslate"><a class="reference internal" href="#structhal_1_1scale_1a744e509438b89bb834f5d016b7bb3267"><span class="std std-ref"><span class="pre">lower</span></span></a></code> to <code class="docutils literal notranslate"><a class="reference internal" href="#structhal_1_1scale_1a334fca26b675a17a035a044c74c29b16"><span class="std std-ref"><span class="pre">upper</span></span></a></code>. </p>
+<p>Converts into a <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1upercent"><span class="std std-ref"><span class="pre">hal::upercent</span></span></a></code> or <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1spercent"><span class="std std-ref"><span class="pre">hal::spercent</span></span></a></code>, so an API that takes a percentage can take a value in whatever range the caller has:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">channel</span><span class="p">.</span><span class="n">duty_cycle</span><span class="p">(</span><span class="n">hal</span><span class="o">::</span><span class="n">scale</span><span class="p">{</span><span class="w"> </span><span class="n">percent</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span><span class="w"> </span><span class="p">});</span><span class="w">       </span><span class="c1">// 0 to 100</span>
+<span class="n">channel</span><span class="p">.</span><span class="n">duty_cycle</span><span class="p">(</span><span class="n">hal</span><span class="o">::</span><span class="n">scale</span><span class="p">{</span><span class="w"> </span><span class="n">pulse</span><span class="p">,</span><span class="w"> </span><span class="mi">1000</span><span class="p">,</span><span class="w"> </span><span class="mi">2000</span><span class="w"> </span><span class="p">});</span><span class="w">  </span><span class="c1">// 1000 to 2000</span>
+<span class="n">motor</span><span class="p">.</span><span class="n">power</span><span class="p">(</span><span class="n">hal</span><span class="o">::</span><span class="n">scale</span><span class="p">{</span><span class="w"> </span><span class="n">adc</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">4095</span><span class="w"> </span><span class="p">});</span><span class="w">              </span><span class="c1">// 0 is -100%, 4095</span>
+<span class="o">+</span><span class="mi">100</span><span class="o">%</span>
+</pre></div>
+</div>
+<p>Use braces. Without a type, a scale holds <code class="docutils literal notranslate"><a class="reference internal" href="#namespacehal_1a5410a25dc754add531f63876e471687b"><span class="std std-ref"><span class="pre">u16</span></span></a></code>s, the fastest to convert on a 32-bit microcontroller: a multiply and a hardware divide, or a multiply alone when the bounds are constants. A variable of another type doesn’t narrow into one silently: braces make that a compile error, so other types are always spelled out. A <code class="docutils literal notranslate"><a class="reference internal" href="#namespacehal_1ad394e0b8f9412b5d429f3074be651920"><span class="std std-ref"><span class="pre">u32</span></span></a></code> or <code class="docutils literal notranslate"><a class="reference internal" href="#namespacehal_1ad2a58ae3469955d5dfb02bd01bf381b8"><span class="std std-ref"><span class="pre">i32</span></span></a></code> scale converts with 64-bit math, and a <code class="docutils literal notranslate"><span class="pre">float</span></code> scale with floating point:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">hal</span><span class="o">::</span><span class="n">scale</span><span class="o">&lt;</span><span class="n">hal</span><span class="o">::</span><span class="n">u32</span><span class="o">&gt;</span><span class="p">{</span><span class="w"> </span><span class="n">ticks</span><span class="p">,</span><span class="w"> </span><span class="n">ticks_per_period</span><span class="w"> </span><span class="p">}</span>
+<span class="n">hal</span><span class="o">::</span><span class="n">scale</span><span class="o">&lt;</span><span class="n">hal</span><span class="o">::</span><span class="n">i16</span><span class="o">&gt;</span><span class="p">{</span><span class="w"> </span><span class="n">stick</span><span class="p">,</span><span class="w"> </span><span class="mi">-512</span><span class="p">,</span><span class="w"> </span><span class="mi">511</span><span class="w"> </span><span class="p">}</span>
+<span class="n">hal</span><span class="o">::</span><span class="n">scale</span><span class="o">&lt;</span><span class="kt">float</span><span class="o">&gt;</span><span class="p">{</span><span class="w"> </span><span class="n">volts</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0f</span><span class="p">,</span><span class="w"> </span><span class="mf">3.3f</span><span class="w"> </span><span class="p">}</span>
+</pre></div>
+</div>
+<p>A value outside the scale is clamped to it, and a scale whose upper bound isn’t above its lower bound converts to 0%.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Template Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>T</strong> – - the type of the value and its bounds: an integer of 32 bits or fewer, or a floating point type </p>
+</dd>
+</dl>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal5scale5scaleENSt15type_identity_tI1TEENSt15type_identity_tI1TEE">
+<span id="_CPPv3N3hal5scale5scaleENSt15type_identity_tI1TEENSt15type_identity_tI1TEE"></span><span id="_CPPv2N3hal5scale5scaleENSt15type_identity_tI1TEENSt15type_identity_tI1TEE"></span><span id="hal::scale::scale__std::type_identity_t:T:.std::type_identity_t:T:CE"></span><span class="target" id="structhal_1_1scale_1a8de1041503aaf0cbf126fc0c6bfcc574"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">scale</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">type_identity_t</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I0EN3hal5scaleE" title="hal::scale::T"><span class="n"><span class="pre">T</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_value</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">type_identity_t</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I0EN3hal5scaleE" title="hal::scale::T"><span class="n"><span class="pre">T</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_upper</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hal5scale5scaleENSt15type_identity_tI1TEENSt15type_identity_tI1TEE" title="Link to this definition">#</a><br /></dt>
+<dd><p>A value on a scale from 0 to <code class="docutils literal notranslate"><span class="pre">p_upper</span></code>. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>p_value</strong> – - the value </p></li>
+<li><p><strong>p_upper</strong> – - the top of the scale </p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal5scale5scaleENSt15type_identity_tI1TEENSt15type_identity_tI1TEENSt15type_identity_tI1TEE">
+<span id="_CPPv3N3hal5scale5scaleENSt15type_identity_tI1TEENSt15type_identity_tI1TEENSt15type_identity_tI1TEE"></span><span id="_CPPv2N3hal5scale5scaleENSt15type_identity_tI1TEENSt15type_identity_tI1TEENSt15type_identity_tI1TEE"></span><span id="hal::scale::scale__std::type_identity_t:T:.std::type_identity_t:T:.std::type_identity_t:T:CE"></span><span class="target" id="structhal_1_1scale_1aa78ef6793fe91c1257dd47b1a9462f3b"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">scale</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">type_identity_t</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I0EN3hal5scaleE" title="hal::scale::T"><span class="n"><span class="pre">T</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_value</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">type_identity_t</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I0EN3hal5scaleE" title="hal::scale::T"><span class="n"><span class="pre">T</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_lower</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">type_identity_t</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I0EN3hal5scaleE" title="hal::scale::T"><span class="n"><span class="pre">T</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_upper</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hal5scale5scaleENSt15type_identity_tI1TEENSt15type_identity_tI1TEENSt15type_identity_tI1TEE" title="Link to this definition">#</a><br /></dt>
+<dd><p>A value on a scale from <code class="docutils literal notranslate"><span class="pre">p_lower</span></code> to <code class="docutils literal notranslate"><span class="pre">p_upper</span></code>. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>p_value</strong> – - the value </p></li>
+<li><p><strong>p_lower</strong> – - the bottom of the scale </p></li>
+<li><p><strong>p_upper</strong> – - the top of the scale </p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal5scale5valueE">
+<span id="_CPPv3N3hal5scale5valueE"></span><span id="_CPPv2N3hal5scale5valueE"></span><span id="hal::scale::value__T"></span><span class="target" id="structhal_1_1scale_1ad113fba47a14c13c5c562cae8e98c93f"></span><a class="reference internal" href="#_CPPv4I0EN3hal5scaleE" title="hal::scale::T"><span class="n"><span class="pre">T</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">value</span></span></span><a class="headerlink" href="#_CPPv4N3hal5scale5valueE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The value. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal5scale5lowerE">
+<span id="_CPPv3N3hal5scale5lowerE"></span><span id="_CPPv2N3hal5scale5lowerE"></span><span id="hal::scale::lower__T"></span><span class="target" id="structhal_1_1scale_1a744e509438b89bb834f5d016b7bb3267"></span><a class="reference internal" href="#_CPPv4I0EN3hal5scaleE" title="hal::scale::T"><span class="n"><span class="pre">T</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">lower</span></span></span><a class="headerlink" href="#_CPPv4N3hal5scale5lowerE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The bottom of the scale: 0% for a <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1upercent"><span class="std std-ref"><span class="pre">hal::upercent</span></span></a></code>, -100% for a <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1spercent"><span class="std std-ref"><span class="pre">hal::spercent</span></span></a></code></p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal5scale5upperE">
+<span id="_CPPv3N3hal5scale5upperE"></span><span id="_CPPv2N3hal5scale5upperE"></span><span id="hal::scale::upper__T"></span><span class="target" id="structhal_1_1scale_1a334fca26b675a17a035a044c74c29b16"></span><a class="reference internal" href="#_CPPv4I0EN3hal5scaleE" title="hal::scale::T"><span class="n"><span class="pre">T</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">upper</span></span></span><a class="headerlink" href="#_CPPv4N3hal5scale5upperE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The top of the scale: 100%. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4I_NSt15signed_integralEEN3hal8spercentE">
+<span id="_CPPv3I_NSt15signed_integralEEN3hal8spercentE"></span><span id="_CPPv2I_NSt15signed_integralEEN3hal8spercentE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">signed_integral</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">T</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="classhal_1_1spercent"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">spercent</span></span></span><a class="headerlink" href="#_CPPv4I_NSt15signed_integralEEN3hal8spercentE" title="Link to this definition">#</a><br /></dt>
+<dd><p>A percentage from -100% to 100%, as a signed integer from -largest <code class="docutils literal notranslate"><span class="pre">T</span></code> to largest <code class="docutils literal notranslate"><span class="pre">T</span></code>. </p>
+<p>The signed counterpart of <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1upercent"><span class="std std-ref"><span class="pre">hal::upercent</span></span></a></code>, for values with a direction, such as <code class="docutils literal notranslate"><a class="reference internal" href="motor.html#classhal_1_1motor_1a89a99e0240112b83d3f6606c66f8cd89"><span class="std std-ref"><span class="pre">hal::motor::power(hal::spercent16)</span></span></a></code>:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">motor</span><span class="p">.</span><span class="n">power</span><span class="p">(</span><span class="mf">-0.5f</span><span class="p">);</span><span class="w">                        </span><span class="c1">// a fraction, -1.0 to 1.0</span>
+<span class="n">motor</span><span class="p">.</span><span class="n">power</span><span class="p">(</span><span class="n">hal</span><span class="o">::</span><span class="n">scale</span><span class="p">{</span><span class="w"> </span><span class="n">adc</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">4095</span><span class="w"> </span><span class="p">});</span><span class="w">   </span><span class="c1">// lower is -100%, upper 100%</span>
+<span class="n">motor</span><span class="p">.</span><span class="n">power</span><span class="p">(</span><span class="n">hal</span><span class="o">::</span><span class="n">spercent16</span><span class="p">(</span><span class="n">raw</span><span class="p">));</span><span class="w">         </span><span class="c1">// already scaled</span>
+</pre></div>
+</div>
+<p>-100% and 100% are the same size, so -100% is <code class="docutils literal notranslate"><span class="pre">-</span><a class="reference internal" href="#classhal_1_1spercent_1aed7f90380565b0fbc32f5beb668b5cf4"><span class="std std-ref"><span class="pre">full</span></span></a></code>. An already-scaled value of <code class="docutils literal notranslate"><span class="pre">-</span><a class="reference internal" href="#classhal_1_1spercent_1aed7f90380565b0fbc32f5beb668b5cf4"><span class="std std-ref"><span class="pre">full</span></span></a> <span class="pre">-</span> <span class="pre">1</span></code>, the most negative <code class="docutils literal notranslate"><span class="pre">T</span></code>, is beyond -100%; drivers treat it as -100%. Everything else matches <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1upercent"><span class="std std-ref"><span class="pre">hal::upercent</span></span></a></code>: clamping, NaN as 0%, rounding to the nearest step, no implicit conversion from an integer, and a layout of exactly one <code class="docutils literal notranslate"><span class="pre">T</span></code> in the processor’s own byte order.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Template Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>T</strong> – - the signed integer that holds it </p>
+</dd>
+</dl>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal8spercent8spercentEv">
+<span id="_CPPv3N3hal8spercent8spercentEv"></span><span id="_CPPv2N3hal8spercent8spercentEv"></span><span id="hal::spercent::spercentCE"></span><span class="target" id="classhal_1_1spercent_1ab24fbf05e8365cbdbb9533137356e3de"></span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">spercent</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">default</span></span><a class="headerlink" href="#_CPPv4N3hal8spercent8spercentEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>0% </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal8spercent8spercentE1T">
+<span id="_CPPv3N3hal8spercent8spercentE1T"></span><span id="_CPPv2N3hal8spercent8spercentE1T"></span><span id="hal::spercent::spercent__TCE"></span><span class="target" id="classhal_1_1spercent_1a75101d6821ad0ebc1a31f16a726bd0a7"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">explicit</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">spercent</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4I_NSt15signed_integralEEN3hal8spercentE" title="hal::spercent::T"><span class="n"><span class="pre">T</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_value</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hal8spercent8spercentE1T" title="Link to this definition">#</a><br /></dt>
+<dd><p>A percentage that is already scaled: <code class="docutils literal notranslate"><span class="pre">-</span><a class="reference internal" href="#classhal_1_1spercent_1aed7f90380565b0fbc32f5beb668b5cf4"><span class="std std-ref"><span class="pre">full</span></span></a></code> to <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1spercent_1aed7f90380565b0fbc32f5beb668b5cf4"><span class="std std-ref"><span class="pre">full</span></span></a></code>. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_value</strong> – - <code class="docutils literal notranslate"><span class="pre">-</span><a class="reference internal" href="#classhal_1_1spercent_1aed7f90380565b0fbc32f5beb668b5cf4"><span class="std std-ref"><span class="pre">full</span></span></a></code> for -100%, 0 for 0% and <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1spercent_1aed7f90380565b0fbc32f5beb668b5cf4"><span class="std std-ref"><span class="pre">full</span></span></a></code> for 100% </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4I_NSt14floating_pointEEN3hal8spercent8spercentE1F">
+<span id="_CPPv3I_NSt14floating_pointEEN3hal8spercent8spercentE1F"></span><span id="_CPPv2I_NSt14floating_pointEEN3hal8spercent8spercentE1F"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">floating_point</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">F</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="classhal_1_1spercent_1aa7213832ad06baf0c8c8cf9e6be070b2"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">spercent</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4I_NSt14floating_pointEEN3hal8spercent8spercentE1F" title="hal::spercent::spercent::F"><span class="n"><span class="pre">F</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_fraction</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4I_NSt14floating_pointEEN3hal8spercent8spercentE1F" title="Link to this definition">#</a><br /></dt>
+<dd><p>A fraction from -1.0 to 1.0. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_fraction</strong> – - the fraction. Past -1.0 or 1.0 it is clamped, and NaN is 0%. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4I0EN3hal8spercent8spercentE5scaleI1UE">
+<span id="_CPPv3I0EN3hal8spercent8spercentE5scaleI1UE"></span><span id="_CPPv2I0EN3hal8spercent8spercentE5scaleI1UE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">U</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="classhal_1_1spercent_1a21542be8bbbe2662d13d9372de072c5a"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">spercent</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4I0EN3hal5scaleE" title="hal::scale"><span class="n"><span class="pre">scale</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I0EN3hal8spercent8spercentE5scaleI1UE" title="hal::spercent::spercent::U"><span class="n"><span class="pre">U</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_scale</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4I0EN3hal8spercent8spercentE5scaleI1UE" title="Link to this definition">#</a><br /></dt>
+<dd><p>A value on a scale: <code class="docutils literal notranslate"><span class="pre">lower</span></code> is -100%, the middle 0% and <code class="docutils literal notranslate"><span class="pre">upper</span></code> 100%. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_scale</strong> – - the value and its scale </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK3hal8spercent5valueEv">
+<span id="_CPPv3NK3hal8spercent5valueEv"></span><span id="_CPPv2NK3hal8spercent5valueEv"></span><span id="hal::spercent::valueCCE"></span><span class="target" id="classhal_1_1spercent_1a2175729aef1973e28a257b6e216e6d06"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I_NSt15signed_integralEEN3hal8spercentE" title="hal::spercent::T"><span class="n"><span class="pre">T</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">value</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4NK3hal8spercent5valueEv" title="Link to this definition">#</a><br /></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>T - <code class="docutils literal notranslate"><span class="pre">-</span><a class="reference internal" href="#classhal_1_1spercent_1aed7f90380565b0fbc32f5beb668b5cf4"><span class="std std-ref"><span class="pre">full</span></span></a></code> for -100%, 0 for 0% and <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1spercent_1aed7f90380565b0fbc32f5beb668b5cf4"><span class="std std-ref"><span class="pre">full</span></span></a></code> for 100% </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK3hal8spercenteqERK8spercent">
+<span id="_CPPv3NK3hal8spercenteqERK8spercent"></span><span id="_CPPv2NK3hal8spercenteqERK8spercent"></span><span id="hal::spercent::eq-operator__spercentCRCCE"></span><span class="target" id="classhal_1_1spercent_1a6c00533598c1be25ffeff9d2e09cc352"></span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">==</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4I_NSt15signed_integralEEN3hal8spercentE" title="hal::spercent"><span class="n"><span class="pre">spercent</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="p"><span class="pre">&amp;</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">default</span></span><a class="headerlink" href="#_CPPv4NK3hal8spercenteqERK8spercent" title="Link to this definition">#</a><br /></dt>
+<dd><p>Percentages are equal when their values are. </p>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal8spercent4fullE">
+<span id="_CPPv3N3hal8spercent4fullE"></span><span id="_CPPv2N3hal8spercent4fullE"></span><span id="hal::spercent::full__T"></span><span class="target" id="classhal_1_1spercent_1aed7f90380565b0fbc32f5beb668b5cf4"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I_NSt15signed_integralEEN3hal8spercentE" title="hal::spercent::T"><span class="n"><span class="pre">T</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">full</span></span></span><a class="headerlink" href="#_CPPv4N3hal8spercent4fullE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The value for 100%; -100% is <code class="docutils literal notranslate"><span class="pre">-</span><a class="reference internal" href="#classhal_1_1spercent_1aed7f90380565b0fbc32f5beb668b5cf4"><span class="std std-ref"><span class="pre">full</span></span></a></code>. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4I_NSt17unsigned_integralEEN3hal8upercentE">
+<span id="_CPPv3I_NSt17unsigned_integralEEN3hal8upercentE"></span><span id="_CPPv2I_NSt17unsigned_integralEEN3hal8upercentE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">unsigned_integral</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">T</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="classhal_1_1upercent"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">upercent</span></span></span><a class="headerlink" href="#_CPPv4I_NSt17unsigned_integralEEN3hal8upercentE" title="Link to this definition">#</a><br /></dt>
+<dd><p>A percentage from 0% to 100%, as an unsigned integer from 0 to the largest <code class="docutils literal notranslate"><span class="pre">T</span></code>. </p>
+<p>APIs that take a percentage take one of these, such as <code class="docutils literal notranslate"><span class="pre">hal::pwm16_channel::duty_cycle(hal::upercent16)</span></code>, and a caller can give it whatever they have:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">channel</span><span class="p">.</span><span class="n">duty_cycle</span><span class="p">(</span><span class="mf">0.25f</span><span class="p">);</span><span class="w">                     </span><span class="c1">// a fraction, 0.0 to 1.0</span>
+<span class="n">channel</span><span class="p">.</span><span class="n">duty_cycle</span><span class="p">(</span><span class="n">hal</span><span class="o">::</span><span class="n">scale</span><span class="p">{</span><span class="w"> </span><span class="mi">25</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span><span class="w"> </span><span class="p">});</span><span class="w">     </span><span class="c1">// a value on a scale</span>
+<span class="n">channel</span><span class="p">.</span><span class="n">duty_cycle</span><span class="p">(</span><span class="n">hal</span><span class="o">::</span><span class="n">upercent16</span><span class="p">(</span><span class="n">raw</span><span class="p">));</span><span class="w">      </span><span class="c1">// already scaled: 0 to 65535</span>
+</pre></div>
+</div>
+<p>A fraction past 0.0 or 1.0 is clamped, NaN is 0%, and conversions round to the nearest step. An integer doesn’t convert by itself, so <code class="docutils literal notranslate"><span class="pre">duty_cycle(25)</span></code> doesn’t compile rather than meaning 25 of 65,535: construct one explicitly from a number that is already scaled. A float known at compile time costs nothing; one known only at run time needs floating point math, which on a microcontroller without an FPU means about 1.7 kB of library code the first time a program uses it.</p>
+<p>The layout is exactly one <code class="docutils literal notranslate"><span class="pre">T</span></code>, in the processor’s own byte order, so an array of these can be viewed with <code class="docutils literal notranslate"><span class="pre">std::as_bytes()</span></code> and handed to DMA as an array of <code class="docutils literal notranslate"><span class="pre">T</span></code>. A bus device’s format usually differs anyway, so its driver builds its own bytes.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Template Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>T</strong> – - the unsigned integer that holds it </p>
+</dd>
+</dl>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal8upercent8upercentEv">
+<span id="_CPPv3N3hal8upercent8upercentEv"></span><span id="_CPPv2N3hal8upercent8upercentEv"></span><span id="hal::upercent::upercentCE"></span><span class="target" id="classhal_1_1upercent_1a47f0714e9d6ad4dc2c4e5fc93cf048f2"></span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">upercent</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">default</span></span><a class="headerlink" href="#_CPPv4N3hal8upercent8upercentEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>0% </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal8upercent8upercentE1T">
+<span id="_CPPv3N3hal8upercent8upercentE1T"></span><span id="_CPPv2N3hal8upercent8upercentE1T"></span><span id="hal::upercent::upercent__TCE"></span><span class="target" id="classhal_1_1upercent_1a5204cee5554c053703680ca1241dbf97"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">explicit</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">upercent</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4I_NSt17unsigned_integralEEN3hal8upercentE" title="hal::upercent::T"><span class="n"><span class="pre">T</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_value</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hal8upercent8upercentE1T" title="Link to this definition">#</a><br /></dt>
+<dd><p>A percentage that is already scaled: 0 to <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1upercent_1ab19acb5cfe735f7ad4068df0d73469a1"><span class="std std-ref"><span class="pre">full</span></span></a></code>. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_value</strong> – - 0 for 0% to <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1upercent_1ab19acb5cfe735f7ad4068df0d73469a1"><span class="std std-ref"><span class="pre">full</span></span></a></code> for 100% </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4I_NSt14floating_pointEEN3hal8upercent8upercentE1F">
+<span id="_CPPv3I_NSt14floating_pointEEN3hal8upercent8upercentE1F"></span><span id="_CPPv2I_NSt14floating_pointEEN3hal8upercent8upercentE1F"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">floating_point</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">F</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="classhal_1_1upercent_1a91a626bea0c81eaf409caf9b384b6430"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">upercent</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4I_NSt14floating_pointEEN3hal8upercent8upercentE1F" title="hal::upercent::upercent::F"><span class="n"><span class="pre">F</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_fraction</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4I_NSt14floating_pointEEN3hal8upercent8upercentE1F" title="Link to this definition">#</a><br /></dt>
+<dd><p>A fraction from 0.0 to 1.0. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_fraction</strong> – - the fraction. Past 0.0 or 1.0 it is clamped, and NaN is 0%. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4I0EN3hal8upercent8upercentE5scaleI1UE">
+<span id="_CPPv3I0EN3hal8upercent8upercentE5scaleI1UE"></span><span id="_CPPv2I0EN3hal8upercent8upercentE5scaleI1UE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">U</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="classhal_1_1upercent_1a9ab8d3ff75bea250ae28502593a7c699"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">upercent</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4I0EN3hal5scaleE" title="hal::scale"><span class="n"><span class="pre">scale</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I0EN3hal8upercent8upercentE5scaleI1UE" title="hal::upercent::upercent::U"><span class="n"><span class="pre">U</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_scale</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4I0EN3hal8upercent8upercentE5scaleI1UE" title="Link to this definition">#</a><br /></dt>
+<dd><p>A value on a scale: <code class="docutils literal notranslate"><span class="pre">lower</span></code> is 0% and <code class="docutils literal notranslate"><span class="pre">upper</span></code> is 100%. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_scale</strong> – - the value and its scale </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK3hal8upercent5valueEv">
+<span id="_CPPv3NK3hal8upercent5valueEv"></span><span id="_CPPv2NK3hal8upercent5valueEv"></span><span id="hal::upercent::valueCCE"></span><span class="target" id="classhal_1_1upercent_1a4dec9da7491ba2f980f9887676b15e1a"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I_NSt17unsigned_integralEEN3hal8upercentE" title="hal::upercent::T"><span class="n"><span class="pre">T</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">value</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4NK3hal8upercent5valueEv" title="Link to this definition">#</a><br /></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>T - 0 for 0% to <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1upercent_1ab19acb5cfe735f7ad4068df0d73469a1"><span class="std std-ref"><span class="pre">full</span></span></a></code> for 100% </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK3hal8upercenteqERK8upercent">
+<span id="_CPPv3NK3hal8upercenteqERK8upercent"></span><span id="_CPPv2NK3hal8upercenteqERK8upercent"></span><span id="hal::upercent::eq-operator__upercentCRCCE"></span><span class="target" id="classhal_1_1upercent_1ac044862e3d7c23cb9862ea65f4bfd5cb"></span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">==</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4I_NSt17unsigned_integralEEN3hal8upercentE" title="hal::upercent"><span class="n"><span class="pre">upercent</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="p"><span class="pre">&amp;</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">default</span></span><a class="headerlink" href="#_CPPv4NK3hal8upercenteqERK8upercent" title="Link to this definition">#</a><br /></dt>
+<dd><p>Percentages are equal when their values are. </p>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal8upercent4fullE">
+<span id="_CPPv3N3hal8upercent4fullE"></span><span id="_CPPv2N3hal8upercent4fullE"></span><span id="hal::upercent::full__T"></span><span class="target" id="classhal_1_1upercent_1ab19acb5cfe735f7ad4068df0d73469a1"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I_NSt17unsigned_integralEEN3hal8upercentE" title="hal::upercent::T"><span class="n"><span class="pre">T</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">full</span></span></span><a class="headerlink" href="#_CPPv4N3hal8upercent4fullE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The value for 100%. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp enum-class">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal12pin_resistorE">
+<span id="_CPPv3N3hal12pin_resistorE"></span><span id="_CPPv2N3hal12pin_resistorE"></span><span class="target" id="namespacehal_1aef8d7162cf3d0edccab3471b9acd982d"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">pin_resistor</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal2u8E" title="hal::u8"><span class="n"><span class="pre">u8</span></span></a><a class="headerlink" href="#_CPPv4N3hal12pin_resistorE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Set of possible pin mode resistor settings. </p>
+<p>See each enumeration to get more details about when and how these should be used. </p>
+<p><em>Values:</em></p>
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal12pin_resistor4noneE">
+<span id="_CPPv3N3hal12pin_resistor4noneE"></span><span id="_CPPv2N3hal12pin_resistor4noneE"></span><span class="target" id="namespacehal_1aef8d7162cf3d0edccab3471b9acd982da334c4a4c42fdb79d7ebc3e73b517e6f8"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">none</span></span></span><a class="headerlink" href="#_CPPv4N3hal12pin_resistor4noneE" title="Link to this definition">#</a><br /></dt>
+<dd><p>No pull up. This will cause the pin to float. This may be desirable if the pin has an external resistor attached or if the signal is sensitive to external devices like resistors. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal12pin_resistor9pull_downE">
+<span id="_CPPv3N3hal12pin_resistor9pull_downE"></span><span id="_CPPv2N3hal12pin_resistor9pull_downE"></span><span class="target" id="namespacehal_1aef8d7162cf3d0edccab3471b9acd982da6bd95a5bd1a571a29b57aa0dfda9d77b"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pull_down</span></span></span><a class="headerlink" href="#_CPPv4N3hal12pin_resistor9pull_downE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Pull the pin down to devices GND. This will ensure that the voltage read by the pin when there is no signal on the pin is LOW (or false). </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal12pin_resistor7pull_upE">
+<span id="_CPPv3N3hal12pin_resistor7pull_upE"></span><span id="_CPPv2N3hal12pin_resistor7pull_upE"></span><span class="target" id="namespacehal_1aef8d7162cf3d0edccab3471b9acd982da5dd40e1f7d5c287d1df85dac013c1c38"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pull_up</span></span></span><a class="headerlink" href="#_CPPv4N3hal12pin_resistor7pull_upE" title="Link to this definition">#</a><br /></dt>
+<dd><p>See pull down explanation, but in this case the pin is pulled up to VCC, also called VDD on some systems. </p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal13time_durationE">
+<span id="_CPPv3N3hal13time_durationE"></span><span id="_CPPv2N3hal13time_durationE"></span><span class="target" id="namespacehal_1a057dce017a846e2d01be3fc28710e23f"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">time_duration</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">chrono</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">nanoseconds</span></span><a class="headerlink" href="#_CPPv4N3hal13time_durationE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The standard time durations in libhal std::chrono::nanoseconds. </p>
+</dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal4byteE">
+<span id="_CPPv3N3hal4byteE"></span><span id="_CPPv2N3hal4byteE"></span><span class="target" id="namespacehal_1af82499bda146823e8f3d99222d3d01c1"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">byte</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">uint8_t</span></span><a class="headerlink" href="#_CPPv4N3hal4byteE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Standard type for bytes in libhal. Libhal does not use <code class="docutils literal notranslate"><span class="pre">std::byte</span></code> because it has a number of annoyances that results in more verbose code, usually a lot of static_casts, without much benefit. Thus <a class="reference internal" href="#namespacehal_1af82499bda146823e8f3d99222d3d01c1"><span class="std std-ref">hal::byte</span></a> was created. </p>
+</dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal2u8E">
+<span id="_CPPv3N3hal2u8E"></span><span id="_CPPv2N3hal2u8E"></span><span class="target" id="namespacehal_1a8c0b0553474981e9e7099fdabbeaf710"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">u8</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">uint8_t</span></span><a class="headerlink" href="#_CPPv4N3hal2u8E" title="Link to this definition">#</a><br /></dt>
+<dd><p>Unsigned 8-bit integer. </p>
+</dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3u16E">
+<span id="_CPPv3N3hal3u16E"></span><span id="_CPPv2N3hal3u16E"></span><span class="target" id="namespacehal_1a5410a25dc754add531f63876e471687b"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">u16</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">uint16_t</span></span><a class="headerlink" href="#_CPPv4N3hal3u16E" title="Link to this definition">#</a><br /></dt>
+<dd><p>Unsigned 16-bit integer. </p>
+</dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3u32E">
+<span id="_CPPv3N3hal3u32E"></span><span id="_CPPv2N3hal3u32E"></span><span class="target" id="namespacehal_1ad394e0b8f9412b5d429f3074be651920"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">u32</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">uint32_t</span></span><a class="headerlink" href="#_CPPv4N3hal3u32E" title="Link to this definition">#</a><br /></dt>
+<dd><p>Unsigned 32-bit integer. </p>
+</dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3u64E">
+<span id="_CPPv3N3hal3u64E"></span><span id="_CPPv2N3hal3u64E"></span><span class="target" id="namespacehal_1afeb5d549647ae0f0f94cf46eba84e1fc"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">u64</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">uint64_t</span></span><a class="headerlink" href="#_CPPv4N3hal3u64E" title="Link to this definition">#</a><br /></dt>
+<dd><p>Unsigned 64-bit integer. </p>
+</dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal5usizeE">
+<span id="_CPPv3N3hal5usizeE"></span><span id="_CPPv2N3hal5usizeE"></span><span class="target" id="namespacehal_1ae7f2418d772306b2aede4093d29ae44e"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">usize</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">uintptr_t</span></span><a class="headerlink" href="#_CPPv4N3hal5usizeE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Unsigned integer with pointer width. </p>
+</dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal4uptrE">
+<span id="_CPPv3N3hal4uptrE"></span><span id="_CPPv2N3hal4uptrE"></span><span class="target" id="namespacehal_1a8649a3b5183a550dbd8df0266fdef3a4"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">uptr</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">uintptr_t</span></span><a class="headerlink" href="#_CPPv4N3hal4uptrE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Unsigned integer capable of holding a pointer. </p>
+</dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal2i8E">
+<span id="_CPPv3N3hal2i8E"></span><span id="_CPPv2N3hal2i8E"></span><span class="target" id="namespacehal_1aedbcde8b64c8e5eba41d34c2e0cc295b"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">i8</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">int8_t</span></span><a class="headerlink" href="#_CPPv4N3hal2i8E" title="Link to this definition">#</a><br /></dt>
+<dd><p>Signed 8-bit integer. </p>
+</dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3i16E">
+<span id="_CPPv3N3hal3i16E"></span><span id="_CPPv2N3hal3i16E"></span><span class="target" id="namespacehal_1ab31c521c27f0e9c83d99dee635892c5a"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">i16</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">int16_t</span></span><a class="headerlink" href="#_CPPv4N3hal3i16E" title="Link to this definition">#</a><br /></dt>
+<dd><p>Signed 16-bit integer. </p>
+</dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3i32E">
+<span id="_CPPv3N3hal3i32E"></span><span id="_CPPv2N3hal3i32E"></span><span class="target" id="namespacehal_1ad2a58ae3469955d5dfb02bd01bf381b8"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">i32</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">int32_t</span></span><a class="headerlink" href="#_CPPv4N3hal3i32E" title="Link to this definition">#</a><br /></dt>
+<dd><p>Signed 32-bit integer. </p>
+</dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3i64E">
+<span id="_CPPv3N3hal3i64E"></span><span id="_CPPv2N3hal3i64E"></span><span class="target" id="namespacehal_1a151d495998bf8da3a998d133343aca28"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">i64</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">int64_t</span></span><a class="headerlink" href="#_CPPv4N3hal3i64E" title="Link to this definition">#</a><br /></dt>
+<dd><p>Signed 64-bit integer. </p>
+</dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal5isizeE">
+<span id="_CPPv3N3hal5isizeE"></span><span id="_CPPv2N3hal5isizeE"></span><span class="target" id="namespacehal_1aeff47fbd2dec2f1ccc7c58eb6e82d983"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">isize</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">intptr_t</span></span><a class="headerlink" href="#_CPPv4N3hal5isizeE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Signed integer with pointer width. </p>
+</dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal4iptrE">
+<span id="_CPPv3N3hal4iptrE"></span><span id="_CPPv2N3hal4iptrE"></span><span class="target" id="namespacehal_1a04bc14525e39f0558a2b7a33e568096e"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">iptr</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">intptr_t</span></span><a class="headerlink" href="#_CPPv4N3hal4iptrE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Signed integer capable of holding a pointer. </p>
+</dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal12common_rep_tE">
+<span id="_CPPv3N3hal12common_rep_tE"></span><span id="_CPPv2N3hal12common_rep_tE"></span><span class="target" id="namespacehal_1a73c0d33dba1581212f4c0974a1be2ab0"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">common_rep_t</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="kt"><span class="pre">float</span></span><a class="headerlink" href="#_CPPv4N3hal12common_rep_tE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Floating-point representation shared by physical quantity aliases. </p>
+</dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal5hertzE">
+<span id="_CPPv3N3hal5hertzE"></span><span id="_CPPv2N3hal5hertzE"></span><span class="target" id="namespacehal_1a56e576d439d9b969b925d9d8c141b07e"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">hertz</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">quantity</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">si</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">hertz</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal3u32E" title="hal::u32"><span class="n"><span class="pre">u32</span></span></a><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv4N3hal5hertzE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Type for frequency represented in hertz. We use u32 because sub 1-hertz frequencies are seldom used in application. In general, the whole number part of a frequency is more important than the decimal parts, so no need to pay for floating point operations on frequency values. </p>
+</dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal12accelerationE">
+<span id="_CPPv3N3hal12accelerationE"></span><span id="_CPPv2N3hal12accelerationE"></span><span class="target" id="namespacehal_1a1c302df8fc815d0b3e966c52e4735dbe"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">acceleration</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">quantity</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">si</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">metre</span></span><span class="w"> </span><span class="o"><span class="pre">/</span></span><span class="w"> </span><span class="n"><span class="pre">pow</span></span><span class="p"><span class="pre">&lt;</span></span><span class="m"><span class="pre">2</span></span><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">(</span></span><span class="n"><span class="pre">si</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">second</span></span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal12common_rep_tE" title="hal::common_rep_t"><span class="n"><span class="pre">common_rep_t</span></span></a><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv4N3hal12accelerationE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Type for acceleration represented in the force applied by gravity at sea level. </p>
+</dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal8velocityE">
+<span id="_CPPv3N3hal8velocityE"></span><span id="_CPPv2N3hal8velocityE"></span><span class="target" id="namespacehal_1a2e5bb61a4fbae4c3f0620d86430e95cf"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">velocity</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">quantity</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">si</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">metre</span></span><span class="w"> </span><span class="o"><span class="pre">/</span></span><span class="w"> </span><span class="n"><span class="pre">si</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">second</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal12common_rep_tE" title="hal::common_rep_t"><span class="n"><span class="pre">common_rep_t</span></span></a><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv4N3hal8velocityE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Velocity in metres per second. </p>
+</dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7amperesE">
+<span id="_CPPv3N3hal7amperesE"></span><span id="_CPPv2N3hal7amperesE"></span><span class="target" id="namespacehal_1a164eb39d2b339d6bd656334382945a75"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">amperes</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">quantity</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">si</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">ampere</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal12common_rep_tE" title="hal::common_rep_t"><span class="n"><span class="pre">common_rep_t</span></span></a><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv4N3hal7amperesE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Type for current represented in amps. </p>
+</dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal5voltsE">
+<span id="_CPPv3N3hal5voltsE"></span><span id="_CPPv2N3hal5voltsE"></span><span class="target" id="namespacehal_1afb23a1cfcbd8f4749e8cc419b831bd01"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">volts</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">quantity</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">si</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">volt</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal12common_rep_tE" title="hal::common_rep_t"><span class="n"><span class="pre">common_rep_t</span></span></a><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv4N3hal5voltsE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Type for voltage represented in volts. </p>
+</dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal6kelvinE">
+<span id="_CPPv3N3hal6kelvinE"></span><span id="_CPPv2N3hal6kelvinE"></span><span class="target" id="namespacehal_1ad1c3fbb3cbe09d8654543c6c1c02daed"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">kelvin</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">quantity</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">si</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">kelvin</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal12common_rep_tE" title="hal::common_rep_t"><span class="n"><span class="pre">common_rep_t</span></span></a><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv4N3hal6kelvinE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Type for temperature represented in kelvin. </p>
+</dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal11revolutionsE">
+<span id="_CPPv3N3hal11revolutionsE"></span><span id="_CPPv2N3hal11revolutionsE"></span><span class="target" id="namespacehal_1a7bbce7a6f2dfd38f8ca29010f2a0b753"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">revolutions</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">quantity</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">angular</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">revolution</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal12common_rep_tE" title="hal::common_rep_t"><span class="n"><span class="pre">common_rep_t</span></span></a><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv4N3hal11revolutionsE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Type for angle represented in proportion of a revolution. </p>
+</dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal16angular_velocityE">
+<span id="_CPPv3N3hal16angular_velocityE"></span><span id="_CPPv2N3hal16angular_velocityE"></span><span class="target" id="namespacehal_1ae5da9211906da7d3c0095800f80bffb8"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">angular_velocity</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">quantity</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">angular</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">revolution</span></span><span class="w"> </span><span class="o"><span class="pre">/</span></span><span class="w"> </span><span class="n"><span class="pre">si</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">second</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal12common_rep_tE" title="hal::common_rep_t"><span class="n"><span class="pre">common_rep_t</span></span></a><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv4N3hal16angular_velocityE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Type for angular velocity represented in revolutions per second. </p>
+</dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3rpmE">
+<span id="_CPPv3N3hal3rpmE"></span><span id="_CPPv2N3hal3rpmE"></span><span class="target" id="namespacehal_1a417e08ae45176c1402bc906c5c1eb8a7"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">rpm</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">quantity</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">angular</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">revolution</span></span><span class="w"> </span><span class="o"><span class="pre">/</span></span><span class="w"> </span><span class="n"><span class="pre">si</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">minute</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal12common_rep_tE" title="hal::common_rep_t"><span class="n"><span class="pre">common_rep_t</span></span></a><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv4N3hal3rpmE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Type for rotational velocity represented in RPMs (revolutions per minute). </p>
+</dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal6metersE">
+<span id="_CPPv3N3hal6metersE"></span><span id="_CPPv2N3hal6metersE"></span><span class="target" id="namespacehal_1af67ddb7d46940447cdef329a638af02d"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">meters</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">quantity</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">si</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">metre</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal12common_rep_tE" title="hal::common_rep_t"><span class="n"><span class="pre">common_rep_t</span></span></a><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv4N3hal6metersE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Type for length represented in meters. </p>
+</dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal6teslasE">
+<span id="_CPPv3N3hal6teslasE"></span><span id="_CPPv2N3hal6teslasE"></span><span class="target" id="namespacehal_1acc789428eb81c5274615509f8ec5a788"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">teslas</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">quantity</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">si</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">tesla</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal12common_rep_tE" title="hal::common_rep_t"><span class="n"><span class="pre">common_rep_t</span></span></a><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv4N3hal6teslasE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Type for magnetic field represented in gauss. </p>
+</dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal12newton_meterE">
+<span id="_CPPv3N3hal12newton_meterE"></span><span id="_CPPv2N3hal12newton_meterE"></span><span class="target" id="namespacehal_1ac58a046fc5cce51ce46f275546d3bb99"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">newton_meter</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">quantity</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">si</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">newton</span></span><span class="w"> </span><span class="o"><span class="pre">*</span></span><span class="w"> </span><span class="n"><span class="pre">si</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">metre</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal12common_rep_tE" title="hal::common_rep_t"><span class="n"><span class="pre">common_rep_t</span></span></a><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv4N3hal12newton_meterE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Type for torque represented in newton meters. </p>
+</dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal9upercent8E">
+<span id="_CPPv3N3hal9upercent8E"></span><span id="_CPPv2N3hal9upercent8E"></span><span class="target" id="namespacehal_1a1efda968d2c42479aa84688d4c616f1e"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">upercent8</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I_NSt17unsigned_integralEEN3hal8upercentE" title="hal::upercent"><span class="n"><span class="pre">upercent</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N3hal2u8E" title="hal::u8"><span class="n"><span class="pre">u8</span></span></a><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv4N3hal9upercent8E" title="Link to this definition">#</a><br /></dt>
+<dd><p>0% to 100% in 0 to 255 </p>
+</dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal10upercent16E">
+<span id="_CPPv3N3hal10upercent16E"></span><span id="_CPPv2N3hal10upercent16E"></span><span class="target" id="namespacehal_1a77fc15e1660351fa4a921793200ac55b"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">upercent16</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I_NSt17unsigned_integralEEN3hal8upercentE" title="hal::upercent"><span class="n"><span class="pre">upercent</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N3hal3u16E" title="hal::u16"><span class="n"><span class="pre">u16</span></span></a><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv4N3hal10upercent16E" title="Link to this definition">#</a><br /></dt>
+<dd><p>0% to 100% in 0 to 65,535 </p>
+</dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal10upercent32E">
+<span id="_CPPv3N3hal10upercent32E"></span><span id="_CPPv2N3hal10upercent32E"></span><span class="target" id="namespacehal_1a29b76c2b0105fb38e93a8c520478be89"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">upercent32</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I_NSt17unsigned_integralEEN3hal8upercentE" title="hal::upercent"><span class="n"><span class="pre">upercent</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N3hal3u32E" title="hal::u32"><span class="n"><span class="pre">u32</span></span></a><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv4N3hal10upercent32E" title="Link to this definition">#</a><br /></dt>
+<dd><p>0% to 100% in 0 to 4,294,967,295 </p>
+</dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal9spercent8E">
+<span id="_CPPv3N3hal9spercent8E"></span><span id="_CPPv2N3hal9spercent8E"></span><span class="target" id="namespacehal_1a6d5a55e9f6894a021648e922cf265afb"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">spercent8</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I_NSt15signed_integralEEN3hal8spercentE" title="hal::spercent"><span class="n"><span class="pre">spercent</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N3hal2i8E" title="hal::i8"><span class="n"><span class="pre">i8</span></span></a><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv4N3hal9spercent8E" title="Link to this definition">#</a><br /></dt>
+<dd><p>-100% to 100% in -127 to 127 </p>
+</dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal10spercent16E">
+<span id="_CPPv3N3hal10spercent16E"></span><span id="_CPPv2N3hal10spercent16E"></span><span class="target" id="namespacehal_1ae7e1837163d2a9c37c503a2529b227d1"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">spercent16</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I_NSt15signed_integralEEN3hal8spercentE" title="hal::spercent"><span class="n"><span class="pre">spercent</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N3hal3i16E" title="hal::i16"><span class="n"><span class="pre">i16</span></span></a><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv4N3hal10spercent16E" title="Link to this definition">#</a><br /></dt>
+<dd><p>-100% to 100% in -32,767 to 32,767 </p>
+</dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal10spercent32E">
+<span id="_CPPv3N3hal10spercent32E"></span><span id="_CPPv2N3hal10spercent32E"></span><span class="target" id="namespacehal_1a0f4b7c194c8645164e5d4a4a2072413b"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">spercent32</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I_NSt15signed_integralEEN3hal8spercentE" title="hal::spercent"><span class="n"><span class="pre">spercent</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N3hal3i32E" title="hal::i32"><span class="n"><span class="pre">i32</span></span></a><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv4N3hal10spercent32E" title="Link to this definition">#</a><br /></dt>
+<dd><p>-100% to 100% in -2,147,483,647 to 2,147,483,647 </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4I00EN3hal5scaleE5scaleI3u16E5Value5Upper">
+<span id="_CPPv3I00EN3hal5scaleE5Value5Upper"></span><span id="_CPPv2I00EN3hal5scaleE5Value5Upper"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Value</span></span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Upper</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="namespacehal_1a403bd2f0f1783be76043f86e3ff77e53"></span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">scale</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4I00EN3hal5scaleE5scaleI3u16E5Value5Upper" title="hal::scale::Value"><span class="n"><span class="pre">Value</span></span></a>, <a class="reference internal" href="#_CPPv4I00EN3hal5scaleE5scaleI3u16E5Value5Upper" title="hal::scale::Upper"><span class="n"><span class="pre">Upper</span></span></a><span class="sig-paren">)</span><span class="w"> </span><span class="o"><span class="pre">-&gt;</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I00EN3hal5scaleE5scaleI3u16E5Value5Upper" title="hal::scale"><span class="n"><span class="pre">scale</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N3hal3u16E" title="hal::u16"><span class="n"><span class="pre">u16</span></span></a><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv4I00EN3hal5scaleE5scaleI3u16E5Value5Upper" title="Link to this definition">#</a><br /></dt>
+<dd><p>Without a type, a scale holds <code class="docutils literal notranslate"><span class="pre">u16</span></code>s. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4I000EN3hal5scaleE5scaleI3u16E5Value5Lower5Upper">
+<span id="_CPPv3I000EN3hal5scaleE5Value5Lower5Upper"></span><span id="_CPPv2I000EN3hal5scaleE5Value5Lower5Upper"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Value</span></span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Lower</span></span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Upper</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="namespacehal_1aced80d9d6383dc90d3fe0f2def098e34"></span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">scale</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4I000EN3hal5scaleE5scaleI3u16E5Value5Lower5Upper" title="hal::scale::Value"><span class="n"><span class="pre">Value</span></span></a>, <a class="reference internal" href="#_CPPv4I000EN3hal5scaleE5scaleI3u16E5Value5Lower5Upper" title="hal::scale::Lower"><span class="n"><span class="pre">Lower</span></span></a>, <a class="reference internal" href="#_CPPv4I000EN3hal5scaleE5scaleI3u16E5Value5Lower5Upper" title="hal::scale::Upper"><span class="n"><span class="pre">Upper</span></span></a><span class="sig-paren">)</span><span class="w"> </span><span class="o"><span class="pre">-&gt;</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I000EN3hal5scaleE5scaleI3u16E5Value5Lower5Upper" title="hal::scale"><span class="n"><span class="pre">scale</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N3hal3u16E" title="hal::u16"><span class="n"><span class="pre">u16</span></span></a><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv4I000EN3hal5scaleE5scaleI3u16E5Value5Lower5Upper" title="Link to this definition">#</a><br /></dt>
+<dd><p>Without a type, a scale holds <code class="docutils literal notranslate"><span class="pre">u16</span></code>s. </p>
+</dd></dl>
+
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="subscription.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">subscription</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="usb.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">usb</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I0EN3hal5scaleE"><code class="docutils literal notranslate"><span class="pre">hal::scale</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal5scale5scaleENSt15type_identity_tI1TEENSt15type_identity_tI1TEE"><code class="docutils literal notranslate"><span class="pre">scale()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal5scale5scaleENSt15type_identity_tI1TEENSt15type_identity_tI1TEENSt15type_identity_tI1TEE"><code class="docutils literal notranslate"><span class="pre">scale()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal5scale5valueE"><code class="docutils literal notranslate"><span class="pre">value</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal5scale5lowerE"><code class="docutils literal notranslate"><span class="pre">lower</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal5scale5upperE"><code class="docutils literal notranslate"><span class="pre">upper</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I_NSt15signed_integralEEN3hal8spercentE"><code class="docutils literal notranslate"><span class="pre">hal::spercent</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8spercent8spercentEv"><code class="docutils literal notranslate"><span class="pre">spercent()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8spercent8spercentE1T"><code class="docutils literal notranslate"><span class="pre">spercent()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I_NSt14floating_pointEEN3hal8spercent8spercentE1F"><code class="docutils literal notranslate"><span class="pre">spercent()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I0EN3hal8spercent8spercentE5scaleI1UE"><code class="docutils literal notranslate"><span class="pre">spercent()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hal8spercent5valueEv"><code class="docutils literal notranslate"><span class="pre">value()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hal8spercenteqERK8spercent"><code class="docutils literal notranslate"><span class="pre">operator==()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8spercent4fullE"><code class="docutils literal notranslate"><span class="pre">full</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I_NSt17unsigned_integralEEN3hal8upercentE"><code class="docutils literal notranslate"><span class="pre">hal::upercent</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8upercent8upercentEv"><code class="docutils literal notranslate"><span class="pre">upercent()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8upercent8upercentE1T"><code class="docutils literal notranslate"><span class="pre">upercent()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I_NSt14floating_pointEEN3hal8upercent8upercentE1F"><code class="docutils literal notranslate"><span class="pre">upercent()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I0EN3hal8upercent8upercentE5scaleI1UE"><code class="docutils literal notranslate"><span class="pre">upercent()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hal8upercent5valueEv"><code class="docutils literal notranslate"><span class="pre">value()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hal8upercenteqERK8upercent"><code class="docutils literal notranslate"><span class="pre">operator==()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8upercent4fullE"><code class="docutils literal notranslate"><span class="pre">full</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal12pin_resistorE"><code class="docutils literal notranslate"><span class="pre">pin_resistor</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal12pin_resistor4noneE"><code class="docutils literal notranslate"><span class="pre">none</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal12pin_resistor9pull_downE"><code class="docutils literal notranslate"><span class="pre">pull_down</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal12pin_resistor7pull_upE"><code class="docutils literal notranslate"><span class="pre">pull_up</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal13time_durationE"><code class="docutils literal notranslate"><span class="pre">time_duration</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal4byteE"><code class="docutils literal notranslate"><span class="pre">byte</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal2u8E"><code class="docutils literal notranslate"><span class="pre">u8</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3u16E"><code class="docutils literal notranslate"><span class="pre">u16</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3u32E"><code class="docutils literal notranslate"><span class="pre">u32</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3u64E"><code class="docutils literal notranslate"><span class="pre">u64</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal5usizeE"><code class="docutils literal notranslate"><span class="pre">usize</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal4uptrE"><code class="docutils literal notranslate"><span class="pre">uptr</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal2i8E"><code class="docutils literal notranslate"><span class="pre">i8</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3i16E"><code class="docutils literal notranslate"><span class="pre">i16</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3i32E"><code class="docutils literal notranslate"><span class="pre">i32</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3i64E"><code class="docutils literal notranslate"><span class="pre">i64</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal5isizeE"><code class="docutils literal notranslate"><span class="pre">isize</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal4iptrE"><code class="docutils literal notranslate"><span class="pre">iptr</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal12common_rep_tE"><code class="docutils literal notranslate"><span class="pre">common_rep_t</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal5hertzE"><code class="docutils literal notranslate"><span class="pre">hertz</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal12accelerationE"><code class="docutils literal notranslate"><span class="pre">acceleration</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8velocityE"><code class="docutils literal notranslate"><span class="pre">velocity</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7amperesE"><code class="docutils literal notranslate"><span class="pre">amperes</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal5voltsE"><code class="docutils literal notranslate"><span class="pre">volts</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal6kelvinE"><code class="docutils literal notranslate"><span class="pre">kelvin</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal11revolutionsE"><code class="docutils literal notranslate"><span class="pre">revolutions</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal16angular_velocityE"><code class="docutils literal notranslate"><span class="pre">angular_velocity</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3rpmE"><code class="docutils literal notranslate"><span class="pre">rpm</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal6metersE"><code class="docutils literal notranslate"><span class="pre">meters</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal6teslasE"><code class="docutils literal notranslate"><span class="pre">teslas</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal12newton_meterE"><code class="docutils literal notranslate"><span class="pre">newton_meter</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal9upercent8E"><code class="docutils literal notranslate"><span class="pre">upercent8</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal10upercent16E"><code class="docutils literal notranslate"><span class="pre">upercent16</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal10upercent32E"><code class="docutils literal notranslate"><span class="pre">upercent32</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal9spercent8E"><code class="docutils literal notranslate"><span class="pre">spercent8</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal10spercent16E"><code class="docutils literal notranslate"><span class="pre">spercent16</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal10spercent32E"><code class="docutils literal notranslate"><span class="pre">spercent32</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I00EN3hal5scaleE5scaleI3u16E5Value5Upper"><code class="docutils literal notranslate"><span class="pre">scale()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I000EN3hal5scaleE5scaleI3u16E5Value5Lower5Upper"><code class="docutils literal notranslate"><span class="pre">scale()</span></code></a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="_sources/units.md.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

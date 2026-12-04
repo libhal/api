@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>can &#8212; libhal-util  documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="_static/extra.css?v=2ded0ca0" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'can';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://libhal.github.io/api/libhal-util/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.0.0-alpha.17';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="_static/favicon.ico"/>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Comparisons" href="comparison.html" />
+    <link rel="prev" title="busy scope" href="busy_scope.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/logo.png" class="logo__image only-light" alt="libhal-util  documentation - Home"/>
+    <img src="_static/logo.png" class="logo__image only-dark pst-js-only" alt="libhal-util  documentation - Home"/>
+  
+  
+</a></div>
+    
+      <div class="navbar-item">
+<nav class="navbar-nav">
+  <p
+    class="sidebar-header-items__title"
+    role="heading"
+    aria-level="2"
+    aria-label="Site Navigation"
+  ></p>
+  <ul class="bd-navbar-elements navbar-nav">
+    <li class="nav-item dropdown">
+      <button
+        class="btn dropdown-toggle nav-item"
+        type="button"
+        data-bs-toggle="dropdown"
+        aria-expanded="false"
+        aria-controls="pst-nav-more-links"
+      >
+        Guides
+      </button>
+      <ul id="pst-nav-more-links" class="dropdown-menu">
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/"
+          >
+            🏡 Introduction
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/getting_started/"
+          >
+            🚀 Getting Started
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/user_guide/fundamentals/"
+          >
+            📖 User Guide
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/contributor_guide/philosophy/"
+          >
+            📚 Contributor Guides
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/project_information/status/"
+          >
+            📊 Project Information
+          </a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</nav></div>
+    
+      <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="as_bytes.html">
+    as bytes
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="bit.html">
+    bit
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="bit_ranges.html">
+    bit ranges
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="busy_scope.html">
+    busy scope
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
+    can
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="comparison.html">
+    Comparisons
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="enum.html">
+    enum
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="i2c.html">
+    i2c
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="interrupts.html">
+    interrupts
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="math.html">
+    Math
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="overflow_counter.html">
+    overflow counter
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="rescale.html">
+    rescale
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="serial.html">
+    serial
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="spi.html">
+    spi
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="steady_clock.html">
+    steady clock
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="to_array.html">
+    to array
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="units.html">
+    Units
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+    <div class="navbar-persistent--mobile">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="as_bytes.html">
+    as bytes
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="bit.html">
+    bit
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="bit_ranges.html">
+    bit ranges
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="busy_scope.html">
+    busy scope
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
+    can
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="comparison.html">
+    Comparisons
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="enum.html">
+    enum
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="i2c.html">
+    i2c
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="interrupts.html">
+    interrupts
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="math.html">
+    Math
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="overflow_counter.html">
+    overflow counter
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="rescale.html">
+    rescale
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="serial.html">
+    serial
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="spi.html">
+    spi
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="steady_clock.html">
+    steady clock
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="to_array.html">
+    to array
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="units.html">
+    Units
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"></div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">can</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="can">
+<h1>can<a class="headerlink" href="#can" title="Link to this heading">#</a></h1>
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal17can_bus_divider_tE">
+<span id="_CPPv3N3hal17can_bus_divider_tE"></span><span id="_CPPv2N3hal17can_bus_divider_tE"></span><span id="hal::can_bus_divider_t"></span><span class="target" id="structhal_1_1can__bus__divider__t"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">can_bus_divider_t</span></span></span><a class="headerlink" href="#_CPPv4N3hal17can_bus_divider_tE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Generic settings for a can peripheral. </p>
+<p>CAN Bit Quanta Timing Diagram of:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>                         | &lt;--- sjw ---&gt; |
+   ____    ______    __________    __________
+_/ SYNC \/  PROP  \/   PHASE1   \/   PHASE2   \_
+ \______/\________/\____________/\____________/
+                                 ^ Sample point
+</pre></div>
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal17can_bus_divider_t13clock_dividerE">
+<span id="_CPPv3N3hal17can_bus_divider_t13clock_dividerE"></span><span id="_CPPv2N3hal17can_bus_divider_t13clock_dividerE"></span><span id="hal::can_bus_divider_t::clock_divider__std::uint8_t"></span><span class="target" id="structhal_1_1can__bus__divider__t_1a16c6e98ec9991ed7a21b6e9065d40ad8"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">uint8_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">clock_divider</span></span></span><a class="headerlink" href="#_CPPv4N3hal17can_bus_divider_t13clock_dividerE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Bus clock rate in hertz. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal17can_bus_divider_t17propagation_delayE">
+<span id="_CPPv3N3hal17can_bus_divider_t17propagation_delayE"></span><span id="_CPPv2N3hal17can_bus_divider_t17propagation_delayE"></span><span id="hal::can_bus_divider_t::propagation_delay__std::uint8_t"></span><span class="target" id="structhal_1_1can__bus__divider__t_1abad1867b6f6900893e4c1d08e1578f86"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">uint8_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">propagation_delay</span></span></span><a class="headerlink" href="#_CPPv4N3hal17can_bus_divider_t17propagation_delayE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Propagation Delay (1qt … 8qt). </p>
+<p>Propagation time It is used to compensate for signal delays across the network. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal17can_bus_divider_t14phase_segment1E">
+<span id="_CPPv3N3hal17can_bus_divider_t14phase_segment1E"></span><span id="_CPPv2N3hal17can_bus_divider_t14phase_segment1E"></span><span id="hal::can_bus_divider_t::phase_segment1__std::uint8_t"></span><span class="target" id="structhal_1_1can__bus__divider__t_1a06730aa2f03048d8c41f8c4c5fdbeb39"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">uint8_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">phase_segment1</span></span></span><a class="headerlink" href="#_CPPv4N3hal17can_bus_divider_t14phase_segment1E" title="Link to this definition">#</a><br /></dt>
+<dd><p>Length of Phase Segment 1 (1qt … 8qt). </p>
+<p>Determines the bit rate, phase segment 1 acts as a buffer that can be lengthened to resynchronize with the bit stream via the synchronization_jump_width. Includes propagation delay </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal17can_bus_divider_t14phase_segment2E">
+<span id="_CPPv3N3hal17can_bus_divider_t14phase_segment2E"></span><span id="_CPPv2N3hal17can_bus_divider_t14phase_segment2E"></span><span id="hal::can_bus_divider_t::phase_segment2__std::uint8_t"></span><span class="target" id="structhal_1_1can__bus__divider__t_1a71111ecbd84af7ae57877406f3b381d4"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">uint8_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">phase_segment2</span></span></span><a class="headerlink" href="#_CPPv4N3hal17can_bus_divider_t14phase_segment2E" title="Link to this definition">#</a><br /></dt>
+<dd><p>Length of Phase Segment 2 (1qt … 8qt). </p>
+<p>Determines the bit rate and is like phase segment 1 and occurs after the sampling point. Phase segment 2 can be shortened to resynchronize with the bit stream via the synchronization_jump_width. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal17can_bus_divider_t26synchronization_jump_widthE">
+<span id="_CPPv3N3hal17can_bus_divider_t26synchronization_jump_widthE"></span><span id="_CPPv2N3hal17can_bus_divider_t26synchronization_jump_widthE"></span><span id="hal::can_bus_divider_t::synchronization_jump_width__std::uint8_t"></span><span class="target" id="structhal_1_1can__bus__divider__t_1a08b1978c1088199cd3ec25a324360a2e"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">uint8_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">synchronization_jump_width</span></span></span><a class="headerlink" href="#_CPPv4N3hal17can_bus_divider_t26synchronization_jump_widthE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Synchronization jump width (1qt … 4qt). </p>
+<p>This is the maximum time by which the bit sampling period may be lengthened or shortened during each cycle to adjust for oscillator mismatch between nodes.</p>
+<p>This value must be smaller than phase_segment1 and phase_segment2 </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal17can_bus_divider_t8total_tqE">
+<span id="_CPPv3N3hal17can_bus_divider_t8total_tqE"></span><span id="_CPPv2N3hal17can_bus_divider_t8total_tqE"></span><span id="hal::can_bus_divider_t::total_tq__std::uint8_t"></span><span class="target" id="structhal_1_1can__bus__divider__t_1a408df65cd7a99ec83b4533570de64f3d"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">uint8_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">total_tq</span></span></span><a class="headerlink" href="#_CPPv4N3hal17can_bus_divider_t8total_tqE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The total tq of the structure. </p>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal17can_bus_divider_t12sync_segmentE">
+<span id="_CPPv3N3hal17can_bus_divider_t12sync_segmentE"></span><span id="_CPPv2N3hal17can_bus_divider_t12sync_segmentE"></span><span id="hal::can_bus_divider_t::sync_segment__std::uint8_t"></span><span class="target" id="structhal_1_1can__bus__divider__t_1ac67b0566f6529fda72299214b135d5d4"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">uint8_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">sync_segment</span></span></span><a class="headerlink" href="#_CPPv4N3hal17can_bus_divider_t12sync_segmentE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Sync Segment (always 1qt). </p>
+<p>Initial sync transition, the start of a CAN bit </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4I_NSt6size_tEEN3hal24can_interrupt_dispatcherE">
+<span id="_CPPv3I_NSt6size_tEEN3hal24can_interrupt_dispatcherE"></span><span id="_CPPv2I_NSt6size_tEEN3hal24can_interrupt_dispatcherE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">SlotCount</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="classhal_1_1can__interrupt__dispatcher"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">can_interrupt_dispatcher</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">private</span></span><span class="w"> </span><span class="n"><span class="pre">can_receive_callback</span></span><a class="headerlink" href="#_CPPv4I_NSt6size_tEEN3hal24can_interrupt_dispatcherE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Shares one CAN receive interrupt among several subscribers. </p>
+<p><code class="docutils literal notranslate"><span class="pre">hal::can_interrupt</span></code> accepts one subscriber at a time. The dispatcher subscribes once to a real <code class="docutils literal notranslate"><span class="pre">hal::can_interrupt</span></code>, for every message, and provides <code class="docutils literal notranslate"><span class="pre">SlotCount</span></code> slots. Each slot is a <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1can__interrupt__slot"><span class="std std-ref"><span class="pre">hal::can_interrupt_slot</span></span></a></code>, a <code class="docutils literal notranslate"><span class="pre">hal::can_interrupt</span></code> for one subscriber, and each subscriber passes its own <code class="docutils literal notranslate"><span class="pre">hal::can_receive_filter</span></code> when it subscribes, the same as with a real interrupt.</p>
+<p>Each received message is passed, in slot order and in interrupt context, to the subscriber of every slot whose filter passes it. This filters in software after any hardware filter, so it only sees messages the hardware already accepted.</p>
+<p>Neither the dispatcher nor its slots may outlive the real interrupt, and the slots may not outlive the dispatcher.</p>
+<p>Usage:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">hal</span><span class="o">::</span><span class="n">can_interrupt_dispatcher</span><span class="o">&lt;</span><span class="mi">2</span><span class="o">&gt;</span><span class="w"> </span><span class="n">dispatcher</span><span class="p">(</span><span class="n">can_interrupt</span><span class="p">);</span>
+<span class="c1">// Each driver subscribes with the filter for the IDs it handles.</span>
+<span class="n">motor_controller</span><span class="w"> </span><span class="nf">motor</span><span class="p">(</span><span class="n">dispatcher</span><span class="p">[</span><span class="mi">0</span><span class="p">]);</span>
+<span class="n">bus_logger</span><span class="w"> </span><span class="nf">logger</span><span class="p">(</span><span class="n">dispatcher</span><span class="p">[</span><span class="mi">1</span><span class="p">]);</span>
+</pre></div>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Template Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>SlotCount</strong> – - number of slots </p>
+</dd>
+</dl>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal24can_interrupt_dispatcher24can_interrupt_dispatcherER13can_interrupt">
+<span id="_CPPv3N3hal24can_interrupt_dispatcher24can_interrupt_dispatcherER13can_interrupt"></span><span id="_CPPv2N3hal24can_interrupt_dispatcher24can_interrupt_dispatcherER13can_interrupt"></span><span id="hal::can_interrupt_dispatcher::can_interrupt_dispatcher__can_interruptR"></span><span class="target" id="classhal_1_1can__interrupt__dispatcher_1a7e852dd57214f8b70843d7db79c7b07f"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">explicit</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">can_interrupt_dispatcher</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">can_interrupt</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_interrupt</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal24can_interrupt_dispatcher24can_interrupt_dispatcherER13can_interrupt" title="Link to this definition">#</a><br /></dt>
+<dd><p>Subscribe to a CAN receive interrupt and provide its slots. </p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Never construct the dispatcher from an interrupt service routine. It subscribes to the interrupt, which throws <code class="docutils literal notranslate"><span class="pre">hal::subscription_busy</span></code> if the interrupt already has a subscriber.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_interrupt</strong> – - the CAN receive interrupt to share </p>
+</dd>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">hal</span><span class="p">::</span><span class="n">subscription_busy</span></span></span> – - if the interrupt already has a subscriber </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NR3hal24can_interrupt_dispatcherixENSt6size_tE">
+<span id="_CPPv3NR3hal24can_interrupt_dispatcherixENSt6size_tE"></span><span id="_CPPv2NR3hal24can_interrupt_dispatcherixENSt6size_tE"></span><span id="hal::can_interrupt_dispatcher::subscript-operator__std::sR"></span><span class="target" id="classhal_1_1can__interrupt__dispatcher_1a153a6d15eed1681c0216759c1eb3cadc"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal18can_interrupt_slotE" title="hal::can_interrupt_slot"><span class="n"><span class="pre">can_interrupt_slot</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">[]</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_index</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><a class="headerlink" href="#_CPPv4NR3hal24can_interrupt_dispatcherixENSt6size_tE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Access a slot. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_index</strong> – - index of the slot </p>
+</dd>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">hal</span><span class="p">::</span><span class="n">out_of_range</span></span></span> – - if p_index is not less than SlotCount </p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#classhal_1_1can__interrupt__slot"><span class="std std-ref">can_interrupt_slot</span></a>&amp; - the slot, which must not outlive the dispatcher </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NO3hal24can_interrupt_dispatcherixENSt6size_tE">
+<span id="_CPPv3NO3hal24can_interrupt_dispatcherixENSt6size_tE"></span><span id="_CPPv2NO3hal24can_interrupt_dispatcherixENSt6size_tE"></span><span id="hal::can_interrupt_dispatcher::subscript-operator__std::sO"></span><span class="target" id="classhal_1_1can__interrupt__dispatcher_1ae500986b709d3f7037ad93e31d2a7b1d"></span><a class="reference internal" href="#_CPPv4N3hal18can_interrupt_slotE" title="hal::can_interrupt_slot"><span class="n"><span class="pre">can_interrupt_slot</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">[]</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_index</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="p"><span class="pre">&amp;&amp;</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">delete</span></span><a class="headerlink" href="#_CPPv4NO3hal24can_interrupt_dispatcherixENSt6size_tE" title="Link to this definition">#</a><br /></dt>
+<dd><p>A slot of a temporary dispatcher would dangle immediately. </p>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-functions">Public Static Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal24can_interrupt_dispatcher4sizeEv">
+<span id="_CPPv3N3hal24can_interrupt_dispatcher4sizeEv"></span><span id="_CPPv2N3hal24can_interrupt_dispatcher4sizeEv"></span><span id="hal::can_interrupt_dispatcher::sizeCE"></span><span class="target" id="classhal_1_1can__interrupt__dispatcher_1adb988e45f4df26a26dd2d46e8813ec39"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">size</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hal24can_interrupt_dispatcher4sizeEv" title="Link to this definition">#</a><br /></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>std::size_t - number of slots </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal18can_interrupt_slotE">
+<span id="_CPPv3N3hal18can_interrupt_slotE"></span><span id="_CPPv2N3hal18can_interrupt_slotE"></span><span id="hal::can_interrupt_slot"></span><span class="target" id="classhal_1_1can__interrupt__slot"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">can_interrupt_slot</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">can_interrupt</span></span><a class="headerlink" href="#_CPPv4N3hal18can_interrupt_slotE" title="Link to this definition">#</a><br /></dt>
+<dd><p>One subscriber’s view of a CAN receive interrupt shared by <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1can__interrupt__dispatcher"><span class="std std-ref"><span class="pre">hal::can_interrupt_dispatcher</span></span></a></code>. </p>
+<p>Only a dispatcher can create slots; get them from its <code class="docutils literal notranslate"><span class="pre">operator[]</span></code>. Every dispatcher, whatever its slot count, uses this one type. </p>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal18can_message_finderE">
+<span id="_CPPv3N3hal18can_message_finderE"></span><span id="_CPPv2N3hal18can_message_finderE"></span><span id="hal::can_message_finder"></span><span class="target" id="classhal_1_1can__message__finder"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">can_message_finder</span></span></span><a class="headerlink" href="#_CPPv4N3hal18can_message_finderE" title="Link to this definition">#</a><br /></dt>
+<dd><p>A hal::can_transceiver wrapper class that makes finding message via ID easier with a find API. </p>
+<p>If your driver plans to use this wrapper, rather than storing both the pointer to the hal::can_transceiver and this object, simply construct this object with the hal::can_transceiver object’s address and use this object’s <a class="reference internal" href="#classhal_1_1can__message__finder_1a9cbc827a0faf9619c07d71eb62ea971a"><span class="std std-ref">transceiver()</span></a> API to get access to the underlying transceiver implementation. This will ensure that the driver doesn’t store the implementation’s address twice. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal18can_message_finder18can_message_finderERN3hal15can_transceiverEN3hal3u32E">
+<span id="_CPPv3N3hal18can_message_finder18can_message_finderERN3hal15can_transceiverEN3hal3u32E"></span><span id="_CPPv2N3hal18can_message_finder18can_message_finderERN3hal15can_transceiverEN3hal3u32E"></span><span id="hal::can_message_finder::can_message_finder__hal::can_transceiverR.hal::u32"></span><span class="target" id="classhal_1_1can__message__finder_1acdff4983ae7a079625a6a85cdec2d64d"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">can_message_finder</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">can_transceiver</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_transceiver</span></span>, <span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">u32</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_id</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal18can_message_finder18can_message_finderERN3hal15can_transceiverEN3hal3u32E" title="Link to this definition">#</a><br /></dt>
+<dd><p>Construct a new can reader object. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>p_transceiver</strong> – - the transceiver to read messages from </p></li>
+<li><p><strong>p_id</strong> – - the message ID to search for </p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal18can_message_finder4findEv">
+<span id="_CPPv3N3hal18can_message_finder4findEv"></span><span id="_CPPv2N3hal18can_message_finder4findEv"></span><span id="hal::can_message_finder::find"></span><span class="target" id="classhal_1_1can__message__finder_1abb3fb0fa5c6fdd504bd4708b7853356d"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">optional</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">can_message</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">find</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal18can_message_finder4findEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Find a message within the receive buffer matching the input message ID. </p>
+<p>This API performs a double copy of the can message in order to confirm that the message did not get modified by the driver during the copy.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>std::optional&lt;hal::can_message&gt; - a copy of the can message within the buffer. The return is set to std::nullopt if the message could not be found OR was modified during the copy. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK3hal18can_message_finder11transceiverEv">
+<span id="_CPPv3NK3hal18can_message_finder11transceiverEv"></span><span id="_CPPv2NK3hal18can_message_finder11transceiverEv"></span><span id="hal::can_message_finder::transceiverC"></span><span class="target" id="classhal_1_1can__message__finder_1a9cbc827a0faf9619c07d71eb62ea971a"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">can_transceiver</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">transceiver</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK3hal18can_message_finder11transceiverEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Returns the underlying can hal::can_transceiver allowing. </p>
+<p>This API makes it possible for drivers and applications using this wrapper to fully access the hal::can_transceiver without needing to store the pointer twice.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>hal::can_transceiver&amp; - the underlying hal::can_transceiver </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK3hal18can_message_finder2idEv">
+<span id="_CPPv3NK3hal18can_message_finder2idEv"></span><span id="_CPPv2NK3hal18can_message_finder2idEv"></span><span id="hal::can_message_finder::idC"></span><span class="target" id="classhal_1_1can__message__finder_1ae92dc5404244968a12fdef1b18b00482"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">auto</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">id</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK3hal18can_message_finder2idEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Returns the ID to being searched for. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>auto - the ID being searched for </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal9bit_widthERK17can_bus_divider_t">
+<span id="_CPPv3N3hal9bit_widthERK17can_bus_divider_t"></span><span id="_CPPv2N3hal9bit_widthERK17can_bus_divider_t"></span><span id="hal::bit_width__can_bus_divider_tCRCE"></span><span class="target" id="can_8cppm_1a5461e6eb6efebf6d4df33106cafd2b10"></span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">uint16_t</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">bit_width</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hal17can_bus_divider_tE" title="hal::can_bus_divider_t"><span class="n"><span class="pre">can_bus_divider_t</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_settings</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal9bit_widthERK17can_bus_divider_t" title="Link to this definition">#</a><br /></dt>
+<dd><p>Total CAN bit length in time quanta, including the synchronization segment. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4eqRK17can_bus_divider_tRK17can_bus_divider_t">
+<span id="_CPPv3eqRK17can_bus_divider_tRK17can_bus_divider_t"></span><span id="_CPPv2eqRK17can_bus_divider_tRK17can_bus_divider_t"></span><span id="eq-operator__can_bus_divider_tCR.can_bus_divider_tCRCE"></span><span class="target" id="group___c_a_n___utilities_1gaa76105dfe5134f1089e4389f244f1fab"></span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="kt"><span class="pre">auto</span></span><span class="w"> </span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">==</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">can_bus_divider_t</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_lhs</span></span>, <span class="n"><span class="pre">can_bus_divider_t</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_rhs</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4eqRK17can_bus_divider_tRK17can_bus_divider_t" title="Link to this definition">#</a><br /></dt>
+<dd><p>Compares two CAN bus settings. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>p_lhs</strong> – CAN bus settings </p></li>
+<li><p><strong>p_rhs</strong> – A CAN bus setting to compare against another </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A boolean if they are the same or not. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv425calculate_can_bus_divider5hertz5hertz">
+<span id="_CPPv325calculate_can_bus_divider5hertz5hertz"></span><span id="_CPPv225calculate_can_bus_divider5hertz5hertz"></span><span id="calculate_can_bus_divider__hertz.hertz"></span><span class="target" id="group___c_a_n___utilities_1ga55d1228e79a849c1b424dc5103a3ab52"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">optional</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">can_bus_divider_t</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">calculate_can_bus_divider</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">hertz</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_operating_frequency</span></span>, <span class="n"><span class="pre">hertz</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_target_baud_rate</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv425calculate_can_bus_divider5hertz5hertz" title="Link to this definition">#</a><br /></dt>
+<dd><p>Calculates the can bus divider values. </p>
+<p>Preferred method of calculating the bus divider values for a can bus peripheral or device. The algorithm checks each possible time quanta (tq) width from 25tq to 8tq. The algorithm always checks starting with the greatest time quanta in order to achieve the longest bit width and sync jump value. The aim is to provide the most flexibility in the sync jump value which should help in most topologies.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>p_operating_frequency</strong> – - frequency of the input clock to the can bus bit timing module. </p></li>
+<li><p><strong>p_target_baud_rate</strong> – - the baud (bit) rate to set the can bus to. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>std::optional&lt;can_bus_divider_t&gt; - the resulting dividers for the can bus peripheral. Returns std::nullopt if the target baud rate is not achievable with the provided operating frequency. </p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="busy_scope.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">busy scope</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="comparison.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Comparisons</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal17can_bus_divider_tE"><code class="docutils literal notranslate"><span class="pre">hal::can_bus_divider_t</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal17can_bus_divider_t13clock_dividerE"><code class="docutils literal notranslate"><span class="pre">clock_divider</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal17can_bus_divider_t17propagation_delayE"><code class="docutils literal notranslate"><span class="pre">propagation_delay</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal17can_bus_divider_t14phase_segment1E"><code class="docutils literal notranslate"><span class="pre">phase_segment1</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal17can_bus_divider_t14phase_segment2E"><code class="docutils literal notranslate"><span class="pre">phase_segment2</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal17can_bus_divider_t26synchronization_jump_widthE"><code class="docutils literal notranslate"><span class="pre">synchronization_jump_width</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal17can_bus_divider_t8total_tqE"><code class="docutils literal notranslate"><span class="pre">total_tq</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal17can_bus_divider_t12sync_segmentE"><code class="docutils literal notranslate"><span class="pre">sync_segment</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I_NSt6size_tEEN3hal24can_interrupt_dispatcherE"><code class="docutils literal notranslate"><span class="pre">hal::can_interrupt_dispatcher</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal24can_interrupt_dispatcher24can_interrupt_dispatcherER13can_interrupt"><code class="docutils literal notranslate"><span class="pre">can_interrupt_dispatcher()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NR3hal24can_interrupt_dispatcherixENSt6size_tE"><code class="docutils literal notranslate"><span class="pre">operator[]()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NO3hal24can_interrupt_dispatcherixENSt6size_tE"><code class="docutils literal notranslate"><span class="pre">operator[]()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal24can_interrupt_dispatcher4sizeEv"><code class="docutils literal notranslate"><span class="pre">size()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal18can_interrupt_slotE"><code class="docutils literal notranslate"><span class="pre">hal::can_interrupt_slot</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal18can_message_finderE"><code class="docutils literal notranslate"><span class="pre">hal::can_message_finder</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal18can_message_finder18can_message_finderERN3hal15can_transceiverEN3hal3u32E"><code class="docutils literal notranslate"><span class="pre">can_message_finder()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal18can_message_finder4findEv"><code class="docutils literal notranslate"><span class="pre">find()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hal18can_message_finder11transceiverEv"><code class="docutils literal notranslate"><span class="pre">transceiver()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hal18can_message_finder2idEv"><code class="docutils literal notranslate"><span class="pre">id()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal9bit_widthERK17can_bus_divider_t"><code class="docutils literal notranslate"><span class="pre">bit_width()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4eqRK17can_bus_divider_tRK17can_bus_divider_t"><code class="docutils literal notranslate"><span class="pre">operator==()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv425calculate_can_bus_divider5hertz5hertz"><code class="docutils literal notranslate"><span class="pre">calculate_can_bus_divider()</span></code></a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="_sources/can.md.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>i2c &#8212; libhal  documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="_static/extra.css?v=e42c4877" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'i2c';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://libhal.github.io/api/libhal/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '5.0.0-alpha.29';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="_static/favicon.ico"/>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="interrupts" href="interrupts.html" />
+    <link rel="prev" title="hal" href="hal.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/logo.png" class="logo__image only-light" alt="libhal  documentation - Home"/>
+    <img src="_static/logo.png" class="logo__image only-dark pst-js-only" alt="libhal  documentation - Home"/>
+  
+  
+</a></div>
+    
+      <div class="navbar-item">
+<nav class="navbar-nav">
+  <p
+    class="sidebar-header-items__title"
+    role="heading"
+    aria-level="2"
+    aria-label="Site Navigation"
+  ></p>
+  <ul class="bd-navbar-elements navbar-nav">
+    <li class="nav-item dropdown">
+      <button
+        class="btn dropdown-toggle nav-item"
+        type="button"
+        data-bs-toggle="dropdown"
+        aria-expanded="false"
+        aria-controls="pst-nav-more-links"
+      >
+        Guides
+      </button>
+      <ul id="pst-nav-more-links" class="dropdown-menu">
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/"
+          >
+            🏡 Introduction
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/getting_started/"
+          >
+            🚀 Getting Started
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/user_guide/fundamentals/"
+          >
+            📖 User Guide
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/contributor_guide/philosophy/"
+          >
+            📚 Contributor Guides
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/project_information/status/"
+          >
+            📊 Project Information
+          </a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</nav></div>
+    
+      <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="analog.html">
+    analog
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="can.html">
+    can
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="containers.html">
+    containers
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="error.html">
+    error
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="functional.html">
+    functional
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="gpio.html">
+    gpio
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="hal.html">
+    hal
+  </a>
+</li>
+
+
+<li class=" current active">
+  <a class="nav-link dropdown-item nav-internal" href="#" aria-current="page">
+    i2c
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="interrupts.html">
+    interrupts
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="lifetime.html">
+    lifetime
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="lock.html">
+    lock
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="memory.html">
+    memory
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="memory_copier.html">
+    memory copier
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="motor.html">
+    motor
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="pwm.html">
+    pwm
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="sensors.html">
+    sensors
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="serial.html">
+    serial
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="servo.html">
+    servo
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="spi.html">
+    spi
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="steady_clock.html">
+    steady clock
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="subscription.html">
+    subscription
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="units.html">
+    units
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="usb.html">
+    usb
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="waiter.html">
+    waiter
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+    <div class="navbar-persistent--mobile">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="analog.html">
+    analog
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="can.html">
+    can
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="containers.html">
+    containers
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="error.html">
+    error
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="functional.html">
+    functional
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="gpio.html">
+    gpio
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="hal.html">
+    hal
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
+    i2c
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="interrupts.html">
+    interrupts
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="lifetime.html">
+    lifetime
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="lock.html">
+    lock
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="memory.html">
+    memory
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="memory_copier.html">
+    memory copier
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="motor.html">
+    motor
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="pwm.html">
+    pwm
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="sensors.html">
+    sensors
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="serial.html">
+    serial
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="servo.html">
+    servo
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="spi.html">
+    spi
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="steady_clock.html">
+    steady clock
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="subscription.html">
+    subscription
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="units.html">
+    units
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="usb.html">
+    usb
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="waiter.html">
+    waiter
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"></div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">i2c</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="i2c">
+<h1>i2c<a class="headerlink" href="#i2c" title="Link to this heading">#</a></h1>
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3i2cE">
+<span id="_CPPv3N3hal3i2cE"></span><span id="_CPPv2N3hal3i2cE"></span><span id="hal::i2c"></span><span class="target" id="classhal_1_1i2c"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">i2c</span></span></span><a class="headerlink" href="#_CPPv4N3hal3i2cE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Inter-integrated Circuit (I2C) hardware abstract interface. </p>
+<p>Also known as Two Wire Interface (TWI). It is widely used for sensors and other peripherals, since many devices can share one bus of two wires, SDA (data) and SCL (clock), each at its own address.</p>
+<p>A device can stretch the clock, holding SCL low to pause the transaction until it is ready to respond. Stretching counts toward the transaction’s time limit, described below. While a device stretches the clock, it has the bus to itself, and no other device can be serviced. Prefer devices and modes that don’t stretch the clock, such as polling a status flag, which leaves the bus free for other devices between polls.</p>
+<section id="classhal_1_1i2c_1autotoc_md27">
+<h2>Clock rate<a class="headerlink" href="#classhal_1_1i2c_1autotoc_md27" title="Link to this heading">#</a></h2>
+<p id="classhal_1_1i2c_1autotoc_md27">An implementation takes the clock rate in <code class="docutils literal notranslate"><a class="reference internal" href="#structhal_1_1i2c__settings"><span class="std std-ref"><span class="pre">hal::i2c_settings</span></span></a></code> when it is constructed, and may offer its own function to change it later. There is no way to change it through this interface. Every device on a bus sees its clock, so the bus must run no faster than its slowest device. Only the application knows every device wired to the bus, so only it can choose that rate. It must be set before the first transaction. Device drivers talk to their devices as soon as they are created, for example to check a device ID. Every device on the bus sees that traffic, even one whose driver hasn’t been created yet. A device driver that needs a slower bus documents its limit for the application instead of changing the rate itself.</p>
+</section>
+<section id="classhal_1_1i2c_1autotoc_md28">
+<h2>Timeout<a class="headerlink" href="#classhal_1_1i2c_1autotoc_md28" title="Link to this heading">#</a></h2>
+<p id="classhal_1_1i2c_1autotoc_md28">A transaction may take twice its own length at the clock rate, plus the slack in <code class="docutils literal notranslate"><a class="reference internal" href="#structhal_1_1i2c__settings"><span class="std std-ref"><span class="pre">hal::i2c_settings</span></span></a></code>. If it hasn’t finished by then, counting from when <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1i2c_1a95be94f3f296a3042a740469b14f6a24"><span class="std std-ref"><span class="pre">transaction()</span></span></a></code> was called, it throws <code class="docutils literal notranslate"><a class="reference internal" href="error.html#structhal_1_1timed__out"><span class="std std-ref"><span class="pre">hal::timed_out</span></span></a></code>. This keeps a stuck bus, for example a device holding SCL low, from blocking the caller and the bus forever.</p>
+<p>Its own length is 9 clock cycles for every byte, address bytes included, plus one for each start and stop condition. A write-then-read sends the address twice and has a repeated start. Writing 2 bytes, for example, is 3 bytes of 9 cycles plus a start and a stop: 29 cycles, or 0.29 ms at 100 kHz. Doubling the length allows for a bus that runs slower than its clock rate, for example because a device stretches the clock a little on every byte. The limit grows with the transaction, so a long transfer at a slow clock rate never times out on its length alone.</p>
+<p>The slack covers the rest:</p>
+<p><ul class="simple">
+<li><p>Clock stretching: how long a device holds SCL low during a transaction, beyond a little on each byte. For example, the Sensirion SHT21 in hold-master mode holds SCL low while it measures, which takes up to 85 ms. Thus the slack should be set to at least 86 ms on a bus with an SHT21 in that mode: the measurement’s 85 ms, plus the default 1 ms.</p></li>
+<li><p>Waiting on the calling context: if an interrupt or another thread runs in the middle of a transaction, the bus waits for it. On a bus used from a thread that can be preempted, the slack must be longer than the longest preemption.</p></li>
+</ul>
+</p>
+<p>The default slack, 1 ms, suits devices that stretch the clock briefly or not at all. A device driver whose device stretches the clock for longer declares how long, for the application to add to the slack. libhal-util’s <code class="docutils literal notranslate"><span class="pre">hal::i2c_bus_slack()</span></code> computes the slack from the device drivers the application lists, so it covers only the devices it is given: list every device on the bus.</p>
+<p>An implementation never gives up sooner than this limit, but may round it up to what it can measure. Like the clock rate, the slack can’t be changed through this interface, since every device on the bus shares it. Implementations take it in <code class="docutils literal notranslate"><a class="reference internal" href="#structhal_1_1i2c__settings"><span class="std std-ref"><span class="pre">hal::i2c_settings</span></span></a></code> when they are constructed.</p>
+<p>A device driver should avoid stretching the clock for long. If the device has a mode that doesn’t stretch the clock, the driver uses it: it starts a measurement, then either sleeps for as long as the datasheet says the measurement takes, or waits for the device’s interrupt saying the result is ready, and only then reads the result.</p>
+</section>
+<section id="classhal_1_1i2c_1autotoc_md29">
+<h2>A busy bus or lost arbitration<a class="headerlink" href="#classhal_1_1i2c_1autotoc_md29" title="Link to this heading">#</a></h2>
+<p id="classhal_1_1i2c_1autotoc_md29"><code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1i2c_1a95be94f3f296a3042a740469b14f6a24"><span class="std std-ref"><span class="pre">transaction()</span></span></a></code> throws <code class="docutils literal notranslate"><a class="reference internal" href="error.html#structhal_1_1resource__unavailable__try__again"><span class="std std-ref"><span class="pre">hal::resource_unavailable_try_again</span></span></a></code> in the following circumstances:</p>
+<p><ul class="simple">
+<li><p>The bus is busy when the transaction starts.</p></li>
+<li><p>The start condition hasn’t gone out within the transaction’s time limit.</p></li>
+<li><p>Another controller wins arbitration. When two controllers start at the same time, the first to send a 1 while the other sends a 0 loses the bus.</p></li>
+</ul>
+</p>
+<p>None of these is an error by itself. Usually another controller has the bus, but a device holding a line low looks the same, and only time tells them apart. Retrying is left to the application, a device driver using the <a class="reference internal" href="#classhal_1_1i2c"><span class="std std-ref">i2c</span></a> interface, or a wrapper around the bus, which decides how often to try again and how long the bus can stay taken before reporting a fault as <code class="docutils literal notranslate"><a class="reference internal" href="error.html#structhal_1_1io__error"><span class="std std-ref"><span class="pre">hal::io_error</span></span></a></code>. On a bus with only one controller, nothing else should take the bus, so the application can treat the exception as a fault at once. </p>
+</section>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3i2c11transactionEN3hal4byteEN3mem12scatter_spanIKN3hal4byteEEEN3mem12scatter_spanIN3hal4byteEEE">
+<span id="_CPPv3N3hal3i2c11transactionEN3hal4byteEN3mem12scatter_spanIKN3hal4byteEEEN3mem12scatter_spanIN3hal4byteEEE"></span><span id="_CPPv2N3hal3i2c11transactionEN3hal4byteEN3mem12scatter_spanIKN3hal4byteEEEN3mem12scatter_spanIN3hal4byteEEE"></span><span id="hal::i2c::transaction__hal::byte.mem::scatter_span:hal::byteC:.mem::scatter_span:hal::byte:"></span><span class="target" id="classhal_1_1i2c_1a95be94f3f296a3042a740469b14f6a24"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">transaction</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="units.html#_CPPv4N3hal4byteE" title="hal::byte"><span class="n"><span class="pre">byte</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_address</span></span>, <span class="n"><span class="pre">mem</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">scatter_span</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="units.html#_CPPv4N3hal4byteE" title="hal::byte"><span class="n"><span class="pre">byte</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_data_out</span></span>, <span class="n"><span class="pre">mem</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">scatter_span</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="units.html#_CPPv4N3hal4byteE" title="hal::byte"><span class="n"><span class="pre">byte</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_data_in</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal3i2c11transactionEN3hal4byteEN3mem12scatter_spanIKN3hal4byteEEEN3mem12scatter_spanIN3hal4byteEEE" title="Link to this definition">#</a><br /></dt>
+<dd><p>perform an <a class="reference internal" href="#classhal_1_1i2c"><span class="std std-ref">i2c</span></a> transaction with another device on the bus. The type of transaction depends on values of input parameters. This function will block until the entire transfer is finished. </p>
+<section id="classhal_1_1i2c_1autotoc_md30">
+<h2>Performing Write/Read/Write-Then-Read Operations<a class="headerlink" href="#classhal_1_1i2c_1autotoc_md30" title="Link to this heading">#</a></h2>
+<p id="classhal_1_1i2c_1autotoc_md30">Performing Write, Read and Write-Then-Read transactions depends on which span for data_out and data_in are set to null.</p>
+<p><ul class="simple">
+<li><p>For write-only transactions, pass the content to be written to the <code class="docutils literal notranslate"><span class="pre">p_data_out</span></code> parameter and provide an empty <code class="docutils literal notranslate"><span class="pre">p_data_in</span></code> parameters.</p></li>
+<li><p>For read-only transactions, pass an empty <code class="docutils literal notranslate"><span class="pre">p_data_out</span></code> and pass a buffer to p_data_in.</p></li>
+<li><p>For write-then-read transactions, pass a buffer for both p_data_in p_data_out.</p></li>
+<li><p>If both p_data_in and p_data_out are empty, simply do nothing and return.</p></li>
+</ul>
+</p>
+</section>
+<section id="classhal_1_1i2c_1autotoc_md31">
+<h2>Blocking behavior<a class="headerlink" href="#classhal_1_1i2c_1autotoc_md31" title="Link to this heading">#</a></h2>
+<p id="classhal_1_1i2c_1autotoc_md31">This call blocks the calling context until the transaction is finished. Implementations that wait on interrupts or DMA should block through a <code class="docutils literal notranslate"><a class="reference internal" href="waiter.html#classhal_1_1notifier"><span class="std std-ref"><span class="pre">hal::notifier</span></span></a></code>, so the installed waiter provider can idle the CPU or run other contexts in the meantime.</p>
+<p>The transaction is limited in time. See “Timeout” in the class description.</p>
+</section>
+<section id="classhal_1_1i2c_1autotoc_md32">
+<h2>Using a bus from more than one thread<a class="headerlink" href="#classhal_1_1i2c_1autotoc_md32" title="Link to this heading">#</a></h2>
+<p id="classhal_1_1i2c_1autotoc_md32">An implementation may run only one transaction at a time. If a transaction starts while another on the same bus is still running, for example from a second thread, the implementation may throw <code class="docutils literal notranslate"><a class="reference internal" href="error.html#structhal_1_1device__or__resource__busy"><span class="std std-ref"><span class="pre">hal::device_or_resource_busy</span></span></a></code>. To use one bus from several threads or contexts, wrap it in libhal-util’s <code class="docutils literal notranslate"><span class="pre">hal::thread_safe_i2c</span></code>, which holds a lock for the whole transaction so that callers wait instead.</p>
+<p></p>
+</section>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>p_address</strong> – 7-bit address of the device you want to communicate with. There is no 10-bit mode. A device driver may send a 10-bit address by passing <code class="docutils literal notranslate"><span class="pre">0b111'1000</span> <span class="pre">|</span> <span class="pre">(address</span> <span class="pre">&gt;&gt;</span> <span class="pre">8)</span></code> here, with the address’s low byte as the first byte of <code class="docutils literal notranslate"><span class="pre">p_data_out</span></code>. Not all hardware allows this. </p></li>
+<li><p><strong>p_data_out</strong> – data to be written to the addressed device. Set to nullptr with length zero in order to skip writing. </p></li>
+<li><p><strong>p_data_in</strong> – buffer to store read data from the addressed device. Set to nullptr with length 0 in order to skip reading. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">hal</span><span class="p">::</span><a class="reference internal" href="error.html#_CPPv4N3hal14no_such_deviceE" title="hal::no_such_device"><span class="n">no_such_device</span></a></span></span> – - indicates that no devices on the bus acknowledge the address in this transaction, which could mean that the device is not connected to the bus, is not powered, not available to respond, broken or many other possible outcomes. </p></li>
+<li><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">hal</span><span class="p">::</span><a class="reference internal" href="error.html#_CPPv4N3hal11broken_pipeE" title="hal::broken_pipe"><span class="n">broken_pipe</span></a></span></span> – - the device acknowledged its address, then didn’t acknowledge a byte of <code class="docutils literal notranslate"><span class="pre">p_data_out</span></code>, or the read address of a write-then-read. This can occur if the device is busy, does not understand what it was sent, or may not be able to take any more data. The transaction stops, and nothing more is sent. The exception’s <code class="docutils literal notranslate"><span class="pre">progress</span></code> field is how many bytes of <code class="docutils literal notranslate"><span class="pre">p_data_out</span></code> the device acknowledged. With a 10-bit address, a <code class="docutils literal notranslate"><span class="pre">progress</span></code> of 0 means the device didn’t acknowledge the address’s low byte. </p></li>
+<li><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">hal</span><span class="p">::</span><a class="reference internal" href="error.html#_CPPv4N3hal8io_errorE" title="hal::io_error"><span class="n">io_error</span></a></span></span> – - indicates that the <a class="reference internal" href="#classhal_1_1i2c"><span class="std std-ref">i2c</span></a> lines were put into an invalid state during the transaction due to interference, misconfiguration, hardware fault, malfunctioning <a class="reference internal" href="#classhal_1_1i2c"><span class="std std-ref">i2c</span></a> peripheral or possibly something else. This tends to present a hardware issue and may not be recoverable. Implementations throw it only when they detect a bus error, such as a misplaced start or stop condition. A wrapper around the bus may also throw it for a bus that stays taken for too long. </p></li>
+<li><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">hal</span><span class="p">::</span><a class="reference internal" href="error.html#_CPPv4N3hal9timed_outE" title="hal::timed_out"><span class="n">timed_out</span></a></span></span> – - a start condition for this call was sent, but the transaction did not finish within its time limit, for example because the device stretched the clock for longer than the slack. See “Timeout” in the class description. The exception’s <code class="docutils literal notranslate"><span class="pre">progress</span></code> field is how many bytes are known to have been transferred, counting <code class="docutils literal notranslate"><span class="pre">p_data_out</span></code> first and then <code class="docutils literal notranslate"><span class="pre">p_data_in</span></code>. More may have been, so <code class="docutils literal notranslate"><span class="pre">progress</span></code> is a lower bound. </p></li>
+<li><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">hal</span><span class="p">::</span><a class="reference internal" href="error.html#_CPPv4N3hal30resource_unavailable_try_againE" title="hal::resource_unavailable_try_again"><span class="n">resource_unavailable_try_again</span></a></span></span> – <p>- the bus was busy when this call started, a start condition for this call was not sent within its time limit, or another controller won arbitration. See “A busy bus or lost</p>
+<p>arbitration” in the class description.</p>
+</p></li>
+<li><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">hal</span><span class="p">::</span><a class="reference internal" href="error.html#_CPPv4N3hal23device_or_resource_busyE" title="hal::device_or_resource_busy"><span class="n">device_or_resource_busy</span></a></span></span> – - if another transaction on this bus is still running. Wrap the bus in <code class="docutils literal notranslate"><span class="pre">hal::thread_safe_i2c</span></code> to make callers wait instead. </p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal12i2c_settingsE">
+<span id="_CPPv3N3hal12i2c_settingsE"></span><span id="_CPPv2N3hal12i2c_settingsE"></span><span id="hal::i2c_settings"></span><span class="target" id="structhal_1_1i2c__settings"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">i2c_settings</span></span></span><a class="headerlink" href="#_CPPv4N3hal12i2c_settingsE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Settings for an I2C bus. </p>
+<p>A <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1i2c"><span class="std std-ref"><span class="pre">hal::i2c</span></span></a></code> implementation takes these from the application when it is constructed. They aren’t part of <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1i2c"><span class="std std-ref"><span class="pre">hal::i2c</span></span></a></code>, since every device on a bus sees its clock: see <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1i2c"><span class="std std-ref"><span class="pre">hal::i2c</span></span></a></code> for why only the application sets the rate. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK3hal12i2c_settingseqERK12i2c_settings">
+<span id="_CPPv3NK3hal12i2c_settingseqERK12i2c_settings"></span><span id="_CPPv2NK3hal12i2c_settingseqERK12i2c_settings"></span><span id="hal::i2c_settings::eq-operator__i2c_settingsCRC"></span><span class="target" id="structhal_1_1i2c__settings_1a53f8c657979ed5f8740b7effde6a9b9b"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">==</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hal12i2c_settingsE" title="hal::i2c_settings"><span class="n"><span class="pre">i2c_settings</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="p"><span class="pre">&amp;</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">default</span></span><a class="headerlink" href="#_CPPv4NK3hal12i2c_settingseqERK12i2c_settings" title="Link to this definition">#</a><br /></dt>
+<dd><p>Enables default equality comparison. </p>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal12i2c_settings10clock_rateE">
+<span id="_CPPv3N3hal12i2c_settings10clock_rateE"></span><span id="_CPPv2N3hal12i2c_settings10clock_rateE"></span><span id="hal::i2c_settings::clock_rate__hertz"></span><span class="target" id="structhal_1_1i2c__settings_1a6ffc36f5134f2b21049fc2c77d95ca81"></span><a class="reference internal" href="units.html#_CPPv4N3hal5hertzE" title="hal::hertz"><span class="n"><span class="pre">hertz</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">clock_rate</span></span></span><a class="headerlink" href="#_CPPv4N3hal12i2c_settings10clock_rateE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The serial clock rate in hertz. </p>
+<p>Every device on the bus sees this rate, so it must be at or below the slowest device’s limit. A standard-mode (100 kHz) device can misread faster traffic, even traffic addressed to another device, and corrupt the bus. The default, 100 kHz, is the rate every I2C device supports. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal12i2c_settings5slackE">
+<span id="_CPPv3N3hal12i2c_settings5slackE"></span><span id="_CPPv2N3hal12i2c_settings5slackE"></span><span id="hal::i2c_settings::slack__time_duration"></span><span class="target" id="structhal_1_1i2c__settings_1a161a49784dd5a82c1104778af8b8716a"></span><a class="reference internal" href="units.html#_CPPv4N3hal13time_durationE" title="hal::time_duration"><span class="n"><span class="pre">time_duration</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">slack</span></span></span><a class="headerlink" href="#_CPPv4N3hal12i2c_settings5slackE" title="Link to this definition">#</a><br /></dt>
+<dd><p>How much longer than twice its own length a transaction may take. </p>
+<p>It covers the time devices hold SCL low to stretch the clock, and the time the transaction waits on the calling context, for example while an interrupt runs. See “Timeout” in <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1i2c"><span class="std std-ref"><span class="pre">hal::i2c</span></span></a></code>. The default, 1 ms, suits devices that stretch the clock briefly or not at all, on a bus used from a context that isn’t interrupted for long. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="hal.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">hal</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="interrupts.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">interrupts</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3i2cE"><code class="docutils literal notranslate"><span class="pre">hal::i2c</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3i2c11transactionEN3hal4byteEN3mem12scatter_spanIKN3hal4byteEEEN3mem12scatter_spanIN3hal4byteEEE"><code class="docutils literal notranslate"><span class="pre">transaction()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal12i2c_settingsE"><code class="docutils literal notranslate"><span class="pre">hal::i2c_settings</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hal12i2c_settingseqERK12i2c_settings"><code class="docutils literal notranslate"><span class="pre">operator==()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal12i2c_settings10clock_rateE"><code class="docutils literal notranslate"><span class="pre">clock_rate</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal12i2c_settings5slackE"><code class="docutils literal notranslate"><span class="pre">slack</span></code></a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="_sources/i2c.md.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>
