@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>servo &#8212; libhal  documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="_static/extra.css?v=e42c4877" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'servo';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://libhal.github.io/api/libhal/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'main';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="_static/favicon.ico"/>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="spi" href="spi.html" />
+    <link rel="prev" title="serial" href="serial.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/logo.png" class="logo__image only-light" alt="libhal  documentation - Home"/>
+    <img src="_static/logo.png" class="logo__image only-dark pst-js-only" alt="libhal  documentation - Home"/>
+  
+  
+</a></div>
+    
+      <div class="navbar-item">
+<nav class="navbar-nav">
+  <p
+    class="sidebar-header-items__title"
+    role="heading"
+    aria-level="2"
+    aria-label="Site Navigation"
+  ></p>
+  <ul class="bd-navbar-elements navbar-nav">
+    <li class="nav-item dropdown">
+      <button
+        class="btn dropdown-toggle nav-item"
+        type="button"
+        data-bs-toggle="dropdown"
+        aria-expanded="false"
+        aria-controls="pst-nav-more-links"
+      >
+        Guides
+      </button>
+      <ul id="pst-nav-more-links" class="dropdown-menu">
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/"
+          >
+            🏡 Introduction
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/getting_started/"
+          >
+            🚀 Getting Started
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/user_guide/fundamentals/"
+          >
+            📖 User Guide
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/contributor_guide/philosophy/"
+          >
+            📚 Contributor Guides
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/project_information/status/"
+          >
+            📊 Project Information
+          </a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</nav></div>
+    
+      <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="analog.html">
+    analog
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="can.html">
+    can
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="gpio.html">
+    gpio
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="i2c.html">
+    i2c
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="interrupts.html">
+    interrupts
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="memory_copier.html">
+    memory copier
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="motor.html">
+    motor
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="pwm.html">
+    pwm
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="sensors.html">
+    sensors
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="serial.html">
+    serial
+  </a>
+</li>
+
+
+<li class=" current active">
+  <a class="nav-link dropdown-item nav-internal" href="#" aria-current="page">
+    servo
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="spi.html">
+    spi
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="steady_clock.html">
+    steady clock
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="usb.html">
+    usb
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="lifetime.html">
+    lifetime
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="lock.html">
+    lock
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="memory.html">
+    memory
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="subscription.html">
+    subscription
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="waiter.html">
+    waiter
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="hal.html">
+    hal
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="containers.html">
+    containers
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="error.html">
+    error
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="functional.html">
+    functional
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="units.html">
+    units
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+    <div class="navbar-persistent--mobile">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="analog.html">
+    analog
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="can.html">
+    can
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="gpio.html">
+    gpio
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="i2c.html">
+    i2c
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="interrupts.html">
+    interrupts
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="memory_copier.html">
+    memory copier
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="motor.html">
+    motor
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="pwm.html">
+    pwm
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="sensors.html">
+    sensors
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="serial.html">
+    serial
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
+    servo
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="spi.html">
+    spi
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="steady_clock.html">
+    steady clock
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="usb.html">
+    usb
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="lifetime.html">
+    lifetime
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="lock.html">
+    lock
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="memory.html">
+    memory
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="subscription.html">
+    subscription
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="waiter.html">
+    waiter
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="hal.html">
+    hal
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="containers.html">
+    containers
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="error.html">
+    error
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="functional.html">
+    functional
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="units.html">
+    units
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"></div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">servo</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="servo">
+<h1>servo<a class="headerlink" href="#servo" title="Link to this heading">#</a></h1>
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal11basic_servoE">
+<span id="_CPPv3N3hal11basic_servoE"></span><span id="_CPPv2N3hal11basic_servoE"></span><span id="hal::basic_servo"></span><span class="target" id="classhal_1_1basic__servo"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">basic_servo</span></span></span><a class="headerlink" href="#_CPPv4N3hal11basic_servoE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Interface for the most basic of servos, devices that can be instructed to move to a specific location and hold their position. </p>
+<p>This interface represents simple positional servos without feedback capabilities. Basic servos are typically controlled via PWM signals with position determined by pulse width. </p>
+<p>Subclassed by <a class="reference internal" href="#classhal_1_1feedback__servo"><span class="std std-ref">hal::feedback_servo</span></a></p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal11basic_servo6enableEb">
+<span id="_CPPv3N3hal11basic_servo6enableEb"></span><span id="_CPPv2N3hal11basic_servo6enableEb"></span><span id="hal::basic_servo::enable__b"></span><span class="target" id="classhal_1_1basic__servo_1a5b7b2e85efd00d5a1865fdad2ee1f55b"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">enable</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_state</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal11basic_servo6enableEb" title="Link to this definition">#</a><br /></dt>
+<dd><p>Enable or disable the servo. </p>
+<p>When disabled, the servo will go limp as if power was removed. The servo may enter a low-power braking mode, but should not actively control position.</p>
+<p>Calling this is not required to control the servo. A servo must be usable directly after construction, so calling <code class="docutils literal notranslate"><span class="pre">enable(true)</span></code> after construction does nothing. <code class="docutils literal notranslate"><span class="pre">enable(true)</span></code> is only needed to re-enable a servo after <code class="docutils literal notranslate"><span class="pre">enable(false)</span></code> was called.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_state</strong> – - true to enable, false to disable </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal11basic_servo8positionE11revolutions">
+<span id="_CPPv3N3hal11basic_servo8positionE11revolutions"></span><span id="_CPPv2N3hal11basic_servo8positionE11revolutions"></span><span id="hal::basic_servo::position__revolutions"></span><span class="target" id="classhal_1_1basic__servo_1ae89ecda5df6d092c32e0e9f9b65cae17"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">position</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="units.html#_CPPv4N3hal11revolutionsE" title="hal::revolutions"><span class="n"><span class="pre">revolutions</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_target_position</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal11basic_servo8positionE11revolutions" title="Link to this definition">#</a><br /></dt>
+<dd><p>Set the target position for the servo. </p>
+<p>Moves the servo to the specified position and holds it there. Position must be within the range returned by <a class="reference internal" href="#classhal_1_1basic__servo_1a92c13e1d1833fc6954a8e9fdf8f447d3"><span class="std std-ref">position_range()</span></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_target_position</strong> – - The position in revolutions to move to </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal11basic_servo14position_rangeEv">
+<span id="_CPPv3N3hal11basic_servo14position_rangeEv"></span><span id="_CPPv2N3hal11basic_servo14position_rangeEv"></span><span id="hal::basic_servo::position_range"></span><span class="target" id="classhal_1_1basic__servo_1a92c13e1d1833fc6954a8e9fdf8f447d3"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal11basic_servo16position_range_tE" title="hal::basic_servo::position_range_t"><span class="n"><span class="pre">position_range_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">position_range</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal11basic_servo14position_rangeEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Get the valid position range for this servo. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#structhal_1_1basic__servo_1_1position__range__t"><span class="std std-ref">position_range_t</span></a> - The minimum and maximum position in revolutions </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal11basic_servo16position_range_tE">
+<span id="_CPPv3N3hal11basic_servo16position_range_tE"></span><span id="_CPPv2N3hal11basic_servo16position_range_tE"></span><span id="hal::basic_servo::position_range_t"></span><span class="target" id="structhal_1_1basic__servo_1_1position__range__t"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">position_range_t</span></span></span><a class="headerlink" href="#_CPPv4N3hal11basic_servo16position_range_tE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Structure defining the minimum and maximum position range of the servo. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal11basic_servo16position_range_t3minE">
+<span id="_CPPv3N3hal11basic_servo16position_range_t3minE"></span><span id="_CPPv2N3hal11basic_servo16position_range_t3minE"></span><span id="hal::basic_servo::position_range_t::min__revolutions"></span><span class="target" id="structhal_1_1basic__servo_1_1position__range__t_1a57bef78c346a610dee76eb0b43f8d88f"></span><a class="reference internal" href="units.html#_CPPv4N3hal11revolutionsE" title="hal::revolutions"><span class="n"><span class="pre">revolutions</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">min</span></span></span><a class="headerlink" href="#_CPPv4N3hal11basic_servo16position_range_t3minE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Minimum position in revolutions. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal11basic_servo16position_range_t3maxE">
+<span id="_CPPv3N3hal11basic_servo16position_range_t3maxE"></span><span id="_CPPv2N3hal11basic_servo16position_range_t3maxE"></span><span id="hal::basic_servo::position_range_t::max__revolutions"></span><span class="target" id="structhal_1_1basic__servo_1_1position__range__t_1abfc42d8521adfa5e7e9d3d8bd64b5299"></span><a class="reference internal" href="units.html#_CPPv4N3hal11revolutionsE" title="hal::revolutions"><span class="n"><span class="pre">revolutions</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">max</span></span></span><a class="headerlink" href="#_CPPv4N3hal11basic_servo16position_range_t3maxE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Maximum position in revolutions. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal14feedback_servoE">
+<span id="_CPPv3N3hal14feedback_servoE"></span><span id="_CPPv2N3hal14feedback_servoE"></span><span id="hal::feedback_servo"></span><span class="target" id="classhal_1_1feedback__servo"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">feedback_servo</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4N3hal11basic_servoE" title="hal::basic_servo"><span class="n"><span class="pre">basic_servo</span></span></a><a class="headerlink" href="#_CPPv4N3hal14feedback_servoE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Interface for servos with position feedback capabilities. </p>
+<p>This interface extends <a class="reference internal" href="#classhal_1_1basic__servo"><span class="std std-ref">basic_servo</span></a> to add methods for reading the current position and determining if the servo is in motion. </p>
+<p>Subclassed by <a class="reference internal" href="#classhal_1_1torque__servo"><span class="std std-ref">hal::torque_servo</span></a>, <a class="reference internal" href="#classhal_1_1velocity__servo"><span class="std std-ref">hal::velocity_servo</span></a>, <a class="reference internal" href="#classhal_1_1veltor__servo"><span class="std std-ref">hal::veltor_servo</span></a></p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal14feedback_servo8positionEv">
+<span id="_CPPv3N3hal14feedback_servo8positionEv"></span><span id="_CPPv2N3hal14feedback_servo8positionEv"></span><span id="hal::feedback_servo::position"></span><span class="target" id="classhal_1_1feedback__servo_1a832db57b3010967b103c3f3d7b9c2a25"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="units.html#_CPPv4N3hal11revolutionsE" title="hal::revolutions"><span class="n"><span class="pre">revolutions</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">position</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal14feedback_servo8positionEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Get the current position of the servo. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>revolutions - The current position in revolutions </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal14feedback_servo9is_movingEv">
+<span id="_CPPv3N3hal14feedback_servo9is_movingEv"></span><span id="_CPPv2N3hal14feedback_servo9is_movingEv"></span><span id="hal::feedback_servo::is_moving"></span><span class="target" id="classhal_1_1feedback__servo_1a20091907933f49aebb337da87ffccb13"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">is_moving</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal14feedback_servo9is_movingEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Check if the servo is currently moving. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool - true if the servo is in motion, false if stationary </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal14feedback_servo8positionE11revolutions">
+<span id="_CPPv3N3hal14feedback_servo8positionE11revolutions"></span><span id="_CPPv2N3hal14feedback_servo8positionE11revolutions"></span><span id="hal::feedback_servo::position__revolutions"></span><span class="target" id="classhal_1_1feedback__servo_1ae89ecda5df6d092c32e0e9f9b65cae17"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">position</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="units.html#_CPPv4N3hal11revolutionsE" title="hal::revolutions"><span class="n"><span class="pre">revolutions</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_target_position</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal14feedback_servo8positionE11revolutions" title="Link to this definition">#</a><br /></dt>
+<dd><p>Command a target position. Without this declaration, the <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1feedback__servo_1a832db57b3010967b103c3f3d7b9c2a25"><span class="std std-ref"><span class="pre">position()</span></span></a></code> below would hide it. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal12torque_servoE">
+<span id="_CPPv3N3hal12torque_servoE"></span><span id="_CPPv2N3hal12torque_servoE"></span><span id="hal::torque_servo"></span><span class="target" id="classhal_1_1torque__servo"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">torque_servo</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4N3hal14feedback_servoE" title="hal::feedback_servo"><span class="n"><span class="pre">feedback_servo</span></span></a><a class="headerlink" href="#_CPPv4N3hal12torque_servoE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Interface for servos with variable torque control. </p>
+<p>Allows for controlling the torque applied during position movements. Implementations should accept a constant speed value during construction if the hardware supports velocity control. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal12torque_servo9configureERK8settings">
+<span id="_CPPv3N3hal12torque_servo9configureERK8settings"></span><span id="_CPPv2N3hal12torque_servo9configureERK8settings"></span><span id="hal::torque_servo::configure__settingsCR"></span><span class="target" id="classhal_1_1torque__servo_1a9c5314899f6dcd40b2f5405354291888"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">configure</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hal12torque_servo8settingsE" title="hal::torque_servo::settings"><span class="n"><span class="pre">settings</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_settings</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal12torque_servo9configureERK8settings" title="Link to this definition">#</a><br /></dt>
+<dd><p>Configure the torque parameters for the servo. </p>
+<p>Sets the torque limit that will be applied during position commands.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_settings</strong> – - Structure containing torque parameters </p>
+</dd>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">hal</span><span class="p">::</span><a class="reference internal" href="error.html#_CPPv4N3hal23operation_not_supportedE" title="hal::operation_not_supported"><span class="n">operation_not_supported</span></a></span></span> – - if the settings cannot be accommodated by the servo. This occurs if the magnitude of the value is greater than the value returned from range(). </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal12torque_servo6statusEv">
+<span id="_CPPv3N3hal12torque_servo6statusEv"></span><span id="_CPPv2N3hal12torque_servo6statusEv"></span><span id="hal::torque_servo::status"></span><span class="target" id="classhal_1_1torque__servo_1ad0d7a2e551c73b46743777dc4793d273"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal12torque_servo8status_tE" title="hal::torque_servo::status_t"><span class="n"><span class="pre">status_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">status</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal12torque_servo6statusEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Get the current torque status. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#structhal_1_1torque__servo_1_1status__t"><span class="std std-ref">status_t</span></a> - Structure containing current torque information </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal12torque_servo12torque_rangeEv">
+<span id="_CPPv3N3hal12torque_servo12torque_rangeEv"></span><span id="_CPPv2N3hal12torque_servo12torque_rangeEv"></span><span id="hal::torque_servo::torque_range"></span><span class="target" id="classhal_1_1torque__servo_1a9740be6db58bbbffbc6bf79be5660dac"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal12torque_servo7range_tE" title="hal::torque_servo::range_t"><span class="n"><span class="pre">range_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">torque_range</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal12torque_servo12torque_rangeEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Get the valid torque range for this servo. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#structhal_1_1torque__servo_1_1range__t"><span class="std std-ref">range_t</span></a> - The minimum and maximum torque values in newton meters </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal12torque_servo8settingsE">
+<span id="_CPPv3N3hal12torque_servo8settingsE"></span><span id="_CPPv2N3hal12torque_servo8settingsE"></span><span id="hal::torque_servo::settings"></span><span class="target" id="structhal_1_1torque__servo_1_1settings"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">settings</span></span></span><a class="headerlink" href="#_CPPv4N3hal12torque_servo8settingsE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Settings structure for configuring torque parameters. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal12torque_servo8settings6torqueE">
+<span id="_CPPv3N3hal12torque_servo8settings6torqueE"></span><span id="_CPPv2N3hal12torque_servo8settings6torqueE"></span><span id="hal::torque_servo::settings::torque__newton_meter"></span><span class="target" id="structhal_1_1torque__servo_1_1settings_1a707b91cc0bf796260e59df0fa45fd68d"></span><a class="reference internal" href="units.html#_CPPv4N3hal12newton_meterE" title="hal::newton_meter"><span class="n"><span class="pre">newton_meter</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">torque</span></span></span><a class="headerlink" href="#_CPPv4N3hal12torque_servo8settings6torqueE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Target torque in newton meters. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal12torque_servo8status_tE">
+<span id="_CPPv3N3hal12torque_servo8status_tE"></span><span id="_CPPv2N3hal12torque_servo8status_tE"></span><span id="hal::torque_servo::status_t"></span><span class="target" id="structhal_1_1torque__servo_1_1status__t"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">status_t</span></span></span><a class="headerlink" href="#_CPPv4N3hal12torque_servo8status_tE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Structure containing current torque status. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal12torque_servo8status_t6torqueE">
+<span id="_CPPv3N3hal12torque_servo8status_t6torqueE"></span><span id="_CPPv2N3hal12torque_servo8status_t6torqueE"></span><span id="hal::torque_servo::status_t::torque__newton_meter"></span><span class="target" id="structhal_1_1torque__servo_1_1status__t_1a79927de98dc547c685e0146fa0de6060"></span><a class="reference internal" href="units.html#_CPPv4N3hal12newton_meterE" title="hal::newton_meter"><span class="n"><span class="pre">newton_meter</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">torque</span></span></span><a class="headerlink" href="#_CPPv4N3hal12torque_servo8status_t6torqueE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Current torque in newton meters. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal12torque_servo7range_tE">
+<span id="_CPPv3N3hal12torque_servo7range_tE"></span><span id="_CPPv2N3hal12torque_servo7range_tE"></span><span id="hal::torque_servo::range_t"></span><span class="target" id="structhal_1_1torque__servo_1_1range__t"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">range_t</span></span></span><a class="headerlink" href="#_CPPv4N3hal12torque_servo7range_tE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Structure defining torque limits. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal12torque_servo7range_t3maxE">
+<span id="_CPPv3N3hal12torque_servo7range_t3maxE"></span><span id="_CPPv2N3hal12torque_servo7range_t3maxE"></span><span id="hal::torque_servo::range_t::max__newton_meter"></span><span class="target" id="structhal_1_1torque__servo_1_1range__t_1ad01eb8487fbaaab7c5f45f0840020122"></span><a class="reference internal" href="units.html#_CPPv4N3hal12newton_meterE" title="hal::newton_meter"><span class="n"><span class="pre">newton_meter</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">max</span></span></span><a class="headerlink" href="#_CPPv4N3hal12torque_servo7range_t3maxE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Maximum torque in newton meters. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal14velocity_servoE">
+<span id="_CPPv3N3hal14velocity_servoE"></span><span id="_CPPv2N3hal14velocity_servoE"></span><span id="hal::velocity_servo"></span><span class="target" id="classhal_1_1velocity__servo"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">velocity_servo</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4N3hal14feedback_servoE" title="hal::feedback_servo"><span class="n"><span class="pre">feedback_servo</span></span></a><a class="headerlink" href="#_CPPv4N3hal14velocity_servoE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Interface for servos with variable velocity control. </p>
+<p>Allows for controlling the speed at which the servo moves to position targets. If hardware supports torque control, implementations should accept a max_torque parameter in their constructor to bound the applied torque. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal14velocity_servo9configureERK8settings">
+<span id="_CPPv3N3hal14velocity_servo9configureERK8settings"></span><span id="_CPPv2N3hal14velocity_servo9configureERK8settings"></span><span id="hal::velocity_servo::configure__settingsCR"></span><span class="target" id="classhal_1_1velocity__servo_1af7e85379300a381e65b1fa2a87846c10"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">configure</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hal14velocity_servo8settingsE" title="hal::velocity_servo::settings"><span class="n"><span class="pre">settings</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_settings</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal14velocity_servo9configureERK8settings" title="Link to this definition">#</a><br /></dt>
+<dd><p>Configure the velocity parameters for the servo. </p>
+<p>Sets the velocity that will be used for subsequent position commands.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_settings</strong> – - Structure containing velocity parameters </p>
+</dd>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">hal</span><span class="p">::</span><a class="reference internal" href="error.html#_CPPv4N3hal23operation_not_supportedE" title="hal::operation_not_supported"><span class="n">operation_not_supported</span></a></span></span> – - if the settings cannot be accommodated by the servo. This occurs if the magnitude of the value is greater than the value returned from range(). </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal14velocity_servo6statusEv">
+<span id="_CPPv3N3hal14velocity_servo6statusEv"></span><span id="_CPPv2N3hal14velocity_servo6statusEv"></span><span id="hal::velocity_servo::status"></span><span class="target" id="classhal_1_1velocity__servo_1ab57df364e8e7e459472edccecd9380ef"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal14velocity_servo8status_tE" title="hal::velocity_servo::status_t"><span class="n"><span class="pre">status_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">status</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal14velocity_servo6statusEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Get the current velocity status. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#structhal_1_1velocity__servo_1_1status__t"><span class="std std-ref">status_t</span></a> - Structure containing current velocity information </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal14velocity_servo14velocity_rangeEv">
+<span id="_CPPv3N3hal14velocity_servo14velocity_rangeEv"></span><span id="_CPPv2N3hal14velocity_servo14velocity_rangeEv"></span><span id="hal::velocity_servo::velocity_range"></span><span class="target" id="classhal_1_1velocity__servo_1abd8b8334e21eb5d9bd9e8fa522182d8e"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal14velocity_servo7range_tE" title="hal::velocity_servo::range_t"><span class="n"><span class="pre">range_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">velocity_range</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal14velocity_servo14velocity_rangeEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Get the valid velocity range for this servo. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#structhal_1_1velocity__servo_1_1range__t"><span class="std std-ref">range_t</span></a> - The minimum and maximum velocities in RPM </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal14velocity_servo8settingsE">
+<span id="_CPPv3N3hal14velocity_servo8settingsE"></span><span id="_CPPv2N3hal14velocity_servo8settingsE"></span><span id="hal::velocity_servo::settings"></span><span class="target" id="structhal_1_1velocity__servo_1_1settings"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">settings</span></span></span><a class="headerlink" href="#_CPPv4N3hal14velocity_servo8settingsE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Settings structure for configuring velocity parameters. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal14velocity_servo8settings8velocityE">
+<span id="_CPPv3N3hal14velocity_servo8settings8velocityE"></span><span id="_CPPv2N3hal14velocity_servo8settings8velocityE"></span><span id="hal::velocity_servo::settings::velocity__rpm"></span><span class="target" id="structhal_1_1velocity__servo_1_1settings_1a34152fae1025f942da947cadff85dd51"></span><a class="reference internal" href="units.html#_CPPv4N3hal3rpmE" title="hal::rpm"><span class="n"><span class="pre">rpm</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">velocity</span></span></span><a class="headerlink" href="#_CPPv4N3hal14velocity_servo8settings8velocityE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Target velocity in RPM. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal14velocity_servo8status_tE">
+<span id="_CPPv3N3hal14velocity_servo8status_tE"></span><span id="_CPPv2N3hal14velocity_servo8status_tE"></span><span id="hal::velocity_servo::status_t"></span><span class="target" id="structhal_1_1velocity__servo_1_1status__t"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">status_t</span></span></span><a class="headerlink" href="#_CPPv4N3hal14velocity_servo8status_tE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Structure containing current velocity status. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal14velocity_servo8status_t8velocityE">
+<span id="_CPPv3N3hal14velocity_servo8status_t8velocityE"></span><span id="_CPPv2N3hal14velocity_servo8status_t8velocityE"></span><span id="hal::velocity_servo::status_t::velocity__rpm"></span><span class="target" id="structhal_1_1velocity__servo_1_1status__t_1a88622e5c972b8ca57ef64d4ce5e66fc4"></span><a class="reference internal" href="units.html#_CPPv4N3hal3rpmE" title="hal::rpm"><span class="n"><span class="pre">rpm</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">velocity</span></span></span><a class="headerlink" href="#_CPPv4N3hal14velocity_servo8status_t8velocityE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Current velocity in RPM. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal14velocity_servo7range_tE">
+<span id="_CPPv3N3hal14velocity_servo7range_tE"></span><span id="_CPPv2N3hal14velocity_servo7range_tE"></span><span id="hal::velocity_servo::range_t"></span><span class="target" id="structhal_1_1velocity__servo_1_1range__t"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">range_t</span></span></span><a class="headerlink" href="#_CPPv4N3hal14velocity_servo7range_tE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Structure defining velocity limits. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal14velocity_servo7range_t3maxE">
+<span id="_CPPv3N3hal14velocity_servo7range_t3maxE"></span><span id="_CPPv2N3hal14velocity_servo7range_t3maxE"></span><span id="hal::velocity_servo::range_t::max__rpm"></span><span class="target" id="structhal_1_1velocity__servo_1_1range__t_1aa0a61fc104447bec01830a1b54b0b3ae"></span><a class="reference internal" href="units.html#_CPPv4N3hal3rpmE" title="hal::rpm"><span class="n"><span class="pre">rpm</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">max</span></span></span><a class="headerlink" href="#_CPPv4N3hal14velocity_servo7range_t3maxE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Maximum velocity in RPM. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal12veltor_servoE">
+<span id="_CPPv3N3hal12veltor_servoE"></span><span id="_CPPv2N3hal12veltor_servoE"></span><span id="hal::veltor_servo"></span><span class="target" id="classhal_1_1veltor__servo"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">veltor_servo</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4N3hal14feedback_servoE" title="hal::feedback_servo"><span class="n"><span class="pre">feedback_servo</span></span></a><a class="headerlink" href="#_CPPv4N3hal12veltor_servoE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Interface for servos with both variable velocity and torque control. </p>
+<p>Allows for simultaneous control of both velocity and torque parameters for advanced servo applications. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal12veltor_servo9configureERK8settings">
+<span id="_CPPv3N3hal12veltor_servo9configureERK8settings"></span><span id="_CPPv2N3hal12veltor_servo9configureERK8settings"></span><span id="hal::veltor_servo::configure__settingsCR"></span><span class="target" id="classhal_1_1veltor__servo_1a0f8e5986bd0fbc453e18d378b408d38a"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">configure</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hal12veltor_servo8settingsE" title="hal::veltor_servo::settings"><span class="n"><span class="pre">settings</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_settings</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal12veltor_servo9configureERK8settings" title="Link to this definition">#</a><br /></dt>
+<dd><p>Configure velocity and torque parameters. </p>
+<p>Sets both velocity and torque values to be used for subsequent position commands. Only the magnitude (absolute values) of the values are taken.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_settings</strong> – - Structure containing velocity and torque parameters </p>
+</dd>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">hal</span><span class="p">::</span><a class="reference internal" href="error.html#_CPPv4N3hal23operation_not_supportedE" title="hal::operation_not_supported"><span class="n">operation_not_supported</span></a></span></span> – - if the settings cannot be accommodated by the servo. This occurs if the magnitude of the value is greater than the value returned from <a class="reference internal" href="#classhal_1_1veltor__servo_1ac07b5da03262bcd4a63b7d5957ea644a"><span class="std std-ref">range()</span></a>. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal12veltor_servo8velocityE3rpm">
+<span id="_CPPv3N3hal12veltor_servo8velocityE3rpm"></span><span id="_CPPv2N3hal12veltor_servo8velocityE3rpm"></span><span id="hal::veltor_servo::velocity__rpm"></span><span class="target" id="classhal_1_1veltor__servo_1aebe61f780f7eccc4030e9796038cc3f5"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">velocity</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="units.html#_CPPv4N3hal3rpmE" title="hal::rpm"><span class="n"><span class="pre">rpm</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_target_velocity</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal12veltor_servo8velocityE3rpm" title="Link to this definition">#</a><br /></dt>
+<dd><p>Set the target velocity. </p>
+<p>Directly sets just the velocity parameter while maintaining other settings.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_target_velocity</strong> – - Target velocity in RPM </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal12veltor_servo6statusEv">
+<span id="_CPPv3N3hal12veltor_servo6statusEv"></span><span id="_CPPv2N3hal12veltor_servo6statusEv"></span><span id="hal::veltor_servo::status"></span><span class="target" id="classhal_1_1veltor__servo_1a0a1ca13cf5a423963102f90c3b8235aa"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal12veltor_servo8status_tE" title="hal::veltor_servo::status_t"><span class="n"><span class="pre">status_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">status</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal12veltor_servo6statusEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Get current velocity and torque status. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#structhal_1_1veltor__servo_1_1status__t"><span class="std std-ref">status_t</span></a> - Structure containing current velocity and torque information </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal12veltor_servo5rangeEv">
+<span id="_CPPv3N3hal12veltor_servo5rangeEv"></span><span id="_CPPv2N3hal12veltor_servo5rangeEv"></span><span id="hal::veltor_servo::range"></span><span class="target" id="classhal_1_1veltor__servo_1ac07b5da03262bcd4a63b7d5957ea644a"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal12veltor_servo7range_tE" title="hal::veltor_servo::range_t"><span class="n"><span class="pre">range_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">range</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal12veltor_servo5rangeEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Get the valid ranges for velocity and torque. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#structhal_1_1veltor__servo_1_1range__t"><span class="std std-ref">range_t</span></a> - Structure containing velocity and torque range information </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal12veltor_servo7range_tE">
+<span id="_CPPv3N3hal12veltor_servo7range_tE"></span><span id="_CPPv2N3hal12veltor_servo7range_tE"></span><span id="hal::veltor_servo::range_t"></span><span class="target" id="structhal_1_1veltor__servo_1_1range__t"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">range_t</span></span></span><a class="headerlink" href="#_CPPv4N3hal12veltor_servo7range_tE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Combined range structure for velocity and torque. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal12veltor_servo7range_t8velocityE">
+<span id="_CPPv3N3hal12veltor_servo7range_t8velocityE"></span><span id="_CPPv2N3hal12veltor_servo7range_t8velocityE"></span><span id="hal::veltor_servo::range_t::velocity__velocity_servo::range_t"></span><span class="target" id="structhal_1_1veltor__servo_1_1range__t_1a269270caf35e82ff4d59730d033249cc"></span><a class="reference internal" href="#_CPPv4N3hal14velocity_servoE" title="hal::velocity_servo"><span class="n"><span class="pre">velocity_servo</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4N3hal14velocity_servo7range_tE" title="hal::velocity_servo::range_t"><span class="n"><span class="pre">range_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">velocity</span></span></span><a class="headerlink" href="#_CPPv4N3hal12veltor_servo7range_t8velocityE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Velocity range in RPM. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal12veltor_servo7range_t6torqueE">
+<span id="_CPPv3N3hal12veltor_servo7range_t6torqueE"></span><span id="_CPPv2N3hal12veltor_servo7range_t6torqueE"></span><span id="hal::veltor_servo::range_t::torque__torque_servo::range_t"></span><span class="target" id="structhal_1_1veltor__servo_1_1range__t_1a48d2e3daeac0dab80ee0f27ed7cd6b24"></span><a class="reference internal" href="#_CPPv4N3hal12torque_servoE" title="hal::torque_servo"><span class="n"><span class="pre">torque_servo</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4N3hal12torque_servo7range_tE" title="hal::torque_servo::range_t"><span class="n"><span class="pre">range_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">torque</span></span></span><a class="headerlink" href="#_CPPv4N3hal12veltor_servo7range_t6torqueE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Torque range in newton meters. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal12veltor_servo8settingsE">
+<span id="_CPPv3N3hal12veltor_servo8settingsE"></span><span id="_CPPv2N3hal12veltor_servo8settingsE"></span><span id="hal::veltor_servo::settings"></span><span class="target" id="structhal_1_1veltor__servo_1_1settings"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">settings</span></span></span><a class="headerlink" href="#_CPPv4N3hal12veltor_servo8settingsE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Settings structure for configuring velocity and torque. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal12veltor_servo8settings6torqueE">
+<span id="_CPPv3N3hal12veltor_servo8settings6torqueE"></span><span id="_CPPv2N3hal12veltor_servo8settings6torqueE"></span><span id="hal::veltor_servo::settings::torque__newton_meter"></span><span class="target" id="structhal_1_1veltor__servo_1_1settings_1aa2a7e062f70eca3f34c06d0737fcf514"></span><a class="reference internal" href="units.html#_CPPv4N3hal12newton_meterE" title="hal::newton_meter"><span class="n"><span class="pre">newton_meter</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">torque</span></span></span><a class="headerlink" href="#_CPPv4N3hal12veltor_servo8settings6torqueE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Target torque in newton meters. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal12veltor_servo8settings8velocityE">
+<span id="_CPPv3N3hal12veltor_servo8settings8velocityE"></span><span id="_CPPv2N3hal12veltor_servo8settings8velocityE"></span><span id="hal::veltor_servo::settings::velocity__rpm"></span><span class="target" id="structhal_1_1veltor__servo_1_1settings_1a68e1cdb9ad295a6feb323b3a2f6a1a3c"></span><a class="reference internal" href="units.html#_CPPv4N3hal3rpmE" title="hal::rpm"><span class="n"><span class="pre">rpm</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">velocity</span></span></span><a class="headerlink" href="#_CPPv4N3hal12veltor_servo8settings8velocityE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Target velocity in RPM. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal12veltor_servo8status_tE">
+<span id="_CPPv3N3hal12veltor_servo8status_tE"></span><span id="_CPPv2N3hal12veltor_servo8status_tE"></span><span id="hal::veltor_servo::status_t"></span><span class="target" id="structhal_1_1veltor__servo_1_1status__t"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">status_t</span></span></span><a class="headerlink" href="#_CPPv4N3hal12veltor_servo8status_tE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Structure containing current velocity and torque status. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal12veltor_servo8status_t6torqueE">
+<span id="_CPPv3N3hal12veltor_servo8status_t6torqueE"></span><span id="_CPPv2N3hal12veltor_servo8status_t6torqueE"></span><span id="hal::veltor_servo::status_t::torque__newton_meter"></span><span class="target" id="structhal_1_1veltor__servo_1_1status__t_1abcefc0bc5f454daedf85cfbf8812a14a"></span><a class="reference internal" href="units.html#_CPPv4N3hal12newton_meterE" title="hal::newton_meter"><span class="n"><span class="pre">newton_meter</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">torque</span></span></span><a class="headerlink" href="#_CPPv4N3hal12veltor_servo8status_t6torqueE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Current torque in newton meters. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal12veltor_servo8status_t8velocityE">
+<span id="_CPPv3N3hal12veltor_servo8status_t8velocityE"></span><span id="_CPPv2N3hal12veltor_servo8status_t8velocityE"></span><span id="hal::veltor_servo::status_t::velocity__rpm"></span><span class="target" id="structhal_1_1veltor__servo_1_1status__t_1a49c7f2fd227b5769416531b86dc478a0"></span><a class="reference internal" href="units.html#_CPPv4N3hal3rpmE" title="hal::rpm"><span class="n"><span class="pre">rpm</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">velocity</span></span></span><a class="headerlink" href="#_CPPv4N3hal12veltor_servo8status_t8velocityE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Current velocity in RPM. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="serial.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">serial</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="spi.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">spi</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal11basic_servoE"><code class="docutils literal notranslate"><span class="pre">hal::basic_servo</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal11basic_servo6enableEb"><code class="docutils literal notranslate"><span class="pre">enable()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal11basic_servo8positionE11revolutions"><code class="docutils literal notranslate"><span class="pre">position()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal11basic_servo14position_rangeEv"><code class="docutils literal notranslate"><span class="pre">position_range()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal11basic_servo16position_range_tE"><code class="docutils literal notranslate"><span class="pre">hal::basic_servo::position_range_t</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal11basic_servo16position_range_t3minE"><code class="docutils literal notranslate"><span class="pre">min</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal11basic_servo16position_range_t3maxE"><code class="docutils literal notranslate"><span class="pre">max</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal14feedback_servoE"><code class="docutils literal notranslate"><span class="pre">hal::feedback_servo</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal14feedback_servo8positionEv"><code class="docutils literal notranslate"><span class="pre">position()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal14feedback_servo9is_movingEv"><code class="docutils literal notranslate"><span class="pre">is_moving()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal14feedback_servo8positionE11revolutions"><code class="docutils literal notranslate"><span class="pre">position()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal12torque_servoE"><code class="docutils literal notranslate"><span class="pre">hal::torque_servo</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal12torque_servo9configureERK8settings"><code class="docutils literal notranslate"><span class="pre">configure()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal12torque_servo6statusEv"><code class="docutils literal notranslate"><span class="pre">status()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal12torque_servo12torque_rangeEv"><code class="docutils literal notranslate"><span class="pre">torque_range()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal12torque_servo8settingsE"><code class="docutils literal notranslate"><span class="pre">hal::torque_servo::settings</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal12torque_servo8settings6torqueE"><code class="docutils literal notranslate"><span class="pre">torque</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal12torque_servo8status_tE"><code class="docutils literal notranslate"><span class="pre">hal::torque_servo::status_t</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal12torque_servo8status_t6torqueE"><code class="docutils literal notranslate"><span class="pre">torque</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal12torque_servo7range_tE"><code class="docutils literal notranslate"><span class="pre">hal::torque_servo::range_t</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal12torque_servo7range_t3maxE"><code class="docutils literal notranslate"><span class="pre">max</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal14velocity_servoE"><code class="docutils literal notranslate"><span class="pre">hal::velocity_servo</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal14velocity_servo9configureERK8settings"><code class="docutils literal notranslate"><span class="pre">configure()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal14velocity_servo6statusEv"><code class="docutils literal notranslate"><span class="pre">status()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal14velocity_servo14velocity_rangeEv"><code class="docutils literal notranslate"><span class="pre">velocity_range()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal14velocity_servo8settingsE"><code class="docutils literal notranslate"><span class="pre">hal::velocity_servo::settings</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal14velocity_servo8settings8velocityE"><code class="docutils literal notranslate"><span class="pre">velocity</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal14velocity_servo8status_tE"><code class="docutils literal notranslate"><span class="pre">hal::velocity_servo::status_t</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal14velocity_servo8status_t8velocityE"><code class="docutils literal notranslate"><span class="pre">velocity</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal14velocity_servo7range_tE"><code class="docutils literal notranslate"><span class="pre">hal::velocity_servo::range_t</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal14velocity_servo7range_t3maxE"><code class="docutils literal notranslate"><span class="pre">max</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal12veltor_servoE"><code class="docutils literal notranslate"><span class="pre">hal::veltor_servo</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal12veltor_servo9configureERK8settings"><code class="docutils literal notranslate"><span class="pre">configure()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal12veltor_servo8velocityE3rpm"><code class="docutils literal notranslate"><span class="pre">velocity()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal12veltor_servo6statusEv"><code class="docutils literal notranslate"><span class="pre">status()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal12veltor_servo5rangeEv"><code class="docutils literal notranslate"><span class="pre">range()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal12veltor_servo7range_tE"><code class="docutils literal notranslate"><span class="pre">hal::veltor_servo::range_t</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal12veltor_servo7range_t8velocityE"><code class="docutils literal notranslate"><span class="pre">velocity</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal12veltor_servo7range_t6torqueE"><code class="docutils literal notranslate"><span class="pre">torque</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal12veltor_servo8settingsE"><code class="docutils literal notranslate"><span class="pre">hal::veltor_servo::settings</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal12veltor_servo8settings6torqueE"><code class="docutils literal notranslate"><span class="pre">torque</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal12veltor_servo8settings8velocityE"><code class="docutils literal notranslate"><span class="pre">velocity</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal12veltor_servo8status_tE"><code class="docutils literal notranslate"><span class="pre">hal::veltor_servo::status_t</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal12veltor_servo8status_t6torqueE"><code class="docutils literal notranslate"><span class="pre">torque</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal12veltor_servo8status_t8velocityE"><code class="docutils literal notranslate"><span class="pre">velocity</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="_sources/servo.md.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

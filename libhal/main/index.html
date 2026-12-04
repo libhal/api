@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>libhal API documentation &#8212; libhal  documentation</title>
+    <title>libhal v5 API documentation &#8212; libhal  documentation</title>
   
   
   
@@ -31,7 +31,6 @@
 
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="_static/extra.css?v=e42c4877" />
-    <link rel="stylesheet" type="text/css" href="_static/extra.css?v=e42c4877" />
   
   <!-- So that users can add custom icons -->
   <script defer src="_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -54,7 +53,7 @@
     <link rel="icon" href="_static/favicon.ico"/>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="libhal Hardware Interface API Documentation" href="api/interfaces.html" />
+    <link rel="next" title="analog" href="analog.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
@@ -236,25 +235,182 @@
   <ul class="bd-navbar-elements navbar-nav">
     
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="api/interfaces.html">
-    Hardware Interfaces
+  <a class="nav-link nav-internal" href="analog.html">
+    analog
   </a>
 </li>
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="api/containers.html">
-    Containers
+  <a class="nav-link nav-internal" href="can.html">
+    can
   </a>
 </li>
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="api/constants.html">
-    Constants
+  <a class="nav-link nav-internal" href="gpio.html">
+    gpio
   </a>
 </li>
 
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="i2c.html">
+    i2c
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="interrupts.html">
+    interrupts
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="memory_copier.html">
+    memory copier
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="motor.html">
+    motor
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="pwm.html">
+    pwm
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="sensors.html">
+    sensors
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="serial.html">
+    serial
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="servo.html">
+    servo
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="spi.html">
+    spi
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="steady_clock.html">
+    steady clock
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="usb.html">
+    usb
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="lifetime.html">
+    lifetime
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="lock.html">
+    lock
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="memory.html">
+    memory
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="subscription.html">
+    subscription
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="waiter.html">
+    waiter
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="hal.html">
+    hal
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="containers.html">
+    containers
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="error.html">
+    error
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="functional.html">
+    functional
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="units.html">
+    units
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
   </ul>
 </nav></div>
       
@@ -356,22 +512,169 @@
   <ul class="bd-navbar-elements navbar-nav">
     
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="api/interfaces.html">
-    Hardware Interfaces
+  <a class="nav-link nav-internal" href="analog.html">
+    analog
   </a>
 </li>
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="api/containers.html">
-    Containers
+  <a class="nav-link nav-internal" href="can.html">
+    can
   </a>
 </li>
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="api/constants.html">
-    Constants
+  <a class="nav-link nav-internal" href="gpio.html">
+    gpio
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="i2c.html">
+    i2c
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="interrupts.html">
+    interrupts
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="memory_copier.html">
+    memory copier
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="motor.html">
+    motor
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="pwm.html">
+    pwm
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="sensors.html">
+    sensors
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="serial.html">
+    serial
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="servo.html">
+    servo
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="spi.html">
+    spi
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="steady_clock.html">
+    steady clock
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="usb.html">
+    usb
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="lifetime.html">
+    lifetime
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="lock.html">
+    lock
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="memory.html">
+    memory
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="subscription.html">
+    subscription
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="waiter.html">
+    waiter
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="hal.html">
+    hal
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="containers.html">
+    containers
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="error.html">
+    error
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="functional.html">
+    functional
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="units.html">
+    units
   </a>
 </li>
 
@@ -413,355 +716,47 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="libhal-api-documentation">
-<h1>libhal API documentation<a class="headerlink" href="#libhal-api-documentation" title="Link to this heading">#</a></h1>
-<a class="reference internal image-reference" href="_images/logo.png"><img alt="libhal logo" class="align-center" src="_images/logo.png" width="200" />
-</a>
-<p><strong>Welcome to libhal API documentation</strong></p>
-<p>Here you will find an organized list of the interfaces used in libhal.
-This includes soft drivers which are drivers that are not tied to specific
-hardware. This will also include utility functions.</p>
+  <section id="libhal-v5-api-documentation">
+<h1>libhal v5 API documentation<a class="headerlink" href="#libhal-v5-api-documentation" title="Link to this heading">#</a></h1>
+<p>This reference covers the v5 module APIs. Import <code class="docutils literal notranslate"><span class="pre">hal</span></code> to use them.
+Inline version namespaces are shown with their public <code class="docutils literal notranslate"><span class="pre">hal::</span></code> spelling.</p>
 <div class="toctree-wrapper compound">
-<p aria-level="2" class="caption" role="heading"><span class="caption-text">libhal Docs</span></p>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Hardware interfaces</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="api/interfaces.html">Hardware Interfaces</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="api/accelerometer.html">Accelerometer</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="api/accelerometer.html#hardware-interface">Hardware Interface</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="api/accelerometer.html#_CPPv4N3hal13accelerometerE"><code class="docutils literal notranslate"><span class="pre">hal::accelerometer</span></code></a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="api/adc.html">Analog Digital Converter (ADC)</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="api/adc.html#hardware-interface">Hardware Interface</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="api/adc.html#_CPPv4N3hal3adcE"><code class="docutils literal notranslate"><span class="pre">hal::adc</span></code></a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="api/angular_velocity_sensor.html">Angular Velocity Sensor</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="api/angular_velocity_sensor.html#hardware-interface">Hardware Interface</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="api/angular_velocity_sensor.html#_CPPv4N3hal23angular_velocity_sensorE"><code class="docutils literal notranslate"><span class="pre">hal::angular_velocity_sensor</span></code></a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="api/can.html">Controlled Area Network (CAN)</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="api/can.html#hardware-interface">Hardware Interface</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="api/can.html#_CPPv4N3hal3canE"><code class="docutils literal notranslate"><span class="pre">hal::can</span></code></a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="api/dac.html">Digital Analog Converter (DAC)</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="api/dac.html#hardware-interface">Hardware Interface</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="api/dac.html#_CPPv4N3hal3dacE"><code class="docutils literal notranslate"><span class="pre">hal::dac</span></code></a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="api/distance_sensor.html">Distance Sensor</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="api/distance_sensor.html#hardware-interface">Hardware Interface</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="api/distance_sensor.html#_CPPv4N3hal15distance_sensorE"><code class="docutils literal notranslate"><span class="pre">hal::distance_sensor</span></code></a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="api/gyroscope.html">Gyroscope</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="api/gyroscope.html#hardware-interface">Hardware Interface</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="api/gyroscope.html#_CPPv4N3hal9gyroscopeE"><code class="docutils literal notranslate"><span class="pre">hal::gyroscope</span></code></a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="api/i2c.html">Inter-integrated Circuit (I2C)</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="api/i2c.html#hardware-interface">Hardware Interface</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="api/i2c.html#_CPPv4N3hal3i2cE"><code class="docutils literal notranslate"><span class="pre">hal::i2c</span></code></a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="api/input_pin.html">Input Pin</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="api/input_pin.html#hardware-interface">Hardware Interface</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="api/input_pin.html#_CPPv4N3hal9input_pinE"><code class="docutils literal notranslate"><span class="pre">hal::input_pin</span></code></a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="api/interrupt_pin.html">Interrupt Pin</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="api/interrupt_pin.html#hardware-interface">Hardware Interface</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="api/interrupt_pin.html#_CPPv4N3hal13interrupt_pinE"><code class="docutils literal notranslate"><span class="pre">hal::interrupt_pin</span></code></a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="api/io_waiter.html">IO Waiter</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="api/io_waiter.html#hardware-interface">Hardware Interface</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="api/io_waiter.html#_CPPv4N3hal9io_waiterE"><code class="docutils literal notranslate"><span class="pre">hal::io_waiter</span></code></a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="api/lock.html">Lock</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="api/lock.html#hardware-interface">Hardware Interface</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="api/lock.html#_CPPv4N3hal10basic_lockE"><code class="docutils literal notranslate"><span class="pre">hal::basic_lock</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/lock.html#_CPPv4N3hal13pollable_lockE"><code class="docutils literal notranslate"><span class="pre">hal::pollable_lock</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/lock.html#_CPPv4N3hal10timed_lockE"><code class="docutils literal notranslate"><span class="pre">hal::timed_lock</span></code></a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="api/magnetometer.html">Magnetometer</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="api/magnetometer.html#hardware-interface">Hardware Interface</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="api/magnetometer.html#_CPPv4N3hal12magnetometerE"><code class="docutils literal notranslate"><span class="pre">hal::magnetometer</span></code></a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="api/motor.html">Motor</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="api/motor.html#hardware-interface">Hardware Interface</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="api/motor.html#_CPPv4N3hal5motorE"><code class="docutils literal notranslate"><span class="pre">hal::motor</span></code></a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="api/output_pin.html">Output Pin</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="api/output_pin.html#hardware-interface">Hardware Interface</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="api/output_pin.html#_CPPv4N3hal10output_pinE"><code class="docutils literal notranslate"><span class="pre">hal::output_pin</span></code></a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="api/pointers.html">Pointers</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="api/pointers.html#documentation">Documentation</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="api/pointers.html#_CPPv4I0EN3hal2v510strong_ptrE"><code class="docutils literal notranslate"><span class="pre">hal::v5::strong_ptr</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/pointers.html#_CPPv4I0EN3hal2v58weak_ptrE"><code class="docutils literal notranslate"><span class="pre">hal::v5::weak_ptr</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/pointers.html#_CPPv4I0EN3hal2v512optional_ptrE"><code class="docutils literal notranslate"><span class="pre">hal::v5::optional_ptr</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/pointers.html#_CPPv4I0EN3hal2v523enable_strong_from_thisE"><code class="docutils literal notranslate"><span class="pre">hal::v5::enable_strong_from_this</span></code></a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="api/pwm.html">Pulse Width Modulation (PWM)</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="api/pwm.html#hardware-interface">Hardware Interface</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="api/pwm.html#_CPPv4N3hal3pwmE"><code class="docutils literal notranslate"><span class="pre">hal::pwm</span></code></a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="api/rotation_sensor.html">Rotational Sensor</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="api/rotation_sensor.html#hardware-interface">Hardware Interface</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="api/rotation_sensor.html#_CPPv4N3hal15rotation_sensorE"><code class="docutils literal notranslate"><span class="pre">hal::rotation_sensor</span></code></a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="api/serial.html">Serial</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="api/serial.html#hardware-interface">Hardware Interface</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="api/serial.html#_CPPv4N3hal6serialE"><code class="docutils literal notranslate"><span class="pre">hal::serial</span></code></a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="api/servo.html">Servo</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="api/servo.html#hardware-interface">Hardware Interface</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="api/servo.html#_CPPv4N3hal5servoE"><code class="docutils literal notranslate"><span class="pre">hal::servo</span></code></a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="api/spi.html">Serial Peripheral Interface (SPI)</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="api/spi.html#hardware-interface">Hardware Interface</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="api/spi.html#_CPPv4N3hal3spiE"><code class="docutils literal notranslate"><span class="pre">hal::spi</span></code></a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="api/steady_clock.html">Steady Clock</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="api/steady_clock.html#hardware-interface">Hardware Interface</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="api/steady_clock.html#_CPPv4N3hal12steady_clockE"><code class="docutils literal notranslate"><span class="pre">hal::steady_clock</span></code></a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="api/stream_dac.html">Stream DAC</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="api/stream_dac.html#hardware-interface">Hardware Interface</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="api/stream_dac.html#_CPPv4I_NSt17unsigned_integralEEN3hal10stream_dacE"><code class="docutils literal notranslate"><span class="pre">hal::stream_dac</span></code></a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="api/temperature_sensor.html">Temperature Sensor</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="api/temperature_sensor.html#hardware-interface">Hardware Interface</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="api/temperature_sensor.html#_CPPv4N3hal18temperature_sensorE"><code class="docutils literal notranslate"><span class="pre">hal::temperature_sensor</span></code></a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="api/timed_interrupt.html">Timed Interrupt</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="api/timed_interrupt.html#hardware-interface">Hardware Interface</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="api/timed_interrupt.html#_CPPv4N3hal2v515timed_interruptE"><code class="docutils literal notranslate"><span class="pre">hal::v5::timed_interrupt</span></code></a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="api/timeout.html">Timeout</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="api/timeout.html#core-functionality">Core Functionality</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="api/timeout.html#_CPPv416timeout_function"><code class="docutils literal notranslate"><span class="pre">timeout_function</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/timeout.html#_CPPv413work_function"><code class="docutils literal notranslate"><span class="pre">work_function</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/timeout.html#_CPPv410work_state"><code class="docutils literal notranslate"><span class="pre">work_state</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/timeout.html#_CPPv413never_timeoutv"><code class="docutils literal notranslate"><span class="pre">never_timeout()</span></code></a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="api/timer.html">Timer</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="api/timer.html#hardware-interface">Hardware Interface</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="api/timer.html#_CPPv4N3hal5timerE"><code class="docutils literal notranslate"><span class="pre">hal::timer</span></code></a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="api/usb.html">USB</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="api/usb.html#hardware-interface">Hardware Interface</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="api/usb.html#_CPPv4N3hal2v53usb13endpoint_infoE"><code class="docutils literal notranslate"><span class="pre">hal::v5::usb::endpoint_info</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/usb.html#_CPPv4N3hal2v53usb8endpointE"><code class="docutils literal notranslate"><span class="pre">hal::v5::usb::endpoint</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/usb.html#_CPPv4N3hal2v53usb16control_endpointE"><code class="docutils literal notranslate"><span class="pre">hal::v5::usb::control_endpoint</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/usb.html#_CPPv4N3hal2v53usb11in_endpointE"><code class="docutils literal notranslate"><span class="pre">hal::v5::usb::in_endpoint</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/usb.html#_CPPv4N3hal2v53usb12out_endpointE"><code class="docutils literal notranslate"><span class="pre">hal::v5::usb::out_endpoint</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/usb.html#_CPPv4N3hal2v53usb21interrupt_in_endpointE"><code class="docutils literal notranslate"><span class="pre">hal::v5::usb::interrupt_in_endpoint</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/usb.html#_CPPv4N3hal2v53usb22interrupt_out_endpointE"><code class="docutils literal notranslate"><span class="pre">hal::v5::usb::interrupt_out_endpoint</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/usb.html#_CPPv4N3hal2v53usb16bulk_in_endpointE"><code class="docutils literal notranslate"><span class="pre">hal::v5::usb::bulk_in_endpoint</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/usb.html#_CPPv4N3hal2v53usb17bulk_out_endpointE"><code class="docutils literal notranslate"><span class="pre">hal::v5::usb::bulk_out_endpoint</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/usb.html#_CPPv4N3hal2v53usb12setup_packetE"><code class="docutils literal notranslate"><span class="pre">hal::v5::usb::setup_packet</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/usb.html#_CPPv4N3hal2v53usb9interfaceE"><code class="docutils literal notranslate"><span class="pre">hal::v5::usb::interface</span></code></a></li>
-</ul>
-</li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="api/containers.html">Containers</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="api/allocated_buffer.html">Allocated Buffer</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="api/allocated_buffer.html#documentation">Documentation</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="api/allocated_buffer.html#_CPPv4I0EN3hal2v516allocated_bufferE"><code class="docutils literal notranslate"><span class="pre">hal::v5::allocated_buffer</span></code></a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="api/circular_buffer.html">Circular Buffer</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="api/circular_buffer.html#documentation">Documentation</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="api/circular_buffer.html#_CPPv4I0EN3hal2v515circular_bufferE"><code class="docutils literal notranslate"><span class="pre">hal::v5::circular_buffer</span></code></a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="api/functional.html">Functional</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="api/functional.html#documentation">Documentation</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="api/functional.html#_CPPv4I0E12function_ref"><code class="docutils literal notranslate"><span class="pre">function_ref</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/functional.html#_CPPv4I0_6size_tE16inplace_function"><code class="docutils literal notranslate"><span class="pre">inplace_function</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/functional.html#_CPPv4I0E8callback"><code class="docutils literal notranslate"><span class="pre">callback</span></code></a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="api/pointers.html">Pointers</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="api/pointers.html#documentation">Documentation</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="api/pointers.html#_CPPv4I0EN3hal2v510strong_ptrE"><code class="docutils literal notranslate"><span class="pre">hal::v5::strong_ptr</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/pointers.html#_CPPv4I0EN3hal2v58weak_ptrE"><code class="docutils literal notranslate"><span class="pre">hal::v5::weak_ptr</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/pointers.html#_CPPv4I0EN3hal2v512optional_ptrE"><code class="docutils literal notranslate"><span class="pre">hal::v5::optional_ptr</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/pointers.html#_CPPv4I0EN3hal2v523enable_strong_from_thisE"><code class="docutils literal notranslate"><span class="pre">hal::v5::enable_strong_from_this</span></code></a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="api/scatter_span.html">Scatter Span</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="api/scatter_span.html#documentation">Documentation</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="api/scatter_span.html#_CPPv4N3hal2v521can_message_interruptE"><code class="docutils literal notranslate"><span class="pre">can_message_interrupt</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/scatter_span.html#_CPPv4I0EN3hal2v512scatter_spanE"><code class="docutils literal notranslate"><span class="pre">scatter_span</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/scatter_span.html#_CPPv4N3hal2v514stream_dac_u16E"><code class="docutils literal notranslate"><span class="pre">stream_dac_u16</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/scatter_span.html#_CPPv4N3hal2v513stream_dac_u8E"><code class="docutils literal notranslate"><span class="pre">stream_dac_u8</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/scatter_span.html#_CPPv4I0EN3hal2v5eqEbRK16allocated_bufferI1TERK16allocated_bufferI1TE"><code class="docutils literal notranslate"><span class="pre">operator==()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/scatter_span.html#_CPPv4I0EN3hal2v5neEbRK16allocated_bufferI1TERK16allocated_bufferI1TE"><code class="docutils literal notranslate"><span class="pre">operator!=()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/scatter_span.html#_CPPv4I0EN3hal2v521make_allocated_bufferE16allocated_bufferI1TENSt3pmr21polymorphic_allocatorIEEN16allocated_bufferI1TE9size_typeE"><code class="docutils literal notranslate"><span class="pre">make_allocated_buffer()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/scatter_span.html#_CPPv4I0EN3hal2v521make_allocated_bufferE16allocated_bufferI1TENSt3pmr21polymorphic_allocatorIEEN16allocated_bufferI1TE9size_typeERK1T"><code class="docutils literal notranslate"><span class="pre">make_allocated_buffer()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/scatter_span.html#_CPPv4I0EN3hal2v520make_circular_bufferE15circular_bufferI1TENSt3pmr21polymorphic_allocatorI4byteEEN15circular_bufferI1TE9size_typeE"><code class="docutils literal notranslate"><span class="pre">make_circular_buffer()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/scatter_span.html#_CPPv4I0EN3hal2v520make_circular_bufferE15circular_bufferI1TENSt3pmr21polymorphic_allocatorI4byteEEN15circular_bufferI1TE9size_typeERK1T"><code class="docutils literal notranslate"><span class="pre">make_circular_buffer()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/scatter_span.html#_CPPv4I0EN3hal2v54swapEvR10strong_ptrI1TER10strong_ptrI1TE"><code class="docutils literal notranslate"><span class="pre">swap()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/scatter_span.html#_CPPv4I0EN3hal2v54swapEvR8weak_ptrI1TER8weak_ptrI1TE"><code class="docutils literal notranslate"><span class="pre">swap()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/scatter_span.html#_CPPv4I00EN3hal2v5eqEbRK10strong_ptrI1TERK10strong_ptrI1UE"><code class="docutils literal notranslate"><span class="pre">operator==()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/scatter_span.html#_CPPv4I00EN3hal2v5neEbRK10strong_ptrI1TERK10strong_ptrI1UE"><code class="docutils literal notranslate"><span class="pre">operator!=()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/scatter_span.html#_CPPv4I00EN3hal2v5eqEbRK12optional_ptrI1TERK12optional_ptrI1UE"><code class="docutils literal notranslate"><span class="pre">operator==()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/scatter_span.html#_CPPv4I00EN3hal2v5neEbRK12optional_ptrI1TERK12optional_ptrI1UE"><code class="docutils literal notranslate"><span class="pre">operator!=()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/scatter_span.html#_CPPv4I0EN3hal2v5eqEbRK12optional_ptrI1TENSt9nullptr_tE"><code class="docutils literal notranslate"><span class="pre">operator==()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/scatter_span.html#_CPPv4I0EN3hal2v5eqEbNSt9nullptr_tERK12optional_ptrI1TE"><code class="docutils literal notranslate"><span class="pre">operator==()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/scatter_span.html#_CPPv4I0EN3hal2v5neEbRK12optional_ptrI1TENSt9nullptr_tE"><code class="docutils literal notranslate"><span class="pre">operator!=()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/scatter_span.html#_CPPv4I0EN3hal2v5neEbNSt9nullptr_tERK12optional_ptrI1TE"><code class="docutils literal notranslate"><span class="pre">operator!=()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/scatter_span.html#_CPPv4I0DpEN3hal2v515make_strong_ptrE10strong_ptrI1TENSt3pmr21polymorphic_allocatorIEEDpRR4Args"><code class="docutils literal notranslate"><span class="pre">make_strong_ptr()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/scatter_span.html#_CPPv4I0DpEN3hal2v518make_scatter_arrayEDaDpRR4Args"><code class="docutils literal notranslate"><span class="pre">make_scatter_array()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/scatter_span.html#_CPPv4I0EN3hal2v5eqEbRK12scatter_spanI1TERK12scatter_spanI1TE"><code class="docutils literal notranslate"><span class="pre">operator==()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/scatter_span.html#_CPPv4I0EN3hal2v5neEbRK12scatter_spanI1TERK12scatter_spanI1TE"><code class="docutils literal notranslate"><span class="pre">operator!=()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/scatter_span.html#_CPPv4IDpEN3hal2v518make_scatter_bytesEDaDpRR4Args"><code class="docutils literal notranslate"><span class="pre">make_scatter_bytes()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/scatter_span.html#_CPPv4IDpEN3hal2v527make_writable_scatter_bytesEDaDpRR4Args"><code class="docutils literal notranslate"><span class="pre">make_writable_scatter_bytes()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/scatter_span.html#_CPPv4N3hal2v516can_message_sizeE"><code class="docutils literal notranslate"><span class="pre">can_message_size</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/scatter_span.html#_CPPv4I0EN3hal2v53hal2v516allocated_bufferE"><code class="docutils literal notranslate"><span class="pre">hal::v5::allocated_buffer</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/scatter_span.html#_CPPv4I0EN3hal2v53hal2v515circular_bufferE"><code class="docutils literal notranslate"><span class="pre">hal::v5::circular_buffer</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/scatter_span.html#_CPPv4N3hal2v53hal2v515open_loop_motorE"><code class="docutils literal notranslate"><span class="pre">hal::v5::open_loop_motor</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/scatter_span.html#_CPPv4N3hal2v53hal2v514velocity_motorE"><code class="docutils literal notranslate"><span class="pre">hal::v5::velocity_motor</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/scatter_span.html#_CPPv4N3hal2v53hal2v512torque_motorE"><code class="docutils literal notranslate"><span class="pre">hal::v5::torque_motor</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/scatter_span.html#_CPPv4N3hal2v53hal2v512veltor_motorE"><code class="docutils literal notranslate"><span class="pre">hal::v5::veltor_motor</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/scatter_span.html#_CPPv4I0EN3hal2v53hal2v510strong_ptrE"><code class="docutils literal notranslate"><span class="pre">hal::v5::strong_ptr</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/scatter_span.html#_CPPv4I0EN3hal2v53hal2v58weak_ptrE"><code class="docutils literal notranslate"><span class="pre">hal::v5::weak_ptr</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/scatter_span.html#_CPPv4I0EN3hal2v53hal2v523enable_strong_from_thisE"><code class="docutils literal notranslate"><span class="pre">hal::v5::enable_strong_from_this</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/scatter_span.html#_CPPv4I0EN3hal2v53hal2v512optional_ptrE"><code class="docutils literal notranslate"><span class="pre">hal::v5::optional_ptr</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/scatter_span.html#_CPPv4N3hal2v53hal2v521strong_ptr_only_tokenE"><code class="docutils literal notranslate"><span class="pre">hal::v5::strong_ptr_only_token</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/scatter_span.html#_CPPv4N3hal2v53hal2v56serialE"><code class="docutils literal notranslate"><span class="pre">hal::v5::serial</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/scatter_span.html#_CPPv4N3hal2v53hal2v511basic_servoE"><code class="docutils literal notranslate"><span class="pre">hal::v5::basic_servo</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/scatter_span.html#_CPPv4N3hal2v53hal2v514feedback_servoE"><code class="docutils literal notranslate"><span class="pre">hal::v5::feedback_servo</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/scatter_span.html#_CPPv4N3hal2v53hal2v514velocity_servoE"><code class="docutils literal notranslate"><span class="pre">hal::v5::velocity_servo</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/scatter_span.html#_CPPv4N3hal2v53hal2v512torque_servoE"><code class="docutils literal notranslate"><span class="pre">hal::v5::torque_servo</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/scatter_span.html#_CPPv4N3hal2v53hal2v512veltor_servoE"><code class="docutils literal notranslate"><span class="pre">hal::v5::veltor_servo</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/scatter_span.html#_CPPv4N3hal2v53hal2v515timed_interruptE"><code class="docutils literal notranslate"><span class="pre">hal::v5::timed_interrupt</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/scatter_span.html#_CPPv4N3hal2v53hal2v515can_bus_managerE"><code class="docutils literal notranslate"><span class="pre">hal::v5::can_bus_manager</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/scatter_span.html#_CPPv4N3hal2v53hal2v530can_extended_identifier_filterE"><code class="docutils literal notranslate"><span class="pre">hal::v5::can_extended_identifier_filter</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/scatter_span.html#_CPPv4N3hal2v53hal2v524can_extended_mask_filterE"><code class="docutils literal notranslate"><span class="pre">hal::v5::can_extended_mask_filter</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/scatter_span.html#_CPPv4N3hal2v53hal2v525can_extended_range_filterE"><code class="docutils literal notranslate"><span class="pre">hal::v5::can_extended_range_filter</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/scatter_span.html#_CPPv4N3hal2v53hal2v521can_identifier_filterE"><code class="docutils literal notranslate"><span class="pre">hal::v5::can_identifier_filter</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/scatter_span.html#_CPPv4N3hal2v53hal2v515can_mask_filterE"><code class="docutils literal notranslate"><span class="pre">hal::v5::can_mask_filter</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/scatter_span.html#_CPPv4N3hal2v53hal2v511can_messageE"><code class="docutils literal notranslate"><span class="pre">hal::v5::can_message</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/scatter_span.html#_CPPv4N3hal2v53hal2v516can_range_filterE"><code class="docutils literal notranslate"><span class="pre">hal::v5::can_range_filter</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/scatter_span.html#_CPPv4N3hal2v53hal2v515can_transceiverE"><code class="docutils literal notranslate"><span class="pre">hal::v5::can_transceiver</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/scatter_span.html#_CPPv4N3hal2v53hal2v53pwmE"><code class="docutils literal notranslate"><span class="pre">hal::v5::pwm</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/scatter_span.html#_CPPv4N3hal2v53hal2v513pwm16_channelE"><code class="docutils literal notranslate"><span class="pre">hal::v5::pwm16_channel</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/scatter_span.html#_CPPv4N3hal2v53hal2v517pwm_group_managerE"><code class="docutils literal notranslate"><span class="pre">hal::v5::pwm_group_manager</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/scatter_span.html#_CPPv4N3hal2v53hal2v511spi_channelE"><code class="docutils literal notranslate"><span class="pre">hal::v5::spi_channel</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/scatter_span.html#_CPPv4I_NSt17unsigned_integralEEN3hal2v53hal2v510stream_dacE"><code class="docutils literal notranslate"><span class="pre">hal::v5::stream_dac</span></code></a></li>
-</ul>
-</li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="api/constants.html">Constants</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="api/initializers.html">Initializers</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="api/initializers.html#documentation">Documentation</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="api/initializers.html#_CPPv4I_3u64EN3hal4portE"><code class="docutils literal notranslate"><span class="pre">port</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/initializers.html#_CPPv4I_3u64EN3hal3pinE"><code class="docutils literal notranslate"><span class="pre">pin</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/initializers.html#_CPPv4I_3u64EN3hal3busE"><code class="docutils literal notranslate"><span class="pre">bus</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/initializers.html#_CPPv4I_3u64EN3hal7channelE"><code class="docutils literal notranslate"><span class="pre">channel</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/initializers.html#_CPPv4I_3u64EN3hal6bufferE"><code class="docutils literal notranslate"><span class="pre">buffer</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/initializers.html#_CPPv4N3hal7runtimeE"><code class="docutils literal notranslate"><span class="pre">hal::runtime</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/initializers.html#_CPPv4N3hal6unsafeE"><code class="docutils literal notranslate"><span class="pre">hal::unsafe</span></code></a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="api/units.html">Units</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="api/units.html#core-functionality">Core Functionality</a></li>
-</ul>
-</li>
-</ul>
-</li>
+<li class="toctree-l1"><a class="reference internal" href="analog.html">analog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="can.html">can</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gpio.html">gpio</a></li>
+<li class="toctree-l1"><a class="reference internal" href="i2c.html">i2c</a></li>
+<li class="toctree-l1"><a class="reference internal" href="interrupts.html">interrupts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="memory_copier.html">memory copier</a></li>
+<li class="toctree-l1"><a class="reference internal" href="motor.html">motor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pwm.html">pwm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sensors.html">sensors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="serial.html">serial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="servo.html">servo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="spi.html">spi</a></li>
+<li class="toctree-l1"><a class="reference internal" href="steady_clock.html">steady clock</a></li>
+<li class="toctree-l1"><a class="reference internal" href="usb.html">usb</a></li>
+</ul>
+</div>
+<div class="toctree-wrapper compound">
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Resource management and coordination</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="lifetime.html">lifetime</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lock.html">lock</a></li>
+<li class="toctree-l1"><a class="reference internal" href="memory.html">memory</a></li>
+<li class="toctree-l1"><a class="reference internal" href="subscription.html">subscription</a></li>
+<li class="toctree-l1"><a class="reference internal" href="waiter.html">waiter</a></li>
+</ul>
+</div>
+<div class="toctree-wrapper compound">
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Foundational types and utilities</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="hal.html">hal</a></li>
+<li class="toctree-l1"><a class="reference internal" href="containers.html">containers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="error.html">error</a></li>
+<li class="toctree-l1"><a class="reference internal" href="functional.html">functional</a></li>
+<li class="toctree-l1"><a class="reference internal" href="units.html">units</a></li>
 </ul>
 </div>
 </section>
@@ -777,11 +772,11 @@ hardware. This will also include utility functions.</p>
                   
 <div class="prev-next-area">
     <a class="right-next"
-       href="api/interfaces.html"
+       href="analog.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">libhal Hardware Interface API Documentation</p>
+        <p class="prev-next-title">analog</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
