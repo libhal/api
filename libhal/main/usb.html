@@ -849,16 +849,24 @@
 </dd></dl>
 
 <dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb16control_endpoint5writeEN3mem12scatter_spanIK4byteEE">
-<span id="_CPPv3N3hal3usb16control_endpoint5writeEN3mem12scatter_spanIK4byteEE"></span><span id="_CPPv2N3hal3usb16control_endpoint5writeEN3mem12scatter_spanIK4byteEE"></span><span id="hal::usb::control_endpoint::write__mem::scatter_span:byteC:"></span><span class="target" id="classhal_1_1usb_1_1control__endpoint_1a12806c9149274eb8ce802fcf91e57682"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">write</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">mem</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">scatter_span</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="units.html#_CPPv4N3hal4byteE" title="hal::byte"><span class="n"><span class="pre">byte</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_data</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal3usb16control_endpoint5writeEN3mem12scatter_spanIK4byteEE" title="Link to this definition">#</a><br /></dt>
-<dd><p>Write data to the control endpoint’s memory. </p>
-<p>This API will copy the contents of the span of byte spans into the endpoint memory. When the endpoint memory is full, this API will ACK the next HOST IN packet and the data in the endpoint will be transmitted. This is repeated until no more data is left. To finish the transfer of data, call <code class="docutils literal notranslate"><span class="pre">flush()</span></code> OR call this API with an empty p_data field:</p>
-<div class="highlight-C++ notranslate"><div class="highlight"><pre><span></span><span class="n">usb</span><span class="p">.</span><span class="n">write</span><span class="p">({});</span><span class="w"> </span><span class="c1">// Finishes the transfer with an ZLP or the last of the data</span>
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb16control_endpoint5writeEN3mem12scatter_spanIK4byteEE13time_duration">
+<span id="_CPPv3N3hal3usb16control_endpoint5writeEN3mem12scatter_spanIK4byteEE13time_duration"></span><span id="_CPPv2N3hal3usb16control_endpoint5writeEN3mem12scatter_spanIK4byteEE13time_duration"></span><span id="hal::usb::control_endpoint::write__mem::scatter_span:byteC:.time_duration"></span><span class="target" id="classhal_1_1usb_1_1control__endpoint_1ac8b29051e93e4bb699415ace03e3bb93"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">write</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">mem</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">scatter_span</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="units.html#_CPPv4N3hal4byteE" title="hal::byte"><span class="n"><span class="pre">byte</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_data</span></span>, <a class="reference internal" href="units.html#_CPPv4N3hal13time_durationE" title="hal::time_duration"><span class="n"><span class="pre">time_duration</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_time_limit</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal3usb16control_endpoint5writeEN3mem12scatter_spanIK4byteEE13time_duration" title="Link to this definition">#</a><br /></dt>
+<dd><p>Send data to the host, waiting at most <code class="docutils literal notranslate"><span class="pre">p_time_limit</span></code> per packet. </p>
+<p>Copies <code class="docutils literal notranslate"><span class="pre">p_data</span></code> into the endpoint’s memory. Each time that memory fills up, the endpoint sends it as one packet and waits for the host to take it. Data that doesn’t fill a packet stays in the endpoint’s memory. Writing nothing sends what is left, or a zero length packet if nothing is left:</p>
+<div class="highlight-C++ notranslate"><div class="highlight"><pre><span></span><span class="n">control</span><span class="p">.</span><span class="n">write</span><span class="p">(</span><span class="n">descriptor</span><span class="p">,</span><span class="w"> </span><span class="mi">50</span><span class="n">ms</span><span class="p">);</span>
+<span class="n">control</span><span class="p">.</span><span class="n">write</span><span class="p">({},</span><span class="w"> </span><span class="mi">50</span><span class="n">ms</span><span class="p">);</span><span class="w">  </span><span class="c1">// ends the data stage</span>
 </pre></div>
 </div>
+<p>The enumerator holds the control endpoint, so it picks the time limit.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>p_data</strong> – - a scatter span of bytes to be written to the endpoint memory and sent over USB. </p>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>p_data</strong> – - the bytes to send </p></li>
+<li><p><strong>p_time_limit</strong> – - how long the write may wait for the host to take each packet. An implementation never gives up sooner, but may round the limit up to what it can measure. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">hal</span><span class="p">::</span><a class="reference internal" href="error.html#_CPPv4N3hal9timed_outE" title="hal::timed_out"><span class="n">timed_out</span></a></span></span> – - if the host doesn’t take a packet within <code class="docutils literal notranslate"><span class="pre">p_time_limit</span></code>. <code class="docutils literal notranslate"><span class="pre">progress</span></code> is how many bytes of <code class="docutils literal notranslate"><span class="pre">p_data</span></code> the host took, at least. </p>
 </dd>
 </dl>
 </dd></dl>
@@ -927,7 +935,7 @@
 <dd><p>Grant or revoke the device’s permission to initiate remote wakeup. </p>
 <p>Called by the enumerator in response to SET_FEATURE(DEVICE_REMOTE_WAKEUP) and CLEAR_FEATURE(DEVICE_REMOTE_WAKEUP) setup packets from the host.</p>
 <p>When enabled, IN endpoint writes issued while the bus is suspended will automatically assert resume signaling before completing the transfer, waking the host if it is suspended.</p>
-<p>When disabled, IN endpoint writes while suspended will block until the host resumes the bus on its own.</p>
+<p>When disabled, IN endpoint writes while suspended wait for the host to resume the bus, up to their time limit.</p>
 <p>This API does nothing if not implemented.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -1161,19 +1169,25 @@
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
 <dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb11in_endpoint5writeEN3mem12scatter_spanIK4byteEE">
-<span id="_CPPv3N3hal3usb11in_endpoint5writeEN3mem12scatter_spanIK4byteEE"></span><span id="_CPPv2N3hal3usb11in_endpoint5writeEN3mem12scatter_spanIK4byteEE"></span><span id="hal::usb::in_endpoint::write__mem::scatter_span:byteC:"></span><span class="target" id="classhal_1_1usb_1_1in__endpoint_1afadb89b51df815387a5f8ee3c8e9ff8e"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">write</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">mem</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">scatter_span</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="units.html#_CPPv4N3hal4byteE" title="hal::byte"><span class="n"><span class="pre">byte</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_data</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal3usb11in_endpoint5writeEN3mem12scatter_spanIK4byteEE" title="Link to this definition">#</a><br /></dt>
-<dd><p>Write data to the control endpoint’s memory. </p>
-<p>This API will copy the contents of the span of byte spans into the endpoint memory. When the endpoint memory is full, this API will ACK the next HOST IN packet and the data in the endpoint will be transmitted. This is repeated until no more data is left. To finish the transfer of data, call <code class="docutils literal notranslate"><span class="pre">flush()</span></code> OR call this API with an empty p_data field:</p>
-<div class="highlight-C++ notranslate"><div class="highlight"><pre><span></span><span class="n">usb</span><span class="p">.</span><span class="n">write</span><span class="p">({});</span><span class="w"> </span><span class="c1">// Finishes the transfer with an ZLP or the last of the data</span>
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb11in_endpoint5writeEN3mem12scatter_spanIK4byteEE13time_duration">
+<span id="_CPPv3N3hal3usb11in_endpoint5writeEN3mem12scatter_spanIK4byteEE13time_duration"></span><span id="_CPPv2N3hal3usb11in_endpoint5writeEN3mem12scatter_spanIK4byteEE13time_duration"></span><span id="hal::usb::in_endpoint::write__mem::scatter_span:byteC:.time_duration"></span><span class="target" id="classhal_1_1usb_1_1in__endpoint_1a6db84e98f521b458387e2539f69a8e2e"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">write</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">mem</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">scatter_span</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="units.html#_CPPv4N3hal4byteE" title="hal::byte"><span class="n"><span class="pre">byte</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_data</span></span>, <a class="reference internal" href="units.html#_CPPv4N3hal13time_durationE" title="hal::time_duration"><span class="n"><span class="pre">time_duration</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_time_limit</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal3usb11in_endpoint5writeEN3mem12scatter_spanIK4byteEE13time_duration" title="Link to this definition">#</a><br /></dt>
+<dd><p>Send data to the host, waiting at most <code class="docutils literal notranslate"><span class="pre">p_time_limit</span></code> per packet. </p>
+<p>Copies <code class="docutils literal notranslate"><span class="pre">p_data</span></code> into the endpoint’s memory. Each time that memory fills up, the endpoint sends it as one packet and waits for the host to take it. Data that doesn’t fill a packet stays in the endpoint’s memory. Writing nothing sends what is left, or a zero length packet if nothing is left:</p>
+<div class="highlight-C++ notranslate"><div class="highlight"><pre><span></span><span class="n">endpoint</span><span class="p">.</span><span class="n">write</span><span class="p">(</span><span class="n">data</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="n">ms</span><span class="p">);</span>
+<span class="n">endpoint</span><span class="p">.</span><span class="n">write</span><span class="p">({},</span><span class="w"> </span><span class="mi">10</span><span class="n">ms</span><span class="p">);</span><span class="w">  </span><span class="c1">// ends the transfer</span>
 </pre></div>
 </div>
+<p>The host takes a packet only when it asks for one. It asks a bulk endpoint only while software on the host reads it, and an interrupt endpoint once per its descriptor’s <code class="docutils literal notranslate"><span class="pre">bInterval</span></code>. The code that holds the endpoint knows both, so it picks the time limit.</p>
+<p>If the bus is suspended and the host allows remote wakeup, the write wakes the host first. If the host doesn’t allow it, the write waits for the host to resume the bus, within the same per packet time limit.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>p_data</strong> – - a scatter span of bytes to be written to the endpoint memory and sent over USB. </p>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>p_data</strong> – - the bytes to send </p></li>
+<li><p><strong>p_time_limit</strong> – - how long the write may wait for the host to take each packet. An implementation never gives up sooner, but may round the limit up to what it can measure. </p></li>
+</ul>
 </dd>
 <dt class="field-even">Throws<span class="colon">:</span></dt>
-<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">hal</span><span class="p">::</span><a class="reference internal" href="error.html#_CPPv4N3hal23operation_not_permittedE" title="hal::operation_not_permitted"><span class="n">operation_not_permitted</span></a></span></span> – - if the USB is suspended and a write is attempted. </p>
+<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">hal</span><span class="p">::</span><a class="reference internal" href="error.html#_CPPv4N3hal9timed_outE" title="hal::timed_out"><span class="n">timed_out</span></a></span></span> – - if the host doesn’t take a packet within <code class="docutils literal notranslate"><span class="pre">p_time_limit</span></code>. <code class="docutils literal notranslate"><span class="pre">progress</span></code> is how many bytes of <code class="docutils literal notranslate"><span class="pre">p_data</span></code> the host took, at least. </p>
 </dd>
 </dl>
 </dd></dl>
@@ -2098,7 +2112,7 @@ Raw packet format:<ul class="simple">
 <dt class="sig sig-object cpp" id="_CPPv4N3hal3usb10host_event6resumeE">
 <span id="_CPPv3N3hal3usb10host_event6resumeE"></span><span id="_CPPv2N3hal3usb10host_event6resumeE"></span><span class="target" id="usb_8cppm_1a14a5da8f65b7b15be0fd65f66ac2a280a69f2afc2390cec954f7c208b07212d39"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">resume</span></span></span><a class="headerlink" href="#_CPPv4N3hal3usb10host_event6resumeE" title="Link to this definition">#</a><br /></dt>
 <dd><p>The bus has resumed from any sleep or suspend state. </p>
-<p>Covers exit from L1, L2, U1, U2, and U3. Interfaces may resume normal endpoint operation. Any endpoint writes that were blocked during suspend will now complete. </p>
+<p>Covers exit from L1, L2, U1, U2, and U3. Interfaces may resume normal endpoint operation. A write that was waiting for the host to resume the bus continues. </p>
 </dd></dl>
 
 <dl class="cpp enumerator">
@@ -2113,7 +2127,7 @@ Raw packet format:<ul class="simple">
 <dt class="sig sig-object cpp" id="_CPPv4N3hal3usb10host_event22suspend_without_wakeupE">
 <span id="_CPPv3N3hal3usb10host_event22suspend_without_wakeupE"></span><span id="_CPPv2N3hal3usb10host_event22suspend_without_wakeupE"></span><span class="target" id="usb_8cppm_1a14a5da8f65b7b15be0fd65f66ac2a280a10f691faec62f960beb42e3a9f8e3a31"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">suspend_without_wakeup</span></span></span><a class="headerlink" href="#_CPPv4N3hal3usb10host_event22suspend_without_wakeupE" title="Link to this definition">#</a><br /></dt>
 <dd><p>The host has suspended the bus without granting remote wakeup permission (L2/U3). </p>
-<p>Interfaces should cease all activity and queue no data to endpoints. Any endpoint writes attempted while in this state will block indefinitely until the host resumes the bus on its own.</p>
+<p>Interfaces should cease all activity and queue no data to endpoints. A write in this state waits for the host to resume the bus. If the host doesn’t resume it within the write’s time limit, the write throws <code class="docutils literal notranslate"><a class="reference internal" href="error.html#structhal_1_1timed__out"><span class="std std-ref"><span class="pre">hal::timed_out</span></span></a></code>.</p>
 <p>The device must reduce bus current draw to &lt;= 2.5mA within 7ms. </p>
 </dd></dl>
 
@@ -2354,7 +2368,7 @@ Raw packet format:<ul class="simple">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb16control_endpointE"><code class="docutils literal notranslate"><span class="pre">hal::usb::control_endpoint</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb16control_endpoint7connectEb"><code class="docutils literal notranslate"><span class="pre">connect()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb16control_endpoint11set_addressE2u8"><code class="docutils literal notranslate"><span class="pre">set_address()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb16control_endpoint5writeEN3mem12scatter_spanIK4byteEE"><code class="docutils literal notranslate"><span class="pre">write()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb16control_endpoint5writeEN3mem12scatter_spanIK4byteEE13time_duration"><code class="docutils literal notranslate"><span class="pre">write()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb16control_endpoint4readEN3mem12scatter_spanI4byteEE"><code class="docutils literal notranslate"><span class="pre">read()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb16control_endpoint12on_bus_eventER18bus_event_callback"><code class="docutils literal notranslate"><span class="pre">on_bus_event()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb16control_endpoint12on_bus_eventE10static_refI18bus_event_callbackE"><code class="docutils literal notranslate"><span class="pre">on_bus_event()</span></code></a></li>
@@ -2384,7 +2398,7 @@ Raw packet format:<ul class="simple">
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb11in_endpointE"><code class="docutils literal notranslate"><span class="pre">hal::usb::in_endpoint</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb11in_endpoint5writeEN3mem12scatter_spanIK4byteEE"><code class="docutils literal notranslate"><span class="pre">write()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb11in_endpoint5writeEN3mem12scatter_spanIK4byteEE13time_duration"><code class="docutils literal notranslate"><span class="pre">write()</span></code></a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb9interfaceE"><code class="docutils literal notranslate"><span class="pre">hal::usb::interface</span></code></a><ul class="nav section-nav flex-column">

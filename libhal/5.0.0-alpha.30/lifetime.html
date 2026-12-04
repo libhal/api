@@ -1,0 +1,1549 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>lifetime &#8212; libhal  documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="_static/extra.css?v=e42c4877" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'lifetime';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://libhal.github.io/api/libhal/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '5.0.0-alpha.30';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="_static/favicon.ico"/>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="lock" href="lock.html" />
+    <link rel="prev" title="usb" href="usb.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/logo.png" class="logo__image only-light" alt="libhal  documentation - Home"/>
+    <img src="_static/logo.png" class="logo__image only-dark pst-js-only" alt="libhal  documentation - Home"/>
+  
+  
+</a></div>
+    
+      <div class="navbar-item">
+<nav class="navbar-nav">
+  <p
+    class="sidebar-header-items__title"
+    role="heading"
+    aria-level="2"
+    aria-label="Site Navigation"
+  ></p>
+  <ul class="bd-navbar-elements navbar-nav">
+    <li class="nav-item dropdown">
+      <button
+        class="btn dropdown-toggle nav-item"
+        type="button"
+        data-bs-toggle="dropdown"
+        aria-expanded="false"
+        aria-controls="pst-nav-more-links"
+      >
+        Guides
+      </button>
+      <ul id="pst-nav-more-links" class="dropdown-menu">
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/"
+          >
+            🏡 Introduction
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/getting_started/"
+          >
+            🚀 Getting Started
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/user_guide/fundamentals/"
+          >
+            📖 User Guide
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/contributor_guide/philosophy/"
+          >
+            📚 Contributor Guides
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/project_information/status/"
+          >
+            📊 Project Information
+          </a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</nav></div>
+    
+      <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="analog.html">
+    analog
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="can.html">
+    can
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="gpio.html">
+    gpio
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="i2c.html">
+    i2c
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="interrupts.html">
+    interrupts
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="memory_copier.html">
+    memory copier
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="motor.html">
+    motor
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="pwm.html">
+    pwm
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="sensors.html">
+    sensors
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="serial.html">
+    serial
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="servo.html">
+    servo
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="spi.html">
+    spi
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="steady_clock.html">
+    steady clock
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="usb.html">
+    usb
+  </a>
+</li>
+
+
+<li class=" current active">
+  <a class="nav-link dropdown-item nav-internal" href="#" aria-current="page">
+    lifetime
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="lock.html">
+    lock
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="memory.html">
+    memory
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="subscription.html">
+    subscription
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="waiter.html">
+    waiter
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="hal.html">
+    hal
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="containers.html">
+    containers
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="error.html">
+    error
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="functional.html">
+    functional
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="units.html">
+    units
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+    <div class="navbar-persistent--mobile">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="analog.html">
+    analog
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="can.html">
+    can
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="gpio.html">
+    gpio
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="i2c.html">
+    i2c
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="interrupts.html">
+    interrupts
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="memory_copier.html">
+    memory copier
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="motor.html">
+    motor
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="pwm.html">
+    pwm
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="sensors.html">
+    sensors
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="serial.html">
+    serial
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="servo.html">
+    servo
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="spi.html">
+    spi
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="steady_clock.html">
+    steady clock
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="usb.html">
+    usb
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
+    lifetime
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="lock.html">
+    lock
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="memory.html">
+    memory
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="subscription.html">
+    subscription
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="waiter.html">
+    waiter
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="hal.html">
+    hal
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="containers.html">
+    containers
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="error.html">
+    error
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="functional.html">
+    functional
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="units.html">
+    units
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"></div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">lifetime</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="lifetime">
+<h1>lifetime<a class="headerlink" href="#lifetime" title="Link to this heading">#</a></h1>
+<p>Drivers often retain references to a bus, a lock, or another resource. Those
+resources must remain alive for as long as the driver uses them. libhal provides
+common ownership and borrowing conventions so independently written drivers can
+express these relationships through their public interfaces.</p>
+<p><code class="docutils literal notranslate"><span class="pre">hal::owner&lt;T&gt;</span></code> gives one object responsibility for ending a resource’s lifetime.
+It destroys the complete implementation even when held through a base interface
+that has no virtual destructor. Storage can come from <code class="docutils literal notranslate"><span class="pre">hal::reusable&lt;T&gt;</span></code> in
+static storage or from an explicitly supplied allocator through <code class="docutils literal notranslate"><span class="pre">hal::make_owner</span></code>.
+This lets applications choose their storage policy while returning the same
+owner type to callers.</p>
+<p><code class="docutils literal notranslate"><span class="pre">hal::ref&lt;T&gt;</span></code> represents a borrowed dependency, and its lifetime annotations help
+Clang diagnose references that outlive their owners. <code class="docutils literal notranslate"><span class="pre">hal::static_ref&lt;T&gt;</span></code> instead
+checks at construction that an object has static storage duration, allowing a
+driver to retain it without tying its own lifetime to a local owner. For static
+objects that should never be destroyed, <code class="docutils literal notranslate"><span class="pre">hal::no_destroy&lt;T&gt;</span></code> also avoids
+registering an exit-time destructor on bare-metal targets.</p>
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal17no_bare_new_mixinE">
+<span id="_CPPv3N3hal17no_bare_new_mixinE"></span><span id="_CPPv2N3hal17no_bare_new_mixinE"></span><span id="hal::no_bare_new_mixin"></span><span class="target" id="structhal_1_1no__bare__new__mixin"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">no_bare_new_mixin</span></span></span><a class="headerlink" href="#_CPPv4N3hal17no_bare_new_mixinE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Mixin that blocks <code class="docutils literal notranslate"><span class="pre">new</span> <span class="pre">T</span></code> and <code class="docutils literal notranslate"><span class="pre">std::make_unique&lt;T&gt;()</span></code>. </p>
+<p>Opt-in: inherit from this in drivers that should never live on the heap, such as platform drivers that own a fixed peripheral and live in static storage or a reusable. Allocator and placement paths (std::construct_at, pmr, std::optional, reusable, <code class="docutils literal notranslate"><span class="pre">new</span> <span class="pre">(buffer)</span> <span class="pre">T</span></code>) still work.</p>
+<p><code class="docutils literal notranslate"><span class="pre">delete</span> <span class="pre">p</span></code> is also rejected, so an object created with an explicit <code class="docutils literal notranslate"><span class="pre">::new</span></code> can’t be released through the class (which would otherwise destroy it and silently leak its memory). Because of that, a class using this mixin can’t have a virtual destructor. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-functions">Public Static Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal17no_bare_new_mixinnwENSt6size_tE">
+<span id="_CPPv3N3hal17no_bare_new_mixinnwENSt6size_tE"></span><span id="_CPPv2N3hal17no_bare_new_mixinnwENSt6size_tE"></span><span id="hal::no_bare_new_mixin::new-operator__std::s"></span><span class="target" id="structhal_1_1no__bare__new__mixin_1ad17d916537fe86c109fe6405b85bebfa"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="w"> </span><span class="o"><span class="pre">new</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">delete</span></span><a class="headerlink" href="#_CPPv4N3hal17no_bare_new_mixinnwENSt6size_tE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Deleted: interface objects are not created with a bare <code class="docutils literal notranslate"><span class="pre">new</span></code>. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal17no_bare_new_mixinnaENSt6size_tE">
+<span id="_CPPv3N3hal17no_bare_new_mixinnaENSt6size_tE"></span><span id="_CPPv2N3hal17no_bare_new_mixinnaENSt6size_tE"></span><span id="hal::no_bare_new_mixin::new-array-operator__std::s"></span><span class="target" id="structhal_1_1no__bare__new__mixin_1a36756490c3430c06b61230ac20f0db86"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="w"> </span><span class="o"><span class="pre">new[]</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">delete</span></span><a class="headerlink" href="#_CPPv4N3hal17no_bare_new_mixinnaENSt6size_tE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Deleted: interface objects are not created with a bare <code class="docutils literal notranslate"><span class="pre">new[]</span></code>. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal17no_bare_new_mixinnwENSt6size_tEPv">
+<span id="_CPPv3N3hal17no_bare_new_mixinnwENSt6size_tEPv"></span><span id="_CPPv2N3hal17no_bare_new_mixinnwENSt6size_tEPv"></span><span id="hal::no_bare_new_mixin::new-operator__std::s.voidP"></span><span class="target" id="structhal_1_1no__bare__new__mixin_1a3004830e653405f25100938d335ea45e"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="w"> </span><span class="o"><span class="pre">new</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span>, <span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">p_ptr</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hal17no_bare_new_mixinnwENSt6size_tEPv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Placement new, restored for <code class="docutils literal notranslate"><span class="pre">new</span> <span class="pre">(buffer)</span> <span class="pre">T(...)</span></code>. </p>
+<p>Declaring any class-scope operator new hides the global placement form.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_ptr</strong> – - storage to construct the object in </p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>void* - p_ptr </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal17no_bare_new_mixindlEPv">
+<span id="_CPPv3N3hal17no_bare_new_mixindlEPv"></span><span id="_CPPv2N3hal17no_bare_new_mixindlEPv"></span><span id="hal::no_bare_new_mixin::delete-operator__voidP"></span><span class="target" id="structhal_1_1no__bare__new__mixin_1a464e9b1a4e6844cfe2f96c040e48d856"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="w"> </span><span class="o"><span class="pre">delete</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="p"><span class="pre">*</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">delete</span></span><a class="headerlink" href="#_CPPv4N3hal17no_bare_new_mixindlEPv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Deleted: these objects are never allocated with a bare <code class="docutils literal notranslate"><span class="pre">new</span></code>. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4I0EN3hal10no_destroyE">
+<span id="_CPPv3I0EN3hal10no_destroyE"></span><span id="_CPPv2I0EN3hal10no_destroyE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">T</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="classhal_1_1no__destroy"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">no_destroy</span></span></span><a class="headerlink" href="#_CPPv4I0EN3hal10no_destroyE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Holds a static object that is never destroyed. </p>
+<p>A bare-metal program never exits, so the destructors of its static objects never run. Declaring a static object whose destructor isn’t trivial still makes the compiler register that destructor to run at exit, which links in <code class="docutils literal notranslate"><span class="pre">__cxa_atexit</span></code>, the C library’s exit table, and the destructor’s code. A <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1no__destroy"><span class="std std-ref"><span class="pre">no_destroy</span></span></a><span class="pre">&lt;T&gt;</span></code> has a trivial destructor, so nothing is registered: the T inside is built once and never destroyed.</p>
+<p>Use it only for objects with static storage. A <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1no__destroy"><span class="std std-ref"><span class="pre">no_destroy</span></span></a></code> with automatic storage leaks its T when it goes out of scope.</p>
+<p>With Clang, <code class="docutils literal notranslate"><span class="pre">-fno-c++-static-destructors</span></code> does this for every static object, and libhal’s llvm-toolchain adds it for bare-metal targets. <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1no__destroy"><span class="std std-ref"><span class="pre">no_destroy</span></span></a></code> is for code that also builds with GCC.</p>
+<p>Build the T from constructor arguments, or from a factory, which also works for types that can’t be moved. A <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1static__ref"><span class="std std-ref"><span class="pre">static_ref</span></span></a></code> can refer to the held object.</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">hal</span><span class="o">::</span><span class="n">static_ref</span><span class="o">&lt;</span><span class="n">hal</span><span class="o">::</span><span class="n">output_pin</span><span class="o">&gt;</span><span class="w"> </span><span class="n">status_led</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="k">static</span><span class="w"> </span><span class="n">hal</span><span class="o">::</span><span class="n">no_destroy</span><span class="o">&lt;</span><span class="n">hal</span><span class="o">::</span><span class="n">stm32f1</span><span class="o">::</span><span class="n">output_pin</span><span class="o">&gt;</span><span class="w"> </span><span class="n">led</span><span class="p">(</span>
+<span class="w">    </span><span class="n">hal</span><span class="o">::</span><span class="n">stm32f1</span><span class="o">::</span><span class="n">pin</span><span class="p">{</span><span class="w"> </span><span class="p">.</span><span class="n">port</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sc">'C'</span><span class="p">,</span><span class="w"> </span><span class="p">.</span><span class="n">pin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">13</span><span class="w"> </span><span class="p">});</span>
+<span class="k">return</span><span class="w"> </span><span class="n">led</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="n">hal</span><span class="o">::</span><span class="n">static_ref</span><span class="o">&lt;</span><span class="n">hal</span><span class="o">::</span><span class="n">spi_channel</span><span class="o">&gt;</span><span class="w"> </span><span class="n">flash</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="c1">// The factory's return type gives the held type.</span>
+<span class="k">static</span><span class="w"> </span><span class="n">hal</span><span class="o">::</span><span class="n">no_destroy</span><span class="w"> </span><span class="nf">channel</span><span class="p">(</span>
+<span class="w">    </span><span class="p">[]</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">spi_manager</span><span class="p">().</span><span class="n">acquire_channel</span><span class="p">(</span><span class="n">flash_select</span><span class="p">());</span><span class="w"> </span><span class="p">});</span>
+<span class="k">return</span><span class="w"> </span><span class="n">channel</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Template Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>T</strong> – - the held type </p>
+</dd>
+</dl>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4IDpEN3hal10no_destroy10no_destroyEDpRR4Args">
+<span id="_CPPv3IDpEN3hal10no_destroy10no_destroyEDpRR4Args"></span><span id="_CPPv2IDpEN3hal10no_destroy10no_destroyEDpRR4Args"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="sig-name descname"><span class="n"><span class="pre">Args</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="classhal_1_1no__destroy_1a98e84faee142cc04e409fc02c2112a56"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">explicit</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">no_destroy</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4IDpEN3hal10no_destroy10no_destroyEDpRR4Args" title="hal::no_destroy::no_destroy::Args"><span class="n"><span class="pre">Args</span></span></a><span class="p"><span class="pre">&amp;</span></span><span class="p"><span class="pre">&amp;</span></span><span class="p"><span class="pre">...</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_args</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4IDpEN3hal10no_destroy10no_destroyEDpRR4Args" title="Link to this definition">#</a><br /></dt>
+<dd><p>Build the T from constructor arguments. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_args</strong> – - arguments for T’s constructor </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4I_10factory_ofI1TEEN3hal10no_destroy10no_destroyE7Factory">
+<span id="_CPPv3I_10factory_ofI1TEEN3hal10no_destroy10no_destroyE7Factory"></span><span id="_CPPv2I_10factory_ofI1TEEN3hal10no_destroy10no_destroyE7Factory"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I00EN3hal10factory_ofE" title="hal::factory_of"><span class="n"><span class="pre">factory_of</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I0EN3hal10no_destroyE" title="hal::no_destroy::T"><span class="n"><span class="pre">T</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Factory</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="classhal_1_1no__destroy_1a52b41c95bdcb94d3f0c3f5ca3ac9f2a6"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">explicit</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">no_destroy</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4I_10factory_ofI1TEEN3hal10no_destroy10no_destroyE7Factory" title="hal::no_destroy::no_destroy::Factory"><span class="n"><span class="pre">Factory</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_factory</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4I_10factory_ofI1TEEN3hal10no_destroy10no_destroyE7Factory" title="Link to this definition">#</a><br /></dt>
+<dd><p>Build the T in place from what a factory returns. </p>
+<p>The T is never moved, so it can be a type that can’t be moved, such as a resource returned by a manager’s <code class="docutils literal notranslate"><span class="pre">acquire_*()</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_factory</strong> – - called once, returning the T </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal10no_destroyD0Ev">
+<span id="_CPPv3N3hal10no_destroyD0Ev"></span><span id="_CPPv2N3hal10no_destroyD0Ev"></span><span id="hal::no_destroy::~no_destroy"></span><span class="target" id="classhal_1_1no__destroy_1a75e8c40ff28ba72a3609b893e085e315"></span><span class="sig-name descname"><span class="n"><span class="pre">~no_destroy</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">default</span></span><a class="headerlink" href="#_CPPv4N3hal10no_destroyD0Ev" title="Link to this definition">#</a><br /></dt>
+<dd><p>Doesn’t destroy the T. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal10no_destroy3getEv">
+<span id="_CPPv3N3hal10no_destroy3getEv"></span><span id="_CPPv2N3hal10no_destroy3getEv"></span><span id="hal::no_destroy::get"></span><span class="target" id="classhal_1_1no__destroy_1ac577dae9030accc3d6db69ec473a32dc"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I0EN3hal10no_destroyE" title="hal::no_destroy::T"><span class="n"><span class="pre">T</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">get</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hal10no_destroy3getEv" title="Link to this definition">#</a><br /></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>T&amp; - the held object </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK3hal10no_destroy3getEv">
+<span id="_CPPv3NK3hal10no_destroy3getEv"></span><span id="_CPPv2NK3hal10no_destroy3getEv"></span><span id="hal::no_destroy::getC"></span><span class="target" id="classhal_1_1no__destroy_1a3d8bc129e8b4b7516e16b9cd8723f693"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I0EN3hal10no_destroyE" title="hal::no_destroy::T"><span class="n"><span class="pre">T</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">get</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4NK3hal10no_destroy3getEv" title="Link to this definition">#</a><br /></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>T const&amp; - the held object </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal10no_destroymlEv">
+<span id="_CPPv3N3hal10no_destroymlEv"></span><span id="_CPPv2N3hal10no_destroymlEv"></span><span id="hal::no_destroy::mul-operator"></span><span class="target" id="classhal_1_1no__destroy_1af4a62205715ef3cf76378899a87223a9"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I0EN3hal10no_destroyE" title="hal::no_destroy::T"><span class="n"><span class="pre">T</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">*</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hal10no_destroymlEv" title="Link to this definition">#</a><br /></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>T&amp; - the held object </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal10no_destroyptEv">
+<span id="_CPPv3N3hal10no_destroyptEv"></span><span id="_CPPv2N3hal10no_destroyptEv"></span><span id="hal::no_destroy::pointer-operator"></span><span class="target" id="classhal_1_1no__destroy_1adf19451bfd8fa41b1db8066b27708bff"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I0EN3hal10no_destroyE" title="hal::no_destroy::T"><span class="n"><span class="pre">T</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">-&gt;</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hal10no_destroyptEv" title="Link to this definition">#</a><br /></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>T* - the held object </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4I0EN3hal5ownerE">
+<span id="_CPPv3I0EN3hal5ownerE"></span><span id="_CPPv2I0EN3hal5ownerE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">T</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="classhal_1_1owner"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">owner</span></span></span><a class="headerlink" href="#_CPPv4I0EN3hal5ownerE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Unique owner of an object. </p>
+<p>Create one by filling a <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1reusable"><span class="std std-ref"><span class="pre">hal::reusable</span></span></a><span class="pre">&lt;T&gt;</span></code> with emplace(), or by allocating with <code class="docutils literal notranslate"><a class="reference internal" href="#namespacehal_1abdd24156a6316bfd68c254e2a8133811"><span class="std std-ref"><span class="pre">hal::make_owner</span></span></a><span class="pre">&lt;T&gt;()</span></code>. Destroying the owner runs T’s destructor, which is where a driver resets its peripheral, and then empties the reusable or frees the allocation.</p>
+<p>Move-only, two pointers, never empty except after being moved from. owner&lt;Derived&gt; converts to owner&lt;Base&gt;; the complete Derived object is still ended correctly, so Base needs no virtual destructor. An owner ends only when it goes out of scope: there is no reset(), because ending it early is the one operation the lifetime analysis cannot see while a composite still borrows it. To end one early anyway, hold it in a std::optional.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Template Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>T</strong> – - the owned type, or a base of it </p>
+</dd>
+</dl>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal5owner5ownerERR5owner">
+<span id="_CPPv3N3hal5owner5ownerERR5owner"></span><span id="_CPPv2N3hal5owner5ownerERR5owner"></span><span id="hal::owner::owner__ownerRR"></span><span class="target" id="classhal_1_1owner_1ac563e3de38c5eebed74e6bd5135de771"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">owner</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hal5owner5ownerERR5owner" title="hal::owner::owner"><span class="n"><span class="pre">owner</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_other</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hal5owner5ownerERR5owner" title="Link to this definition">#</a><br /></dt>
+<dd><p>Take ownership from another owner. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_other</strong> – - owner that is left empty </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4I_22pointer_convertible_toI1TEEN3hal5owner5ownerERR5ownerI1UE">
+<span id="_CPPv3I_22pointer_convertible_toI1TEEN3hal5owner5ownerERR5ownerI1UE"></span><span id="_CPPv2I_22pointer_convertible_toI1TEEN3hal5owner5ownerERR5ownerI1UE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I00EN3hal22pointer_convertible_toE" title="hal::pointer_convertible_to"><span class="n"><span class="pre">pointer_convertible_to</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I0EN3hal5ownerE" title="hal::owner::T"><span class="n"><span class="pre">T</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">U</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="classhal_1_1owner_1a3a390efb49c197e99736f8aac9a27455"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">owner</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4I_22pointer_convertible_toI1TEEN3hal5owner5ownerERR5ownerI1UE" title="hal::owner::owner"><span class="n"><span class="pre">owner</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I_22pointer_convertible_toI1TEEN3hal5owner5ownerERR5ownerI1UE" title="hal::owner::owner::U"><span class="n"><span class="pre">U</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_other</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4I_22pointer_convertible_toI1TEEN3hal5owner5ownerERR5ownerI1UE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Take ownership from an owner of a derived type. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_other</strong> – - owner that is left empty </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal5ownerD0Ev">
+<span id="_CPPv3N3hal5ownerD0Ev"></span><span id="_CPPv2N3hal5ownerD0Ev"></span><span id="hal::owner::~owner"></span><span class="target" id="classhal_1_1owner_1aa6821e78d420060fc4ddc692e7d3593d"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">~owner</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal5ownerD0Ev" title="Link to this definition">#</a><br /></dt>
+<dd><p>End the complete object: destroy it, then empty or free its storage. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK3hal5ownercvbEv">
+<span id="_CPPv3NK3hal5ownercvbEv"></span><span id="_CPPv2NK3hal5ownercvbEv"></span><span id="hal::owner::castto-b-operatorC"></span><span class="target" id="classhal_1_1owner_1ad41bcc2c069ed8d2cc36ac982e65f7ed"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">explicit</span></span><span class="w"> </span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="w"> </span><span class="kt"><span class="pre">bool</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4NK3hal5ownercvbEv" title="Link to this definition">#</a><br /></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>true - if this owner holds an object (it was not moved from) </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NKR3hal5ownermlEv">
+<span id="_CPPv3NKR3hal5ownermlEv"></span><span id="_CPPv2NKR3hal5ownermlEv"></span><span id="hal::owner::mul-operatorCR"></span><span class="target" id="classhal_1_1owner_1a38bbd2a22d4583b81c1bbbb1b6463e75"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I0EN3hal5ownerE" title="hal::owner::T"><span class="n"><span class="pre">T</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">*</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4NKR3hal5ownermlEv" title="Link to this definition">#</a><br /></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>T&amp; - the owned object </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NKR3hal5ownerptEv">
+<span id="_CPPv3NKR3hal5ownerptEv"></span><span id="_CPPv2NKR3hal5ownerptEv"></span><span id="hal::owner::pointer-operatorCR"></span><span class="target" id="classhal_1_1owner_1a9ee33783b28ebb6690d5bc52a603d718"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I0EN3hal5ownerE" title="hal::owner::T"><span class="n"><span class="pre">T</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">-&gt;</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4NKR3hal5ownerptEv" title="Link to this definition">#</a><br /></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>T* - the owned object </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4I0EN3hal3refE">
+<span id="_CPPv3I0EN3hal3refE"></span><span id="_CPPv2I0EN3hal3refE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">T</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="classhal_1_1ref"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ref</span></span></span><a class="headerlink" href="#_CPPv4I0EN3hal3refE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Non-owning reference for composites to store. </p>
+<p>For example, a sensor holding its bus:</p>
+<p><ul class="simple">
+<li><p>from <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1static__ref"><span class="std std-ref"><span class="pre">static_ref</span></span></a><span class="pre">&lt;U&gt;</span></code>: proven static, no lifetime tie</p></li>
+<li><p>from T&amp;: tied to the referent via lifetimebound (Clang)</p></li>
+<li><p>from <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1owner"><span class="std std-ref"><span class="pre">owner</span></span></a><span class="pre">&lt;U&gt;&amp;</span></code>: tied to the owner via lifetimebound (Clang)</p></li>
+</ul>
+</p>
+<p>Rejected outright: temporaries, temporary owners, unique_ptr, raw pointers.</p>
+<p>Take it by value with [[clang::lifetimebound]] in constructors that capture it:</p>
+<p>explicit sensor(hal::ref&lt;hal::i2c&gt; p_bus [[clang::lifetimebound]]);</p>
+<p>gsl::Pointer makes Clang treat ref as a view, so lifetimebound on a by-value ref parameter ties to what it points at rather than to the ref itself.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Template Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>T</strong> – - the referenced type </p>
+</dd>
+</dl>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4I_22pointer_convertible_toI1TEEN3hal3ref3refE10static_refI1UE">
+<span id="_CPPv3I_22pointer_convertible_toI1TEEN3hal3ref3refE10static_refI1UE"></span><span id="_CPPv2I_22pointer_convertible_toI1TEEN3hal3ref3refE10static_refI1UE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I00EN3hal22pointer_convertible_toE" title="hal::pointer_convertible_to"><span class="n"><span class="pre">pointer_convertible_to</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I0EN3hal3refE" title="hal::ref::T"><span class="n"><span class="pre">T</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">U</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="classhal_1_1ref_1accaadf7557cd810fb74b03ffc34cff76"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ref</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4I0EN3hal10static_refE" title="hal::static_ref"><span class="n"><span class="pre">static_ref</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I_22pointer_convertible_toI1TEEN3hal3ref3refE10static_refI1UE" title="hal::ref::ref::U"><span class="n"><span class="pre">U</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_static</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4I_22pointer_convertible_toI1TEEN3hal3ref3refE10static_refI1UE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Reference a proven-static object. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_static</strong> – - <a class="reference internal" href="#classhal_1_1static__ref"><span class="std std-ref">static_ref</span></a> to a type convertible to T </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3ref3refER1T">
+<span id="_CPPv3N3hal3ref3refER1T"></span><span id="_CPPv2N3hal3ref3refER1T"></span><span id="hal::ref::ref__TRCE"></span><span class="target" id="classhal_1_1ref_1a0e47b35763d2f7f61c7bc5558178952b"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ref</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4I0EN3hal3refE" title="hal::ref::T"><span class="n"><span class="pre">T</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_ref</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hal3ref3refER1T" title="Link to this definition">#</a><br /></dt>
+<dd><p>Borrow an object; the ref must not outlive it. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_ref</strong> – - object to reference </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4I_22pointer_convertible_toI1TEEN3hal3ref3refERK5ownerI1UE">
+<span id="_CPPv3I_22pointer_convertible_toI1TEEN3hal3ref3refERK5ownerI1UE"></span><span id="_CPPv2I_22pointer_convertible_toI1TEEN3hal3ref3refERK5ownerI1UE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I00EN3hal22pointer_convertible_toE" title="hal::pointer_convertible_to"><span class="n"><span class="pre">pointer_convertible_to</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I0EN3hal3refE" title="hal::ref::T"><span class="n"><span class="pre">T</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">U</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="classhal_1_1ref_1ad2f1a4af01e8c5a5f34da92d59301db9"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ref</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4I0EN3hal5ownerE" title="hal::owner"><span class="n"><span class="pre">owner</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I_22pointer_convertible_toI1TEEN3hal3ref3refERK5ownerI1UE" title="hal::ref::ref::U"><span class="n"><span class="pre">U</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_owner</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4I_22pointer_convertible_toI1TEEN3hal3ref3refERK5ownerI1UE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Borrow an owned object; the ref must not outlive the owner. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_owner</strong> – - owner of a type convertible to T </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4I_22pointer_convertible_toI1TEEN3hal3ref3refE3refI1UE">
+<span id="_CPPv3I_22pointer_convertible_toI1TEEN3hal3ref3refE3refI1UE"></span><span id="_CPPv2I_22pointer_convertible_toI1TEEN3hal3ref3refE3refI1UE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I00EN3hal22pointer_convertible_toE" title="hal::pointer_convertible_to"><span class="n"><span class="pre">pointer_convertible_to</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I0EN3hal3refE" title="hal::ref::T"><span class="n"><span class="pre">T</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">U</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="classhal_1_1ref_1a06eb8e6238868efe79fa04d585f67ad9"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ref</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4I_22pointer_convertible_toI1TEEN3hal3ref3refE3refI1UE" title="hal::ref::ref"><span class="n"><span class="pre">ref</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I_22pointer_convertible_toI1TEEN3hal3ref3refE3refI1UE" title="hal::ref::ref::U"><span class="n"><span class="pre">U</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_other</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4I_22pointer_convertible_toI1TEEN3hal3ref3refE3refI1UE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Convert from a ref of a derived type. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_other</strong> – - ref to a type convertible to T </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK3hal3refmlEv">
+<span id="_CPPv3NK3hal3refmlEv"></span><span id="_CPPv2NK3hal3refmlEv"></span><span id="hal::ref::mul-operatorCCE"></span><span class="target" id="classhal_1_1ref_1ac9436823f9dcec1d0a862b617558a44e"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I0EN3hal3refE" title="hal::ref::T"><span class="n"><span class="pre">T</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">*</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4NK3hal3refmlEv" title="Link to this definition">#</a><br /></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>T&amp; - the referenced object </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK3hal3refptEv">
+<span id="_CPPv3NK3hal3refptEv"></span><span id="_CPPv2NK3hal3refptEv"></span><span id="hal::ref::pointer-operatorCCE"></span><span class="target" id="classhal_1_1ref_1a905f34ab75ebd325b925a00512622788"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I0EN3hal3refE" title="hal::ref::T"><span class="n"><span class="pre">T</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">-&gt;</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4NK3hal3refptEv" title="Link to this definition">#</a><br /></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>T* - the referenced object </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4I0EN3hal8reusableE">
+<span id="_CPPv3I0EN3hal8reusableE"></span><span id="_CPPv2I0EN3hal8reusableE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">T</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="classhal_1_1reusable"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">reusable</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">owner_control</span></span><a class="headerlink" href="#_CPPv4I0EN3hal8reusableE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Storage for one T that can be created, destroyed, and created again. </p>
+<p>Holds no object or one object. Fill it with <a class="reference internal" href="#classhal_1_1reusable_1ad6dd2e353ba0e4e88205076feefd7422"><span class="std std-ref">emplace()</span></a>, which constructs T in place and returns its owner. When the owner is destroyed, T’s destructor runs, which is where a driver resets its peripheral, and the storage is empty again.</p>
+<p>A reusable&lt;T&gt; must have static storage duration, and <a class="reference internal" href="#classhal_1_1reusable_1ad6dd2e353ba0e4e88205076feefd7422"><span class="std std-ref">emplace()</span></a> enforces it: it takes the storage as a <a class="reference internal" href="#classhal_1_1static__ref"><span class="std std-ref">static_ref</span></a>, so passing a local fails to compile. Declare it <code class="docutils literal notranslate"><span class="pre">static</span> <span class="pre">constinit</span></code>, usually inside the factory for that peripheral:</p>
+<p><a class="reference internal" href="#classhal_1_1owner"><span class="std std-ref">hal::owner&lt;stm32::i2c&gt;</span></a> acquire_i2c1() { static constinit <a class="reference internal" href="#classhal_1_1reusable"><span class="std std-ref">hal::reusable&lt;stm32::i2c&gt;</span></a> storage; return emplace(storage, stm32::peripheral::i2c1); }</p>
+<p><a class="reference internal" href="#classhal_1_1reusable_1ad6dd2e353ba0e4e88205076feefd7422"><span class="std std-ref">emplace()</span></a> is found through the argument, so call it unqualified, as shown. Its other arguments are ordinary runtime values; only the storage must be static.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Template Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>T</strong> – - the type it can hold </p>
+</dd>
+</dl>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal8reusable8reusableEv">
+<span id="_CPPv3N3hal8reusable8reusableEv"></span><span id="_CPPv2N3hal8reusable8reusableEv"></span><span id="hal::reusable::reusableCE"></span><span class="target" id="classhal_1_1reusable_1a0cd95bf5f840ecdbdc16f0866ccea7eb"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">reusable</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hal8reusable8reusableEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Construct empty storage (constinit-friendly). </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal8reusableD0Ev">
+<span id="_CPPv3N3hal8reusableD0Ev"></span><span id="_CPPv2N3hal8reusableD0Ev"></span><span id="hal::reusable::~reusable"></span><span class="target" id="classhal_1_1reusable_1a8e8fb2d707241ef2fefc41acb46d2601"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">~reusable</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal8reusableD0Ev" title="Link to this definition">#</a><br /></dt>
+<dd><p>Trivial when T is, so a static reusable needs no exit-time destructor. </p>
+<p>Does not end a held object: the owner does that </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK3hal8reusable9has_valueEv">
+<span id="_CPPv3NK3hal8reusable9has_valueEv"></span><span id="_CPPv2NK3hal8reusable9has_valueEv"></span><span id="hal::reusable::has_valueCCE"></span><span class="target" id="classhal_1_1reusable_1a0a949fba3e1bbd52b3b6b7e45ff343e7"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">has_value</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4NK3hal8reusable9has_valueEv" title="Link to this definition">#</a><br /></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>true - if it currently holds an object </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-friends">Friends</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4IDpEN3hal8reusable7emplaceE5ownerI1TE10static_refI8reusableEDpRR4Args">
+<span id="_CPPv3IDpEN3hal8reusable7emplaceE10static_refI8reusableEDpRR4Args"></span><span id="_CPPv2IDpEN3hal8reusable7emplaceE10static_refI8reusableEDpRR4Args"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="sig-name descname"><span class="n"><span class="pre">Args</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="classhal_1_1reusable_1ad6dd2e353ba0e4e88205076feefd7422"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">friend</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I0EN3hal5ownerE" title="hal::owner"><span class="n"><span class="pre">owner</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I0EN3hal8reusableE" title="hal::reusable::T"><span class="n"><span class="pre">T</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">emplace</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4I0EN3hal10static_refE" title="hal::static_ref"><span class="n"><span class="pre">static_ref</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I0EN3hal8reusableE" title="hal::reusable"><span class="n"><span class="pre">reusable</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_storage</span></span>, <a class="reference internal" href="#_CPPv4IDpEN3hal8reusable7emplaceE5ownerI1TE10static_refI8reusableEDpRR4Args" title="hal::reusable::emplace::Args"><span class="n"><span class="pre">Args</span></span></a><span class="p"><span class="pre">&amp;</span></span><span class="p"><span class="pre">&amp;</span></span><span class="p"><span class="pre">...</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_args</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4IDpEN3hal8reusable7emplaceE5ownerI1TE10static_refI8reusableEDpRR4Args" title="Link to this definition">#</a><br /></dt>
+<dd><p>Construct a T in static storage and return its owner. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>p_storage</strong> – - the storage, which must have static storage duration. Passing a local or a runtime reference fails to compile. </p></li>
+<li><p><strong>p_args</strong> – - arguments forwarded to T’s constructor </p></li>
+</ul>
+</dd>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">hal</span><span class="p">::</span><a class="reference internal" href="#_CPPv4N3hal13reusable_busyE" title="hal::reusable_busy"><span class="n">reusable_busy</span></a></span></span> – - if the storage already holds an object </p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#classhal_1_1owner"><span class="std std-ref">owner&lt;T&gt;</span></a> - owner of the new object </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal13reusable_busyE">
+<span id="_CPPv3N3hal13reusable_busyE"></span><span id="_CPPv2N3hal13reusable_busyE"></span><span id="hal::reusable_busy"></span><span class="target" id="structhal_1_1reusable__busy"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">reusable_busy</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="error.html#_CPPv4N3hal9exceptionE" title="hal::exception"><span class="n"><span class="pre">exception</span></span></a><a class="headerlink" href="#_CPPv4N3hal13reusable_busyE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Thrown by emplace() when a <a class="reference internal" href="#classhal_1_1reusable"><span class="std std-ref">reusable&lt;T&gt;</span></a> already holds an object. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal13reusable_busy13reusable_busyEPKv">
+<span id="_CPPv3N3hal13reusable_busy13reusable_busyEPKv"></span><span id="_CPPv2N3hal13reusable_busy13reusable_busyEPKv"></span><span id="hal::reusable_busy::reusable_busy__voidCP"></span><span class="target" id="structhal_1_1reusable__busy_1a1f87f9fcef86db673ea2949b5744dcad"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">explicit</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">reusable_busy</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">p_instance</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal13reusable_busy13reusable_busyEPKv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Construct a new <a class="reference internal" href="#structhal_1_1reusable__busy"><span class="std std-ref">reusable_busy</span></a> exception. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_instance</strong> – - the reusable storage that is already in use </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK3hal13reusable_busy4whatEv">
+<span id="_CPPv3NK3hal13reusable_busy4whatEv"></span><span id="_CPPv2NK3hal13reusable_busy4whatEv"></span><span id="hal::reusable_busy::whatC"></span><span class="target" id="structhal_1_1reusable__busy_1af4af4b94aa13d063e3aa9a0563ef6951"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">what</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><span class="w"> </span><span class="k"><span class="pre">final</span></span><a class="headerlink" href="#_CPPv4NK3hal13reusable_busy4whatEv" title="Link to this definition">#</a><br /></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>char const* - “hal::reusable_busy” </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4I0EN3hal10static_refE">
+<span id="_CPPv3I0EN3hal10static_refE"></span><span id="_CPPv2I0EN3hal10static_refE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">T</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="classhal_1_1static__ref"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">static_ref</span></span></span><a class="headerlink" href="#_CPPv4I0EN3hal10static_refE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Non-owning reference to an object with static storage duration. </p>
+<p>The constructor is consteval: the result must be a constant expression, and only addresses of static-storage objects are constant expressions. Locals, heap objects, thread_locals, and runtime references are rejected at the construction site.</p>
+<p><a class="reference internal" href="#classhal_1_1static__ref_1a41f438c0ceb85a60497daa16029e1527"><span class="std std-ref">unsafe_assume_static()</span></a> is the unchecked escape hatch for memory that is never freed in practice (e.g. a monotonic arena filled at startup).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Template Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>T</strong> – - the referenced type </p>
+</dd>
+</dl>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal10static_ref10static_refER1T">
+<span id="_CPPv3N3hal10static_ref10static_refER1T"></span><span id="_CPPv2N3hal10static_ref10static_refER1T"></span><span id="hal::static_ref::static_ref__TR"></span><span class="target" id="classhal_1_1static__ref_1af61a7f103862c59266c809c2c817cd6a"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">consteval</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">static_ref</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4I0EN3hal10static_refE" title="hal::static_ref::T"><span class="n"><span class="pre">T</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_ref</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hal10static_ref10static_refER1T" title="Link to this definition">#</a><br /></dt>
+<dd><p>Reference a static-storage object. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_ref</strong> – - object with static storage duration </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4I_22pointer_convertible_toI1TEEN3hal10static_ref10static_refER10no_destroyI1UE">
+<span id="_CPPv3I_22pointer_convertible_toI1TEEN3hal10static_ref10static_refER10no_destroyI1UE"></span><span id="_CPPv2I_22pointer_convertible_toI1TEEN3hal10static_ref10static_refER10no_destroyI1UE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I00EN3hal22pointer_convertible_toE" title="hal::pointer_convertible_to"><span class="n"><span class="pre">pointer_convertible_to</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I0EN3hal10static_refE" title="hal::static_ref::T"><span class="n"><span class="pre">T</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">U</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="classhal_1_1static__ref_1ada06e8f0b969e98062bf290fff7ff6fb"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">static_ref</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4I0EN3hal10no_destroyE" title="hal::no_destroy"><span class="n"><span class="pre">no_destroy</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I_22pointer_convertible_toI1TEEN3hal10static_ref10static_refER10no_destroyI1UE" title="hal::static_ref::static_ref::U"><span class="n"><span class="pre">U</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_holder</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4I_22pointer_convertible_toI1TEEN3hal10static_ref10static_refER10no_destroyI1UE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Reference the object a static <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1no__destroy"><span class="std std-ref"><span class="pre">hal::no_destroy</span></span></a></code> holds. </p>
+<p>This can’t be consteval like the constructor above, since the object inside a <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1no__destroy"><span class="std std-ref"><span class="pre">no_destroy</span></span></a></code> can’t be reached in a constant expression. Instead, <code class="docutils literal notranslate"><span class="pre">[[clang::lifetimebound]]</span></code> ties the result to <code class="docutils literal notranslate"><span class="pre">p_holder</span></code>, so Clang reports one returned from a function whose <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1no__destroy"><span class="std std-ref"><span class="pre">no_destroy</span></span></a></code> isn’t static. Keep <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1no__destroy"><span class="std std-ref"><span class="pre">no_destroy</span></span></a></code> to static storage, as its documentation says.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_holder</strong> – - <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1no__destroy"><span class="std std-ref"><span class="pre">no_destroy</span></span></a></code> with static storage duration holding a type convertible to T </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4I_22pointer_convertible_toI1TEEN3hal10static_ref10static_refERK10static_refI1UE">
+<span id="_CPPv3I_22pointer_convertible_toI1TEEN3hal10static_ref10static_refERK10static_refI1UE"></span><span id="_CPPv2I_22pointer_convertible_toI1TEEN3hal10static_ref10static_refERK10static_refI1UE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I00EN3hal22pointer_convertible_toE" title="hal::pointer_convertible_to"><span class="n"><span class="pre">pointer_convertible_to</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I0EN3hal10static_refE" title="hal::static_ref::T"><span class="n"><span class="pre">T</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">U</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="classhal_1_1static__ref_1ab74db728a9c9399b98eaa9301c7c710d"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">static_ref</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4I_22pointer_convertible_toI1TEEN3hal10static_ref10static_refERK10static_refI1UE" title="hal::static_ref::static_ref"><span class="n"><span class="pre">static_ref</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I_22pointer_convertible_toI1TEEN3hal10static_ref10static_refERK10static_refI1UE" title="hal::static_ref::static_ref::U"><span class="n"><span class="pre">U</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_other</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4I_22pointer_convertible_toI1TEEN3hal10static_ref10static_refERK10static_refI1UE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Convert from a <a class="reference internal" href="#classhal_1_1static__ref"><span class="std std-ref">static_ref</span></a> of a derived type. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_other</strong> – - <a class="reference internal" href="#classhal_1_1static__ref"><span class="std std-ref">static_ref</span></a> to a type convertible to T </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK3hal10static_ref3getEv">
+<span id="_CPPv3NK3hal10static_ref3getEv"></span><span id="_CPPv2NK3hal10static_ref3getEv"></span><span id="hal::static_ref::getCCE"></span><span class="target" id="classhal_1_1static__ref_1a38c0ba8040e10098dfd718aa089cd824"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I0EN3hal10static_refE" title="hal::static_ref::T"><span class="n"><span class="pre">T</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">get</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4NK3hal10static_ref3getEv" title="Link to this definition">#</a><br /></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>T&amp; - the referenced object </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK3hal10static_refmlEv">
+<span id="_CPPv3NK3hal10static_refmlEv"></span><span id="_CPPv2NK3hal10static_refmlEv"></span><span id="hal::static_ref::mul-operatorCCE"></span><span class="target" id="classhal_1_1static__ref_1ae2d54ce46a49f03a3e07ad44d11d86e5"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I0EN3hal10static_refE" title="hal::static_ref::T"><span class="n"><span class="pre">T</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">*</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4NK3hal10static_refmlEv" title="Link to this definition">#</a><br /></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>T&amp; - the referenced object </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK3hal10static_refptEv">
+<span id="_CPPv3NK3hal10static_refptEv"></span><span id="_CPPv2NK3hal10static_refptEv"></span><span id="hal::static_ref::pointer-operatorCCE"></span><span class="target" id="classhal_1_1static__ref_1a12c56279fe29ce241acd9d21363e4286"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I0EN3hal10static_refE" title="hal::static_ref::T"><span class="n"><span class="pre">T</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">-&gt;</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4NK3hal10static_refptEv" title="Link to this definition">#</a><br /></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>T* - the referenced object </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-functions">Public Static Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal10static_ref20unsafe_assume_staticER1T">
+<span id="_CPPv3N3hal10static_ref20unsafe_assume_staticER1T"></span><span id="_CPPv2N3hal10static_ref20unsafe_assume_staticER1T"></span><span id="hal::static_ref::unsafe_assume_static__TRCE"></span><span class="target" id="classhal_1_1static__ref_1a41f438c0ceb85a60497daa16029e1527"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I0EN3hal10static_refE" title="hal::static_ref"><span class="n"><span class="pre">static_ref</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">unsafe_assume_static</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4I0EN3hal10static_refE" title="hal::static_ref::T"><span class="n"><span class="pre">T</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_ref</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hal10static_ref20unsafe_assume_staticER1T" title="Link to this definition">#</a><br /></dt>
+<dd><p>Unchecked escape hatch, named so it is easy to search for. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_ref</strong> – - object the caller guarantees is never destroyed or freed </p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#classhal_1_1static__ref"><span class="std std-ref">static_ref</span></a> - reference to p_ref </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp concept">
+<dt class="sig sig-object cpp" id="_CPPv4I00EN3hal10factory_ofE">
+<span id="_CPPv3I00EN3hal10factory_ofE"></span><span id="_CPPv2I00EN3hal10factory_ofE"></span><span class="target" id="concepthal_1_1factory__of"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Factory</span></span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">T</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="k"><span class="pre">concept</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">factory_of</span></span></span><a class="headerlink" href="#_CPPv4I00EN3hal10factory_ofE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Satisfied when calling <code class="docutils literal notranslate"><span class="pre">Factory</span></code> returns exactly a <code class="docutils literal notranslate"><span class="pre">T</span></code>. </p>
+<dl class="field-list simple">
+<dt class="field-odd">tparam Factory<span class="colon">:</span></dt>
+<dd class="field-odd"><p>- the callable </p>
+</dd>
+<dt class="field-even">tparam T<span class="colon">:</span></dt>
+<dd class="field-even"><p>- the type it must return </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp concept">
+<dt class="sig sig-object cpp" id="_CPPv4I00EN3hal22pointer_convertible_toE">
+<span id="_CPPv3I00EN3hal22pointer_convertible_toE"></span><span id="_CPPv2I00EN3hal22pointer_convertible_toE"></span><span class="target" id="concepthal_1_1pointer__convertible__to"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">From</span></span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">To</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="k"><span class="pre">concept</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pointer_convertible_to</span></span></span><a class="headerlink" href="#_CPPv4I00EN3hal22pointer_convertible_toE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Satisfied when a <code class="docutils literal notranslate"><span class="pre">From*</span></code> converts implicitly to a <code class="docutils literal notranslate"><span class="pre">To*</span></code>. </p>
+<dl class="field-list simple">
+<dt class="field-odd">tparam From<span class="colon">:</span></dt>
+<dd class="field-odd"><p>- the source pointee type </p>
+</dd>
+<dt class="field-even">tparam To<span class="colon">:</span></dt>
+<dd class="field-even"><p>- the destination pointee type </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4I00EN3hal15factory_owner_tE">
+<span id="_CPPv3I00EN3hal15factory_owner_tE"></span><span id="_CPPv2I00EN3hal15factory_owner_tE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">T</span></span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">F</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="namespacehal_1aeb32a2e67368fd45a8e91402da99536f"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">factory_owner_t</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I0EN3hal5ownerE" title="hal::owner"><span class="n"><span class="pre">owner</span></span></a><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">conditional_t</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">is_void_v</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I00EN3hal15factory_owner_tE" title="hal::factory_owner_t::T"><span class="n"><span class="pre">T</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">invoke_result_t</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I00EN3hal15factory_owner_tE" title="hal::factory_owner_t::F"><span class="n"><span class="pre">F</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I00EN3hal15factory_owner_tE" title="hal::factory_owner_t::T"><span class="n"><span class="pre">T</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv4I00EN3hal15factory_owner_tE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Internal: make_owner_from()’s return type. <a class="reference internal" href="#classhal_1_1owner"><span class="std std-ref">owner&lt;T&gt;</span></a>, or an owner of the factory’s result type when T is void. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4I0EN3hal10no_destroyE10no_destroyINSt15invoke_result_tIR7FactoryEEE7Factory">
+<span id="_CPPv3I0EN3hal10no_destroyE7Factory"></span><span id="_CPPv2I0EN3hal10no_destroyE7Factory"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Factory</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="namespacehal_1ab967337730e6b82251210f554efd113f"></span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">no_destroy</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4I0EN3hal10no_destroyE10no_destroyINSt15invoke_result_tIR7FactoryEEE7Factory" title="hal::no_destroy::Factory"><span class="n"><span class="pre">Factory</span></span></a><span class="sig-paren">)</span><span class="w"> </span><span class="o"><span class="pre">-&gt;</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I0EN3hal10no_destroyE10no_destroyINSt15invoke_result_tIR7FactoryEEE7Factory" title="hal::no_destroy"><span class="n"><span class="pre">no_destroy</span></span></a><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">invoke_result_t</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I0EN3hal10no_destroyE10no_destroyINSt15invoke_result_tIR7FactoryEEE7Factory" title="hal::no_destroy::Factory"><span class="n"><span class="pre">Factory</span></span></a><span class="p"><span class="pre">&amp;</span></span><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv4I0EN3hal10no_destroyE10no_destroyINSt15invoke_result_tIR7FactoryEEE7Factory" title="Link to this definition">#</a><br /></dt>
+<dd><p>A factory: the held type is what the factory returns. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4I0DpEN3hal10make_ownerE5ownerI1TENSt3pmr21polymorphic_allocatorIEEDpRR4Args">
+<span id="_CPPv3I0DpEN3hal10make_ownerENSt3pmr21polymorphic_allocatorIEEDpRR4Args"></span><span id="_CPPv2I0DpEN3hal10make_ownerENSt3pmr21polymorphic_allocatorIEEDpRR4Args"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">T</span></span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="sig-name descname"><span class="n"><span class="pre">Args</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="namespacehal_1abdd24156a6316bfd68c254e2a8133811"></span><a class="reference internal" href="#_CPPv4I0EN3hal5ownerE" title="hal::owner"><span class="n"><span class="pre">owner</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I0DpEN3hal10make_ownerE5ownerI1TENSt3pmr21polymorphic_allocatorIEEDpRR4Args" title="hal::make_owner::T"><span class="n"><span class="pre">T</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">make_owner</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">pmr</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">polymorphic_allocator</span></span><span class="p"><span class="pre">&lt;</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_allocator</span></span>, <a class="reference internal" href="#_CPPv4I0DpEN3hal10make_ownerE5ownerI1TENSt3pmr21polymorphic_allocatorIEEDpRR4Args" title="hal::make_owner::Args"><span class="n"><span class="pre">Args</span></span></a><span class="p"><span class="pre">&amp;</span></span><span class="p"><span class="pre">&amp;</span></span><span class="p"><span class="pre">...</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_args</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4I0DpEN3hal10make_ownerE5ownerI1TENSt3pmr21polymorphic_allocatorIEEDpRR4Args" title="Link to this definition">#</a><br /></dt>
+<dd><p>Allocate and construct a T, returning its owner. </p>
+<p>Use this when the object’s concrete type should stay private, for example a manager returning <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1owner"><span class="std std-ref"><span class="pre">hal::owner</span></span></a><span class="pre">&lt;</span><a class="reference internal" href="serial.html#classhal_1_1serial"><span class="std std-ref"><span class="pre">hal::serial</span></span></a><span class="pre">&gt;</span></code> while the type that implements it is only defined in the manager’s <code class="docutils literal notranslate"><span class="pre">.cpp</span></code>. The caller picks where the memory comes from by choosing the allocator.</p>
+<p>The object and a small header are allocated together from p_allocator’s memory resource. If T’s constructor throws, the storage is freed and the exception propagates.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Template Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>T</strong> – - the type to construct </p>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>p_allocator</strong> – - allocator to obtain the storage from </p></li>
+<li><p><strong>p_args</strong> – - arguments forwarded to T’s constructor </p></li>
+</ul>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#classhal_1_1owner"><span class="std std-ref">owner&lt;T&gt;</span></a> - owner of the new object </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4I00EN3hal15make_owner_fromE15factory_owner_tI1T1FENSt3pmr21polymorphic_allocatorIEE1F">
+<span id="_CPPv3I00EN3hal15make_owner_fromENSt3pmr21polymorphic_allocatorIEE1F"></span><span id="_CPPv2I00EN3hal15make_owner_fromENSt3pmr21polymorphic_allocatorIEE1F"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">T</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">F</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="namespacehal_1ad75fefb277c4b9389422d1eda221cf37"></span><a class="reference internal" href="#_CPPv4I00EN3hal15factory_owner_tE" title="hal::factory_owner_t"><span class="n"><span class="pre">factory_owner_t</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I00EN3hal15make_owner_fromE15factory_owner_tI1T1FENSt3pmr21polymorphic_allocatorIEE1F" title="hal::make_owner_from::T"><span class="n"><span class="pre">T</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I00EN3hal15make_owner_fromE15factory_owner_tI1T1FENSt3pmr21polymorphic_allocatorIEE1F" title="hal::make_owner_from::F"><span class="n"><span class="pre">F</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">make_owner_from</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">pmr</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">polymorphic_allocator</span></span><span class="p"><span class="pre">&lt;</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_allocator</span></span>, <a class="reference internal" href="#_CPPv4I00EN3hal15make_owner_fromE15factory_owner_tI1T1FENSt3pmr21polymorphic_allocatorIEE1F" title="hal::make_owner_from::F"><span class="n"><span class="pre">F</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_factory</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4I00EN3hal15make_owner_fromE15factory_owner_tI1T1FENSt3pmr21polymorphic_allocatorIEE1F" title="Link to this definition">#</a><br /></dt>
+<dd><p>Allocate the object a factory returns, returning its owner. </p>
+<p>Use this to put a manager’s resource on the heap. Managers hand out resources by value from <code class="docutils literal notranslate"><span class="pre">acquire_*()</span></code> functions, and those resources often can’t be copied or moved, for example because they registered an interrupt handler that points at them. The factory’s result is constructed directly in the allocated storage, so the resource never needs a copy or move constructor, and the manager needs nothing beyond its <code class="docutils literal notranslate"><span class="pre">acquire_*()</span></code> function:</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="k">static</span><span class="w"> </span><span class="n">hal</span><span class="o">::</span><span class="n">stm32f1</span><span class="o">::</span><span class="n">usart</span><span class="w"> </span><span class="nf">usart1</span><span class="p">(</span><span class="n">hal</span><span class="o">::</span><span class="n">stm32f1</span><span class="o">::</span><span class="n">peripheral</span><span class="o">::</span><span class="n">usart1</span><span class="p">);</span>
+<span class="k">static</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">array</span><span class="o">&lt;</span><span class="n">hal</span><span class="o">::</span><span class="kt">byte</span><span class="p">,</span><span class="w"> </span><span class="mi">128</span><span class="o">&gt;</span><span class="w"> </span><span class="n">rx</span><span class="p">;</span>
+
+<span class="c1">// static storage</span>
+<span class="k">static</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">console</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">usart1</span><span class="p">.</span><span class="n">acquire_serial</span><span class="p">(</span><span class="n">rx</span><span class="p">);</span>
+
+<span class="c1">// heap storage, owned as the interface</span>
+<span class="k">auto</span><span class="w"> </span><span class="n">console</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hal</span><span class="o">::</span><span class="n">make_owner_from</span><span class="o">&lt;</span><span class="n">hal</span><span class="o">::</span><span class="n">serial</span><span class="o">&gt;</span><span class="p">(</span><span class="n">allocator</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="o">&amp;</span><span class="p">]</span><span class="w"> </span><span class="p">{</span>
+<span class="k">return</span><span class="w"> </span><span class="n">usart1</span><span class="p">.</span><span class="n">acquire_serial</span><span class="p">(</span><span class="n">rx</span><span class="p">);</span>
+<span class="p">});</span>
+</pre></div>
+</div>
+<p>The factory is called once, before this function returns, so capturing by reference is safe. The owner can outlive the factory, but not what the object borrows: the manager and any buffers it was given must outlive the owner. The factory is taken by value and marked lifetimebound, so Clang looks through it to what it captures. It reports an owner that outlives a local manager the factory captured by reference, and a temporary manager inside the factory.</p>
+<p>To own the object as an interface or base, name it as T rather than converting the returned owner afterward. Converting an owner, as in <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1owner"><span class="std std-ref"><span class="pre">hal::owner</span></span></a><span class="pre">&lt;</span><a class="reference internal" href="serial.html#classhal_1_1serial"><span class="std std-ref"><span class="pre">hal::serial</span></span></a><span class="pre">&gt;</span> <span class="pre">s</span> <span class="pre">=</span> <span class="pre">hal::make_owner_from(...)</span></code>, works, but the converted owner no longer carries what the object borrows, so Clang can’t report it outliving the manager.</p>
+<p>The object and a small header are allocated together from p_allocator’s memory resource. If the factory throws, the storage is freed and the exception propagates.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Template Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>T</strong> – - the type to own the object as: the factory’s result type, or a base of it. Defaults to the factory’s result type. </p></li>
+<li><p><strong>F</strong> – - a callable taking no arguments that returns an object by value </p></li>
+</ul>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>p_allocator</strong> – - allocator to obtain the storage from </p></li>
+<li><p><strong>p_factory</strong> – - called once to construct the object in place. Taken by value so the lifetime analysis can see what it captures. </p></li>
+</ul>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#classhal_1_1owner"><span class="std std-ref">owner&lt;T&gt;</span></a> - owner of the new object </p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="usb.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">usb</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="lock.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">lock</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal17no_bare_new_mixinE"><code class="docutils literal notranslate"><span class="pre">hal::no_bare_new_mixin</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal17no_bare_new_mixinnwENSt6size_tE"><code class="docutils literal notranslate"><span class="pre">operator</span> <span class="pre">new()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal17no_bare_new_mixinnaENSt6size_tE"><code class="docutils literal notranslate"><span class="pre">operator</span> <span class="pre">new[]()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal17no_bare_new_mixinnwENSt6size_tEPv"><code class="docutils literal notranslate"><span class="pre">operator</span> <span class="pre">new()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal17no_bare_new_mixindlEPv"><code class="docutils literal notranslate"><span class="pre">operator</span> <span class="pre">delete()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I0EN3hal10no_destroyE"><code class="docutils literal notranslate"><span class="pre">hal::no_destroy</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4IDpEN3hal10no_destroy10no_destroyEDpRR4Args"><code class="docutils literal notranslate"><span class="pre">no_destroy()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I_10factory_ofI1TEEN3hal10no_destroy10no_destroyE7Factory"><code class="docutils literal notranslate"><span class="pre">no_destroy()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal10no_destroyD0Ev"><code class="docutils literal notranslate"><span class="pre">~no_destroy()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal10no_destroy3getEv"><code class="docutils literal notranslate"><span class="pre">get()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hal10no_destroy3getEv"><code class="docutils literal notranslate"><span class="pre">get()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal10no_destroymlEv"><code class="docutils literal notranslate"><span class="pre">operator*()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal10no_destroyptEv"><code class="docutils literal notranslate"><span class="pre">operator-&gt;()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I0EN3hal5ownerE"><code class="docutils literal notranslate"><span class="pre">hal::owner</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal5owner5ownerERR5owner"><code class="docutils literal notranslate"><span class="pre">owner()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I_22pointer_convertible_toI1TEEN3hal5owner5ownerERR5ownerI1UE"><code class="docutils literal notranslate"><span class="pre">owner()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal5ownerD0Ev"><code class="docutils literal notranslate"><span class="pre">~owner()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hal5ownercvbEv"><code class="docutils literal notranslate"><span class="pre">operator</span> <span class="pre">bool()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NKR3hal5ownermlEv"><code class="docutils literal notranslate"><span class="pre">operator*()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NKR3hal5ownerptEv"><code class="docutils literal notranslate"><span class="pre">operator-&gt;()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I0EN3hal3refE"><code class="docutils literal notranslate"><span class="pre">hal::ref</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I_22pointer_convertible_toI1TEEN3hal3ref3refE10static_refI1UE"><code class="docutils literal notranslate"><span class="pre">ref()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3ref3refER1T"><code class="docutils literal notranslate"><span class="pre">ref()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I_22pointer_convertible_toI1TEEN3hal3ref3refERK5ownerI1UE"><code class="docutils literal notranslate"><span class="pre">ref()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I_22pointer_convertible_toI1TEEN3hal3ref3refE3refI1UE"><code class="docutils literal notranslate"><span class="pre">ref()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hal3refmlEv"><code class="docutils literal notranslate"><span class="pre">operator*()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hal3refptEv"><code class="docutils literal notranslate"><span class="pre">operator-&gt;()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I0EN3hal8reusableE"><code class="docutils literal notranslate"><span class="pre">hal::reusable</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8reusable8reusableEv"><code class="docutils literal notranslate"><span class="pre">reusable()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8reusableD0Ev"><code class="docutils literal notranslate"><span class="pre">~reusable()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hal8reusable9has_valueEv"><code class="docutils literal notranslate"><span class="pre">has_value()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4IDpEN3hal8reusable7emplaceE5ownerI1TE10static_refI8reusableEDpRR4Args"><code class="docutils literal notranslate"><span class="pre">emplace</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal13reusable_busyE"><code class="docutils literal notranslate"><span class="pre">hal::reusable_busy</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal13reusable_busy13reusable_busyEPKv"><code class="docutils literal notranslate"><span class="pre">reusable_busy()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hal13reusable_busy4whatEv"><code class="docutils literal notranslate"><span class="pre">what()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I0EN3hal10static_refE"><code class="docutils literal notranslate"><span class="pre">hal::static_ref</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal10static_ref10static_refER1T"><code class="docutils literal notranslate"><span class="pre">static_ref()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I_22pointer_convertible_toI1TEEN3hal10static_ref10static_refER10no_destroyI1UE"><code class="docutils literal notranslate"><span class="pre">static_ref()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I_22pointer_convertible_toI1TEEN3hal10static_ref10static_refERK10static_refI1UE"><code class="docutils literal notranslate"><span class="pre">static_ref()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hal10static_ref3getEv"><code class="docutils literal notranslate"><span class="pre">get()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hal10static_refmlEv"><code class="docutils literal notranslate"><span class="pre">operator*()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hal10static_refptEv"><code class="docutils literal notranslate"><span class="pre">operator-&gt;()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal10static_ref20unsafe_assume_staticER1T"><code class="docutils literal notranslate"><span class="pre">unsafe_assume_static()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I00EN3hal10factory_ofE"><code class="docutils literal notranslate"><span class="pre">factory_of</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I00EN3hal22pointer_convertible_toE"><code class="docutils literal notranslate"><span class="pre">pointer_convertible_to</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I00EN3hal15factory_owner_tE"><code class="docutils literal notranslate"><span class="pre">factory_owner_t</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I0EN3hal10no_destroyE10no_destroyINSt15invoke_result_tIR7FactoryEEE7Factory"><code class="docutils literal notranslate"><span class="pre">no_destroy()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I0DpEN3hal10make_ownerE5ownerI1TENSt3pmr21polymorphic_allocatorIEEDpRR4Args"><code class="docutils literal notranslate"><span class="pre">make_owner()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I00EN3hal15make_owner_fromE15factory_owner_tI1T1FENSt3pmr21polymorphic_allocatorIEE1F"><code class="docutils literal notranslate"><span class="pre">make_owner_from()</span></code></a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="_sources/lifetime.md.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>
