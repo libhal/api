@@ -1,19 +1,32 @@
-libhal-util API documentation
-=========================
+libhal-util v6 API documentation
+================================
 
-.. image:: _static/logo.png
-  :width: 200
-  :align: center
-  :alt: libhal-util logo
-
-**Welcome to libhal-util API documentation**
-
-Here you will find an organized list of the utilities for the libhal
-interfaces, drivers and firmware. This includes soft drivers which are drivers
-that emulate specific interface using other drivers, such as an implementation of i2c using output pins (see `hal::bit_bang_i2c`).
+This reference covers the v6 module APIs. Import ``hal.util`` to use them.
+Inline version namespaces are shown with their public ``hal::`` spelling.
 
 .. toctree::
-  :caption: libhal-util Docs
-  :maxdepth: 5
+   :maxdepth: 1
+   :caption: Interface utilities
 
-  Utilities <utilities/index>
+   can
+   i2c
+   interrupts
+   serial
+   spi
+   steady_clock
+
+.. toctree::
+   :maxdepth: 1
+   :caption: General utilities
+
+   as_bytes
+   bit
+   bit_ranges
+   busy_scope
+   comparison
+   enum
+   math
+   overflow_counter
+   rescale
+   to_array
+   units
