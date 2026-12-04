@@ -720,45 +720,72 @@
 <h1>libhal v5 API documentation<a class="headerlink" href="#libhal-v5-api-documentation" title="Link to this heading">#</a></h1>
 <p>This reference covers the v5 module APIs. Import <code class="docutils literal notranslate"><span class="pre">hal</span></code> to use them.
 Inline version namespaces are shown with their public <code class="docutils literal notranslate"><span class="pre">hal::</span></code> spelling.</p>
-<div class="toctree-wrapper compound">
-<p aria-level="2" class="caption" role="heading"><span class="caption-text">Hardware interfaces</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="analog.html">analog</a></li>
-<li class="toctree-l1"><a class="reference internal" href="can.html">can</a></li>
-<li class="toctree-l1"><a class="reference internal" href="gpio.html">gpio</a></li>
-<li class="toctree-l1"><a class="reference internal" href="i2c.html">i2c</a></li>
-<li class="toctree-l1"><a class="reference internal" href="interrupts.html">interrupts</a></li>
-<li class="toctree-l1"><a class="reference internal" href="memory_copier.html">memory copier</a></li>
-<li class="toctree-l1"><a class="reference internal" href="motor.html">motor</a></li>
-<li class="toctree-l1"><a class="reference internal" href="pwm.html">pwm</a></li>
-<li class="toctree-l1"><a class="reference internal" href="sensors.html">sensors</a></li>
-<li class="toctree-l1"><a class="reference internal" href="serial.html">serial</a></li>
-<li class="toctree-l1"><a class="reference internal" href="servo.html">servo</a></li>
-<li class="toctree-l1"><a class="reference internal" href="spi.html">spi</a></li>
-<li class="toctree-l1"><a class="reference internal" href="steady_clock.html">steady clock</a></li>
-<li class="toctree-l1"><a class="reference internal" href="usb.html">usb</a></li>
-</ul>
+<section id="hardware-interfaces">
+<h2>Hardware interfaces<a class="headerlink" href="#hardware-interfaces" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><th class="stub"><p>Signals</p></th>
+<td><p><a class="reference internal" href="analog.html"><span class="doc">Analog</span></a>, <a class="reference internal" href="gpio.html"><span class="doc">GPIO</span></a>, <a class="reference internal" href="interrupts.html"><span class="doc">Interrupts</span></a>, <a class="reference internal" href="pwm.html"><span class="doc">PWM</span></a></p></td>
+</tr>
+<tr class="row-even"><th class="stub"><p>Communication</p></th>
+<td><p><a class="reference internal" href="can.html"><span class="doc">CAN</span></a>, <a class="reference internal" href="i2c.html"><span class="doc">I2C</span></a>, <a class="reference internal" href="serial.html"><span class="doc">Serial</span></a>, <a class="reference internal" href="spi.html"><span class="doc">SPI</span></a>, <a class="reference internal" href="usb.html"><span class="doc">USB</span></a></p></td>
+</tr>
+<tr class="row-odd"><th class="stub"><p>Motion and sensing</p></th>
+<td><p><a class="reference internal" href="motor.html"><span class="doc">Motor</span></a>, <a class="reference internal" href="sensors.html"><span class="doc">Sensors</span></a>, <a class="reference internal" href="servo.html"><span class="doc">Servo</span></a></p></td>
+</tr>
+<tr class="row-even"><th class="stub"><p>Timing and data movement</p></th>
+<td><p><a class="reference internal" href="steady_clock.html"><span class="doc">Steady clock</span></a>, <a class="reference internal" href="memory_copier.html"><span class="doc">Memory copier</span></a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="resource-management-and-coordination">
+<h2>Resource management and coordination<a class="headerlink" href="#resource-management-and-coordination" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><th class="stub"><p>Ownership and storage</p></th>
+<td><p><a class="reference internal" href="lifetime.html"><span class="doc">Lifetime</span></a>, <a class="reference internal" href="memory.html"><span class="doc">Memory</span></a></p></td>
+</tr>
+<tr class="row-even"><th class="stub"><p>Coordination</p></th>
+<td><p><a class="reference internal" href="lock.html"><span class="doc">Locks</span></a>, <a class="reference internal" href="subscription.html"><span class="doc">Subscriptions</span></a>, <a class="reference internal" href="waiter.html"><span class="doc">Waiter</span></a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="foundational-types-and-utilities">
+<h2>Foundational types and utilities<a class="headerlink" href="#foundational-types-and-utilities" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><th class="stub"><p>Values and storage</p></th>
+<td><p><a class="reference internal" href="units.html"><span class="doc">Units</span></a>, <a class="reference internal" href="containers.html"><span class="doc">Containers</span></a></p></td>
+</tr>
+<tr class="row-even"><th class="stub"><p>Library support</p></th>
+<td><p><a class="reference internal" href="hal.html"><span class="doc">Overview</span></a>, <a class="reference internal" href="error.html"><span class="doc">Errors</span></a>, <a class="reference internal" href="functional.html"><span class="doc">Functions and callbacks</span></a></p></td>
+</tr>
+</tbody>
+</table>
 </div>
 <div class="toctree-wrapper compound">
-<p aria-level="2" class="caption" role="heading"><span class="caption-text">Resource management and coordination</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="lifetime.html">lifetime</a></li>
-<li class="toctree-l1"><a class="reference internal" href="lock.html">lock</a></li>
-<li class="toctree-l1"><a class="reference internal" href="memory.html">memory</a></li>
-<li class="toctree-l1"><a class="reference internal" href="subscription.html">subscription</a></li>
-<li class="toctree-l1"><a class="reference internal" href="waiter.html">waiter</a></li>
-</ul>
 </div>
 <div class="toctree-wrapper compound">
-<p aria-level="2" class="caption" role="heading"><span class="caption-text">Foundational types and utilities</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="hal.html">hal</a></li>
-<li class="toctree-l1"><a class="reference internal" href="containers.html">containers</a></li>
-<li class="toctree-l1"><a class="reference internal" href="error.html">error</a></li>
-<li class="toctree-l1"><a class="reference internal" href="functional.html">functional</a></li>
-<li class="toctree-l1"><a class="reference internal" href="units.html">units</a></li>
-</ul>
 </div>
+<div class="toctree-wrapper compound">
+</div>
+</section>
 </section>
 
 
@@ -790,6 +817,22 @@ Inline version namespaces are shown with their public <code class="docutils lite
                 <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
                 <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hardware-interfaces">Hardware interfaces</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#resource-management-and-coordination">Resource management and coordination</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#foundational-types-and-utilities">Foundational types and utilities</a><ul class="nav section-nav flex-column">
+</ul>
+</li>
+</ul>
+  </nav></div>
 
   <div class="sidebar-secondary-item">
 
