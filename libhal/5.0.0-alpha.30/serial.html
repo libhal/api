@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>serial &#8212; libhal  documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="_static/extra.css?v=e42c4877" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'serial';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://libhal.github.io/api/libhal/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '5.0.0-alpha.30';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="_static/favicon.ico"/>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="servo" href="servo.html" />
+    <link rel="prev" title="sensors" href="sensors.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/logo.png" class="logo__image only-light" alt="libhal  documentation - Home"/>
+    <img src="_static/logo.png" class="logo__image only-dark pst-js-only" alt="libhal  documentation - Home"/>
+  
+  
+</a></div>
+    
+      <div class="navbar-item">
+<nav class="navbar-nav">
+  <p
+    class="sidebar-header-items__title"
+    role="heading"
+    aria-level="2"
+    aria-label="Site Navigation"
+  ></p>
+  <ul class="bd-navbar-elements navbar-nav">
+    <li class="nav-item dropdown">
+      <button
+        class="btn dropdown-toggle nav-item"
+        type="button"
+        data-bs-toggle="dropdown"
+        aria-expanded="false"
+        aria-controls="pst-nav-more-links"
+      >
+        Guides
+      </button>
+      <ul id="pst-nav-more-links" class="dropdown-menu">
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/"
+          >
+            🏡 Introduction
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/getting_started/"
+          >
+            🚀 Getting Started
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/user_guide/fundamentals/"
+          >
+            📖 User Guide
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/contributor_guide/philosophy/"
+          >
+            📚 Contributor Guides
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/project_information/status/"
+          >
+            📊 Project Information
+          </a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</nav></div>
+    
+      <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="analog.html">
+    analog
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="can.html">
+    can
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="gpio.html">
+    gpio
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="i2c.html">
+    i2c
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="interrupts.html">
+    interrupts
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="memory_copier.html">
+    memory copier
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="motor.html">
+    motor
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="pwm.html">
+    pwm
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="sensors.html">
+    sensors
+  </a>
+</li>
+
+
+<li class=" current active">
+  <a class="nav-link dropdown-item nav-internal" href="#" aria-current="page">
+    serial
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="servo.html">
+    servo
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="spi.html">
+    spi
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="steady_clock.html">
+    steady clock
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="usb.html">
+    usb
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="lifetime.html">
+    lifetime
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="lock.html">
+    lock
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="memory.html">
+    memory
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="subscription.html">
+    subscription
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="waiter.html">
+    waiter
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="hal.html">
+    hal
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="containers.html">
+    containers
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="error.html">
+    error
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="functional.html">
+    functional
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="units.html">
+    units
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+    <div class="navbar-persistent--mobile">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="analog.html">
+    analog
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="can.html">
+    can
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="gpio.html">
+    gpio
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="i2c.html">
+    i2c
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="interrupts.html">
+    interrupts
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="memory_copier.html">
+    memory copier
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="motor.html">
+    motor
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="pwm.html">
+    pwm
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="sensors.html">
+    sensors
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
+    serial
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="servo.html">
+    servo
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="spi.html">
+    spi
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="steady_clock.html">
+    steady clock
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="usb.html">
+    usb
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="lifetime.html">
+    lifetime
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="lock.html">
+    lock
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="memory.html">
+    memory
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="subscription.html">
+    subscription
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="waiter.html">
+    waiter
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="hal.html">
+    hal
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="containers.html">
+    containers
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="error.html">
+    error
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="functional.html">
+    functional
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="units.html">
+    units
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"></div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">serial</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="serial">
+<h1>serial<a class="headerlink" href="#serial" title="Link to this heading">#</a></h1>
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal6serialE">
+<span id="_CPPv3N3hal6serialE"></span><span id="_CPPv2N3hal6serialE"></span><span id="hal::serial"></span><span class="target" id="classhal_1_1serial"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">serial</span></span></span><a class="headerlink" href="#_CPPv4N3hal6serialE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Hardware abstract interface for the serial communication protocol. </p>
+<p>Use this interface for hardware that implements a serial protocol like UART, RS232, RS485 and others that use a similar communication protocol but may use different voltage schemes.</p>
+<p>This interface only works 8-bit serial data frames.</p>
+<p>Due to the asynchronous and unformatted nature of serial communication protocols, all implementations of serial devices must be buffered. Buffered, in this case, is defined as automatic storage of received bytes without direct application intervention.</p>
+<p>All implementations MUST allow the user to supply their own buffer of arbitrary size up to the limits of what hardware can support. This allows a developer the ability to tailored the buffer size to the needs of the application.</p>
+<p>Examples of buffering schemes are:</p>
+<p><ul class="simple">
+<li><p>Using DMA to copy data from a serial peripheral to a region of memory</p></li>
+<li><p>Using interrupts when a serial peripheral’s queue has filled to a point. Refrain from using interrupts if the peripheral’s byte queue is only of size 1. This is bad for runtime performance and can result in missed bytes. </p></li>
+</ul>
+</p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal6serial9configureERK8settings">
+<span id="_CPPv3N3hal6serial9configureERK8settings"></span><span id="_CPPv2N3hal6serial9configureERK8settings"></span><span id="hal::serial::configure__settingsCR"></span><span class="target" id="classhal_1_1serial_1ac343e873c9ef34fd54687842fb4ea4b8"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">configure</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hal6serial8settingsE" title="hal::serial::settings"><span class="n"><span class="pre">settings</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_settings</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal6serial9configureERK8settings" title="Link to this definition">#</a><br /></dt>
+<dd><p>Configure serial to match the settings supplied. </p>
+<p>Implementing drivers must verify if the settings can be applied to hardware before modifying the hardware. This will ensure that if this operation fails, the state of the serial device has not changed.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_settings</strong> – - settings to apply to serial driver </p>
+</dd>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">hal</span><span class="p">::</span><a class="reference internal" href="error.html#_CPPv4N3hal23operation_not_supportedE" title="hal::operation_not_supported"><span class="n">operation_not_supported</span></a></span></span> – - if the settings could not be achieved. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal6serial5writeEN3mem12scatter_spanIKN3hal4byteEEE">
+<span id="_CPPv3N3hal6serial5writeEN3mem12scatter_spanIKN3hal4byteEEE"></span><span id="_CPPv2N3hal6serial5writeEN3mem12scatter_spanIKN3hal4byteEEE"></span><span id="hal::serial::write__mem::scatter_span:hal::byteC:"></span><span class="target" id="classhal_1_1serial_1a75924ab63883f45f17d2684985bf1c9f"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">write</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">mem</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">scatter_span</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="units.html#_CPPv4N3hal4byteE" title="hal::byte"><span class="n"><span class="pre">byte</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_data</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal6serial5writeEN3mem12scatter_spanIKN3hal4byteEEE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Write data to the transmitter line of the serial port. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_data</strong> – - data to be transmitted over the serial port </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal6serial14receive_bufferEv">
+<span id="_CPPv3N3hal6serial14receive_bufferEv"></span><span id="_CPPv2N3hal6serial14receive_bufferEv"></span><span id="hal::serial::receive_buffer"></span><span class="target" id="classhal_1_1serial_1a5ada16596710ee3347822686886be730"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="containers.html#_CPPv4I0EN3hal13circular_spanE" title="hal::circular_span"><span class="n"><span class="pre">circular_span</span></span></a><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="units.html#_CPPv4N3hal4byteE" title="hal::byte"><span class="n"><span class="pre">byte</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">receive_buffer</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal6serial14receive_bufferEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Returns this serial driver’s receive buffer. </p>
+<p>Use this with <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1serial_1ae3f13004904f0bd9ed780fc4ced08eb0"><span class="std std-ref"><span class="pre">receive_count()</span></span></a></code> to find out how many new bytes have arrived and where they are. See the docs for <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1serial_1ae3f13004904f0bd9ed780fc4ced08eb0"><span class="std std-ref"><span class="pre">receive_count()</span></span></a></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="containers.html#classhal_1_1circular__span"><span class="std std-ref">circular_span&lt;hal::byte const&gt;</span></a> - a const span to the receive buffer used by the serial port. Calling <code class="docutils literal notranslate"><span class="pre">size()</span></code> on the span will always return a value of at least 1. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal6serial13receive_countEv">
+<span id="_CPPv3N3hal6serial13receive_countEv"></span><span id="_CPPv2N3hal6serial13receive_countEv"></span><span id="hal::serial::receive_count"></span><span class="target" id="classhal_1_1serial_1ae3f13004904f0bd9ed780fc4ced08eb0"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="units.html#_CPPv4N3hal5usizeE" title="hal::usize"><span class="n"><span class="pre">usize</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">receive_count</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal6serial13receive_countEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Returns the total number of bytes received. </p>
+<p>The count starts at 0 when the driver is created and increases by one for every byte written into the receive buffer. It never goes back, except that it wraps from the maximum value of <code class="docutils literal notranslate"><a class="reference internal" href="units.html#namespacehal_1ae7f2418d772306b2aede4093d29ae44e"><span class="std std-ref"><span class="pre">usize</span></span></a></code> to 0.</p>
+<p>Subtract an earlier count to find how many bytes arrived since then. The subtraction is unsigned, so it stays correct across the wrap:</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="k">auto</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">before</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">port</span><span class="p">.</span><span class="n">receive_count</span><span class="p">();</span>
+<span class="c1">// ... wait for new data ...</span>
+<span class="k">auto</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">received</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">port</span><span class="p">.</span><span class="n">receive_count</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">before</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>If <code class="docutils literal notranslate"><span class="pre">received</span></code> is larger than <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1serial_1a5ada16596710ee3347822686886be730"><span class="std std-ref"><span class="pre">receive_buffer()</span></span></a><span class="pre">.size()</span></code>, the oldest of those bytes were overwritten before they could be read.</p>
+<p><code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1serial_1a5ada16596710ee3347822686886be730"><span class="std std-ref"><span class="pre">receive_buffer()</span></span></a></code> returns a <code class="docutils literal notranslate"><a class="reference internal" href="containers.html#classhal_1_1circular__span"><span class="std std-ref"><span class="pre">circular_span</span></span></a></code>, which wraps any index to its size, so a count can index it directly. The next byte will be written at <code class="docutils literal notranslate"><span class="pre">buffer[port.receive_count()]</span></code>, and the bytes that arrived since <code class="docutils literal notranslate"><span class="pre">before</span></code> are, oldest first:</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="k">auto</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">buffer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">port</span><span class="p">.</span><span class="n">receive_buffer</span><span class="p">();</span>
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">hal</span><span class="o">::</span><span class="n">usize</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">received</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="k">auto</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="kt">byte</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">buffer</span><span class="p">[</span><span class="n">before</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">i</span><span class="p">];</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>When the count wraps to 0, indexes taken from it jump to 0 too, unless the buffer’s size is a power of two.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>usize - the number of bytes received since the driver was created, modulo the range of <code class="docutils literal notranslate"><a class="reference internal" href="units.html#namespacehal_1ae7f2418d772306b2aede4093d29ae44e"><span class="std std-ref"><span class="pre">usize</span></span></a></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal6serial8settingsE">
+<span id="_CPPv3N3hal6serial8settingsE"></span><span id="_CPPv2N3hal6serial8settingsE"></span><span id="hal::serial::settings"></span><span class="target" id="structhal_1_1serial_1_1settings"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">settings</span></span></span><a class="headerlink" href="#_CPPv4N3hal6serial8settingsE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Generic settings for a standard serial device. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-types">Public Types</p>
+<dl class="cpp enum-class">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal6serial8settings9stop_bitsE">
+<span id="_CPPv3N3hal6serial8settings9stop_bitsE"></span><span id="_CPPv2N3hal6serial8settings9stop_bitsE"></span><span class="target" id="structhal_1_1serial_1_1settings_1ac253bdc13c2f04bd13d2bbb161d94c95"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">stop_bits</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="units.html#_CPPv4N3hal2u8E" title="hal::u8"><span class="n"><span class="pre">u8</span></span></a><a class="headerlink" href="#_CPPv4N3hal6serial8settings9stop_bitsE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Set of available stop bits options. </p>
+<p><em>Values:</em></p>
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal6serial8settings9stop_bits3oneE">
+<span id="_CPPv3N3hal6serial8settings9stop_bits3oneE"></span><span id="_CPPv2N3hal6serial8settings9stop_bits3oneE"></span><span class="target" id="structhal_1_1serial_1_1settings_1ac253bdc13c2f04bd13d2bbb161d94c95af97c5d29941bfb1b2fdab0874906ab82"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">one</span></span></span><a class="headerlink" href="#_CPPv4N3hal6serial8settings9stop_bits3oneE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal6serial8settings9stop_bits3twoE">
+<span id="_CPPv3N3hal6serial8settings9stop_bits3twoE"></span><span id="_CPPv2N3hal6serial8settings9stop_bits3twoE"></span><span class="target" id="structhal_1_1serial_1_1settings_1ac253bdc13c2f04bd13d2bbb161d94c95ab8a9f715dbb64fd5c56e7783c6820a61"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">two</span></span></span><a class="headerlink" href="#_CPPv4N3hal6serial8settings9stop_bits3twoE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK3hal6serial8settingsssERK8settings">
+<span id="_CPPv3NK3hal6serial8settingsssERK8settings"></span><span id="_CPPv2NK3hal6serial8settingsssERK8settings"></span><span class="target" id="structhal_1_1serial_1_1settings_1ad6e656183c37a39f5a59372663b1b27f"></span><span class="kt"><span class="pre">auto</span></span><span class="w"> </span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">&lt;=&gt;</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hal6serial8settingsE" title="hal::serial::settings"><span class="n"><span class="pre">settings</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="p"><span class="pre">&amp;</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">default</span></span><a class="headerlink" href="#_CPPv4NK3hal6serial8settingsssERK8settings" title="Link to this definition">#</a><br /></dt>
+<dd><p>Enables default comparison. </p>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal6serial8settings9baud_rateE">
+<span id="_CPPv3N3hal6serial8settings9baud_rateE"></span><span id="_CPPv2N3hal6serial8settings9baud_rateE"></span><span id="hal::serial::settings::baud_rate__hertz"></span><span class="target" id="structhal_1_1serial_1_1settings_1a172e43575366b280b3c613623daccab7"></span><a class="reference internal" href="units.html#_CPPv4N3hal5hertzE" title="hal::hertz"><span class="n"><span class="pre">hertz</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">baud_rate</span></span></span><a class="headerlink" href="#_CPPv4N3hal6serial8settings9baud_rateE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The operating speed of the baud rate (in units of bits per second). </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal6serial8settings4stopE">
+<span id="_CPPv3N3hal6serial8settings4stopE"></span><span id="_CPPv2N3hal6serial8settings4stopE"></span><span id="hal::serial::settings::stop__stop_bits"></span><span class="target" id="structhal_1_1serial_1_1settings_1ab1962693d243656902829372fdaddd93"></span><a class="reference internal" href="#_CPPv4N3hal6serial8settings9stop_bitsE" title="hal::serial::settings::stop_bits"><span class="n"><span class="pre">stop_bits</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">stop</span></span></span><a class="headerlink" href="#_CPPv4N3hal6serial8settings4stopE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Number of stop bits for each frame. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp enum-class">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal6serial8settings6parityE">
+<span id="_CPPv3N3hal6serial8settings6parityE"></span><span id="_CPPv2N3hal6serial8settings6parityE"></span><span class="target" id="structhal_1_1serial_1_1settings_1aa616327876235610cdfd9b2e8d62949a"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4N3hal6serialE" title="hal::serial"><span class="n"><span class="pre">serial</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4N3hal6serial8settingsE" title="hal::serial::settings"><span class="n"><span class="pre">settings</span></span></a><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">parity</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="units.html#_CPPv4N3hal2u8E" title="hal::u8"><span class="n"><span class="pre">u8</span></span></a><a class="headerlink" href="#_CPPv4N3hal6serial8settings6parityE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Set of parity bit options. </p>
+<p><em>Values:</em></p>
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal6serial8settings6parity4noneE">
+<span id="_CPPv3N3hal6serial8settings6parity4noneE"></span><span id="_CPPv2N3hal6serial8settings6parity4noneE"></span><span class="target" id="structhal_1_1serial_1_1settings_1aa616327876235610cdfd9b2e8d62949aa334c4a4c42fdb79d7ebc3e73b517e6f8"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">none</span></span></span><a class="headerlink" href="#_CPPv4N3hal6serial8settings6parity4noneE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Disable parity bit as part of the frame. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal6serial8settings6parity3oddE">
+<span id="_CPPv3N3hal6serial8settings6parity3oddE"></span><span id="_CPPv2N3hal6serial8settings6parity3oddE"></span><span class="target" id="structhal_1_1serial_1_1settings_1aa616327876235610cdfd9b2e8d62949aaa2b6f2a6066ed8700d83335fc50a2b8e"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">odd</span></span></span><a class="headerlink" href="#_CPPv4N3hal6serial8settings6parity3oddE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Enable parity and set 1 (HIGH) when the number of bits is odd. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal6serial8settings6parity4evenE">
+<span id="_CPPv3N3hal6serial8settings6parity4evenE"></span><span id="_CPPv2N3hal6serial8settings6parity4evenE"></span><span class="target" id="structhal_1_1serial_1_1settings_1aa616327876235610cdfd9b2e8d62949aacc935c5faf4c8f7a0468d7552a9b8138"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">even</span></span></span><a class="headerlink" href="#_CPPv4N3hal6serial8settings6parity4evenE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Enable parity and set 1 (HIGH) when the number of bits is even. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal6serial8settings6parity7forced1E">
+<span id="_CPPv3N3hal6serial8settings6parity7forced1E"></span><span id="_CPPv2N3hal6serial8settings6parity7forced1E"></span><span class="target" id="structhal_1_1serial_1_1settings_1aa616327876235610cdfd9b2e8d62949aab84b8cf8e4af79a2a4bee99694be7f33"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">forced1</span></span></span><a class="headerlink" href="#_CPPv4N3hal6serial8settings6parity7forced1E" title="Link to this definition">#</a><br /></dt>
+<dd><p>Enable parity bit and always return 1 (HIGH) for ever frame. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal6serial8settings6parity7forced0E">
+<span id="_CPPv3N3hal6serial8settings6parity7forced0E"></span><span id="_CPPv2N3hal6serial8settings6parity7forced0E"></span><span class="target" id="structhal_1_1serial_1_1settings_1aa616327876235610cdfd9b2e8d62949aa60f2dab25d32fc2bce590dc511a72dae"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">forced0</span></span></span><a class="headerlink" href="#_CPPv4N3hal6serial8settings6parity7forced0E" title="Link to this definition">#</a><br /></dt>
+<dd><p>Enable parity bit and always return 0 (LOW) for ever frame. </p>
+</dd></dl>
+
+</dd></dl>
+
+<p>The <code class="docutils literal notranslate"><span class="pre">settings::parity</span></code> data member selects the parity mode for each frame.
+Its default is <code class="docutils literal notranslate"><span class="pre">settings::parity::none</span></code>.</p>
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal16serial_interruptE">
+<span id="_CPPv3N3hal16serial_interruptE"></span><span id="_CPPv2N3hal16serial_interruptE"></span><span id="hal::serial_interrupt"></span><span class="target" id="classhal_1_1serial__interrupt"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">serial_interrupt</span></span></span><a class="headerlink" href="#_CPPv4N3hal16serial_interruptE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Serial receive event interrupt hardware abstraction. </p>
+<p>Use this interface to run a callback when the serial port’s RX line goes idle or its receive buffer is filling up. Drivers vend this interface alongside <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1serial"><span class="std std-ref"><span class="pre">hal::serial</span></span></a></code>.</p>
+<p>Drivers whose hardware can signal these conditions via interrupt use it directly. Drivers whose hardware cannot can still implement this interface by taking a <code class="docutils literal notranslate"><a class="reference internal" href="interrupts.html#classhal_1_1timed__interrupt"><span class="std std-ref"><span class="pre">hal::timed_interrupt</span></span></a></code> and running it in periodic mode to check the receive cursor: if the cursor moved and has since stopped, report <code class="docutils literal notranslate"><span class="pre">idle</span></code>; if at least half of the receive buffer has filled since the last event, report <code class="docutils literal notranslate"><span class="pre">high_water</span></code>. The tick period sets the idle timeout and how far the buffer can fill before it is noticed.</p>
+<p>Drivers must not invoke the callback once per received byte. The callback is invoked when the RX line goes idle, or after at least half of the receive buffer has filled since the last event. A driver may combine conditions found in the same interrupt into one call, but does not have to. If the application falls more than half a buffer behind, unread data is overwritten without notice.</p>
+<p>Contract: at most ONE subscriber at a time. Subscribing while one is active throws <a class="reference internal" href="subscription.html#structhal_1_1subscription__busy"><span class="std std-ref">hal::subscription_busy</span></a>.</p>
+<p>Interrupt context: never call <a class="reference internal" href="#classhal_1_1serial__interrupt_1a01827e50f1c2eb8f33e3693611468c14"><span class="std std-ref">on_receive()</span></a> from an interrupt service routine, including from inside a callback, and never destroy, reset() or assign a subscription there. To change behavior, change state inside the callback object. To swap callbacks, reset() the subscription, then assign it a new one from outside of interrupt context. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal16serial_interrupt10on_receiveE10static_refI23serial_receive_callbackE12serial_event">
+<span id="_CPPv3N3hal16serial_interrupt10on_receiveE10static_refI23serial_receive_callbackE12serial_event"></span><span id="_CPPv2N3hal16serial_interrupt10on_receiveE10static_refI23serial_receive_callbackE12serial_event"></span><span id="hal::serial_interrupt::on_receive__static_ref:serial_receive_callback:.serial_event"></span><span class="target" id="classhal_1_1serial__interrupt_1a01827e50f1c2eb8f33e3693611468c14"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">on_receive</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="lifetime.html#_CPPv4I0EN3hal10static_refE" title="hal::static_ref"><span class="n"><span class="pre">static_ref</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N3hal23serial_receive_callbackE" title="hal::serial_receive_callback"><span class="n"><span class="pre">serial_receive_callback</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_callback</span></span>, <a class="reference internal" href="#_CPPv4N3hal12serial_eventE" title="hal::serial_event"><span class="n"><span class="pre">serial_event</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_events</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal16serial_interrupt10on_receiveE10static_refI23serial_receive_callbackE12serial_event" title="Link to this definition">#</a><br /></dt>
+<dd><p>Register a callback for the rest of the program. </p>
+<p>Receive events before a callback is installed are not reported, although the data is still written into the receive buffer.</p>
+<p>The registration is permanent: the subscriber slot stays taken for the rest of the program.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Never call <a class="reference internal" href="#classhal_1_1serial__interrupt_1a01827e50f1c2eb8f33e3693611468c14"><span class="std std-ref">on_receive()</span></a> from an interrupt service routine, including from inside a callback. It throws <code class="docutils literal notranslate"><a class="reference internal" href="subscription.html#structhal_1_1subscription__busy"><span class="std std-ref"><span class="pre">hal::subscription_busy</span></span></a></code> if a subscriber is already registered, and an exception cannot unwind out of an interrupt service routine.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>p_callback</strong> – - callback with static storage duration </p></li>
+<li><p><strong>p_events</strong> – - the conditions to detect. The callback is only invoked with these flags. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">hal</span><span class="p">::</span><a class="reference internal" href="subscription.html#_CPPv4N3hal17subscription_busyE" title="hal::subscription_busy"><span class="n">subscription_busy</span></a></span></span> – - if a subscriber is already registered </p></li>
+<li><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">hal</span><span class="p">::</span><a class="reference internal" href="error.html#_CPPv4N3hal23operation_not_supportedE" title="hal::operation_not_supported"><span class="n">operation_not_supported</span></a></span></span> – - if the driver cannot detect one or more of the conditions in p_events. </p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal16serial_interrupt10on_receiveER23serial_receive_callback12serial_event">
+<span id="_CPPv3N3hal16serial_interrupt10on_receiveER23serial_receive_callback12serial_event"></span><span id="_CPPv2N3hal16serial_interrupt10on_receiveER23serial_receive_callback12serial_event"></span><span id="hal::serial_interrupt::on_receive__serial_receive_callbackR.serial_event"></span><span class="target" id="classhal_1_1serial__interrupt_1a40a2e38dcecc5678f187412eb6e6c43e"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="subscription.html#_CPPv4N3hal12subscriptionE" title="hal::subscription"><span class="n"><span class="pre">subscription</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">on_receive</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hal23serial_receive_callbackE" title="hal::serial_receive_callback"><span class="n"><span class="pre">serial_receive_callback</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_callback</span></span>, <a class="reference internal" href="#_CPPv4N3hal12serial_eventE" title="hal::serial_event"><span class="n"><span class="pre">serial_event</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_events</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal16serial_interrupt10on_receiveER23serial_receive_callback12serial_event" title="Link to this definition">#</a><br /></dt>
+<dd><p>Register a callback until the returned subscription is destroyed. </p>
+<p>Invoked on serial receive events. Receive events before a callback is installed are not reported, although the data is still written into the receive buffer.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Never call <a class="reference internal" href="#classhal_1_1serial__interrupt_1a01827e50f1c2eb8f33e3693611468c14"><span class="std std-ref">on_receive()</span></a> from an interrupt service routine, including from inside a callback. It throws <code class="docutils literal notranslate"><a class="reference internal" href="subscription.html#structhal_1_1subscription__busy"><span class="std std-ref"><span class="pre">hal::subscription_busy</span></span></a></code> if a subscriber is already registered, and an exception cannot unwind out of an interrupt service routine. Destroy the returned subscription outside of interrupt context too.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>p_callback</strong> – - the callback to invoke </p></li>
+<li><p><strong>p_events</strong> – - the conditions to detect. The callback is only invoked with these flags. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">hal</span><span class="p">::</span><a class="reference internal" href="subscription.html#_CPPv4N3hal17subscription_busyE" title="hal::subscription_busy"><span class="n">subscription_busy</span></a></span></span> – - if a subscriber is already registered </p></li>
+<li><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">hal</span><span class="p">::</span><a class="reference internal" href="error.html#_CPPv4N3hal23operation_not_supportedE" title="hal::operation_not_supported"><span class="n">operation_not_supported</span></a></span></span> – - if the driver cannot detect one or more of the conditions in p_events </p></li>
+</ul>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>subscription - unregisters the callback when destroyed </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal23serial_receive_callbackE">
+<span id="_CPPv3N3hal23serial_receive_callbackE"></span><span id="_CPPv2N3hal23serial_receive_callbackE"></span><span id="hal::serial_receive_callback"></span><span class="target" id="structhal_1_1serial__receive__callback"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">serial_receive_callback</span></span></span><a class="headerlink" href="#_CPPv4N3hal23serial_receive_callbackE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Callback object invoked by a <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1serial__interrupt"><span class="std std-ref"><span class="pre">serial_interrupt</span></span></a></code> on receive events. </p>
+<p>The callback runs in interrupt context. It must be short, must not block, and must not throw: an exception cannot unwind out of an interrupt service routine. Read data through <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1serial_1a5ada16596710ee3347822686886be730"><span class="std std-ref"><span class="pre">serial::receive_buffer()</span></span></a></code> outside of the callback. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal23serial_receive_callback8callbackE12serial_event">
+<span id="_CPPv3N3hal23serial_receive_callback8callbackE12serial_event"></span><span id="_CPPv2N3hal23serial_receive_callback8callbackE12serial_event"></span><span id="hal::serial_receive_callback::callback__serial_event"></span><span class="target" id="structhal_1_1serial__receive__callback_1af09c5b28f9600d5efc6bf4630c538f51"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">callback</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hal12serial_eventE" title="hal::serial_event"><span class="n"><span class="pre">serial_event</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_events</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><a class="headerlink" href="#_CPPv4N3hal23serial_receive_callback8callbackE12serial_event" title="Link to this definition">#</a><br /></dt>
+<dd><p>Invoked when one or more serial receive conditions occur. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_events</strong> – - the conditions that occurred, as bit flags. Never zero, and only ever flags that were requested in <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1serial__interrupt_1a01827e50f1c2eb8f33e3693611468c14"><span class="std std-ref"><span class="pre">serial_interrupt::on_receive()</span></span></a></code>. </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp enum-class">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal12serial_eventE">
+<span id="_CPPv3N3hal12serial_eventE"></span><span id="_CPPv2N3hal12serial_eventE"></span><span class="target" id="namespacehal_1acd2ca34e15b8cc0feca46b9b6e1836e6"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">serial_event</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="units.html#_CPPv4N3hal2u8E" title="hal::u8"><span class="n"><span class="pre">u8</span></span></a><a class="headerlink" href="#_CPPv4N3hal12serial_eventE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Receive conditions reported to a <code class="docutils literal notranslate"><a class="reference internal" href="#structhal_1_1serial__receive__callback"><span class="std std-ref"><span class="pre">serial_receive_callback</span></span></a></code>. </p>
+<p>The values are bit flags, and a single callback may report several at once. Test them with <code class="docutils literal notranslate"><span class="pre">operator&amp;</span></code>, for example <code class="docutils literal notranslate"><span class="pre">if</span> <span class="pre">(p_events</span> <span class="pre">&amp;</span> <a class="reference internal" href="#namespacehal_1acd2ca34e15b8cc0feca46b9b6e1836e6aec2f993aec2c27fc750119ab17b16cdb"><span class="std std-ref"><span class="pre">hal::serial_event::idle</span></span></a><span class="pre">)</span></code>, never by comparing for equality, so that flags added later do not break existing callbacks.</p>
+<p>An event means “check `receive_count()`”, not “N bytes arrived”. Events can arrive close together, for example <code class="docutils literal notranslate"><span class="pre">high_water</span></code> and <code class="docutils literal notranslate"><span class="pre">idle</span></code> when a burst ends right at the middle of the receive buffer, so callbacks must not count events to track data. </p>
+<p><em>Values:</em></p>
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal12serial_event4idleE">
+<span id="_CPPv3N3hal12serial_event4idleE"></span><span id="_CPPv2N3hal12serial_event4idleE"></span><span class="target" id="namespacehal_1acd2ca34e15b8cc0feca46b9b6e1836e6aec2f993aec2c27fc750119ab17b16cdb"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">idle</span></span></span><a class="headerlink" href="#_CPPv4N3hal12serial_event4idleE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The RX line went idle after receiving one or more bytes. The idle timeout is implementation-defined, typically one or a few character times. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal12serial_event10high_waterE">
+<span id="_CPPv3N3hal12serial_event10high_waterE"></span><span id="_CPPv2N3hal12serial_event10high_waterE"></span><span class="target" id="namespacehal_1acd2ca34e15b8cc0feca46b9b6e1836e6a1a5078267f37a0d7b8aebfc83557e4bf"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">high_water</span></span></span><a class="headerlink" href="#_CPPv4N3hal12serial_event10high_waterE" title="Link to this definition">#</a><br /></dt>
+<dd><p>At least half of <code class="docutils literal notranslate"><span class="pre">receive_buffer().size()</span></code> has been received since the last event. Unread data is approaching the buffer’s capacity: read soon or it will be overwritten. </p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3halorE12serial_event12serial_event">
+<span id="_CPPv3N3halorE12serial_event12serial_event"></span><span id="_CPPv2N3halorE12serial_event12serial_event"></span><span id="hal::or-operator__serial_event.serial_eventCE"></span><span class="target" id="namespacehal_1a8a4df919db3e5f28141e19eabbb29f6a"></span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal12serial_eventE" title="hal::serial_event"><span class="n"><span class="pre">serial_event</span></span></a><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">|</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hal12serial_eventE" title="hal::serial_event"><span class="n"><span class="pre">serial_event</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_lhs</span></span>, <a class="reference internal" href="#_CPPv4N3hal12serial_eventE" title="hal::serial_event"><span class="n"><span class="pre">serial_event</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_rhs</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3halorE12serial_event12serial_event" title="Link to this definition">#</a><br /></dt>
+<dd><p>Combine serial event flags. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>p_lhs</strong> – - flags to combine </p></li>
+<li><p><strong>p_rhs</strong> – - flags to combine </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>serial_event - the union of both sets of flags </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3halanE12serial_event12serial_event">
+<span id="_CPPv3N3halanE12serial_event12serial_event"></span><span id="_CPPv2N3halanE12serial_event12serial_event"></span><span id="hal::and-operator__serial_event.serial_eventCE"></span><span class="target" id="namespacehal_1acac4cfc440b6271826c12f92bc78d6dc"></span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">&amp;</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hal12serial_eventE" title="hal::serial_event"><span class="n"><span class="pre">serial_event</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_events</span></span>, <a class="reference internal" href="#_CPPv4N3hal12serial_eventE" title="hal::serial_event"><span class="n"><span class="pre">serial_event</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_flags</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3halanE12serial_event12serial_event" title="Link to this definition">#</a><br /></dt>
+<dd><p>Check whether a set of serial event flags contains any of some flags. </p>
+<p>Returns bool rather than serial_event so it can be used directly in a condition: <code class="docutils literal notranslate"><span class="pre">if</span> <span class="pre">(p_events</span> <span class="pre">&amp;</span> <a class="reference internal" href="#namespacehal_1acd2ca34e15b8cc0feca46b9b6e1836e6aec2f993aec2c27fc750119ab17b16cdb"><span class="std std-ref"><span class="pre">hal::serial_event::idle</span></span></a><span class="pre">)</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>p_events</strong> – - the flags reported to a callback </p></li>
+<li><p><strong>p_flags</strong> – - the flag, or flags, to look for </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>true - if any flag in p_flags is set in p_events </p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="sensors.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">sensors</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="servo.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">servo</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal6serialE"><code class="docutils literal notranslate"><span class="pre">hal::serial</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal6serial9configureERK8settings"><code class="docutils literal notranslate"><span class="pre">configure()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal6serial5writeEN3mem12scatter_spanIKN3hal4byteEEE"><code class="docutils literal notranslate"><span class="pre">write()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal6serial14receive_bufferEv"><code class="docutils literal notranslate"><span class="pre">receive_buffer()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal6serial13receive_countEv"><code class="docutils literal notranslate"><span class="pre">receive_count()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal6serial8settingsE"><code class="docutils literal notranslate"><span class="pre">hal::serial::settings</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal6serial8settings9stop_bitsE"><code class="docutils literal notranslate"><span class="pre">stop_bits</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal6serial8settings9stop_bits3oneE"><code class="docutils literal notranslate"><span class="pre">one</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal6serial8settings9stop_bits3twoE"><code class="docutils literal notranslate"><span class="pre">two</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hal6serial8settingsssERK8settings"><code class="docutils literal notranslate"><span class="pre">operator&lt;=&gt;()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal6serial8settings9baud_rateE"><code class="docutils literal notranslate"><span class="pre">baud_rate</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal6serial8settings4stopE"><code class="docutils literal notranslate"><span class="pre">stop</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal6serial8settings6parityE"><code class="docutils literal notranslate"><span class="pre">parity</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal6serial8settings6parity4noneE"><code class="docutils literal notranslate"><span class="pre">none</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal6serial8settings6parity3oddE"><code class="docutils literal notranslate"><span class="pre">odd</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal6serial8settings6parity4evenE"><code class="docutils literal notranslate"><span class="pre">even</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal6serial8settings6parity7forced1E"><code class="docutils literal notranslate"><span class="pre">forced1</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal6serial8settings6parity7forced0E"><code class="docutils literal notranslate"><span class="pre">forced0</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal16serial_interruptE"><code class="docutils literal notranslate"><span class="pre">hal::serial_interrupt</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal16serial_interrupt10on_receiveE10static_refI23serial_receive_callbackE12serial_event"><code class="docutils literal notranslate"><span class="pre">on_receive()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal16serial_interrupt10on_receiveER23serial_receive_callback12serial_event"><code class="docutils literal notranslate"><span class="pre">on_receive()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal23serial_receive_callbackE"><code class="docutils literal notranslate"><span class="pre">hal::serial_receive_callback</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal23serial_receive_callback8callbackE12serial_event"><code class="docutils literal notranslate"><span class="pre">callback()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal12serial_eventE"><code class="docutils literal notranslate"><span class="pre">serial_event</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal12serial_event4idleE"><code class="docutils literal notranslate"><span class="pre">idle</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal12serial_event10high_waterE"><code class="docutils literal notranslate"><span class="pre">high_water</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3halorE12serial_event12serial_event"><code class="docutils literal notranslate"><span class="pre">operator|()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3halanE12serial_event12serial_event"><code class="docutils literal notranslate"><span class="pre">operator&amp;()</span></code></a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="_sources/serial.md.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

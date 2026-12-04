@@ -1,0 +1,1571 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>can &#8212; libhal  documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="_static/extra.css?v=e42c4877" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'can';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://libhal.github.io/api/libhal/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '5.0.0-alpha.30';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="_static/favicon.ico"/>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="gpio" href="gpio.html" />
+    <link rel="prev" title="analog" href="analog.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/logo.png" class="logo__image only-light" alt="libhal  documentation - Home"/>
+    <img src="_static/logo.png" class="logo__image only-dark pst-js-only" alt="libhal  documentation - Home"/>
+  
+  
+</a></div>
+    
+      <div class="navbar-item">
+<nav class="navbar-nav">
+  <p
+    class="sidebar-header-items__title"
+    role="heading"
+    aria-level="2"
+    aria-label="Site Navigation"
+  ></p>
+  <ul class="bd-navbar-elements navbar-nav">
+    <li class="nav-item dropdown">
+      <button
+        class="btn dropdown-toggle nav-item"
+        type="button"
+        data-bs-toggle="dropdown"
+        aria-expanded="false"
+        aria-controls="pst-nav-more-links"
+      >
+        Guides
+      </button>
+      <ul id="pst-nav-more-links" class="dropdown-menu">
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/"
+          >
+            🏡 Introduction
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/getting_started/"
+          >
+            🚀 Getting Started
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/user_guide/fundamentals/"
+          >
+            📖 User Guide
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/contributor_guide/philosophy/"
+          >
+            📚 Contributor Guides
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/project_information/status/"
+          >
+            📊 Project Information
+          </a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</nav></div>
+    
+      <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="analog.html">
+    analog
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
+    can
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="gpio.html">
+    gpio
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="i2c.html">
+    i2c
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="interrupts.html">
+    interrupts
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="memory_copier.html">
+    memory copier
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="motor.html">
+    motor
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="pwm.html">
+    pwm
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="sensors.html">
+    sensors
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="serial.html">
+    serial
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="servo.html">
+    servo
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="spi.html">
+    spi
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="steady_clock.html">
+    steady clock
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="usb.html">
+    usb
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="lifetime.html">
+    lifetime
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="lock.html">
+    lock
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="memory.html">
+    memory
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="subscription.html">
+    subscription
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="waiter.html">
+    waiter
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="hal.html">
+    hal
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="containers.html">
+    containers
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="error.html">
+    error
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="functional.html">
+    functional
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="units.html">
+    units
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+    <div class="navbar-persistent--mobile">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="analog.html">
+    analog
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
+    can
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="gpio.html">
+    gpio
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="i2c.html">
+    i2c
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="interrupts.html">
+    interrupts
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="memory_copier.html">
+    memory copier
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="motor.html">
+    motor
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="pwm.html">
+    pwm
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="sensors.html">
+    sensors
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="serial.html">
+    serial
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="servo.html">
+    servo
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="spi.html">
+    spi
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="steady_clock.html">
+    steady clock
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="usb.html">
+    usb
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="lifetime.html">
+    lifetime
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="lock.html">
+    lock
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="memory.html">
+    memory
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="subscription.html">
+    subscription
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="waiter.html">
+    waiter
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="hal.html">
+    hal
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="containers.html">
+    containers
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="error.html">
+    error
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="functional.html">
+    functional
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="units.html">
+    units
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"></div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">can</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="can">
+<h1>can<a class="headerlink" href="#can" title="Link to this heading">#</a></h1>
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal15can_bus_managerE">
+<span id="_CPPv3N3hal15can_bus_managerE"></span><span id="_CPPv2N3hal15can_bus_managerE"></span><span id="hal::can_bus_manager"></span><span class="target" id="classhal_1_1can__bus__manager"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">can_bus_manager</span></span></span><a class="headerlink" href="#_CPPv4N3hal15can_bus_managerE" title="Link to this definition">#</a><br /></dt>
+<dd><p>CAN Bus configuration &amp; control hardware abstraction interface. </p>
+<p>Implementations of this interface are NOT sharable across multiple device or applications drivers. Generally a single application or process should control the CAN bus.</p>
+<p>Contract: at most ONE subscriber at a time. Subscribing while one is active throws <a class="reference internal" href="subscription.html#structhal_1_1subscription__busy"><span class="std std-ref">hal::subscription_busy</span></a>.</p>
+<p>Interrupt context: never call <a class="reference internal" href="#classhal_1_1can__bus__manager_1a526d946b5a0da110a05ddc9b954d1cbb"><span class="std std-ref">on_bus_off()</span></a> from an interrupt service routine, including from inside a callback, and never destroy, reset() or assign a subscription there. To change behavior, change state inside the callback object. To swap callbacks, reset() the subscription, then assign it a new one from outside of interrupt context. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal15can_bus_manager9baud_rateEN3hal3u32E">
+<span id="_CPPv3N3hal15can_bus_manager9baud_rateEN3hal3u32E"></span><span id="_CPPv2N3hal15can_bus_manager9baud_rateEN3hal3u32E"></span><span id="hal::can_bus_manager::baud_rate__hal::u32"></span><span class="target" id="classhal_1_1can__bus__manager_1a6e4f3202fd93e5ca33ea83fa6a0de47d"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">baud_rate</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="units.html#_CPPv4N3hal3u32E" title="hal::u32"><span class="n"><span class="pre">u32</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_hertz</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal15can_bus_manager9baud_rateEN3hal3u32E" title="Link to this definition">#</a><br /></dt>
+<dd><p>Set the can bus baud rate. </p>
+<p>The baud rate is the communication rate of the can bus. At a baud rate of 1MHz, each bit has a width of 1us. At 100kHz, each bit has a width of 10us. The developer must ensure that the baud rate is set to the correct communication rate for all devices on the bus. If all other devices on the bus communicate at 100kHz then all other devices on the bus MUST communicate at 100kHz.</p>
+<p>This API should be called before passing a <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1can__transceiver"><span class="std std-ref"><span class="pre">hal::can_transceiver</span></span></a></code>, corrsponding to this can bus to a device driver for usage.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_hertz</strong> – - baud rate in hertz </p>
+</dd>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">hal</span><span class="p">::</span><a class="reference internal" href="error.html#_CPPv4N3hal23operation_not_supportedE" title="hal::operation_not_supported"><span class="n">operation_not_supported</span></a></span></span> – if the baud rate is above or below what the device can support. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal15can_bus_manager11filter_modeE22can_message_acceptance">
+<span id="_CPPv3N3hal15can_bus_manager11filter_modeE22can_message_acceptance"></span><span id="_CPPv2N3hal15can_bus_manager11filter_modeE22can_message_acceptance"></span><span id="hal::can_bus_manager::filter_mode__can_message_acceptance"></span><span class="target" id="classhal_1_1can__bus__manager_1a5f88c8c280b5002149d970a578257e5d"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">filter_mode</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hal22can_message_acceptanceE" title="hal::can_message_acceptance"><span class="n"><span class="pre">can_message_acceptance</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_accept</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal15can_bus_manager11filter_modeE22can_message_acceptance" title="Link to this definition">#</a><br /></dt>
+<dd><p>Set the filter mode for the can bus. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_accept</strong> – - defines the set of messages that will be accepted. See the <code class="docutils literal notranslate"><a class="reference internal" href="#namespacehal_1a1b88c76b2ea56131c42ad264297a2823"><span class="std std-ref"><span class="pre">can_message_acceptance</span></span></a></code> enum class for details about each option and what they do. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal15can_bus_manager10on_bus_offER20can_bus_off_callback">
+<span id="_CPPv3N3hal15can_bus_manager10on_bus_offER20can_bus_off_callback"></span><span id="_CPPv2N3hal15can_bus_manager10on_bus_offER20can_bus_off_callback"></span><span id="hal::can_bus_manager::on_bus_off__can_bus_off_callbackR"></span><span class="target" id="classhal_1_1can__bus__manager_1a526d946b5a0da110a05ddc9b954d1cbb"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="subscription.html#_CPPv4N3hal12subscriptionE" title="hal::subscription"><span class="n"><span class="pre">subscription</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">on_bus_off</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hal20can_bus_off_callbackE" title="hal::can_bus_off_callback"><span class="n"><span class="pre">can_bus_off_callback</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_callback</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal15can_bus_manager10on_bus_offER20can_bus_off_callback" title="Link to this definition">#</a><br /></dt>
+<dd><p>Register a callback invoked when the device enters bus-off. </p>
+<p>The BUS-OFF state for CAN is denoted by the occurrence of too many transmission errors (TEC &gt; 255) causing the CAN controller to disconnect from the bus to prevent further network disruption. During bus-off, the node cannot transmit or receive any messages.</p>
+<p>On construction of the can driver, the device starts in the “bus-on” state with no bus-off callback installed. After this callback has been invoked, the <code class="docutils literal notranslate"><span class="pre">send()</span></code> API will throw the <code class="docutils literal notranslate"><a class="reference internal" href="error.html#structhal_1_1operation__not__permitted"><span class="std std-ref"><span class="pre">hal::operation_not_permitted</span></span></a></code> exception and <code class="docutils literal notranslate"><span class="pre">receive_count()</span></code> will not change until <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1can__bus__manager_1a3dea67f3739a740295fdd0064d880107"><span class="std std-ref"><span class="pre">bus_on()</span></span></a></code> is called.</p>
+<p>Use the <a class="reference internal" href="lifetime.html#classhal_1_1static__ref"><span class="std std-ref">static_ref</span></a> overload to register for the rest of the program.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Never call <a class="reference internal" href="#classhal_1_1can__bus__manager_1a526d946b5a0da110a05ddc9b954d1cbb"><span class="std std-ref">on_bus_off()</span></a> from an interrupt service routine, including from inside a callback. It throws <code class="docutils literal notranslate"><a class="reference internal" href="subscription.html#structhal_1_1subscription__busy"><span class="std std-ref"><span class="pre">hal::subscription_busy</span></span></a></code> if a subscriber is already registered, and an exception cannot unwind out of an interrupt service routine. Destroy the returned subscription outside of interrupt context too.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_callback</strong> – - the callback to invoke when the device enters bus-off </p>
+</dd>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">hal</span><span class="p">::</span><a class="reference internal" href="subscription.html#_CPPv4N3hal17subscription_busyE" title="hal::subscription_busy"><span class="n">subscription_busy</span></a></span></span> – - if a subscriber is already registered </p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>subscription - unregisters the callback when destroyed </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal15can_bus_manager10on_bus_offE10static_refI20can_bus_off_callbackE">
+<span id="_CPPv3N3hal15can_bus_manager10on_bus_offE10static_refI20can_bus_off_callbackE"></span><span id="_CPPv2N3hal15can_bus_manager10on_bus_offE10static_refI20can_bus_off_callbackE"></span><span id="hal::can_bus_manager::on_bus_off__static_ref:can_bus_off_callback:"></span><span class="target" id="classhal_1_1can__bus__manager_1a29ce27283cae784593c21cb9d783a705"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">on_bus_off</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="lifetime.html#_CPPv4I0EN3hal10static_refE" title="hal::static_ref"><span class="n"><span class="pre">static_ref</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N3hal20can_bus_off_callbackE" title="hal::can_bus_off_callback"><span class="n"><span class="pre">can_bus_off_callback</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_callback</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal15can_bus_manager10on_bus_offE10static_refI20can_bus_off_callbackE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Register a bus-off callback for the rest of the program. </p>
+<p>The registration is permanent: the subscriber slot stays taken for the rest of the program.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Never call <a class="reference internal" href="#classhal_1_1can__bus__manager_1a526d946b5a0da110a05ddc9b954d1cbb"><span class="std std-ref">on_bus_off()</span></a> from an interrupt service routine, including from inside a callback. It throws <code class="docutils literal notranslate"><a class="reference internal" href="subscription.html#structhal_1_1subscription__busy"><span class="std std-ref"><span class="pre">hal::subscription_busy</span></span></a></code> if a subscriber is already registered, and an exception cannot unwind out of an interrupt service routine.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_callback</strong> – - callback with static storage duration </p>
+</dd>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">hal</span><span class="p">::</span><a class="reference internal" href="subscription.html#_CPPv4N3hal17subscription_busyE" title="hal::subscription_busy"><span class="n">subscription_busy</span></a></span></span> – - if a subscriber is already registered </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal15can_bus_manager6bus_onEv">
+<span id="_CPPv3N3hal15can_bus_manager6bus_onEv"></span><span id="_CPPv2N3hal15can_bus_manager6bus_onEv"></span><span id="hal::can_bus_manager::bus_on"></span><span class="target" id="classhal_1_1can__bus__manager_1a3dea67f3739a740295fdd0064d880107"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">bus_on</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal15can_bus_manager6bus_onEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Transition the CAN device from “bus-off” to “bus-on”. </p>
+<p>Calling this function when the device is already “bus-on” will have no effect. This function is not necessary to call after creating the CAN driver as the driver should already be “bus-on” on creation.</p>
+<p>Can devices have two counters to determine system health. These two counters are the “transmit error counter” and the “receive error counter”. Transmission errors can occur when the device attempts to communicate on the bus and either does not get an acknowledge or sees an unexpected or erroneous signal on the bus during its own transmission. When transmission errors reach 255 counts, the device will go into the “bus-off” state.</p>
+<p>In the “bus-off” state, the CAN peripheral can no longer communicate on the bus. Any calls to <code class="docutils literal notranslate"><span class="pre">send()</span></code> will throw the error <code class="docutils literal notranslate"><a class="reference internal" href="error.html#structhal_1_1operation__not__permitted"><span class="std std-ref"><span class="pre">hal::operation_not_permitted</span></span></a></code>. If this occurs, this function must be called to re-enable bus communication. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal20can_bus_off_callbackE">
+<span id="_CPPv3N3hal20can_bus_off_callbackE"></span><span id="_CPPv2N3hal20can_bus_off_callbackE"></span><span id="hal::can_bus_off_callback"></span><span class="target" id="structhal_1_1can__bus__off__callback"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">can_bus_off_callback</span></span></span><a class="headerlink" href="#_CPPv4N3hal20can_bus_off_callbackE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Callback object invoked by a <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1can__bus__manager"><span class="std std-ref"><span class="pre">can_bus_manager</span></span></a></code> on bus-off. </p>
+<p>The callback runs in interrupt context. It must be short, must not block, and must not throw: an exception cannot unwind out of an interrupt service routine. Recover the bus by calling <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1can__bus__manager_1a3dea67f3739a740295fdd0064d880107"><span class="std std-ref"><span class="pre">can_bus_manager::bus_on()</span></span></a></code> from application code, not from within the callback. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal20can_bus_off_callback8callbackEv">
+<span id="_CPPv3N3hal20can_bus_off_callback8callbackEv"></span><span id="_CPPv2N3hal20can_bus_off_callback8callbackEv"></span><span id="hal::can_bus_off_callback::callback"></span><span class="target" id="structhal_1_1can__bus__off__callback_1a0fe9666463bec57571657807a242c3c5"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">callback</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><a class="headerlink" href="#_CPPv4N3hal20can_bus_off_callback8callbackEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Invoked when the CAN device enters the bus-off state. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4I0EN3hal10can_filterE">
+<span id="_CPPv3I0EN3hal10can_filterE"></span><span id="_CPPv2I0EN3hal10can_filterE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Allowed</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="classhal_1_1can__filter"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">can_filter</span></span></span><a class="headerlink" href="#_CPPv4I0EN3hal10can_filterE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Base interface for CAN message filtering. </p>
+<p>Provides a generic mechanism for implementing CAN message filters that can accept or reject messages based on a template parameter type. Implementations must override the driver_allow method to handle the actual filtering logic.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Template Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>Allowed</strong> – - The type of filtering criteria (e.g., <a class="reference internal" href="units.html#namespacehal_1a5410a25dc754add531f63876e471687b"><span class="std std-ref">u16</span></a> for ID, <a class="reference internal" href="#structhal_1_1can__mask"><span class="std std-ref">can_mask</span></a> for mask-based filtering, <a class="reference internal" href="#structhal_1_1can__range"><span class="std std-ref">can_range</span></a> for range-based filtering) </p>
+</dd>
+</dl>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal10can_filter5allowENSt8optionalI7AllowedEE">
+<span id="_CPPv3N3hal10can_filter5allowENSt8optionalI7AllowedEE"></span><span id="_CPPv2N3hal10can_filter5allowENSt8optionalI7AllowedEE"></span><span id="hal::can_filter::allow__std::optional:Allowed:"></span><span class="target" id="classhal_1_1can__filter_1ae8fdef3fcd78773216dee2a7786e4326"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">allow</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">optional</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I0EN3hal10can_filterE" title="hal::can_filter::Allowed"><span class="n"><span class="pre">Allowed</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_allowed</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal10can_filter5allowENSt8optionalI7AllowedEE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Configure the filter acceptance criteria. </p>
+<p>Updates the filter to accept messages matching the specified criteria. If p_allowed is nullopt, the filter may be cleared or disabled depending on the implementation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_allowed</strong> – - The filtering criteria; nullopt to clear the filter </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal13can_interruptE">
+<span id="_CPPv3N3hal13can_interruptE"></span><span id="_CPPv2N3hal13can_interruptE"></span><span id="hal::can_interrupt"></span><span class="target" id="classhal_1_1can__interrupt"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">can_interrupt</span></span></span><a class="headerlink" href="#_CPPv4N3hal13can_interruptE" title="Link to this definition">#</a><br /></dt>
+<dd><p>CAN Bus message reception interrupt hardware abstraction. </p>
+<p>Use this interface to run a callback each time a message is received. The subscriber passes a <code class="docutils literal notranslate"><a class="reference internal" href="#structhal_1_1can__receive__filter"><span class="std std-ref"><span class="pre">hal::can_receive_filter</span></span></a></code> with its callback, and the callback is only invoked for messages that pass it. The subscriber knows which IDs it handles, so it supplies the filter itself; whoever hands it the <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1can__interrupt"><span class="std std-ref"><span class="pre">can_interrupt</span></span></a></code> does not need to know its IDs. Messages must also be accepted by the CAN controller’s hardware filters to arrive at all. Drivers that cannot natively signal RX events should not implement this interface; poll <code class="docutils literal notranslate"><span class="pre">receive_count()</span></code> and <code class="docutils literal notranslate"><span class="pre">receive_buffer()</span></code> on <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1can__transceiver"><span class="std std-ref"><span class="pre">can_transceiver</span></span></a></code> instead.</p>
+<p>Contract: at most ONE subscriber at a time. Subscribing while one is active throws <a class="reference internal" href="subscription.html#structhal_1_1subscription__busy"><span class="std std-ref">hal::subscription_busy</span></a>.</p>
+<p>Interrupt context: never call <a class="reference internal" href="#classhal_1_1can__interrupt_1ac63c224b6b9fe14a9ca12e90a588c8e7"><span class="std std-ref">on_receive()</span></a> from an interrupt service routine, including from inside a callback, and never destroy, reset() or assign a subscription there. To change behavior, change state inside the callback object. To swap callbacks, reset() the subscription, then assign it a new one from outside of interrupt context. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal13can_interrupt10on_receiveE10static_refI20can_receive_callbackE18can_receive_filter">
+<span id="_CPPv3N3hal13can_interrupt10on_receiveE10static_refI20can_receive_callbackE18can_receive_filter"></span><span id="_CPPv2N3hal13can_interrupt10on_receiveE10static_refI20can_receive_callbackE18can_receive_filter"></span><span id="hal::can_interrupt::on_receive__static_ref:can_receive_callback:.can_receive_filter"></span><span class="target" id="classhal_1_1can__interrupt_1ac63c224b6b9fe14a9ca12e90a588c8e7"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">on_receive</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="lifetime.html#_CPPv4I0EN3hal10static_refE" title="hal::static_ref"><span class="n"><span class="pre">static_ref</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N3hal20can_receive_callbackE" title="hal::can_receive_callback"><span class="n"><span class="pre">can_receive_callback</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_callback</span></span>, <a class="reference internal" href="#_CPPv4N3hal18can_receive_filterE" title="hal::can_receive_filter"><span class="n"><span class="pre">can_receive_filter</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_filter</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="p"><span class="pre">}</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal13can_interrupt10on_receiveE10static_refI20can_receive_callbackE18can_receive_filter" title="Link to this definition">#</a><br /></dt>
+<dd><p>Register a callback for the rest of the program. </p>
+<p>Messages received before a callback is installed are not reported, although they are still written into the receive buffer of the associated <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1can__transceiver"><span class="std std-ref"><span class="pre">can_transceiver</span></span></a></code>.</p>
+<p>The registration is permanent: the subscriber slot stays taken for the rest of the program.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Never call <a class="reference internal" href="#classhal_1_1can__interrupt_1ac63c224b6b9fe14a9ca12e90a588c8e7"><span class="std std-ref">on_receive()</span></a> from an interrupt service routine, including from inside a callback. It throws <code class="docutils literal notranslate"><a class="reference internal" href="subscription.html#structhal_1_1subscription__busy"><span class="std std-ref"><span class="pre">hal::subscription_busy</span></span></a></code> if a subscriber is already registered, and an exception cannot unwind out of an interrupt service routine.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>p_callback</strong> – - callback with static storage duration </p></li>
+<li><p><strong>p_filter</strong> – - the messages to receive; every message by default </p></li>
+</ul>
+</dd>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">hal</span><span class="p">::</span><a class="reference internal" href="subscription.html#_CPPv4N3hal17subscription_busyE" title="hal::subscription_busy"><span class="n">subscription_busy</span></a></span></span> – - if a subscriber is already registered </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal13can_interrupt10on_receiveER20can_receive_callback18can_receive_filter">
+<span id="_CPPv3N3hal13can_interrupt10on_receiveER20can_receive_callback18can_receive_filter"></span><span id="_CPPv2N3hal13can_interrupt10on_receiveER20can_receive_callback18can_receive_filter"></span><span id="hal::can_interrupt::on_receive__can_receive_callbackR.can_receive_filter"></span><span class="target" id="classhal_1_1can__interrupt_1a76c4f281455e72557669e990da310c41"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="subscription.html#_CPPv4N3hal12subscriptionE" title="hal::subscription"><span class="n"><span class="pre">subscription</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">on_receive</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hal20can_receive_callbackE" title="hal::can_receive_callback"><span class="n"><span class="pre">can_receive_callback</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_callback</span></span>, <a class="reference internal" href="#_CPPv4N3hal18can_receive_filterE" title="hal::can_receive_filter"><span class="n"><span class="pre">can_receive_filter</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_filter</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="p"><span class="pre">}</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal13can_interrupt10on_receiveER20can_receive_callback18can_receive_filter" title="Link to this definition">#</a><br /></dt>
+<dd><p>Register a callback until the returned subscription is destroyed. </p>
+<p>The callback is invoked when a message is received. Messages received before a callback is installed are not reported, although they are still written into the receive buffer of the associated <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1can__transceiver"><span class="std std-ref"><span class="pre">can_transceiver</span></span></a></code>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Never call <a class="reference internal" href="#classhal_1_1can__interrupt_1ac63c224b6b9fe14a9ca12e90a588c8e7"><span class="std std-ref">on_receive()</span></a> from an interrupt service routine, including from inside a callback. It throws <code class="docutils literal notranslate"><a class="reference internal" href="subscription.html#structhal_1_1subscription__busy"><span class="std std-ref"><span class="pre">hal::subscription_busy</span></span></a></code> if a subscriber is already registered, and an exception cannot unwind out of an interrupt service routine. Destroy the returned subscription outside of interrupt context too.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>p_callback</strong> – - the callback to invoke </p></li>
+<li><p><strong>p_filter</strong> – - the messages to receive; every message by default </p></li>
+</ul>
+</dd>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">hal</span><span class="p">::</span><a class="reference internal" href="subscription.html#_CPPv4N3hal17subscription_busyE" title="hal::subscription_busy"><span class="n">subscription_busy</span></a></span></span> – - if a subscriber is already registered </p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>subscription - unregisters the callback when destroyed </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal8can_maskE">
+<span id="_CPPv3N3hal8can_maskE"></span><span id="_CPPv2N3hal8can_maskE"></span><span id="hal::can_mask"></span><span class="target" id="structhal_1_1can__mask"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">can_mask</span></span></span><a class="headerlink" href="#_CPPv4N3hal8can_maskE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Standard CAN ID mask filter configuration. </p>
+<p>Defines a mask-based filter for standard (11-bit) CAN message IDs using an id value and a bit mask. A message matches the filter if: (message_id &amp; mask) == id </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK3hal8can_maskssERK8can_mask">
+<span id="_CPPv3NK3hal8can_maskssERK8can_mask"></span><span id="_CPPv2NK3hal8can_maskssERK8can_mask"></span><span class="target" id="structhal_1_1can__mask_1a878140ebe05454ccf822ab430cf4ae4c"></span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="kt"><span class="pre">auto</span></span><span class="w"> </span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">&lt;=&gt;</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hal8can_maskE" title="hal::can_mask"><span class="n"><span class="pre">can_mask</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="p"><span class="pre">&amp;</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">default</span></span><a class="headerlink" href="#_CPPv4NK3hal8can_maskssERK8can_mask" title="Link to this definition">#</a><br /></dt>
+<dd><p>Compare filter configuration values. </p>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal8can_mask2idE">
+<span id="_CPPv3N3hal8can_mask2idE"></span><span id="_CPPv2N3hal8can_mask2idE"></span><span id="hal::can_mask::id__u16"></span><span class="target" id="structhal_1_1can__mask_1a1a962ff8f04a04a69eac525aa1f16111"></span><a class="reference internal" href="units.html#_CPPv4N3hal3u16E" title="hal::u16"><span class="n"><span class="pre">u16</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">id</span></span></span><a class="headerlink" href="#_CPPv4N3hal8can_mask2idE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Identifier whose selected bits must match. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal8can_mask4maskE">
+<span id="_CPPv3N3hal8can_mask4maskE"></span><span id="_CPPv2N3hal8can_mask4maskE"></span><span id="hal::can_mask::mask__u16"></span><span class="target" id="structhal_1_1can__mask_1a55fd9ed2736979f78ce7337dc79a0dd1"></span><a class="reference internal" href="units.html#_CPPv4N3hal3u16E" title="hal::u16"><span class="n"><span class="pre">u16</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">mask</span></span></span><a class="headerlink" href="#_CPPv4N3hal8can_mask4maskE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Bits of the received identifier to compare. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal12can_mask_extE">
+<span id="_CPPv3N3hal12can_mask_extE"></span><span id="_CPPv2N3hal12can_mask_extE"></span><span id="hal::can_mask_ext"></span><span class="target" id="structhal_1_1can__mask__ext"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">can_mask_ext</span></span></span><a class="headerlink" href="#_CPPv4N3hal12can_mask_extE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Extended CAN ID mask filter configuration. </p>
+<p>Defines a mask-based filter for extended (29-bit) CAN message IDs using an id value and a bit mask. A message matches the filter if: (message_id &amp; mask) == id </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK3hal12can_mask_extssERK12can_mask_ext">
+<span id="_CPPv3NK3hal12can_mask_extssERK12can_mask_ext"></span><span id="_CPPv2NK3hal12can_mask_extssERK12can_mask_ext"></span><span class="target" id="structhal_1_1can__mask__ext_1a8623b5ebf503d50ff9700ba1df9bc8db"></span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="kt"><span class="pre">auto</span></span><span class="w"> </span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">&lt;=&gt;</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hal12can_mask_extE" title="hal::can_mask_ext"><span class="n"><span class="pre">can_mask_ext</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="p"><span class="pre">&amp;</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">default</span></span><a class="headerlink" href="#_CPPv4NK3hal12can_mask_extssERK12can_mask_ext" title="Link to this definition">#</a><br /></dt>
+<dd><p>Compare filter configuration values. </p>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal12can_mask_ext2idE">
+<span id="_CPPv3N3hal12can_mask_ext2idE"></span><span id="_CPPv2N3hal12can_mask_ext2idE"></span><span id="hal::can_mask_ext::id__u32"></span><span class="target" id="structhal_1_1can__mask__ext_1a0f46a61ff6bbb65194fc7d85752a7fdb"></span><a class="reference internal" href="units.html#_CPPv4N3hal3u32E" title="hal::u32"><span class="n"><span class="pre">u32</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">id</span></span></span><a class="headerlink" href="#_CPPv4N3hal12can_mask_ext2idE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Identifier whose selected bits must match. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal12can_mask_ext4maskE">
+<span id="_CPPv3N3hal12can_mask_ext4maskE"></span><span id="_CPPv2N3hal12can_mask_ext4maskE"></span><span id="hal::can_mask_ext::mask__u32"></span><span class="target" id="structhal_1_1can__mask__ext_1a3e99850f3bcbdcaaf686d0a9532e7266"></span><a class="reference internal" href="units.html#_CPPv4N3hal3u32E" title="hal::u32"><span class="n"><span class="pre">u32</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">mask</span></span></span><a class="headerlink" href="#_CPPv4N3hal12can_mask_ext4maskE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Bits of the received identifier to compare. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal11can_messageE">
+<span id="_CPPv3N3hal11can_messageE"></span><span id="_CPPv2N3hal11can_messageE"></span><span id="hal::can_message"></span><span class="target" id="structhal_1_1can__message"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">can_message</span></span></span><a class="headerlink" href="#_CPPv4N3hal11can_messageE" title="Link to this definition">#</a><br /></dt>
+<dd><p>A standard CAN message. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK3hal11can_messageeqERK11can_message">
+<span id="_CPPv3NK3hal11can_messageeqERK11can_message"></span><span id="_CPPv2NK3hal11can_messageeqERK11can_message"></span><span id="hal::can_message::eq-operator__can_messageCRCCE"></span><span class="target" id="structhal_1_1can__message_1a81b01c0fcd674d98391db726322541df"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">==</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hal11can_messageE" title="hal::can_message"><span class="n"><span class="pre">can_message</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_other</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK3hal11can_messageeqERK11can_message" title="Link to this definition">#</a><br /></dt>
+<dd><p>Compares a can message to itself to verify if they are the same. </p>
+<p>NOTE: This comparison only checks the valid payload bytes in the payload based on the length. If the length is 1 and the second byte in the payload between messages do not match, then the can messages are still considered equal.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_other</strong> – - the other <a class="reference internal" href="#structhal_1_1can__message"><span class="std std-ref">can_message</span></a> to compare against </p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>true - the two can messages are identical </p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>false - the two can messages are not identical </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal11can_message2idE">
+<span id="_CPPv3N3hal11can_message2idE"></span><span id="_CPPv2N3hal11can_message2idE"></span><span id="hal::can_message::id__hal::u32"></span><span class="target" id="structhal_1_1can__message_1a81fa672f86cf539bb2b9a3d934e77181"></span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="units.html#_CPPv4N3hal3u32E" title="hal::u32"><span class="n"><span class="pre">u32</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">id</span></span></span><a class="headerlink" href="#_CPPv4N3hal11can_message2idE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Memory containing a standard or extended CAN ID. </p>
+<p>Bits 29 to 31 are reserved and should only be set to 0s. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal11can_message8extendedE">
+<span id="_CPPv3N3hal11can_message8extendedE"></span><span id="_CPPv2N3hal11can_message8extendedE"></span><span id="hal::can_message::extended__b"></span><span class="target" id="structhal_1_1can__message_1a99395fbc89856c2520597941ce4f0001"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">extended</span></span></span><a class="headerlink" href="#_CPPv4N3hal11can_message8extendedE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Determines if this message ID is an extended ID or not. </p>
+<p>When set to <code class="docutils literal notranslate"><span class="pre">true</span></code>, will treat all 29 bits of the ID of the message. When set to <code class="docutils literal notranslate"><span class="pre">false</span></code>, then this is a standard can message and only the first 11 bits will be used for the message ID. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal11can_message14remote_requestE">
+<span id="_CPPv3N3hal11can_message14remote_requestE"></span><span id="_CPPv2N3hal11can_message14remote_requestE"></span><span id="hal::can_message::remote_request__b"></span><span class="target" id="structhal_1_1can__message_1affd3f35678cc361ad1d1108e575c4175"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">remote_request</span></span></span><a class="headerlink" href="#_CPPv4N3hal11can_message14remote_requestE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Determines if this message is a remote request. </p>
+<p>In general, using remote request frames are bad practice and cause issues on the CAN BUS. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal11can_message6lengthE">
+<span id="_CPPv3N3hal11can_message6lengthE"></span><span id="_CPPv2N3hal11can_message6lengthE"></span><span id="hal::can_message::length__u8"></span><span class="target" id="structhal_1_1can__message_1ad94fe810a5a89b1cbdbc5908ed2ef196"></span><a class="reference internal" href="units.html#_CPPv4N3hal2u8E" title="hal::u8"><span class="n"><span class="pre">u8</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">length</span></span></span><a class="headerlink" href="#_CPPv4N3hal11can_message6lengthE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The number of valid elements in the payload. </p>
+<p>Can be between 0 and 8. A length value above 8 should be considered invalid and can be discarded. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal11can_message9reserved0E">
+<span id="_CPPv3N3hal11can_message9reserved0E"></span><span id="_CPPv2N3hal11can_message9reserved0E"></span><span id="hal::can_message::reserved0__u8"></span><span class="target" id="structhal_1_1can__message_1ae0e139b2ab10b2aa8c7d7422fa1d20ba"></span><a class="reference internal" href="units.html#_CPPv4N3hal2u8E" title="hal::u8"><span class="n"><span class="pre">u8</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">reserved0</span></span></span><a class="headerlink" href="#_CPPv4N3hal11can_message9reserved0E" title="Link to this definition">#</a><br /></dt>
+<dd><p>Reserved aligning byte allocated to 4 for potential further changes. </p>
+<p>Never set this value to anything other than 0. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal11can_message7payloadE">
+<span id="_CPPv3N3hal11can_message7payloadE"></span><span id="_CPPv2N3hal11can_message7payloadE"></span><span id="hal::can_message::payload__std::array:hal::byte.8:"></span><span class="target" id="structhal_1_1can__message_1a9b101b7176a8aa658220f5116f341273"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">array</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="units.html#_CPPv4N3hal4byteE" title="hal::byte"><span class="n"><span class="pre">byte</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">8</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">payload</span></span></span><a class="headerlink" href="#_CPPv4N3hal11can_message7payloadE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Message data contents. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal9can_rangeE">
+<span id="_CPPv3N3hal9can_rangeE"></span><span id="_CPPv2N3hal9can_rangeE"></span><span id="hal::can_range"></span><span class="target" id="structhal_1_1can__range"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">can_range</span></span></span><a class="headerlink" href="#_CPPv4N3hal9can_rangeE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Standard CAN ID range filter configuration. </p>
+<p>Defines a range-based filter for standard (11-bit) CAN message IDs using lower and upper ID bounds (id_1 and id_2). A message matches the filter if: id_1 &lt;= message_id &lt;= id_2 </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK3hal9can_rangessERK9can_range">
+<span id="_CPPv3NK3hal9can_rangessERK9can_range"></span><span id="_CPPv2NK3hal9can_rangessERK9can_range"></span><span class="target" id="structhal_1_1can__range_1ab3f3b4cbf0157002fc63eabaea1bcbf2"></span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="kt"><span class="pre">auto</span></span><span class="w"> </span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">&lt;=&gt;</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hal9can_rangeE" title="hal::can_range"><span class="n"><span class="pre">can_range</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="p"><span class="pre">&amp;</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">default</span></span><a class="headerlink" href="#_CPPv4NK3hal9can_rangessERK9can_range" title="Link to this definition">#</a><br /></dt>
+<dd><p>Compare filter configuration values. </p>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal9can_range4id_1E">
+<span id="_CPPv3N3hal9can_range4id_1E"></span><span id="_CPPv2N3hal9can_range4id_1E"></span><span id="hal::can_range::id_1__u16"></span><span class="target" id="structhal_1_1can__range_1ac54c4513587a8b66b592751e6263c9c9"></span><a class="reference internal" href="units.html#_CPPv4N3hal3u16E" title="hal::u16"><span class="n"><span class="pre">u16</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">id_1</span></span></span><a class="headerlink" href="#_CPPv4N3hal9can_range4id_1E" title="Link to this definition">#</a><br /></dt>
+<dd><p>First identifier accepted by the range. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal9can_range4id_2E">
+<span id="_CPPv3N3hal9can_range4id_2E"></span><span id="_CPPv2N3hal9can_range4id_2E"></span><span id="hal::can_range::id_2__u16"></span><span class="target" id="structhal_1_1can__range_1a42f06242d2517a4b1ea98568c7b09cea"></span><a class="reference internal" href="units.html#_CPPv4N3hal3u16E" title="hal::u16"><span class="n"><span class="pre">u16</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">id_2</span></span></span><a class="headerlink" href="#_CPPv4N3hal9can_range4id_2E" title="Link to this definition">#</a><br /></dt>
+<dd><p>Last identifier accepted by the range. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal13can_range_extE">
+<span id="_CPPv3N3hal13can_range_extE"></span><span id="_CPPv2N3hal13can_range_extE"></span><span id="hal::can_range_ext"></span><span class="target" id="structhal_1_1can__range__ext"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">can_range_ext</span></span></span><a class="headerlink" href="#_CPPv4N3hal13can_range_extE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Extended CAN ID range filter configuration. </p>
+<p>Defines a range-based filter for extended (29-bit) CAN message IDs using lower and upper ID bounds (id_1 and id_2). A message matches the filter if: id_1 &lt;= message_id &lt;= id_2 </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK3hal13can_range_extssERK13can_range_ext">
+<span id="_CPPv3NK3hal13can_range_extssERK13can_range_ext"></span><span id="_CPPv2NK3hal13can_range_extssERK13can_range_ext"></span><span class="target" id="structhal_1_1can__range__ext_1a62f9f6b9988a92f200c439c7fbafe5df"></span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="kt"><span class="pre">auto</span></span><span class="w"> </span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">&lt;=&gt;</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hal13can_range_extE" title="hal::can_range_ext"><span class="n"><span class="pre">can_range_ext</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="p"><span class="pre">&amp;</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">default</span></span><a class="headerlink" href="#_CPPv4NK3hal13can_range_extssERK13can_range_ext" title="Link to this definition">#</a><br /></dt>
+<dd><p>Compare filter configuration values. </p>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal13can_range_ext4id_1E">
+<span id="_CPPv3N3hal13can_range_ext4id_1E"></span><span id="_CPPv2N3hal13can_range_ext4id_1E"></span><span id="hal::can_range_ext::id_1__u32"></span><span class="target" id="structhal_1_1can__range__ext_1aebdc6c919b5f57f8cda2a15da8d2bba0"></span><a class="reference internal" href="units.html#_CPPv4N3hal3u32E" title="hal::u32"><span class="n"><span class="pre">u32</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">id_1</span></span></span><a class="headerlink" href="#_CPPv4N3hal13can_range_ext4id_1E" title="Link to this definition">#</a><br /></dt>
+<dd><p>First identifier accepted by the range. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal13can_range_ext4id_2E">
+<span id="_CPPv3N3hal13can_range_ext4id_2E"></span><span id="_CPPv2N3hal13can_range_ext4id_2E"></span><span id="hal::can_range_ext::id_2__u32"></span><span class="target" id="structhal_1_1can__range__ext_1ab12d555a9ac641eaa541043a5af6d667"></span><a class="reference internal" href="units.html#_CPPv4N3hal3u32E" title="hal::u32"><span class="n"><span class="pre">u32</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">id_2</span></span></span><a class="headerlink" href="#_CPPv4N3hal13can_range_ext4id_2E" title="Link to this definition">#</a><br /></dt>
+<dd><p>Last identifier accepted by the range. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal20can_receive_callbackE">
+<span id="_CPPv3N3hal20can_receive_callbackE"></span><span id="_CPPv2N3hal20can_receive_callbackE"></span><span id="hal::can_receive_callback"></span><span class="target" id="structhal_1_1can__receive__callback"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">can_receive_callback</span></span></span><a class="headerlink" href="#_CPPv4N3hal20can_receive_callbackE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Callback interface notified when a CAN message passes a receive filter. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal20can_receive_callback8callbackERK11can_message">
+<span id="_CPPv3N3hal20can_receive_callback8callbackERK11can_message"></span><span id="_CPPv2N3hal20can_receive_callback8callbackERK11can_message"></span><span id="hal::can_receive_callback::callback__can_messageCR"></span><span class="target" id="structhal_1_1can__receive__callback_1a90b8784a7bb62520c7769391756eb82c"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">callback</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hal11can_messageE" title="hal::can_message"><span class="n"><span class="pre">can_message</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_message</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><a class="headerlink" href="#_CPPv4N3hal20can_receive_callback8callbackERK11can_message" title="Link to this definition">#</a><br /></dt>
+<dd><p>Invoked when a CAN message has been received. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_message</strong> – - the received message. The reference is only valid for the duration of the callback; copy it if it must be kept. </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal18can_receive_filterE">
+<span id="_CPPv3N3hal18can_receive_filterE"></span><span id="_CPPv2N3hal18can_receive_filterE"></span><span id="hal::can_receive_filter"></span><span class="target" id="structhal_1_1can__receive__filter"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">can_receive_filter</span></span></span><a class="headerlink" href="#_CPPv4N3hal18can_receive_filterE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Callback object invoked by a <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1can__interrupt"><span class="std std-ref"><span class="pre">can_interrupt</span></span></a></code> when a message arrives. </p>
+<p>The callback runs in interrupt context. It must be short, must not block, and must not throw: an exception cannot unwind out of an interrupt service routine.</p>
+<p>Which received messages a <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1can__interrupt"><span class="std std-ref"><span class="pre">hal::can_interrupt</span></span></a></code> subscriber is given</p>
+<p>A message passes when <code class="docutils literal notranslate"><span class="pre">(message.id</span> <span class="pre">&amp;</span> <a class="reference internal" href="#structhal_1_1can__receive__filter_1a1f42b9f12b08bc133d40fa1ada0fcfb6"><span class="std std-ref"><span class="pre">mask</span></span></a><span class="pre">)</span> <span class="pre">==</span> <span class="pre">(</span><a class="reference internal" href="#structhal_1_1can__receive__filter_1a83adb3f9665cbf92da8c18f6d4b0bd47"><span class="std std-ref"><span class="pre">id</span></span></a> <span class="pre">&amp;</span> <a class="reference internal" href="#structhal_1_1can__receive__filter_1a1f42b9f12b08bc133d40fa1ada0fcfb6"><span class="std std-ref"><span class="pre">mask</span></span></a><span class="pre">)</span></code>. The filter compares IDs only, so it works the same for standard and extended messages. A mask of 0 (the default) passes every message; a mask with every ID bit set passes one ID; a partial mask passes a block of IDs.</p>
+<p>Since the format is not compared, a standard ID and an extended ID with the same masked bits both pass. Use a mask that covers bits 11 to 28 to keep out extended IDs whose low 11 bits happen to match.</p>
+<p>This filters in software, after the CAN controller’s hardware filters. A message the hardware filters rejected never reaches the subscriber, whatever this filter says.</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="c1">// Every message</span>
+<span class="n">hal</span><span class="o">::</span><span class="n">can_receive_filter</span><span class="p">{};</span>
+<span class="c1">// Only ID 0x120</span>
+<span class="n">hal</span><span class="o">::</span><span class="n">can_receive_filter</span><span class="p">{</span><span class="w"> </span><span class="p">.</span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x120</span><span class="p">,</span><span class="w"> </span><span class="p">.</span><span class="n">mask</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x1FFF'FFFF</span><span class="w"> </span><span class="p">};</span>
+<span class="c1">// IDs 0x100 to 0x10F, and extended IDs ending in those bits</span>
+<span class="n">hal</span><span class="o">::</span><span class="n">can_receive_filter</span><span class="p">{</span><span class="w"> </span><span class="p">.</span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x100</span><span class="p">,</span><span class="w"> </span><span class="p">.</span><span class="n">mask</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x7F0</span><span class="w"> </span><span class="p">};</span>
+</pre></div>
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK3hal18can_receive_filter7matchesERK11can_message">
+<span id="_CPPv3NK3hal18can_receive_filter7matchesERK11can_message"></span><span id="_CPPv2NK3hal18can_receive_filter7matchesERK11can_message"></span><span id="hal::can_receive_filter::matches__can_messageCRCCE"></span><span class="target" id="structhal_1_1can__receive__filter_1a5726c29f2263caba3ba288583f65382c"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">matches</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hal11can_messageE" title="hal::can_message"><span class="n"><span class="pre">can_message</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_message</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4NK3hal18can_receive_filter7matchesERK11can_message" title="Link to this definition">#</a><br /></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_message</strong> – - a received message </p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>true - if the message passes this filter </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK3hal18can_receive_filtereqERK18can_receive_filter">
+<span id="_CPPv3NK3hal18can_receive_filtereqERK18can_receive_filter"></span><span id="_CPPv2NK3hal18can_receive_filtereqERK18can_receive_filter"></span><span id="hal::can_receive_filter::eq-operator__can_receive_filterCRCCE"></span><span class="target" id="structhal_1_1can__receive__filter_1a75dbd39376e8d17f8ccaf4689713178e"></span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">==</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hal18can_receive_filterE" title="hal::can_receive_filter"><span class="n"><span class="pre">can_receive_filter</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="p"><span class="pre">&amp;</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">default</span></span><a class="headerlink" href="#_CPPv4NK3hal18can_receive_filtereqERK18can_receive_filter" title="Link to this definition">#</a><br /></dt>
+<dd><p>Compare receive-filter identifiers and masks. </p>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal18can_receive_filter2idE">
+<span id="_CPPv3N3hal18can_receive_filter2idE"></span><span id="_CPPv2N3hal18can_receive_filter2idE"></span><span id="hal::can_receive_filter::id__u32"></span><span class="target" id="structhal_1_1can__receive__filter_1a83adb3f9665cbf92da8c18f6d4b0bd47"></span><a class="reference internal" href="units.html#_CPPv4N3hal3u32E" title="hal::u32"><span class="n"><span class="pre">u32</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">id</span></span></span><a class="headerlink" href="#_CPPv4N3hal18can_receive_filter2idE" title="Link to this definition">#</a><br /></dt>
+<dd><p>ID to compare against, after masking. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal18can_receive_filter4maskE">
+<span id="_CPPv3N3hal18can_receive_filter4maskE"></span><span id="_CPPv2N3hal18can_receive_filter4maskE"></span><span id="hal::can_receive_filter::mask__u32"></span><span class="target" id="structhal_1_1can__receive__filter_1a1f42b9f12b08bc133d40fa1ada0fcfb6"></span><a class="reference internal" href="units.html#_CPPv4N3hal3u32E" title="hal::u32"><span class="n"><span class="pre">u32</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">mask</span></span></span><a class="headerlink" href="#_CPPv4N3hal18can_receive_filter4maskE" title="Link to this definition">#</a><br /></dt>
+<dd><p>ID bits that must match; zero passes every message. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal15can_transceiverE">
+<span id="_CPPv3N3hal15can_transceiverE"></span><span id="_CPPv2N3hal15can_transceiverE"></span><span id="hal::can_transceiver"></span><span class="target" id="classhal_1_1can__transceiver"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">can_transceiver</span></span></span><a class="headerlink" href="#_CPPv4N3hal15can_transceiverE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Controller Area Network (CAN bus) hardware abstraction interface with message buffering. </p>
+<p>Implementations of this interface are sharable across multiple applications and device drivers.</p>
+<p>Buffered can provides easy access to all can messages received by the CAN bus allowing multiple device drivers to use the same buffered can for their operations.</p>
+<p>This interface does not provide APIs for CAN message hardware filtering. The hardware implementation for CAN message filter varies wildly across devices and thus a common API is infeasible. So we rely on the concrete classes, the implementations of this interface to provide APIs for setting the CAN filter for the specific hardware. Hardware filtering is a best effort with the resources available. It is often not possible to filter every possible ID in hardware that your application is interested in. Thus, must expect that the CAN message receive buffer.</p>
+<p>All implementations MUST allow the user to supply their own message buffer of arbitrary size. This allows a developer the ability to tailored the buffer size to the needs of the application.</p>
+<p>All CAN messages that pass through the hardware filter will be added to the, message circular buffer. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal15can_transceiver9baud_rateEv">
+<span id="_CPPv3N3hal15can_transceiver9baud_rateEv"></span><span id="_CPPv2N3hal15can_transceiver9baud_rateEv"></span><span id="hal::can_transceiver::baud_rate"></span><span class="target" id="classhal_1_1can__transceiver_1a65b42732ab0c4df9e6290ba3a1627a52"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="units.html#_CPPv4N3hal5hertzE" title="hal::hertz"><span class="n"><span class="pre">hertz</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">baud_rate</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal15can_transceiver9baud_rateEv" title="Link to this definition">#</a><br /></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>the device’s operating baud rate in hertz </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal15can_transceiver4sendERK11can_message">
+<span id="_CPPv3N3hal15can_transceiver4sendERK11can_message"></span><span id="_CPPv2N3hal15can_transceiver4sendERK11can_message"></span><span id="hal::can_transceiver::send__can_messageCR"></span><span class="target" id="classhal_1_1can__transceiver_1a6b3c21f126e0ebb7587dd4ea912def1e"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">send</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hal11can_messageE" title="hal::can_message"><span class="n"><span class="pre">can_message</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_message</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal15can_transceiver4sendERK11can_message" title="Link to this definition">#</a><br /></dt>
+<dd><p>Send a can message over the can network. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_message</strong> – - a message to be sent over the can network </p>
+</dd>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">hal</span><span class="p">::</span><a class="reference internal" href="error.html#_CPPv4N3hal23operation_not_permittedE" title="hal::operation_not_permitted"><span class="n">operation_not_permitted</span></a></span></span> – - or a derivative of this class, if the can device has entered the “bus-off” state. This can happen if a critical fault in the bus has occurred. A call to <code class="docutils literal notranslate"><span class="pre">bus_on()</span></code> will need to be issued to attempt to talk on the bus again. See <code class="docutils literal notranslate"><span class="pre">bus_on()</span></code> for more details. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal15can_transceiver14receive_bufferEv">
+<span id="_CPPv3N3hal15can_transceiver14receive_bufferEv"></span><span id="_CPPv2N3hal15can_transceiver14receive_bufferEv"></span><span id="hal::can_transceiver::receive_buffer"></span><span class="target" id="classhal_1_1can__transceiver_1af4d0c56df0a72d41de479f77d035b97f"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="containers.html#_CPPv4I0EN3hal13circular_spanE" title="hal::circular_span"><span class="n"><span class="pre">circular_span</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N3hal11can_messageE" title="hal::can_message"><span class="n"><span class="pre">can_message</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">receive_buffer</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal15can_transceiver14receive_bufferEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Returns this CAN driver’s message receive buffer. </p>
+<p>Use this with <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1can__transceiver_1a1a31c361132221eb571c9b8fa0d40932"><span class="std std-ref"><span class="pre">receive_count()</span></span></a></code> to find out how many new messages have arrived and where they are. See the docs for <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1can__transceiver_1a1a31c361132221eb571c9b8fa0d40932"><span class="std std-ref"><span class="pre">receive_count()</span></span></a></code>.</p>
+<p>This API will work even if the CAN peripheral is “bus-off”.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="containers.html#classhal_1_1circular__span"><span class="std std-ref">circular_span&lt;can_message const&gt;</span></a> - a const span to the receive buffer used by the transceiver. Calling <code class="docutils literal notranslate"><span class="pre">size()</span></code> on the span will always return a value of at least 1. Holds messages accepted by the can message filter that were seen on the can bus. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal15can_transceiver13receive_countEv">
+<span id="_CPPv3N3hal15can_transceiver13receive_countEv"></span><span id="_CPPv2N3hal15can_transceiver13receive_countEv"></span><span id="hal::can_transceiver::receive_count"></span><span class="target" id="classhal_1_1can__transceiver_1a1a31c361132221eb571c9b8fa0d40932"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="units.html#_CPPv4N3hal5usizeE" title="hal::usize"><span class="n"><span class="pre">usize</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">receive_count</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal15can_transceiver13receive_countEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Returns the total number of messages received. </p>
+<p>The count starts at 0 when the driver is created and increases by one for every message written into the receive buffer. It never goes back, except that it wraps from the maximum value of <code class="docutils literal notranslate"><a class="reference internal" href="units.html#namespacehal_1ae7f2418d772306b2aede4093d29ae44e"><span class="std std-ref"><span class="pre">usize</span></span></a></code> to 0.</p>
+<p>Subtract an earlier count to find how many messages arrived since then. The subtraction is unsigned, so it stays correct across the wrap:</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="k">auto</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">before</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">can</span><span class="p">.</span><span class="n">receive_count</span><span class="p">();</span>
+<span class="c1">// ... wait for new messages ...</span>
+<span class="k">auto</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">received</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">can</span><span class="p">.</span><span class="n">receive_count</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">before</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>If <code class="docutils literal notranslate"><span class="pre">received</span></code> is larger than <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1can__transceiver_1af4d0c56df0a72d41de479f77d035b97f"><span class="std std-ref"><span class="pre">receive_buffer()</span></span></a><span class="pre">.size()</span></code>, the oldest of those messages were overwritten before they could be read.</p>
+<p><code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1can__transceiver_1af4d0c56df0a72d41de479f77d035b97f"><span class="std std-ref"><span class="pre">receive_buffer()</span></span></a></code> returns a <code class="docutils literal notranslate"><a class="reference internal" href="containers.html#classhal_1_1circular__span"><span class="std std-ref"><span class="pre">circular_span</span></span></a></code>, which wraps any index to its size, so a count can index it directly. The next message will be written at <code class="docutils literal notranslate"><span class="pre">buffer[can.receive_count()]</span></code>, and the messages that arrived since <code class="docutils literal notranslate"><span class="pre">before</span></code> are, oldest first:</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="k">auto</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">buffer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">can</span><span class="p">.</span><span class="n">receive_buffer</span><span class="p">();</span>
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">hal</span><span class="o">::</span><span class="n">usize</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">received</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="k">auto</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">message</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">buffer</span><span class="p">[</span><span class="n">before</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">i</span><span class="p">];</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>When the count wraps to 0, indexes taken from it jump to 0 too, unless the buffer’s size is a power of two.</p>
+<p>The count does not change while the device is “bus-off”.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>usize - the number of messages received since the driver was created, modulo the range of <code class="docutils literal notranslate"><a class="reference internal" href="units.html#namespacehal_1ae7f2418d772306b2aede4093d29ae44e"><span class="std std-ref"><span class="pre">usize</span></span></a></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp enum-class">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal22can_message_acceptanceE">
+<span id="_CPPv3N3hal22can_message_acceptanceE"></span><span id="_CPPv2N3hal22can_message_acceptanceE"></span><span class="target" id="namespacehal_1a1b88c76b2ea56131c42ad264297a2823"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">can_message_acceptance</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="units.html#_CPPv4N3hal2u8E" title="hal::u8"><span class="n"><span class="pre">u8</span></span></a><a class="headerlink" href="#_CPPv4N3hal22can_message_acceptanceE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Message acceptance mode for the can bus. </p>
+<p><em>Values:</em></p>
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal22can_message_acceptance4noneE">
+<span id="_CPPv3N3hal22can_message_acceptance4noneE"></span><span id="_CPPv2N3hal22can_message_acceptance4noneE"></span><span class="target" id="namespacehal_1a1b88c76b2ea56131c42ad264297a2823a334c4a4c42fdb79d7ebc3e73b517e6f8"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">none</span></span></span><a class="headerlink" href="#_CPPv4N3hal22can_message_acceptance4noneE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Accept no messages over the bus. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal22can_message_acceptance3allE">
+<span id="_CPPv3N3hal22can_message_acceptance3allE"></span><span id="_CPPv2N3hal22can_message_acceptance3allE"></span><span class="target" id="namespacehal_1a1b88c76b2ea56131c42ad264297a2823aa181a603769c1f98ad927e7367c7aa51"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">all</span></span></span><a class="headerlink" href="#_CPPv4N3hal22can_message_acceptance3allE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Accept all messages, ignore all filters. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal22can_message_acceptance8filteredE">
+<span id="_CPPv3N3hal22can_message_acceptance8filteredE"></span><span id="_CPPv2N3hal22can_message_acceptance8filteredE"></span><span class="target" id="namespacehal_1a1b88c76b2ea56131c42ad264297a2823adce4a640a8b606a2290c35b8d8d1e9d6"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">filtered</span></span></span><a class="headerlink" href="#_CPPv4N3hal22can_message_acceptance8filteredE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Only accept messages that pass through filters. If no filters have been setup, then no messages will be received. </p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal13can_id_filterE">
+<span id="_CPPv3N3hal13can_id_filterE"></span><span id="_CPPv2N3hal13can_id_filterE"></span><span class="target" id="namespacehal_1a53d5486c1e326b3d953130fe1ed206ef"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">can_id_filter</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I0EN3hal10can_filterE" title="hal::can_filter"><span class="n"><span class="pre">can_filter</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="units.html#_CPPv4N3hal3u16E" title="hal::u16"><span class="n"><span class="pre">u16</span></span></a><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv4N3hal13can_id_filterE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Filter accepting standard CAN message IDs. </p>
+<p>Filters messages by single 11-bit CAN identifier values. </p>
+</dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal17can_id_ext_filterE">
+<span id="_CPPv3N3hal17can_id_ext_filterE"></span><span id="_CPPv2N3hal17can_id_ext_filterE"></span><span class="target" id="namespacehal_1a3f13908feba85cfcea1667a30f18f6db"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">can_id_ext_filter</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I0EN3hal10can_filterE" title="hal::can_filter"><span class="n"><span class="pre">can_filter</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="units.html#_CPPv4N3hal3u32E" title="hal::u32"><span class="n"><span class="pre">u32</span></span></a><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv4N3hal17can_id_ext_filterE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Filter accepting extended CAN message IDs. </p>
+<p>Filters messages by single 29-bit extended CAN identifier values. </p>
+</dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal15can_mask_filterE">
+<span id="_CPPv3N3hal15can_mask_filterE"></span><span id="_CPPv2N3hal15can_mask_filterE"></span><span class="target" id="namespacehal_1af24caf554a8a64fe2cd1186afe1b4639"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">can_mask_filter</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I0EN3hal10can_filterE" title="hal::can_filter"><span class="n"><span class="pre">can_filter</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N3hal8can_maskE" title="hal::can_mask"><span class="n"><span class="pre">can_mask</span></span></a><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv4N3hal15can_mask_filterE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Filter accepting standard CAN IDs using mask-based matching. </p>
+<p>Filters messages by applying a bitwise mask to standard (11-bit) IDs. </p>
+</dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal19can_mask_ext_filterE">
+<span id="_CPPv3N3hal19can_mask_ext_filterE"></span><span id="_CPPv2N3hal19can_mask_ext_filterE"></span><span class="target" id="namespacehal_1ab5f8df8d0c5228326041dd3aa7153029"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">can_mask_ext_filter</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I0EN3hal10can_filterE" title="hal::can_filter"><span class="n"><span class="pre">can_filter</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N3hal12can_mask_extE" title="hal::can_mask_ext"><span class="n"><span class="pre">can_mask_ext</span></span></a><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv4N3hal19can_mask_ext_filterE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Filter accepting extended CAN IDs using mask-based matching. </p>
+<p>Filters messages by applying a bitwise mask to extended (29-bit) IDs. </p>
+</dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal16can_range_filterE">
+<span id="_CPPv3N3hal16can_range_filterE"></span><span id="_CPPv2N3hal16can_range_filterE"></span><span class="target" id="namespacehal_1a416a53054df0cbc67fd2346f74ddde16"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">can_range_filter</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I0EN3hal10can_filterE" title="hal::can_filter"><span class="n"><span class="pre">can_filter</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N3hal9can_rangeE" title="hal::can_range"><span class="n"><span class="pre">can_range</span></span></a><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv4N3hal16can_range_filterE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Filter accepting standard CAN IDs within a range. </p>
+<p>Filters messages by accepting those with standard (11-bit) IDs falling within a specified range. </p>
+</dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal20can_range_ext_filterE">
+<span id="_CPPv3N3hal20can_range_ext_filterE"></span><span id="_CPPv2N3hal20can_range_ext_filterE"></span><span class="target" id="namespacehal_1a0aafecdee0b97598aba9b9db50a08556"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">can_range_ext_filter</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I0EN3hal10can_filterE" title="hal::can_filter"><span class="n"><span class="pre">can_filter</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N3hal13can_range_extE" title="hal::can_range_ext"><span class="n"><span class="pre">can_range_ext</span></span></a><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv4N3hal20can_range_ext_filterE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Filter accepting extended CAN IDs within a range. </p>
+<p>Filters messages by accepting those with extended (29-bit) IDs falling within a specified range. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal16can_message_sizeE">
+<span id="_CPPv3N3hal16can_message_sizeE"></span><span id="_CPPv2N3hal16can_message_sizeE"></span><span id="hal::can_message_size__auto"></span><span class="target" id="namespacehal_1a0e24ae4e80f4d4b04d4329e601461d50"></span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="kt"><span class="pre">auto</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">can_message_size</span></span></span><a class="headerlink" href="#_CPPv4N3hal16can_message_sizeE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Storage occupied by a standard CAN message, in bytes. </p>
+</dd></dl>
+
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="analog.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">analog</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="gpio.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">gpio</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal15can_bus_managerE"><code class="docutils literal notranslate"><span class="pre">hal::can_bus_manager</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal15can_bus_manager9baud_rateEN3hal3u32E"><code class="docutils literal notranslate"><span class="pre">baud_rate()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal15can_bus_manager11filter_modeE22can_message_acceptance"><code class="docutils literal notranslate"><span class="pre">filter_mode()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal15can_bus_manager10on_bus_offER20can_bus_off_callback"><code class="docutils literal notranslate"><span class="pre">on_bus_off()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal15can_bus_manager10on_bus_offE10static_refI20can_bus_off_callbackE"><code class="docutils literal notranslate"><span class="pre">on_bus_off()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal15can_bus_manager6bus_onEv"><code class="docutils literal notranslate"><span class="pre">bus_on()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal20can_bus_off_callbackE"><code class="docutils literal notranslate"><span class="pre">hal::can_bus_off_callback</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal20can_bus_off_callback8callbackEv"><code class="docutils literal notranslate"><span class="pre">callback()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I0EN3hal10can_filterE"><code class="docutils literal notranslate"><span class="pre">hal::can_filter</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal10can_filter5allowENSt8optionalI7AllowedEE"><code class="docutils literal notranslate"><span class="pre">allow()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal13can_interruptE"><code class="docutils literal notranslate"><span class="pre">hal::can_interrupt</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal13can_interrupt10on_receiveE10static_refI20can_receive_callbackE18can_receive_filter"><code class="docutils literal notranslate"><span class="pre">on_receive()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal13can_interrupt10on_receiveER20can_receive_callback18can_receive_filter"><code class="docutils literal notranslate"><span class="pre">on_receive()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8can_maskE"><code class="docutils literal notranslate"><span class="pre">hal::can_mask</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hal8can_maskssERK8can_mask"><code class="docutils literal notranslate"><span class="pre">operator&lt;=&gt;()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8can_mask2idE"><code class="docutils literal notranslate"><span class="pre">id</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8can_mask4maskE"><code class="docutils literal notranslate"><span class="pre">mask</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal12can_mask_extE"><code class="docutils literal notranslate"><span class="pre">hal::can_mask_ext</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hal12can_mask_extssERK12can_mask_ext"><code class="docutils literal notranslate"><span class="pre">operator&lt;=&gt;()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal12can_mask_ext2idE"><code class="docutils literal notranslate"><span class="pre">id</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal12can_mask_ext4maskE"><code class="docutils literal notranslate"><span class="pre">mask</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal11can_messageE"><code class="docutils literal notranslate"><span class="pre">hal::can_message</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hal11can_messageeqERK11can_message"><code class="docutils literal notranslate"><span class="pre">operator==()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal11can_message2idE"><code class="docutils literal notranslate"><span class="pre">id</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal11can_message8extendedE"><code class="docutils literal notranslate"><span class="pre">extended</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal11can_message14remote_requestE"><code class="docutils literal notranslate"><span class="pre">remote_request</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal11can_message6lengthE"><code class="docutils literal notranslate"><span class="pre">length</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal11can_message9reserved0E"><code class="docutils literal notranslate"><span class="pre">reserved0</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal11can_message7payloadE"><code class="docutils literal notranslate"><span class="pre">payload</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal9can_rangeE"><code class="docutils literal notranslate"><span class="pre">hal::can_range</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hal9can_rangessERK9can_range"><code class="docutils literal notranslate"><span class="pre">operator&lt;=&gt;()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal9can_range4id_1E"><code class="docutils literal notranslate"><span class="pre">id_1</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal9can_range4id_2E"><code class="docutils literal notranslate"><span class="pre">id_2</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal13can_range_extE"><code class="docutils literal notranslate"><span class="pre">hal::can_range_ext</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hal13can_range_extssERK13can_range_ext"><code class="docutils literal notranslate"><span class="pre">operator&lt;=&gt;()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal13can_range_ext4id_1E"><code class="docutils literal notranslate"><span class="pre">id_1</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal13can_range_ext4id_2E"><code class="docutils literal notranslate"><span class="pre">id_2</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal20can_receive_callbackE"><code class="docutils literal notranslate"><span class="pre">hal::can_receive_callback</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal20can_receive_callback8callbackERK11can_message"><code class="docutils literal notranslate"><span class="pre">callback()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal18can_receive_filterE"><code class="docutils literal notranslate"><span class="pre">hal::can_receive_filter</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hal18can_receive_filter7matchesERK11can_message"><code class="docutils literal notranslate"><span class="pre">matches()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hal18can_receive_filtereqERK18can_receive_filter"><code class="docutils literal notranslate"><span class="pre">operator==()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal18can_receive_filter2idE"><code class="docutils literal notranslate"><span class="pre">id</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal18can_receive_filter4maskE"><code class="docutils literal notranslate"><span class="pre">mask</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal15can_transceiverE"><code class="docutils literal notranslate"><span class="pre">hal::can_transceiver</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal15can_transceiver9baud_rateEv"><code class="docutils literal notranslate"><span class="pre">baud_rate()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal15can_transceiver4sendERK11can_message"><code class="docutils literal notranslate"><span class="pre">send()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal15can_transceiver14receive_bufferEv"><code class="docutils literal notranslate"><span class="pre">receive_buffer()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal15can_transceiver13receive_countEv"><code class="docutils literal notranslate"><span class="pre">receive_count()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal22can_message_acceptanceE"><code class="docutils literal notranslate"><span class="pre">can_message_acceptance</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal22can_message_acceptance4noneE"><code class="docutils literal notranslate"><span class="pre">none</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal22can_message_acceptance3allE"><code class="docutils literal notranslate"><span class="pre">all</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal22can_message_acceptance8filteredE"><code class="docutils literal notranslate"><span class="pre">filtered</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal13can_id_filterE"><code class="docutils literal notranslate"><span class="pre">can_id_filter</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal17can_id_ext_filterE"><code class="docutils literal notranslate"><span class="pre">can_id_ext_filter</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal15can_mask_filterE"><code class="docutils literal notranslate"><span class="pre">can_mask_filter</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal19can_mask_ext_filterE"><code class="docutils literal notranslate"><span class="pre">can_mask_ext_filter</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal16can_range_filterE"><code class="docutils literal notranslate"><span class="pre">can_range_filter</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal20can_range_ext_filterE"><code class="docutils literal notranslate"><span class="pre">can_range_ext_filter</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal16can_message_sizeE"><code class="docutils literal notranslate"><span class="pre">can_message_size</span></code></a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="_sources/can.md.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>
