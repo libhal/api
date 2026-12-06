@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>waiter &#8212; libhal  documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="_static/extra.css?v=e42c4877" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'waiter';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://libhal.github.io/api/libhal/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '5.0.0-alpha.31';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="_static/favicon.ico"/>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="hal" href="hal.html" />
+    <link rel="prev" title="subscription" href="subscription.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/logo.png" class="logo__image only-light" alt="libhal  documentation - Home"/>
+    <img src="_static/logo.png" class="logo__image only-dark pst-js-only" alt="libhal  documentation - Home"/>
+  
+  
+</a></div>
+    
+      <div class="navbar-item">
+<nav class="navbar-nav">
+  <p
+    class="sidebar-header-items__title"
+    role="heading"
+    aria-level="2"
+    aria-label="Site Navigation"
+  ></p>
+  <ul class="bd-navbar-elements navbar-nav">
+    <li class="nav-item">
+      <a class="nav-link nav-external" href="https://libhal.github.io/api/">
+        All API docs
+      </a>
+    </li>
+    <li class="nav-item dropdown">
+      <button
+        class="btn dropdown-toggle nav-item"
+        type="button"
+        data-bs-toggle="dropdown"
+        aria-expanded="false"
+        aria-controls="pst-nav-more-links"
+      >
+        Guides
+      </button>
+      <ul id="pst-nav-more-links" class="dropdown-menu">
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/"
+          >
+            🏡 Introduction
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/getting_started/"
+          >
+            🚀 Getting Started
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/user_guide/fundamentals/"
+          >
+            📖 User Guide
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/contributor_guide/philosophy/"
+          >
+            📚 Contributor Guides
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/project_information/status/"
+          >
+            📊 Project Information
+          </a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</nav></div>
+    
+      <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="analog.html">
+    analog
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="can.html">
+    can
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="gpio.html">
+    gpio
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="i2c.html">
+    i2c
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="interrupts.html">
+    interrupts
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="memory_copier.html">
+    memory copier
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="motor.html">
+    motor
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="pwm.html">
+    pwm
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="sensors.html">
+    sensors
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="serial.html">
+    serial
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="servo.html">
+    servo
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="spi.html">
+    spi
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="steady_clock.html">
+    steady clock
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="usb.html">
+    usb
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="lifetime.html">
+    lifetime
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="lock.html">
+    lock
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="memory.html">
+    memory
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="subscription.html">
+    subscription
+  </a>
+</li>
+
+
+<li class=" current active">
+  <a class="nav-link dropdown-item nav-internal" href="#" aria-current="page">
+    waiter
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="hal.html">
+    hal
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="containers.html">
+    containers
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="error.html">
+    error
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="functional.html">
+    functional
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="units.html">
+    units
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+    <div class="navbar-persistent--mobile">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="analog.html">
+    analog
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="can.html">
+    can
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="gpio.html">
+    gpio
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="i2c.html">
+    i2c
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="interrupts.html">
+    interrupts
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="memory_copier.html">
+    memory copier
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="motor.html">
+    motor
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="pwm.html">
+    pwm
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="sensors.html">
+    sensors
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="serial.html">
+    serial
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="servo.html">
+    servo
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="spi.html">
+    spi
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="steady_clock.html">
+    steady clock
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="usb.html">
+    usb
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="lifetime.html">
+    lifetime
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="lock.html">
+    lock
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="memory.html">
+    memory
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="subscription.html">
+    subscription
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
+    waiter
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="hal.html">
+    hal
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="containers.html">
+    containers
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="error.html">
+    error
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="functional.html">
+    functional
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="units.html">
+    units
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"></div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">waiter</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="waiter">
+<h1>waiter<a class="headerlink" href="#waiter" title="Link to this heading">#</a></h1>
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal15blocking_waiterE">
+<span id="_CPPv3N3hal15blocking_waiterE"></span><span id="_CPPv2N3hal15blocking_waiterE"></span><span id="hal::blocking_waiter"></span><span class="target" id="classhal_1_1blocking__waiter"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">blocking_waiter</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4N3hal6waiterE" title="hal::waiter"><span class="n"><span class="pre">waiter</span></span></a><a class="headerlink" href="#_CPPv4N3hal15blocking_waiterE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The context-facing half of a waiter. </p>
+<p>Implemented by waiter providers: a WFI/sleep based provider on bare metal, an RTOS provider, a fiber provider, or a std-based provider on hosts. Each context of execution (the main loop, a task, a fiber, a thread) owns exactly one blocking waiter, returned by <code class="docutils literal notranslate"><a class="reference internal" href="#namespacehal_1ab5f8592f5e669498bede60d9cebbe4ea"><span class="std std-ref"><span class="pre">hal::current_waiter()</span></span></a></code> while that context is running.</p>
+<section id="classhal_1_1blocking__waiter_1autotoc_md40">
+<h2>Lifetime<a class="headerlink" href="#classhal_1_1blocking__waiter_1autotoc_md40" title="Link to this heading">#</a></h2>
+<p id="classhal_1_1blocking__waiter_1autotoc_md40">A waiter must have static lifetime, or live for as long as the application that uses it. An interrupt that captured a pointer to a waiter may notify it after the operation that armed it has ended, so a waiter must never be destroyed while any notifier could still reach it.</p>
+</section>
+<section id="classhal_1_1blocking__waiter_1autotoc_md41">
+<h2>Timing granularity<a class="headerlink" href="#classhal_1_1blocking__waiter_1autotoc_md41" title="Link to this heading">#</a></h2>
+<p id="classhal_1_1blocking__waiter_1autotoc_md41">The resolution of every duration passed to this interface is defined by the provider. A provider that can only wait in whole milliseconds waits in whole milliseconds. That is the granularity the system provides.</p>
+<p>A provider rounds a duration up to its granularity, never down, so a timeout never ends early and a sleep is never shorter than requested. A provider that waits in whole milliseconds waits 3 ms when given 2.5 ms. Drivers rely on this: a timeout that ends early can fail an operation that would have finished.</p>
+</section>
+<section id="classhal_1_1blocking__waiter_1autotoc_md42">
+<h2>Interrupt context<a class="headerlink" href="#classhal_1_1blocking__waiter_1autotoc_md42" title="Link to this heading">#</a></h2>
+<p id="classhal_1_1blocking__waiter_1autotoc_md42">None of the blocking APIs may be called from an interrupt service routine. Doing so is a contract violation. Providers are encouraged to detect this and terminate. </p>
+</section>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal15blocking_waiter5blockEv">
+<span id="_CPPv3N3hal15blocking_waiter5blockEv"></span><span id="_CPPv2N3hal15blocking_waiter5blockEv"></span><span id="hal::blocking_waiter::block"></span><span class="target" id="classhal_1_1blocking__waiter_1ac9161303126fff7c29fec7f6cabccecb"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">block</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal15blocking_waiter5blockEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Block until notified, or return at once if a notify is latched. </p>
+<p>Returning from this function does not prove that the operation being waited on has completed. A latched notification can be stale, left behind by an interrupt that fired after an earlier operation ended. Callers must re-check the completion state of their hardware after this returns and block again if the operation is not done. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal15blocking_waiter9block_forE13time_duration">
+<span id="_CPPv3N3hal15blocking_waiter9block_forE13time_duration"></span><span id="_CPPv2N3hal15blocking_waiter9block_forE13time_duration"></span><span id="hal::blocking_waiter::block_for__time_duration"></span><span class="target" id="classhal_1_1blocking__waiter_1ad22793d1fab26687f2278f42643065f7"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">block_for</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="units.html#_CPPv4N3hal13time_durationE" title="hal::time_duration"><span class="n"><span class="pre">time_duration</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_timeout</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal15blocking_waiter9block_forE13time_duration" title="Link to this definition">#</a><br /></dt>
+<dd><p>Block until notified or until the timeout has elapsed. </p>
+<p>Same semantics as <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1blocking__waiter_1ac9161303126fff7c29fec7f6cabccecb"><span class="std std-ref"><span class="pre">block()</span></span></a></code>, including the requirement to re-check hardware state after returning, but gives up after <code class="docutils literal notranslate"><span class="pre">p_timeout</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_timeout</strong> – - how long to wait for a notification before giving up. The wait is never shorter, but may be longer: see “Timing granularity” in the class description. </p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>true - a notification was received (or was already latched) </p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>false - the timeout elapsed without a notification </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal15blocking_waiter9sleep_forE13time_duration">
+<span id="_CPPv3N3hal15blocking_waiter9sleep_forE13time_duration"></span><span id="_CPPv2N3hal15blocking_waiter9sleep_forE13time_duration"></span><span id="hal::blocking_waiter::sleep_for__time_duration"></span><span class="target" id="classhal_1_1blocking__waiter_1a3ba5bc5e02e4b3e2a7f562c1ec0a8f5c"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">sleep_for</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="units.html#_CPPv4N3hal13time_durationE" title="hal::time_duration"><span class="n"><span class="pre">time_duration</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_duration</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal15blocking_waiter9sleep_forE13time_duration" title="Link to this definition">#</a><br /></dt>
+<dd><p>Suspend the calling context for a duration. </p>
+<p>Notifications do not wake the context early. Under a provider with other contexts to run, the time is yielded to them.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_duration</strong> – - the amount of time to sleep for. The sleep is never shorter, but may be longer: see “Timing granularity” in the class description. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal15blocking_waiter5clearEv">
+<span id="_CPPv3N3hal15blocking_waiter5clearEv"></span><span id="_CPPv2N3hal15blocking_waiter5clearEv"></span><span id="hal::blocking_waiter::clear"></span><span class="target" id="classhal_1_1blocking__waiter_1a84b58e86f169f15637b3dca902e5086c"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">clear</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hal15blocking_waiter5clearEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Discard any latched notification. </p>
+<p>Called by <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1notifier_1_1scope"><span class="std std-ref"><span class="pre">hal::notifier::scope</span></span></a></code> when an operation ends, so a notification that lands after a timeout cannot wake the next operation early. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal8notifierE">
+<span id="_CPPv3N3hal8notifierE"></span><span id="_CPPv2N3hal8notifierE"></span><span id="hal::notifier"></span><span class="target" id="classhal_1_1notifier"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">notifier</span></span></span><a class="headerlink" href="#_CPPv4N3hal8notifierE" title="Link to this definition">#</a><br /></dt>
+<dd><p>A single-pointer slot that passes a completion event to the context waiting on it. </p>
+<p>When an operation starts, the waiting context’s waiter is placed in the slot. Whatever completes the operation, usually an ISR, calls <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1notifier_1aa06cfbe3d03ff45975a0d30303d94562"><span class="std std-ref"><span class="pre">notify()</span></span></a></code>, which wakes that waiter. While no operation is in progress, the slot is empty and <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1notifier_1aa06cfbe3d03ff45975a0d30303d94562"><span class="std std-ref"><span class="pre">notify()</span></span></a></code> does nothing.</p>
+<p>Each peripheral driver owns one notifier per operation it can wait on.</p>
+<p>Usage inside a driver:</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="kt">void</span><span class="w"> </span><span class="nf">my_uart::driver_write</span><span class="p">(</span><span class="n">mem</span><span class="o">::</span><span class="n">scatter_span</span><span class="o">&lt;</span><span class="n">hal</span><span class="o">::</span><span class="kt">byte</span><span class="w"> </span><span class="k">const</span><span class="o">&gt;</span><span class="w"> </span><span class="n">p_data</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="n">hal</span><span class="o">::</span><span class="n">notifier</span><span class="o">::</span><span class="n">scope</span><span class="w"> </span><span class="n">operation</span><span class="p">(</span><span class="n">m_notifier</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="k">this</span><span class="p">]()</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">disable_tx_dma_interrupt</span><span class="p">();</span>
+<span class="w">  </span><span class="p">});</span>
+<span class="w">  </span><span class="n">start_tx_dma</span><span class="p">(</span><span class="n">p_data</span><span class="p">);</span>
+<span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="k">not</span><span class="w"> </span><span class="n">tx_dma_finished</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">operation</span><span class="p">.</span><span class="n">block</span><span class="p">();</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">my_uart::tx_dma_isr</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="n">clear_tx_dma_flags</span><span class="p">();</span>
+<span class="w">  </span><span class="n">m_notifier</span><span class="p">.</span><span class="n">notify</span><span class="p">();</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<section id="classhal_1_1notifier_1autotoc_md43">
+<h2>Concurrency<a class="headerlink" href="#classhal_1_1notifier_1autotoc_md43" title="Link to this heading">#</a></h2>
+<p id="classhal_1_1notifier_1autotoc_md43">The slot is a volatile pointer, not an atomic one, so no atomic support is required from the target. On a single core, an interrupt observes either the old or the new pointer. Because waiters have static lifetime and drivers re-check their hardware after every wakeup, both outcomes are safe: the worst case is one extra trip around the driver’s wait loop. Completing an operation from another core or a host thread is not synchronized by the notifier itself. Providers that support that are responsible for routing such notifications safely.</p>
+</section>
+<section id="classhal_1_1notifier_1autotoc_md44">
+<h2>Sharing<a class="headerlink" href="#classhal_1_1notifier_1autotoc_md44" title="Link to this heading">#</a></h2>
+<p id="classhal_1_1notifier_1autotoc_md44">A notifier serves one operation at a time. A driver shared between contexts must serialize its operations, for example with a mutex. Starting a second operation while one is in progress is a contract violation. </p>
+</section>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal8notifier8notifierEv">
+<span id="_CPPv3N3hal8notifier8notifierEv"></span><span id="_CPPv2N3hal8notifier8notifierEv"></span><span id="hal::notifier::notifier"></span><span class="target" id="classhal_1_1notifier_1a65dcb774f8da74394ac890abcbc04634"></span><span class="sig-name descname"><span class="n"><span class="pre">notifier</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">default</span></span><a class="headerlink" href="#_CPPv4N3hal8notifier8notifierEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Construct an idle notifier. <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1notifier_1aa06cfbe3d03ff45975a0d30303d94562"><span class="std std-ref"><span class="pre">notify()</span></span></a></code> does nothing until an operation begins. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal8notifier6notifyEv">
+<span id="_CPPv3N3hal8notifier6notifyEv"></span><span id="_CPPv2N3hal8notifier6notifyEv"></span><span id="hal::notifier::notify"></span><span class="target" id="classhal_1_1notifier_1aa06cfbe3d03ff45975a0d30303d94562"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">notify</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hal8notifier6notifyEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Notify the waiter of the operation in progress, if any. </p>
+<p>Callable from any context, including ISRs. Does nothing if no operation is in progress. </p>
+</dd></dl>
+
+</div>
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal8notifier9no_disarmE">
+<span id="_CPPv3N3hal8notifier9no_disarmE"></span><span id="_CPPv2N3hal8notifier9no_disarmE"></span><span id="hal::notifier::no_disarm"></span><span class="target" id="structhal_1_1notifier_1_1no__disarm"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">no_disarm</span></span></span><a class="headerlink" href="#_CPPv4N3hal8notifier9no_disarmE" title="Link to this definition">#</a><br /></dt>
+<dd><p>A disarm action that does nothing. </p>
+<p>Only for hardware that is known to stop notifying on its own once the operation ends, for example a peripheral that disables its interrupt when the transfer completes. If the hardware can still fire after the operation ends, write a real disarm action instead. A notification that lands after the scope ends is harmless to the waiter, but leaving the interrupt armed wastes CPU time and can mask bugs.</p>
+<p>Passing this is always explicit, so a reader of the driver can see that disarming was considered and deliberately skipped:</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="n">hal</span><span class="o">::</span><span class="n">notifier</span><span class="o">::</span><span class="n">scope</span><span class="w"> </span><span class="nf">operation</span><span class="p">(</span><span class="n">m_notifier</span><span class="p">,</span><span class="w"> </span><span class="n">hal</span><span class="o">::</span><span class="n">notifier</span><span class="o">::</span><span class="n">no_disarm</span><span class="p">{});</span>
+</pre></div>
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK3hal8notifier9no_disarmclEv">
+<span id="_CPPv3NK3hal8notifier9no_disarmclEv"></span><span id="_CPPv2NK3hal8notifier9no_disarmclEv"></span><span id="hal::notifier::no_disarm::call-operatorC"></span><span class="target" id="structhal_1_1notifier_1_1no__disarm_1a883d7a8ae9697fe10359653440d6018a"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">()</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4NK3hal8notifier9no_disarmclEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Does nothing. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4I0EN3hal8notifier5scopeE">
+<span id="_CPPv3I0EN3hal8notifier5scopeE"></span><span id="_CPPv2I0EN3hal8notifier5scopeE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Disarm</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="classhal_1_1notifier_1_1scope"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">scope</span></span></span><a class="headerlink" href="#_CPPv4I0EN3hal8notifier5scopeE" title="Link to this definition">#</a><br /></dt>
+<dd><p>RAII capture of the calling context’s waiter for one operation. </p>
+<p>On construction, stores <code class="docutils literal notranslate"><a class="reference internal" href="#namespacehal_1ab5f8592f5e669498bede60d9cebbe4ea"><span class="std std-ref"><span class="pre">current_waiter()</span></span></a></code> into the notifier. On destruction, runs the disarm action, detaches the waiter from the notifier, then clears any latched notification. Taking the disarm action here, rather than relying on the driver’s own guard objects, guarantees the hardware is disarmed before the latch is cleared, regardless of the order local variables are declared in.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Template Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>Disarm</strong> – - a callable invoked with no arguments that stops the hardware from notifying for this operation, typically by disabling an interrupt. It must be noexcept because it runs in a destructor, including during stack unwinding. A disarm action is required. Pass <code class="docutils literal notranslate"><a class="reference internal" href="#structhal_1_1notifier_1_1no__disarm"><span class="std std-ref"><span class="pre">hal::notifier::no_disarm</span></span></a><span class="pre">{}</span></code> only when the hardware is known to stop notifying on its own once the operation ends. </p>
+</dd>
+</dl>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal8notifier5scope5scopeER8notifier6Disarm">
+<span id="_CPPv3N3hal8notifier5scope5scopeER8notifier6Disarm"></span><span id="_CPPv2N3hal8notifier5scope5scopeER8notifier6Disarm"></span><span id="hal::notifier::scope::scope__notifierR.Disarm"></span><span class="target" id="classhal_1_1notifier_1_1scope_1a7c088d756552d821bb7f3818c2fc8468"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">scope</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hal8notifierE" title="hal::notifier"><span class="n"><span class="pre">notifier</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_notifier</span></span>, <a class="reference internal" href="#_CPPv4I0EN3hal8notifier5scopeE" title="hal::notifier::scope::Disarm"><span class="n"><span class="pre">Disarm</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_disarm</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal8notifier5scope5scopeER8notifier6Disarm" title="Link to this definition">#</a><br /></dt>
+<dd><p>Capture the calling context’s waiter into the notifier. </p>
+<p>Construct this before arming the hardware, so a completion that fires immediately still reaches the waiter.</p>
+<p>The notifier must not already be in use by another operation. Violating this is a contract violation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>p_notifier</strong> – - the driver’s notifier </p></li>
+<li><p><strong>p_disarm</strong> – - the action that disarms the hardware for this operation </p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal8notifier5scopeD0Ev">
+<span id="_CPPv3N3hal8notifier5scopeD0Ev"></span><span id="_CPPv2N3hal8notifier5scopeD0Ev"></span><span id="hal::notifier::scope::~scope"></span><span class="target" id="classhal_1_1notifier_1_1scope_1a7b59ddd95e11ad7c5c255a6db806248d"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">~scope</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal8notifier5scopeD0Ev" title="Link to this definition">#</a><br /></dt>
+<dd><p>Disarm the hardware, detach the waiter, and clear the latch. </p>
+<p>The waiter is detached before the latch is cleared, so an interrupt landing between the two cannot leave a stale notification behind. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal8notifier5scope5blockEv">
+<span id="_CPPv3N3hal8notifier5scope5blockEv"></span><span id="_CPPv2N3hal8notifier5scope5blockEv"></span><span id="hal::notifier::scope::block"></span><span class="target" id="classhal_1_1notifier_1_1scope_1a2b216e439b21386b8a58caf27acf7bd9"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">block</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal8notifier5scope5blockEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Block until notified. </p>
+<p>See <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1blocking__waiter_1ac9161303126fff7c29fec7f6cabccecb"><span class="std std-ref"><span class="pre">blocking_waiter::block()</span></span></a></code>. Re-check the hardware after this returns. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal8notifier5scope9block_forE13time_duration">
+<span id="_CPPv3N3hal8notifier5scope9block_forE13time_duration"></span><span id="_CPPv2N3hal8notifier5scope9block_forE13time_duration"></span><span id="hal::notifier::scope::block_for__time_duration"></span><span class="target" id="classhal_1_1notifier_1_1scope_1a6af4ef30cd8a0eb41a844d773d334dff"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">block_for</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="units.html#_CPPv4N3hal13time_durationE" title="hal::time_duration"><span class="n"><span class="pre">time_duration</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_timeout</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal8notifier5scope9block_forE13time_duration" title="Link to this definition">#</a><br /></dt>
+<dd><p>Block until notified or until the timeout elapses. </p>
+<p>See <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1blocking__waiter_1ad22793d1fab26687f2278f42643065f7"><span class="std std-ref"><span class="pre">blocking_waiter::block_for()</span></span></a></code>. Re-check the hardware after this returns.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_timeout</strong> – - the maximum amount of time to block for </p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>true - a notification was received </p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>false - the timeout elapsed without a notification </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal6waiterE">
+<span id="_CPPv3N3hal6waiterE"></span><span id="_CPPv2N3hal6waiterE"></span><span id="hal::waiter"></span><span class="target" id="classhal_1_1waiter"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">waiter</span></span></span><a class="headerlink" href="#_CPPv4N3hal6waiterE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The notify-facing half of a waiter. </p>
+<p>Peripheral drivers never hold a waiter directly. They hold a <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1notifier"><span class="std std-ref"><span class="pre">hal::notifier</span></span></a></code>, which points at the waiter of whichever context is currently blocked on the driver’s operation. Whatever completes the operation (an ISR, an RTOS deferred-interrupt task, a host thread) calls <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1waiter_1ac492621322dd40091b037cdfd2d03132"><span class="std std-ref"><span class="pre">notify()</span></span></a></code> through that notifier. </p>
+<p>Subclassed by <a class="reference internal" href="#classhal_1_1blocking__waiter"><span class="std std-ref">hal::blocking_waiter</span></a></p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal6waiter6notifyEv">
+<span id="_CPPv3N3hal6waiter6notifyEv"></span><span id="_CPPv2N3hal6waiter6notifyEv"></span><span id="hal::waiter::notify"></span><span class="target" id="classhal_1_1waiter_1ac492621322dd40091b037cdfd2d03132"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">notify</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hal6waiter6notifyEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Wake the context blocked on this waiter. </p>
+<p>If no context is blocked yet, the notification latches and the next call to <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1blocking__waiter_1ac9161303126fff7c29fec7f6cabccecb"><span class="std std-ref"><span class="pre">blocking_waiter::block()</span></span></a></code> or <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1blocking__waiter_1ad22793d1fab26687f2278f42643065f7"><span class="std std-ref"><span class="pre">blocking_waiter::block_for()</span></span></a></code> returns immediately.</p>
+<p>Callable from any context: ISR, task, thread, or another core, as far as the provider implementing this waiter supports it. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal15waiter_providerE">
+<span id="_CPPv3N3hal15waiter_providerE"></span><span id="_CPPv2N3hal15waiter_providerE"></span><span class="target" id="namespacehal_1a4458e625ebed03707e7c2e1612670638"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">waiter_provider</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal15blocking_waiterE" title="hal::blocking_waiter"><span class="n"><span class="pre">blocking_waiter</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="p"><span class="pre">(</span></span><span class="p"><span class="pre">*</span></span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">(</span></span><span class="p"><span class="pre">)</span></span><a class="headerlink" href="#_CPPv4N3hal15waiter_providerE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Returns the calling context’s blocking waiter. </p>
+<p>Installed by platforms and runtimes. A bare-metal platform typically returns a single static waiter. An RTOS or fiber provider returns the waiter that belongs to the currently running task or fiber. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal22active_waiter_providerE">
+<span id="_CPPv3N3hal22active_waiter_providerE"></span><span id="_CPPv2N3hal22active_waiter_providerE"></span><span id="hal::active_waiter_provider__waiter_provider"></span><span class="target" id="namespacehal_1a04a365a502eeabb25fa16cd6bd44496d"></span><a class="reference internal" href="#_CPPv4N3hal15waiter_providerE" title="hal::waiter_provider"><span class="n"><span class="pre">waiter_provider</span></span></a><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">active_waiter_provider</span></span></span><a class="headerlink" href="#_CPPv4N3hal22active_waiter_providerE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The installed waiter provider. nullptr until a platform installs one. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal19set_waiter_providerE15waiter_provider">
+<span id="_CPPv3N3hal19set_waiter_providerE15waiter_provider"></span><span id="_CPPv2N3hal19set_waiter_providerE15waiter_provider"></span><span id="hal::set_waiter_provider__waiter_provider"></span><span class="target" id="namespacehal_1ad5cae5fbd9072e3a91a741a14c3c1d2b"></span><a class="reference internal" href="#_CPPv4N3hal15waiter_providerE" title="hal::waiter_provider"><span class="n"><span class="pre">waiter_provider</span></span></a><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">set_waiter_provider</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hal15waiter_providerE" title="hal::waiter_provider"><span class="n"><span class="pre">waiter_provider</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_provider</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hal19set_waiter_providerE15waiter_provider" title="Link to this definition">#</a><br /></dt>
+<dd><p>Install a waiter provider. </p>
+<p>This is a plain store, not a synchronized one. Only call this before any concurrency starts (scheduler, fibers, threads).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_provider</strong> – - the provider to install </p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>waiter_provider - the previously installed provider, or nullptr if none was installed. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal19get_waiter_providerEv">
+<span id="_CPPv3N3hal19get_waiter_providerEv"></span><span id="_CPPv2N3hal19get_waiter_providerEv"></span><span id="hal::get_waiter_provider"></span><span class="target" id="namespacehal_1a5f7f0611e2bef1e6301f11b41dbbd4e2"></span><a class="reference internal" href="#_CPPv4N3hal15waiter_providerE" title="hal::waiter_provider"><span class="n"><span class="pre">waiter_provider</span></span></a><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">get_waiter_provider</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hal19get_waiter_providerEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Get the installed waiter provider. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>waiter_provider - the installed provider, or nullptr if none has been installed. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal14current_waiterEv">
+<span id="_CPPv3N3hal14current_waiterEv"></span><span id="_CPPv2N3hal14current_waiterEv"></span><span id="hal::current_waiter"></span><span class="target" id="namespacehal_1ab5f8592f5e669498bede60d9cebbe4ea"></span><a class="reference internal" href="#_CPPv4N3hal15blocking_waiterE" title="hal::blocking_waiter"><span class="n"><span class="pre">blocking_waiter</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">current_waiter</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal14current_waiterEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>The calling context’s waiter, through the installed provider. </p>
+<p>With no provider installed, this terminates.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#classhal_1_1blocking__waiter"><span class="std std-ref">blocking_waiter</span></a>&amp; - the waiter of the calling context </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal9sleep_forE13time_duration">
+<span id="_CPPv3N3hal9sleep_forE13time_duration"></span><span id="_CPPv2N3hal9sleep_forE13time_duration"></span><span id="hal::sleep_for__time_duration"></span><span class="target" id="namespacehal_1a432570a9cd482074ab7a48b0429d0be9"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">sleep_for</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="units.html#_CPPv4N3hal13time_durationE" title="hal::time_duration"><span class="n"><span class="pre">time_duration</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_duration</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal9sleep_forE13time_duration" title="Link to this definition">#</a><br /></dt>
+<dd><p>Yielding sleep for the calling context. </p>
+<p>Forwards to <code class="docutils literal notranslate"><span class="pre">current_waiter().sleep_for(p_duration)</span></code>. Use this for millisecond-scale waits, such as waiting for a sensor conversion to finish.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_duration</strong> – - the amount of time to sleep for </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal30busy_wait_without_yielding_forER12steady_clock13time_duration">
+<span id="_CPPv3N3hal30busy_wait_without_yielding_forER12steady_clock13time_duration"></span><span id="_CPPv2N3hal30busy_wait_without_yielding_forER12steady_clock13time_duration"></span><span id="hal::busy_wait_without_yielding_for__steady_clockR.time_duration"></span><span class="target" id="namespacehal_1adb5322a4ec934fc78ee0191867df91bf"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">busy_wait_without_yielding_for</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="steady_clock.html#_CPPv4N3hal12steady_clockE" title="hal::steady_clock"><span class="n"><span class="pre">steady_clock</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_clock</span></span>, <a class="reference internal" href="units.html#_CPPv4N3hal13time_durationE" title="hal::time_duration"><span class="n"><span class="pre">time_duration</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_duration</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal30busy_wait_without_yielding_forER12steady_clock13time_duration" title="Link to this definition">#</a><br /></dt>
+<dd><p>Spin the CPU on a steady clock without yielding to any other context. </p>
+<p>Only for microsecond-scale timing, such as bit-banging a protocol or a tight polling loop. While this runs, no other context makes progress. Prefer <code class="docutils literal notranslate"><a class="reference internal" href="#namespacehal_1a432570a9cd482074ab7a48b0429d0be9"><span class="std std-ref"><span class="pre">hal::sleep_for</span></span></a></code> for anything longer.</p>
+<p>The wait is rounded up to the next tick of the clock, so it is never shorter than requested.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>p_clock</strong> – - the clock to measure the wait against </p></li>
+<li><p><strong>p_duration</strong> – - the amount of time to spin for. Zero and negative durations return immediately. </p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="subscription.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">subscription</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="hal.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">hal</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal15blocking_waiterE"><code class="docutils literal notranslate"><span class="pre">hal::blocking_waiter</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal15blocking_waiter5blockEv"><code class="docutils literal notranslate"><span class="pre">block()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal15blocking_waiter9block_forE13time_duration"><code class="docutils literal notranslate"><span class="pre">block_for()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal15blocking_waiter9sleep_forE13time_duration"><code class="docutils literal notranslate"><span class="pre">sleep_for()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal15blocking_waiter5clearEv"><code class="docutils literal notranslate"><span class="pre">clear()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8notifierE"><code class="docutils literal notranslate"><span class="pre">hal::notifier</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8notifier8notifierEv"><code class="docutils literal notranslate"><span class="pre">notifier()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8notifier6notifyEv"><code class="docutils literal notranslate"><span class="pre">notify()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8notifier9no_disarmE"><code class="docutils literal notranslate"><span class="pre">hal::notifier::no_disarm</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hal8notifier9no_disarmclEv"><code class="docutils literal notranslate"><span class="pre">operator()()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I0EN3hal8notifier5scopeE"><code class="docutils literal notranslate"><span class="pre">hal::notifier::scope</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8notifier5scope5scopeER8notifier6Disarm"><code class="docutils literal notranslate"><span class="pre">scope()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8notifier5scopeD0Ev"><code class="docutils literal notranslate"><span class="pre">~scope()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8notifier5scope5blockEv"><code class="docutils literal notranslate"><span class="pre">block()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8notifier5scope9block_forE13time_duration"><code class="docutils literal notranslate"><span class="pre">block_for()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal6waiterE"><code class="docutils literal notranslate"><span class="pre">hal::waiter</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal6waiter6notifyEv"><code class="docutils literal notranslate"><span class="pre">notify()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal15waiter_providerE"><code class="docutils literal notranslate"><span class="pre">waiter_provider</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal22active_waiter_providerE"><code class="docutils literal notranslate"><span class="pre">active_waiter_provider</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal19set_waiter_providerE15waiter_provider"><code class="docutils literal notranslate"><span class="pre">set_waiter_provider()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal19get_waiter_providerEv"><code class="docutils literal notranslate"><span class="pre">get_waiter_provider()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal14current_waiterEv"><code class="docutils literal notranslate"><span class="pre">current_waiter()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal9sleep_forE13time_duration"><code class="docutils literal notranslate"><span class="pre">sleep_for()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal30busy_wait_without_yielding_forER12steady_clock13time_duration"><code class="docutils literal notranslate"><span class="pre">busy_wait_without_yielding_for()</span></code></a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="_sources/waiter.md.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>
