@@ -146,11 +146,6 @@
     aria-label="Site Navigation"
   ></p>
   <ul class="bd-navbar-elements navbar-nav">
-    <li class="nav-item">
-      <a class="nav-link nav-external" href="https://libhal.github.io/api/">
-        All API docs
-      </a>
-    </li>
     <li class="nav-item dropdown">
       <button
         class="btn dropdown-toggle nav-item"
@@ -483,36 +478,40 @@
 <h1>STM32F1: usart<a class="headerlink" href="#stm32f1-usart" title="Link to this heading">#</a></h1>
 <dl class="cpp class">
 <dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f15usartE">
-<span id="_CPPv3N3hal7stm32f15usartE"></span><span id="_CPPv2N3hal7stm32f15usartE"></span><span id="hal::stm32f1::usart"></span><span class="target" id="classhal_1_1stm32f1_1_1usart"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">usart</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f15usartE" title="Link to this definition">#</a><br /></dt>
-<dd><p>STM32F1 USART peripheral manager. </p>
-<p>Owns one of the STM32F1’s USART hardware blocks and keeps it powered for as long as the manager lives. Its serial port is handed out by value from <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1stm32f1_1_1usart_1a685e39d54ef54134ba48e7fa6f71112a"><span class="std std-ref"><span class="pre">acquire_serial()</span></span></a></code>. Only <code class="docutils literal notranslate"><span class="pre">usart1</span></code>, <code class="docutils literal notranslate"><span class="pre">usart2</span></code>, and <code class="docutils literal notranslate"><span class="pre">usart3</span></code> are supported. <code class="docutils literal notranslate"><span class="pre">uart4</span></code> and <code class="docutils literal notranslate"><span class="pre">uart5</span></code> use a different pin/DMA mapping that is not yet implemented by this driver.</p>
-<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">static</span><span class="w"> </span><span class="n">hal</span><span class="o">::</span><span class="n">stm32f1</span><span class="o">::</span><span class="n">usart</span><span class="w"> </span><span class="nf">usart1</span><span class="p">(</span><span class="n">hal</span><span class="o">::</span><span class="n">stm32f1</span><span class="o">::</span><span class="n">peripheral</span><span class="o">::</span><span class="n">usart1</span><span class="p">);</span>
-<span class="k">static</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">array</span><span class="o">&lt;</span><span class="n">hal</span><span class="o">::</span><span class="kt">byte</span><span class="p">,</span><span class="w"> </span><span class="mi">128</span><span class="o">&gt;</span><span class="w"> </span><span class="n">receive_buffer</span><span class="p">{};</span>
+<span id="_CPPv3N3hal7stm32f15usartE"></span><span id="_CPPv2N3hal7stm32f15usartE"></span><span id="hal::stm32f1::usart"></span><span class="target" id="classhal_1_1stm32f1_1_1usart"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">usart</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">serial</span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f15usartE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The serial port of an STM32F1 USART peripheral. </p>
+<p>Claims the USART, its TX/RX pins, and its receive DMA channel, and keeps the USART powered for as long as the object lives. Only <code class="docutils literal notranslate"><span class="pre">usart1</span></code>, <code class="docutils literal notranslate"><span class="pre">usart2</span></code>, and <code class="docutils literal notranslate"><span class="pre">usart3</span></code> are supported. <code class="docutils literal notranslate"><span class="pre">uart4</span></code> and <code class="docutils literal notranslate"><span class="pre">uart5</span></code> use a different pin/DMA mapping that is not yet implemented by this driver.</p>
+<p>Writes block until every byte is sent. Received bytes are written into the receive buffer by DMA without any CPU involvement. <code class="docutils literal notranslate"><span class="pre">receive_count()</span></code> counts every byte DMA has written, using the DMA channel’s transfer complete interrupt to count laps of the buffer.</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">static</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">array</span><span class="o">&lt;</span><span class="n">hal</span><span class="o">::</span><span class="kt">byte</span><span class="p">,</span><span class="w"> </span><span class="mi">128</span><span class="o">&gt;</span><span class="w"> </span><span class="n">receive_buffer</span><span class="p">{};</span>
 
 <span class="c1">// static storage</span>
-<span class="k">static</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">console</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">usart1</span><span class="p">.</span><span class="n">acquire_serial</span><span class="p">(</span><span class="n">receive_buffer</span><span class="p">);</span>
+<span class="k">static</span><span class="w"> </span><span class="n">hal</span><span class="o">::</span><span class="n">stm32f1</span><span class="o">::</span><span class="n">usart</span><span class="w"> </span><span class="nf">console</span><span class="p">(</span><span class="n">hal</span><span class="o">::</span><span class="n">stm32f1</span><span class="o">::</span><span class="n">peripheral</span><span class="o">::</span><span class="n">usart1</span><span class="p">,</span>
+<span class="w">                                   </span><span class="n">receive_buffer</span><span class="p">);</span>
 
 <span class="c1">// heap storage, owned as the interface</span>
-<span class="k">auto</span><span class="w"> </span><span class="n">console</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hal</span><span class="o">::</span><span class="n">make_owner_from</span><span class="o">&lt;</span><span class="n">hal</span><span class="o">::</span><span class="n">serial</span><span class="o">&gt;</span><span class="p">(</span><span class="n">allocator</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="o">&amp;</span><span class="p">]</span><span class="w"> </span><span class="p">{</span>
-<span class="k">return</span><span class="w"> </span><span class="n">usart1</span><span class="p">.</span><span class="n">acquire_serial</span><span class="p">(</span><span class="n">receive_buffer</span><span class="p">);</span>
-<span class="p">});</span>
+<span class="k">auto</span><span class="w"> </span><span class="n">console</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hal</span><span class="o">::</span><span class="n">make_owner</span><span class="o">&lt;</span><span class="n">hal</span><span class="o">::</span><span class="n">stm32f1</span><span class="o">::</span><span class="n">usart</span><span class="o">&gt;</span><span class="p">(</span>
+<span class="w">  </span><span class="n">allocator</span><span class="p">,</span><span class="w"> </span><span class="n">hal</span><span class="o">::</span><span class="n">stm32f1</span><span class="o">::</span><span class="n">peripheral</span><span class="o">::</span><span class="n">usart1</span><span class="p">,</span><span class="w"> </span><span class="n">receive_buffer</span><span class="p">);</span>
 </pre></div>
 </div>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
 <dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f15usart5usartE10peripheral">
-<span id="_CPPv3N3hal7stm32f15usart5usartE10peripheral"></span><span id="_CPPv2N3hal7stm32f15usart5usartE10peripheral"></span><span id="hal::stm32f1::usart::usart__peripheral"></span><span class="target" id="classhal_1_1stm32f1_1_1usart_1a5a2bfeaaf653d5c9ac9fb6ab96d863cd"></span><span class="k"><span class="pre">explicit</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">usart</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="constants.html#_CPPv4N3hal7stm32f110peripheralE" title="hal::stm32f1::peripheral"><span class="n"><span class="pre">peripheral</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_id</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal7stm32f15usart5usartE10peripheral" title="Link to this definition">#</a><br /></dt>
-<dd><p>Claim a USART peripheral, power it on, and reset it. </p>
-<p>The peripheral is powered off and released when the manager is destroyed. The manager must outlive the serial port acquired from it.</p>
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f15usart5usartE10peripheralNSt4spanIN3hal4byteEEERKN3hal6serial8settingsE">
+<span id="_CPPv3N3hal7stm32f15usart5usartE10peripheralNSt4spanIN3hal4byteEEERKN3hal6serial8settingsE"></span><span id="_CPPv2N3hal7stm32f15usart5usartE10peripheralNSt4spanIN3hal4byteEEERKN3hal6serial8settingsE"></span><span id="hal::stm32f1::usart::usart__peripheral.std::span:hal::byte:.hal::serial::settingsCR"></span><span class="target" id="classhal_1_1stm32f1_1_1usart_1a2c4fc908868e06757805bc69e2c6d55b"></span><span class="sig-name descname"><span class="n"><span class="pre">usart</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="constants.html#_CPPv4N3hal7stm32f110peripheralE" title="hal::stm32f1::peripheral"><span class="n"><span class="pre">peripheral</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_id</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">span</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">byte</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_buffer</span></span>, <span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">serial</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">settings</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_settings</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="p"><span class="pre">}</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal7stm32f15usart5usartE10peripheralNSt4spanIN3hal4byteEEERKN3hal6serial8settingsE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Claim a USART peripheral and set up its serial port. </p>
+<p>Powers on and resets the USART, configures its TX/RX pins, and sets up its receive DMA channel to continuously write incoming bytes into <code class="docutils literal notranslate"><span class="pre">p_buffer</span></code> in a circular fashion.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>p_id</strong> – - which USART peripheral to manage. Must be <code class="docutils literal notranslate"><span class="pre">usart1</span></code>, <code class="docutils literal notranslate"><span class="pre">usart2</span></code>, or <code class="docutils literal notranslate"><span class="pre">usart3</span></code>. </p>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>p_id</strong> – - which USART peripheral to use. Must be <code class="docutils literal notranslate"><span class="pre">usart1</span></code>, <code class="docutils literal notranslate"><span class="pre">usart2</span></code>, or <code class="docutils literal notranslate"><span class="pre">usart3</span></code>. </p></li>
+<li><p><strong>p_buffer</strong> – - buffer that the receive DMA channel writes into. Must outlive this object. </p></li>
+<li><p><strong>p_settings</strong> – - serial settings to apply </p></li>
+</ul>
 </dd>
 <dt class="field-even">Throws<span class="colon">:</span></dt>
 <dd class="field-even"><ul class="simple">
-<li><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">hal</span><span class="p">::</span><span class="n">operation_not_supported</span></span></span> – - if <code class="docutils literal notranslate"><span class="pre">p_id</span></code> is not <code class="docutils literal notranslate"><span class="pre">usart1</span></code>, <code class="docutils literal notranslate"><span class="pre">usart2</span></code>, or <code class="docutils literal notranslate"><span class="pre">usart3</span></code>. </p></li>
-<li><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">hal</span><span class="p">::</span><span class="n">device_or_resource_busy</span></span></span> – - if another driver has claimed the peripheral (see <code class="docutils literal notranslate"><span class="pre">claim()</span></code>), for example a second <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1stm32f1_1_1usart"><span class="std std-ref"><span class="pre">usart</span></span></a></code> for it. </p></li>
+<li><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">hal</span><span class="p">::</span><span class="n">operation_not_supported</span></span></span> – - if <code class="docutils literal notranslate"><span class="pre">p_id</span></code> is not <code class="docutils literal notranslate"><span class="pre">usart1</span></code>, <code class="docutils literal notranslate"><span class="pre">usart2</span></code>, or <code class="docutils literal notranslate"><span class="pre">usart3</span></code>, if <code class="docutils literal notranslate"><span class="pre">p_buffer</span></code> is larger than the DMA controller can address (<code class="docutils literal notranslate"><span class="pre">max_dma_length</span></code>), or if the baud rate can’t be reached. </p></li>
+<li><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">hal</span><span class="p">::</span><span class="n">device_or_resource_busy</span></span></span> – - if another driver has claimed the peripheral (see <code class="docutils literal notranslate"><span class="pre">claim()</span></code>), its TX or RX pin, or its receive DMA channel. For example, a second <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1stm32f1_1_1usart"><span class="std std-ref"><span class="pre">usart</span></span></a></code> for the same peripheral. </p></li>
 </ul>
 </dd>
 </dl>
@@ -521,51 +520,10 @@
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f15usartD0Ev">
 <span id="_CPPv3N3hal7stm32f15usartD0Ev"></span><span id="_CPPv2N3hal7stm32f15usartD0Ev"></span><span id="hal::stm32f1::usart::~usart"></span><span class="target" id="classhal_1_1stm32f1_1_1usart_1a0b54048b9cf597f88422b3c60b69da2a"></span><span class="sig-name descname"><span class="n"><span class="pre">~usart</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal7stm32f15usartD0Ev" title="Link to this definition">#</a><br /></dt>
-<dd><p>Power off the peripheral. </p>
-</dd></dl>
-
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f15usart14acquire_serialENSt4spanIN3hal4byteEEERKN3hal6serial8settingsE">
-<span id="_CPPv3N3hal7stm32f15usart14acquire_serialENSt4spanIN3hal4byteEEERKN3hal6serial8settingsE"></span><span id="_CPPv2N3hal7stm32f15usart14acquire_serialENSt4spanIN3hal4byteEEERKN3hal6serial8settingsE"></span><span id="hal::stm32f1::usart::acquire_serial__std::span:hal::byte:.hal::serial::settingsCR"></span><span class="target" id="classhal_1_1stm32f1_1_1usart_1a685e39d54ef54134ba48e7fa6f71112a"></span><a class="reference internal" href="#_CPPv4N3hal7stm32f15usart6serialE" title="hal::stm32f1::usart::serial"><span class="n"><span class="pre">serial</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">acquire_serial</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">span</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">byte</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_buffer</span></span>, <span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">serial</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">settings</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_settings</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="p"><span class="pre">}</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal7stm32f15usart14acquire_serialENSt4spanIN3hal4byteEEERKN3hal6serial8settingsE" title="Link to this definition">#</a><br /></dt>
-<dd><p>Acquire the serial port of this USART peripheral. </p>
-<p>Configures the TX/RX pins for this peripheral and sets up its receive DMA channel to continuously write incoming bytes into <code class="docutils literal notranslate"><span class="pre">p_buffer</span></code> in a circular fashion.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>p_buffer</strong> – - buffer that the receive DMA channel writes into. Must outlive the returned serial port. </p></li>
-<li><p><strong>p_settings</strong> – - serial settings to apply </p></li>
-</ul>
-</dd>
-<dt class="field-even">Throws<span class="colon">:</span></dt>
-<dd class="field-even"><ul class="simple">
-<li><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">hal</span><span class="p">::</span><span class="n">device_or_resource_busy</span></span></span> – - if a serial port acquired from this manager still exists (destroy it before acquiring another), or if another driver has claimed the TX or RX pin or the receive DMA channel. </p></li>
-<li><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">hal</span><span class="p">::</span><span class="n">operation_not_supported</span></span></span> – - if <code class="docutils literal notranslate"><span class="pre">p_buffer</span></code> is larger than the DMA controller can address (<code class="docutils literal notranslate"><span class="pre">max_dma_length</span></code>). </p></li>
-</ul>
-</dd>
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>serial - the serial port, which can’t be copied or moved. Store it where it is returned, or use <code class="docutils literal notranslate"><span class="pre">hal::make_owner_from()</span></code> to put it on the heap. </p>
-</dd>
-</dl>
+<dd><p>Stop the receive DMA channel, return the pins to their reset state, and power off the peripheral </p>
 </dd></dl>
 
 </div>
-<dl class="cpp class">
-<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f15usart6serialE">
-<span id="_CPPv3N3hal7stm32f15usart6serialE"></span><span id="_CPPv2N3hal7stm32f15usart6serialE"></span><span id="hal::stm32f1::usart::serial"></span><span class="target" id="classhal_1_1stm32f1_1_1usart_1_1serial"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">serial</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">serial</span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f15usart6serialE" title="Link to this definition">#</a><br /></dt>
-<dd><p>The serial port of an STM32F1 USART peripheral. </p>
-<p>Writes block until every byte is sent. Received bytes are written into the receive buffer by DMA without any CPU involvement. <code class="docutils literal notranslate"><span class="pre">receive_count()</span></code> counts every byte DMA has written, using the DMA channel’s transfer complete interrupt to count laps of the buffer.</p>
-<p>Only <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1stm32f1_1_1usart_1a685e39d54ef54134ba48e7fa6f71112a"><span class="std std-ref"><span class="pre">usart::acquire_serial()</span></span></a></code> creates one. </p>
-<div class="breathe-sectiondef docutils container">
-<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f15usart6serialD0Ev">
-<span id="_CPPv3N3hal7stm32f15usart6serialD0Ev"></span><span id="_CPPv2N3hal7stm32f15usart6serialD0Ev"></span><span id="hal::stm32f1::usart::serial::~serial"></span><span class="target" id="classhal_1_1stm32f1_1_1usart_1_1serial_1a736c00ae16fb31169a5b7003a17c6bde"></span><span class="sig-name descname"><span class="n"><span class="pre">~serial</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal7stm32f15usart6serialD0Ev" title="Link to this definition">#</a><br /></dt>
-<dd><p>Stop the receive DMA channel and return the pins to their reset state. </p>
-</dd></dl>
-
-</div>
-</dd></dl>
-
 </dd></dl>
 
 </section>
@@ -618,13 +576,8 @@
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f15usartE"><code class="docutils literal notranslate"><span class="pre">hal::stm32f1::usart</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f15usart5usartE10peripheral"><code class="docutils literal notranslate"><span class="pre">usart()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f15usart5usartE10peripheralNSt4spanIN3hal4byteEEERKN3hal6serial8settingsE"><code class="docutils literal notranslate"><span class="pre">usart()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f15usartD0Ev"><code class="docutils literal notranslate"><span class="pre">~usart()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f15usart14acquire_serialENSt4spanIN3hal4byteEEERKN3hal6serial8settingsE"><code class="docutils literal notranslate"><span class="pre">acquire_serial()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f15usart6serialE"><code class="docutils literal notranslate"><span class="pre">hal::stm32f1::usart::serial</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f15usart6serialD0Ev"><code class="docutils literal notranslate"><span class="pre">~serial()</span></code></a></li>
-</ul>
-</li>
 </ul>
 </li>
 </ul>

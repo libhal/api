@@ -146,11 +146,6 @@
     aria-label="Site Navigation"
   ></p>
   <ul class="bd-navbar-elements navbar-nav">
-    <li class="nav-item">
-      <a class="nav-link nav-external" href="https://libhal.github.io/api/">
-        All API docs
-      </a>
-    </li>
     <li class="nav-item dropdown">
       <button
         class="btn dropdown-toggle nav-item"
@@ -485,13 +480,15 @@
 <dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f13adcE">
 <span id="_CPPv3N3hal7stm32f13adcE"></span><span id="_CPPv2N3hal7stm32f13adcE"></span><span id="hal::stm32f1::adc"></span><span class="target" id="classhal_1_1stm32f1_1_1adc"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">adc</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f13adcE" title="Link to this definition">#</a><br /></dt>
 <dd><p>STM32F1 ADC peripheral manager. </p>
-<p>Owns one of the STM32F1’s ADC hardware blocks and keeps it powered for as long as the manager lives. Its channels are handed out by value from <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1stm32f1_1_1adc_1ae749ba592f56f719d4ca8dc505ac1d48"><span class="std std-ref"><span class="pre">acquire_channel()</span></span></a></code>. Every channel shares the one converter, which runs one conversion at a time. Only <code class="docutils literal notranslate"><span class="pre">adc1</span></code> and <code class="docutils literal notranslate"><span class="pre">adc2</span></code> are supported.</p>
+<p>Owns one of the STM32F1’s ADC hardware blocks and keeps it powered for as long as the manager lives. Construct an <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1stm32f1_1_1adc_1_1channel"><span class="std std-ref"><span class="pre">adc::channel</span></span></a></code> from it for each analog input pin. Every channel shares the one converter, which runs one conversion at a time. Only <code class="docutils literal notranslate"><span class="pre">adc1</span></code> and <code class="docutils literal notranslate"><span class="pre">adc2</span></code> are supported.</p>
 <p>Every read holds the manager’s lock for its whole conversion, so channels read from different contexts (RTOS threads, or a thread and an interrupt) take turns. If every channel is read from one context, pass a <code class="docutils literal notranslate"><span class="pre">hal::no_op_lock</span></code>. A read that interrupts another read of the same ADC then throws <code class="docutils literal notranslate"><span class="pre">hal::device_or_resource_busy</span></code> instead of switching the channel under it.</p>
 <div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">static</span><span class="w"> </span><span class="n">hal</span><span class="o">::</span><span class="n">no_op_lock</span><span class="w"> </span><span class="n">single_context</span><span class="p">;</span>
 <span class="k">static</span><span class="w"> </span><span class="n">hal</span><span class="o">::</span><span class="n">stm32f1</span><span class="o">::</span><span class="n">adc</span><span class="w"> </span><span class="nf">adc1</span><span class="p">(</span>
 <span class="w">  </span><span class="n">hal</span><span class="o">::</span><span class="n">stm32f1</span><span class="o">::</span><span class="n">peripheral</span><span class="o">::</span><span class="n">adc1</span><span class="p">,</span><span class="w"> </span><span class="n">clock</span><span class="p">,</span><span class="w"> </span><span class="n">single_context</span><span class="p">);</span>
-<span class="k">static</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">battery</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">adc1</span><span class="p">.</span><span class="n">acquire_channel</span><span class="p">(</span><span class="n">hal</span><span class="o">::</span><span class="n">stm32f1</span><span class="o">::</span><span class="n">adc_pins</span><span class="o">::</span><span class="n">pa0</span><span class="p">);</span>
-<span class="k">static</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">throttle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">adc1</span><span class="p">.</span><span class="n">acquire_channel</span><span class="p">(</span><span class="n">hal</span><span class="o">::</span><span class="n">stm32f1</span><span class="o">::</span><span class="n">adc_pins</span><span class="o">::</span><span class="n">pb1</span><span class="p">);</span>
+<span class="k">static</span><span class="w"> </span><span class="n">hal</span><span class="o">::</span><span class="n">stm32f1</span><span class="o">::</span><span class="n">adc</span><span class="o">::</span><span class="n">channel</span><span class="w"> </span><span class="nf">battery</span><span class="p">(</span><span class="n">adc1</span><span class="p">,</span>
+<span class="w">                                         </span><span class="n">hal</span><span class="o">::</span><span class="n">stm32f1</span><span class="o">::</span><span class="n">adc_pins</span><span class="o">::</span><span class="n">pa0</span><span class="p">);</span>
+<span class="k">static</span><span class="w"> </span><span class="n">hal</span><span class="o">::</span><span class="n">stm32f1</span><span class="o">::</span><span class="n">adc</span><span class="o">::</span><span class="n">channel</span><span class="w"> </span><span class="nf">throttle</span><span class="p">(</span><span class="n">adc1</span><span class="p">,</span>
+<span class="w">                                          </span><span class="n">hal</span><span class="o">::</span><span class="n">stm32f1</span><span class="o">::</span><span class="n">adc_pins</span><span class="o">::</span><span class="n">pb1</span><span class="p">);</span>
 </pre></div>
 </div>
 <div class="breathe-sectiondef docutils container">
@@ -500,7 +497,7 @@
 <dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f13adc3adcE10peripheralR12steady_clockN3hal3refI10basic_lockEE">
 <span id="_CPPv3N3hal7stm32f13adc3adcE10peripheralR12steady_clockN3hal3refI10basic_lockEE"></span><span id="_CPPv2N3hal7stm32f13adc3adcE10peripheralR12steady_clockN3hal3refI10basic_lockEE"></span><span id="hal::stm32f1::adc::adc__peripheral.steady_clockR.hal::ref:basic_lock:"></span><span class="target" id="classhal_1_1stm32f1_1_1adc_1abf66da586d4eaa766a0f4c037afcfc98"></span><span class="sig-name descname"><span class="n"><span class="pre">adc</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="constants.html#_CPPv4N3hal7stm32f110peripheralE" title="hal::stm32f1::peripheral"><span class="n"><span class="pre">peripheral</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_id</span></span>, <span class="n"><span class="pre">steady_clock</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_clock</span></span>, <span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">ref</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">basic_lock</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_lock</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal7stm32f13adc3adcE10peripheralR12steady_clockN3hal3refI10basic_lockEE" title="Link to this definition">#</a><br /></dt>
 <dd><p>Claim an ADC peripheral, power it on, and calibrate it. </p>
-<p>The peripheral is powered off and released when the manager is destroyed. The manager must outlive every channel acquired from it.</p>
+<p>The peripheral is powered off and released when the manager is destroyed. The manager must outlive every channel constructed from it.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -524,33 +521,32 @@
 <dd><p>Power off the peripheral. </p>
 </dd></dl>
 
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f13adc15acquire_channelE8adc_pins">
-<span id="_CPPv3N3hal7stm32f13adc15acquire_channelE8adc_pins"></span><span id="_CPPv2N3hal7stm32f13adc15acquire_channelE8adc_pins"></span><span id="hal::stm32f1::adc::acquire_channel__adc_pins"></span><span class="target" id="classhal_1_1stm32f1_1_1adc_1ae749ba592f56f719d4ca8dc505ac1d48"></span><a class="reference internal" href="#_CPPv4N3hal7stm32f13adc7channelE" title="hal::stm32f1::adc::channel"><span class="n"><span class="pre">channel</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">acquire_channel</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hal7stm32f18adc_pinsE" title="hal::stm32f1::adc_pins"><span class="n"><span class="pre">adc_pins</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_pin</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal7stm32f13adc15acquire_channelE8adc_pins" title="Link to this definition">#</a><br /></dt>
-<dd><p>Acquire a channel of this ADC. </p>
-<p>Claims the pin and sets it to analog input mode.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>p_pin</strong> – - analog input pin to sample </p>
-</dd>
-<dt class="field-even">Throws<span class="colon">:</span></dt>
-<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">hal</span><span class="p">::</span><span class="n">device_or_resource_busy</span></span></span> – - if another driver has claimed the pin </p>
-</dd>
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>channel - the channel, which can’t be copied or moved. Store it where it is returned, or use <code class="docutils literal notranslate"><span class="pre">hal::make_owner_from()</span></code> to put it on the heap. </p>
-</dd>
-</dl>
-</dd></dl>
-
 </div>
 <dl class="cpp class">
 <dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f13adc7channelE">
 <span id="_CPPv3N3hal7stm32f13adc7channelE"></span><span id="_CPPv2N3hal7stm32f13adc7channelE"></span><span id="hal::stm32f1::adc::channel"></span><span class="target" id="classhal_1_1stm32f1_1_1adc_1_1channel"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">channel</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">adc16</span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f13adc7channelE" title="Link to this definition">#</a><br /></dt>
 <dd><p>An analog input pin sampled by an STM32F1 ADC. </p>
-<p>Each read starts a conversion and waits for it to finish, without interrupts. If the manager’s lock doesn’t block, such as a <code class="docutils literal notranslate"><span class="pre">hal::no_op_lock</span></code>, a read that interrupts another read of the same ADC throws <code class="docutils literal notranslate"><span class="pre">hal::device_or_resource_busy</span></code>.</p>
-<p>Only <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1stm32f1_1_1adc_1ae749ba592f56f719d4ca8dc505ac1d48"><span class="std std-ref"><span class="pre">adc::acquire_channel()</span></span></a></code> creates one. </p>
+<p>Each read starts a conversion and waits for it to finish, without interrupts. If the manager’s lock doesn’t block, such as a <code class="docutils literal notranslate"><span class="pre">hal::no_op_lock</span></code>, a read that interrupts another read of the same ADC throws <code class="docutils literal notranslate"><span class="pre">hal::device_or_resource_busy</span></code>. </p>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f13adc7channel7channelEN3hal3refI3adcEE8adc_pins">
+<span id="_CPPv3N3hal7stm32f13adc7channel7channelEN3hal3refI3adcEE8adc_pins"></span><span id="_CPPv2N3hal7stm32f13adc7channel7channelEN3hal3refI3adcEE8adc_pins"></span><span id="hal::stm32f1::adc::channel::channel__hal::ref:adc:.adc_pins"></span><span class="target" id="classhal_1_1stm32f1_1_1adc_1_1channel_1a5ec577b84941bd2ff1f911b55540ceb5"></span><span class="sig-name descname"><span class="n"><span class="pre">channel</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">ref</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N3hal7stm32f13adcE" title="hal::stm32f1::adc"><span class="n"><span class="pre">adc</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_manager</span></span>, <a class="reference internal" href="#_CPPv4N3hal7stm32f18adc_pinsE" title="hal::stm32f1::adc_pins"><span class="n"><span class="pre">adc_pins</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_pin</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal7stm32f13adc7channel7channelEN3hal3refI3adcEE8adc_pins" title="Link to this definition">#</a><br /></dt>
+<dd><p>Claim an analog input pin of an ADC. </p>
+<p>Claims the pin and sets it to analog input mode.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>p_manager</strong> – - the ADC that samples the pin. It must outlive the channel. </p></li>
+<li><p><strong>p_pin</strong> – - analog input pin to sample </p></li>
+</ul>
+</dd>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">hal</span><span class="p">::</span><span class="n">device_or_resource_busy</span></span></span> – - if another driver has claimed the pin </p>
+</dd>
+</dl>
+</dd></dl>
+
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f13adc7channelD0Ev">
 <span id="_CPPv3N3hal7stm32f13adc7channelD0Ev"></span><span id="_CPPv2N3hal7stm32f13adc7channelD0Ev"></span><span id="hal::stm32f1::adc::channel::~channel"></span><span class="target" id="classhal_1_1stm32f1_1_1adc_1_1channel_1aab6bc63c0fb8cd82f63e98255b9820b7"></span><span class="sig-name descname"><span class="n"><span class="pre">~channel</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal7stm32f13adc7channelD0Ev" title="Link to this definition">#</a><br /></dt>
@@ -701,8 +697,8 @@
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f13adcE"><code class="docutils literal notranslate"><span class="pre">hal::stm32f1::adc</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f13adc3adcE10peripheralR12steady_clockN3hal3refI10basic_lockEE"><code class="docutils literal notranslate"><span class="pre">adc()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f13adcD0Ev"><code class="docutils literal notranslate"><span class="pre">~adc()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f13adc15acquire_channelE8adc_pins"><code class="docutils literal notranslate"><span class="pre">acquire_channel()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f13adc7channelE"><code class="docutils literal notranslate"><span class="pre">hal::stm32f1::adc::channel</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f13adc7channel7channelEN3hal3refI3adcEE8adc_pins"><code class="docutils literal notranslate"><span class="pre">channel()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f13adc7channelD0Ev"><code class="docutils literal notranslate"><span class="pre">~channel()</span></code></a></li>
 </ul>
 </li>
