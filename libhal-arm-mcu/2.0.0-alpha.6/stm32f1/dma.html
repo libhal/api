@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>STM32F1: dma &#8212; libhal-arm-mcu  documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/extra.css?v=e42c4877" />
+    <link rel="stylesheet" type="text/css" href="../_static/extra.css?v=e42c4877" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'stm32f1/dma';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://libhal.github.io/api/libhal-arm-mcu/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.0.0-alpha.6';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="STM32F1: gpio" href="gpio.html" />
+    <link rel="prev" title="STM32F1: constants" href="constants.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo.png" class="logo__image only-light" alt="libhal-arm-mcu  documentation - Home"/>
+    <img src="../_static/logo.png" class="logo__image only-dark pst-js-only" alt="libhal-arm-mcu  documentation - Home"/>
+  
+  
+</a></div>
+    
+      <div class="navbar-item">
+<nav class="navbar-nav">
+  <p
+    class="sidebar-header-items__title"
+    role="heading"
+    aria-level="2"
+    aria-label="Site Navigation"
+  ></p>
+  <ul class="bd-navbar-elements navbar-nav">
+    <li class="nav-item">
+      <a class="nav-link nav-external" href="https://libhal.github.io/api/">
+        All API docs
+      </a>
+    </li>
+    <li class="nav-item dropdown">
+      <button
+        class="btn dropdown-toggle nav-item"
+        type="button"
+        data-bs-toggle="dropdown"
+        aria-expanded="false"
+        aria-controls="pst-nav-more-links"
+      >
+        Guides
+      </button>
+      <ul id="pst-nav-more-links" class="dropdown-menu">
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/"
+          >
+            🏡 Introduction
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/getting_started/"
+          >
+            🚀 Getting Started
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/user_guide/fundamentals/"
+          >
+            📖 User Guide
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/contributor_guide/philosophy/"
+          >
+            📚 Contributor Guides
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/project_information/status/"
+          >
+            📊 Project Information
+          </a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</nav></div>
+    
+      <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../cortex_m/index.html">
+    Cortex M
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../stm32_generic/index.html">
+    STM32 Generic
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    STM32F1
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+    <div class="navbar-persistent--mobile">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../cortex_m/index.html">
+    Cortex M
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../stm32_generic/index.html">
+    STM32 Generic
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    STM32F1
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="adc.html">STM32F1: adc</a></li>
+<li class="toctree-l1"><a class="reference internal" href="can.html">STM32F1: can</a></li>
+<li class="toctree-l1"><a class="reference internal" href="clock.html">STM32F1: clock</a></li>
+<li class="toctree-l1"><a class="reference internal" href="constants.html">STM32F1: constants</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">STM32F1: dma</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gpio.html">STM32F1: gpio</a></li>
+<li class="toctree-l1"><a class="reference internal" href="i2c.html">STM32F1: i2c</a></li>
+<li class="toctree-l1"><a class="reference internal" href="independent_watchdog.html">STM32F1: independent_watchdog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pin.html">STM32F1: pin</a></li>
+<li class="toctree-l1"><a class="reference internal" href="power.html">STM32F1: power</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pwm.html">STM32F1: pwm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quadrature_encoder.html">STM32F1: quadrature_encoder</a></li>
+<li class="toctree-l1"><a class="reference internal" href="spi.html">STM32F1: spi</a></li>
+<li class="toctree-l1"><a class="reference internal" href="timer.html">STM32F1: timer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="usart.html">STM32F1: usart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="usb.html">STM32F1: usb</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">STM32F1 APIs</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">STM32F1: dma</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="stm32f1-dma">
+<h1>STM32F1: dma<a class="headerlink" href="#stm32f1-dma" title="Link to this heading">#</a></h1>
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f111dma_channelE">
+<span id="_CPPv3N3hal7stm32f111dma_channelE"></span><span id="_CPPv2N3hal7stm32f111dma_channelE"></span><span id="hal::stm32f1::dma_channel"></span><span class="target" id="classhal_1_1stm32f1_1_1dma__channel"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dma_channel</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f111dma_channelE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Exclusive use of one DMA channel, moving bytes between a peripheral register and memory. </p>
+<p>A driver claims the channel for a request, starts transfers on it, and releases it when the object is destroyed. Claims are tracked in software, so two drivers whose requests share a channel can’t clobber each other’s transfers.</p>
+<p>A driver that only needs the channel during a transfer claims it with <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1stm32f1_1_1dma__channel_1a68b270e5d960f0a965c95d54f89ea07e"><span class="std std-ref"><span class="pre">try_claim()</span></span></a></code> at the start of the transfer and falls back to moving bytes itself if another driver holds it. That way peripherals that share a channel can both use it, one transfer at a time. A driver that needs the channel for its whole life, such as a USART receiving into a circular buffer, claims it with the constructor.</p>
+<p>One-shot transfers notify a <code class="docutils literal notranslate"><span class="pre">hal::notifier</span></code> when they finish or fail, so the driver can sleep with <code class="docutils literal notranslate"><span class="pre">hal::notifier::scope</span></code> while the bytes move. Drivers must re-check <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1stm32f1_1_1dma__channel_1a107137407041f3cf93dee9d0abac939b"><span class="std std-ref"><span class="pre">remaining()</span></span></a></code> and <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1stm32f1_1_1dma__channel_1a3358eaa386e45b328423a51239f9f218"><span class="std std-ref"><span class="pre">failed()</span></span></a></code> after every wakeup.</p>
+<p>Transfers move 8-bit values. The memory passed to a transfer must stay valid until the transfer finishes or <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1stm32f1_1_1dma__channel_1a29ebd2d749c9e5c93484cb3112572638"><span class="std std-ref"><span class="pre">stop()</span></span></a></code> is called. The channel stops when it is destroyed. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f111dma_channel11dma_channelE11dma_request">
+<span id="_CPPv3N3hal7stm32f111dma_channel11dma_channelE11dma_request"></span><span id="_CPPv2N3hal7stm32f111dma_channel11dma_channelE11dma_request"></span><span id="hal::stm32f1::dma_channel::dma_channel__dma_request"></span><span class="target" id="classhal_1_1stm32f1_1_1dma__channel_1a4342aa6b5bbcf8e5654ec91980b90e3c"></span><span class="k"><span class="pre">explicit</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dma_channel</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hal7stm32f111dma_requestE" title="hal::stm32f1::dma_request"><span class="n"><span class="pre">dma_request</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_request</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal7stm32f111dma_channel11dma_channelE11dma_request" title="Link to this definition">#</a><br /></dt>
+<dd><p>Claim the channel for a request. </p>
+<p>Powers on the DMA controller, which is shared, so it is never powered off.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_request</strong> – - the peripheral request this channel will serve </p>
+</dd>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">hal</span><span class="p">::</span><span class="n">device_or_resource_busy</span></span></span> – - if a driver holds the channel, for this request or another one on the same channel. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f111dma_channel11dma_channelE11claimed_key2u8">
+<span id="_CPPv3N3hal7stm32f111dma_channel11dma_channelE11claimed_key2u8"></span><span id="_CPPv2N3hal7stm32f111dma_channel11dma_channelE11claimed_key2u8"></span><span id="hal::stm32f1::dma_channel::dma_channel__claimed_key.u8"></span><span class="target" id="classhal_1_1stm32f1_1_1dma__channel_1a0598d3d30a412e385721329a12fee80c"></span><span class="sig-name descname"><span class="n"><span class="pre">dma_channel</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">claimed_key</span></span>, <span class="n"><span class="pre">u8</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_index</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f111dma_channel11dma_channelE11claimed_key2u8" title="Link to this definition">#</a><br /></dt>
+<dd><p>Take over a channel that <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1stm32f1_1_1dma__channel_1a68b270e5d960f0a965c95d54f89ea07e"><span class="std std-ref"><span class="pre">try_claim()</span></span></a></code> or <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1stm32f1_1_1dma__channel_1a8d87172508b28ed59c90e689f7bf4142"><span class="std std-ref"><span class="pre">try_claim_any()</span></span></a></code> already claimed. </p>
+<p>Only they can call this, since only they can make a <code class="docutils literal notranslate"><span class="pre">claimed_key</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_index</strong> – - the index of the claimed channel </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f111dma_channelD0Ev">
+<span id="_CPPv3N3hal7stm32f111dma_channelD0Ev"></span><span id="_CPPv2N3hal7stm32f111dma_channelD0Ev"></span><span id="hal::stm32f1::dma_channel::~dma_channel"></span><span class="target" id="classhal_1_1stm32f1_1_1dma__channel_1a7e46fda4610808bad7f3cb63abd88cea"></span><span class="sig-name descname"><span class="n"><span class="pre">~dma_channel</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal7stm32f111dma_channelD0Ev" title="Link to this definition">#</a><br /></dt>
+<dd><p>Stop any transfer and release the channel. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f111dma_channel7receiveERVK3u32NSt4spanIN3hal4byteEEERN3hal8notifierE">
+<span id="_CPPv3N3hal7stm32f111dma_channel7receiveERVK3u32NSt4spanIN3hal4byteEEERN3hal8notifierE"></span><span id="_CPPv2N3hal7stm32f111dma_channel7receiveERVK3u32NSt4spanIN3hal4byteEEERN3hal8notifierE"></span><span id="hal::stm32f1::dma_channel::receive__u32VCR.std::span:hal::byte:.hal::notifierR"></span><span class="target" id="classhal_1_1stm32f1_1_1dma__channel_1ad619069e4c7aa52744b072d409198889"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">receive</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">u32</span></span><span class="w"> </span><span class="k"><span class="pre">volatile</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_register</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">span</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">byte</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_buffer</span></span>, <span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">notifier</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_notifier</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal7stm32f111dma_channel7receiveERVK3u32NSt4spanIN3hal4byteEEERN3hal8notifierE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Copy bytes from a peripheral register into a buffer, once. </p>
+<p>Replaces any transfer in progress. An empty buffer starts nothing and leaves <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1stm32f1_1_1dma__channel_1a107137407041f3cf93dee9d0abac939b"><span class="std std-ref"><span class="pre">remaining()</span></span></a></code> at zero.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>p_register</strong> – - the peripheral’s data register </p></li>
+<li><p><strong>p_buffer</strong> – - where the bytes go </p></li>
+<li><p><strong>p_notifier</strong> – - notified when the transfer finishes or fails </p></li>
+</ul>
+</dd>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">hal</span><span class="p">::</span><span class="n">operation_not_supported</span></span></span> – - if the buffer is longer than <code class="docutils literal notranslate"><span class="pre">max_dma_length</span></code>. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f111dma_channel18receive_discardingERVK3u32RN3hal4byteENSt6size_tERN3hal8notifierE">
+<span id="_CPPv3N3hal7stm32f111dma_channel18receive_discardingERVK3u32RN3hal4byteENSt6size_tERN3hal8notifierE"></span><span id="_CPPv2N3hal7stm32f111dma_channel18receive_discardingERVK3u32RN3hal4byteENSt6size_tERN3hal8notifierE"></span><span id="hal::stm32f1::dma_channel::receive_discarding__u32VCR.hal::byteR.std::s.hal::notifierR"></span><span class="target" id="classhal_1_1stm32f1_1_1dma__channel_1af228823d3d97c5882200c5f21ed30e78"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">receive_discarding</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">u32</span></span><span class="w"> </span><span class="k"><span class="pre">volatile</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_register</span></span>, <span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">byte</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_sink</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_count</span></span>, <span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">notifier</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_notifier</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal7stm32f111dma_channel18receive_discardingERVK3u32RN3hal4byteENSt6size_tERN3hal8notifierE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Read a peripheral register a number of times, keeping only the last byte. </p>
+<p>For the bytes a full duplex bus receives that nobody asked for.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>p_register</strong> – - the peripheral’s data register </p></li>
+<li><p><strong>p_sink</strong> – - the byte each read overwrites </p></li>
+<li><p><strong>p_count</strong> – - how many bytes to read </p></li>
+<li><p><strong>p_notifier</strong> – - notified when the transfer finishes or fails </p></li>
+</ul>
+</dd>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">hal</span><span class="p">::</span><span class="n">operation_not_supported</span></span></span> – - if <code class="docutils literal notranslate"><span class="pre">p_count</span></code> is more than <code class="docutils literal notranslate"><span class="pre">max_dma_length</span></code>. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f111dma_channel16receive_circularERVK3u32NSt4spanIN3hal4byteEEE">
+<span id="_CPPv3N3hal7stm32f111dma_channel16receive_circularERVK3u32NSt4spanIN3hal4byteEEE"></span><span id="_CPPv2N3hal7stm32f111dma_channel16receive_circularERVK3u32NSt4spanIN3hal4byteEEE"></span><span id="hal::stm32f1::dma_channel::receive_circular__u32VCR.std::span:hal::byte:"></span><span class="target" id="classhal_1_1stm32f1_1_1dma__channel_1acdc53fda018347b224f05377d29a5cc7"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">receive_circular</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">u32</span></span><span class="w"> </span><span class="k"><span class="pre">volatile</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_register</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">span</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">byte</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_buffer</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal7stm32f111dma_channel16receive_circularERVK3u32NSt4spanIN3hal4byteEEE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Copy bytes from a peripheral register into a circular buffer, forever. </p>
+<p>No notification is sent. <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1stm32f1_1_1dma__channel_1a8484f0d1df7087e947410cd110ec1a3e"><span class="std std-ref"><span class="pre">circular_received()</span></span></a></code> counts the bytes written so far, and <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1stm32f1_1_1dma__channel_1a107137407041f3cf93dee9d0abac939b"><span class="std std-ref"><span class="pre">remaining()</span></span></a></code> finds where the next byte will be written.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>p_register</strong> – - the peripheral’s data register </p></li>
+<li><p><strong>p_buffer</strong> – - the circular buffer </p></li>
+</ul>
+</dd>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">hal</span><span class="p">::</span><span class="n">operation_not_supported</span></span></span> – - if the buffer is longer than <code class="docutils literal notranslate"><span class="pre">max_dma_length</span></code>. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f111dma_channel8transmitERV3u32NSt4spanIKN3hal4byteEEERN3hal8notifierE">
+<span id="_CPPv3N3hal7stm32f111dma_channel8transmitERV3u32NSt4spanIKN3hal4byteEEERN3hal8notifierE"></span><span id="_CPPv2N3hal7stm32f111dma_channel8transmitERV3u32NSt4spanIKN3hal4byteEEERN3hal8notifierE"></span><span id="hal::stm32f1::dma_channel::transmit__u32VR.std::span:hal::byteC:.hal::notifierR"></span><span class="target" id="classhal_1_1stm32f1_1_1dma__channel_1a35de58c9020576911d7b4816e8dbdc8b"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">transmit</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">u32</span></span><span class="w"> </span><span class="k"><span class="pre">volatile</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_register</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">span</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">byte</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_data</span></span>, <span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">notifier</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_notifier</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal7stm32f111dma_channel8transmitERV3u32NSt4spanIKN3hal4byteEEERN3hal8notifierE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Copy bytes from memory into a peripheral register, once. </p>
+<p>Replaces any transfer in progress. Empty data starts nothing and leaves <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1stm32f1_1_1dma__channel_1a107137407041f3cf93dee9d0abac939b"><span class="std std-ref"><span class="pre">remaining()</span></span></a></code> at zero.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>p_register</strong> – - the peripheral’s data register </p></li>
+<li><p><strong>p_data</strong> – - the bytes to send </p></li>
+<li><p><strong>p_notifier</strong> – - notified when the transfer finishes or fails </p></li>
+</ul>
+</dd>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">hal</span><span class="p">::</span><span class="n">operation_not_supported</span></span></span> – - if the data is longer than <code class="docutils literal notranslate"><span class="pre">max_dma_length</span></code>. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f111dma_channel17transmit_repeatedERV3u32RKN3hal4byteENSt6size_tERN3hal8notifierE">
+<span id="_CPPv3N3hal7stm32f111dma_channel17transmit_repeatedERV3u32RKN3hal4byteENSt6size_tERN3hal8notifierE"></span><span id="_CPPv2N3hal7stm32f111dma_channel17transmit_repeatedERV3u32RKN3hal4byteENSt6size_tERN3hal8notifierE"></span><span id="hal::stm32f1::dma_channel::transmit_repeated__u32VR.hal::byteCR.std::s.hal::notifierR"></span><span class="target" id="classhal_1_1stm32f1_1_1dma__channel_1a799a7a3917f1ce3a56b759107a204cfd"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">transmit_repeated</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">u32</span></span><span class="w"> </span><span class="k"><span class="pre">volatile</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_register</span></span>, <span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">byte</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_value</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_count</span></span>, <span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">notifier</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_notifier</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal7stm32f111dma_channel17transmit_repeatedERV3u32RKN3hal4byteENSt6size_tERN3hal8notifierE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Write the same byte into a peripheral register a number of times. </p>
+<p>For the filler bytes a full duplex bus sends while it only receives.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>p_register</strong> – - the peripheral’s data register </p></li>
+<li><p><strong>p_value</strong> – - the byte to send </p></li>
+<li><p><strong>p_count</strong> – - how many times to send it </p></li>
+<li><p><strong>p_notifier</strong> – - notified when the transfer finishes or fails </p></li>
+</ul>
+</dd>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">hal</span><span class="p">::</span><span class="n">operation_not_supported</span></span></span> – - if <code class="docutils literal notranslate"><span class="pre">p_count</span></code> is more than <code class="docutils literal notranslate"><span class="pre">max_dma_length</span></code>. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f111dma_channel4copyENSt4spanIKN3hal4byteEEENSt4spanIN3hal4byteEEERN3hal8notifierE">
+<span id="_CPPv3N3hal7stm32f111dma_channel4copyENSt4spanIKN3hal4byteEEENSt4spanIN3hal4byteEEERN3hal8notifierE"></span><span id="_CPPv2N3hal7stm32f111dma_channel4copyENSt4spanIKN3hal4byteEEENSt4spanIN3hal4byteEEERN3hal8notifierE"></span><span id="hal::stm32f1::dma_channel::copy__std::span:hal::byteC:.std::span:hal::byte:.hal::notifierR"></span><span class="target" id="classhal_1_1stm32f1_1_1dma__channel_1ae4d8c115b25a89ae52f76635f8a18963"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">copy</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">span</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">byte</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_source</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">span</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">byte</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_destination</span></span>, <span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">notifier</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_notifier</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal7stm32f111dma_channel4copyENSt4spanIKN3hal4byteEEENSt4spanIN3hal4byteEEERN3hal8notifierE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Copy memory to memory, once. </p>
+<p>Replaces any transfer in progress. Copies <code class="docutils literal notranslate"><span class="pre">min(p_source.size(),</span> <span class="pre">p_destination.size())</span></code> bytes. When both buffers are 4-byte aligned and the length is a multiple of 4, the channel moves 32-bit words, and <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1stm32f1_1_1dma__channel_1a107137407041f3cf93dee9d0abac939b"><span class="std std-ref"><span class="pre">remaining()</span></span></a></code> counts words instead of bytes. A copy of nothing starts nothing and leaves <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1stm32f1_1_1dma__channel_1a107137407041f3cf93dee9d0abac939b"><span class="std std-ref"><span class="pre">remaining()</span></span></a></code> at zero.</p>
+<p>Any channel can copy. If the channel was claimed for a peripheral request, that peripheral’s requests are ignored during the copy.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>p_source</strong> – - the bytes to copy </p></li>
+<li><p><strong>p_destination</strong> – - where they go </p></li>
+<li><p><strong>p_notifier</strong> – - notified when the copy finishes or fails </p></li>
+</ul>
+</dd>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">hal</span><span class="p">::</span><span class="n">operation_not_supported</span></span></span> – - if the copy needs more than <code class="docutils literal notranslate"><span class="pre">max_dma_length</span></code> transfers. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f111dma_channel4stopEv">
+<span id="_CPPv3N3hal7stm32f111dma_channel4stopEv"></span><span id="_CPPv2N3hal7stm32f111dma_channel4stopEv"></span><span id="hal::stm32f1::dma_channel::stop"></span><span class="target" id="classhal_1_1stm32f1_1_1dma__channel_1a29ebd2d749c9e5c93484cb3112572638"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">stop</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f111dma_channel4stopEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Stop the transfer in progress, if any. The notifier is no longer notified. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK3hal7stm32f111dma_channel9remainingEv">
+<span id="_CPPv3NK3hal7stm32f111dma_channel9remainingEv"></span><span id="_CPPv2NK3hal7stm32f111dma_channel9remainingEv"></span><span id="hal::stm32f1::dma_channel::remainingC"></span><span class="target" id="classhal_1_1stm32f1_1_1dma__channel_1a107137407041f3cf93dee9d0abac939b"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">remaining</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4NK3hal7stm32f111dma_channel9remainingEv" title="Link to this definition">#</a><br /></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>std::size_t - how many bytes the transfer has left to move. Zero when a one-shot transfer has finished. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK3hal7stm32f111dma_channel17circular_receivedEv">
+<span id="_CPPv3NK3hal7stm32f111dma_channel17circular_receivedEv"></span><span id="_CPPv2NK3hal7stm32f111dma_channel17circular_receivedEv"></span><span id="hal::stm32f1::dma_channel::circular_receivedC"></span><span class="target" id="classhal_1_1stm32f1_1_1dma__channel_1a8484f0d1df7087e947410cd110ec1a3e"></span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">usize</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">circular_received</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4NK3hal7stm32f111dma_channel17circular_receivedEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Count the bytes a circular receive has written since it started. </p>
+<p>Counts every lap of the buffer, so the difference between two calls is the number of bytes received in between, even across a lap. The channel counts laps in its transfer complete interrupt. A lap is lost if that interrupt can’t run for a whole lap of the buffer, and then the bytes of that lap were overwritten anyway.</p>
+<p>It can be called from anywhere on the core: thread mode, any interrupt, or with interrupts disabled. The transfer complete interrupt counts a lap and clears its flag with interrupts masked, so no caller sees the lap half counted.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>hal::usize - bytes written since <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1stm32f1_1_1dma__channel_1acdc53fda018347b224f05377d29a5cc7"><span class="std std-ref"><span class="pre">receive_circular()</span></span></a></code> started, wrapping at the <code class="docutils literal notranslate"><span class="pre">hal::usize</span></code> limit. Zero if no circular receive was started. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK3hal7stm32f111dma_channel6failedEv">
+<span id="_CPPv3NK3hal7stm32f111dma_channel6failedEv"></span><span id="_CPPv2NK3hal7stm32f111dma_channel6failedEv"></span><span id="hal::stm32f1::dma_channel::failedC"></span><span class="target" id="classhal_1_1stm32f1_1_1dma__channel_1a3358eaa386e45b328423a51239f9f218"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">failed</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4NK3hal7stm32f111dma_channel6failedEv" title="Link to this definition">#</a><br /></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>true - the transfer ended before moving every byte, because of a bus error or because it was stopped </p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>false - the transfer is in progress or finished </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-functions">Public Static Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f111dma_channel9try_claimE11dma_request">
+<span id="_CPPv3N3hal7stm32f111dma_channel9try_claimE11dma_request"></span><span id="_CPPv2N3hal7stm32f111dma_channel9try_claimE11dma_request"></span><span id="hal::stm32f1::dma_channel::try_claim__dma_request"></span><span class="target" id="classhal_1_1stm32f1_1_1dma__channel_1a68b270e5d960f0a965c95d54f89ea07e"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">optional</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N3hal7stm32f111dma_channelE" title="hal::stm32f1::dma_channel"><span class="n"><span class="pre">dma_channel</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">try_claim</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hal7stm32f111dma_requestE" title="hal::stm32f1::dma_request"><span class="n"><span class="pre">dma_request</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_request</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f111dma_channel9try_claimE11dma_request" title="Link to this definition">#</a><br /></dt>
+<dd><p>Claim the channel for a request if it’s free. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_request</strong> – - the peripheral request this channel will serve </p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>the claimed channel, or <code class="docutils literal notranslate"><span class="pre">std::nullopt</span></code> if a driver holds it </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f111dma_channel13try_claim_anyEv">
+<span id="_CPPv3N3hal7stm32f111dma_channel13try_claim_anyEv"></span><span id="_CPPv2N3hal7stm32f111dma_channel13try_claim_anyEv"></span><span id="hal::stm32f1::dma_channel::try_claim_any"></span><span class="target" id="classhal_1_1stm32f1_1_1dma__channel_1a8d87172508b28ed59c90e689f7bf4142"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">optional</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N3hal7stm32f111dma_channelE" title="hal::stm32f1::dma_channel"><span class="n"><span class="pre">dma_channel</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">try_claim_any</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f111dma_channel13try_claim_anyEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Claim any free DMA1 channel, for memory to memory copies. </p>
+<p>A copy uses no peripheral request, so it can run on any channel. Only DMA1 channels are considered, since only high density and larger parts have DMA2.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>the claimed channel, or <code class="docutils literal notranslate"><span class="pre">std::nullopt</span></code> if every DMA1 channel is held </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp enum-class">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f111dma_requestE">
+<span id="_CPPv3N3hal7stm32f111dma_requestE"></span><span id="_CPPv2N3hal7stm32f111dma_requestE"></span><span class="target" id="stm32f1_2dma_8cppm_1aa25e8e552a724da91065727cc9205e10"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">stm32f1</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">dma_request</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">u8</span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f111dma_requestE" title="Link to this definition">#</a><br /></dt>
+<dd><p>A peripheral’s DMA request line. </p>
+<p>Each DMA channel serves a fixed set of peripheral requests (RM0008 tables 78 and 79), so naming the request picks the channel. Requests that share a channel, such as <code class="docutils literal notranslate"><span class="pre">i2c1_tx</span></code> and <code class="docutils literal notranslate"><span class="pre">usart2_rx</span></code>, can’t run at the same time. <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1stm32f1_1_1dma__channel"><span class="std std-ref"><span class="pre">dma_channel</span></span></a></code> claims the channel, so that is detected.</p>
+<p><code class="docutils literal notranslate"><span class="pre">spi3_rx</span></code> and <code class="docutils literal notranslate"><span class="pre">spi3_tx</span></code> are on DMA2, which only high density and larger parts have. Every other request is on DMA1. </p>
+<p><em>Values:</em></p>
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f111dma_request4adc1E">
+<span id="_CPPv3N3hal7stm32f111dma_request4adc1E"></span><span id="_CPPv2N3hal7stm32f111dma_request4adc1E"></span><span class="target" id="stm32f1_2dma_8cppm_1aa25e8e552a724da91065727cc9205e10ad990c34f4ccdcceed97a37acf6ffd5ca"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">adc1</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f111dma_request4adc1E" title="Link to this definition">#</a><br /></dt>
+<dd><p>DMA1 channel 1. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f111dma_request7spi1_rxE">
+<span id="_CPPv3N3hal7stm32f111dma_request7spi1_rxE"></span><span id="_CPPv2N3hal7stm32f111dma_request7spi1_rxE"></span><span class="target" id="stm32f1_2dma_8cppm_1aa25e8e552a724da91065727cc9205e10aefb959b7c827f19dd097d574affca42b"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">spi1_rx</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f111dma_request7spi1_rxE" title="Link to this definition">#</a><br /></dt>
+<dd><p>DMA1 channel 2. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f111dma_request7spi1_txE">
+<span id="_CPPv3N3hal7stm32f111dma_request7spi1_txE"></span><span id="_CPPv2N3hal7stm32f111dma_request7spi1_txE"></span><span class="target" id="stm32f1_2dma_8cppm_1aa25e8e552a724da91065727cc9205e10aa23785c4380cb08fd8cc064dc630ee22"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">spi1_tx</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f111dma_request7spi1_txE" title="Link to this definition">#</a><br /></dt>
+<dd><p>DMA1 channel 3. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f111dma_request7spi2_rxE">
+<span id="_CPPv3N3hal7stm32f111dma_request7spi2_rxE"></span><span id="_CPPv2N3hal7stm32f111dma_request7spi2_rxE"></span><span class="target" id="stm32f1_2dma_8cppm_1aa25e8e552a724da91065727cc9205e10a5517066c72800aeea0314cd1ad27ac72"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">spi2_rx</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f111dma_request7spi2_rxE" title="Link to this definition">#</a><br /></dt>
+<dd><p>DMA1 channel 4. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f111dma_request7spi2_txE">
+<span id="_CPPv3N3hal7stm32f111dma_request7spi2_txE"></span><span id="_CPPv2N3hal7stm32f111dma_request7spi2_txE"></span><span class="target" id="stm32f1_2dma_8cppm_1aa25e8e552a724da91065727cc9205e10aeb904bf8c1e9502cc303ab644470ac6d"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">spi2_tx</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f111dma_request7spi2_txE" title="Link to this definition">#</a><br /></dt>
+<dd><p>DMA1 channel 5. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f111dma_request7spi3_rxE">
+<span id="_CPPv3N3hal7stm32f111dma_request7spi3_rxE"></span><span id="_CPPv2N3hal7stm32f111dma_request7spi3_rxE"></span><span class="target" id="stm32f1_2dma_8cppm_1aa25e8e552a724da91065727cc9205e10aa7bfd908e2b8dee42b2af76816afeb55"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">spi3_rx</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f111dma_request7spi3_rxE" title="Link to this definition">#</a><br /></dt>
+<dd><p>DMA2 channel 1. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f111dma_request7spi3_txE">
+<span id="_CPPv3N3hal7stm32f111dma_request7spi3_txE"></span><span id="_CPPv2N3hal7stm32f111dma_request7spi3_txE"></span><span class="target" id="stm32f1_2dma_8cppm_1aa25e8e552a724da91065727cc9205e10a37d627776b490ed864ce9eeb57055be6"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">spi3_tx</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f111dma_request7spi3_txE" title="Link to this definition">#</a><br /></dt>
+<dd><p>DMA2 channel 2. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f111dma_request9usart1_rxE">
+<span id="_CPPv3N3hal7stm32f111dma_request9usart1_rxE"></span><span id="_CPPv2N3hal7stm32f111dma_request9usart1_rxE"></span><span class="target" id="stm32f1_2dma_8cppm_1aa25e8e552a724da91065727cc9205e10aa30cfe8c718aad3f83d85f3df8f26466"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">usart1_rx</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f111dma_request9usart1_rxE" title="Link to this definition">#</a><br /></dt>
+<dd><p>DMA1 channel 5. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f111dma_request9usart1_txE">
+<span id="_CPPv3N3hal7stm32f111dma_request9usart1_txE"></span><span id="_CPPv2N3hal7stm32f111dma_request9usart1_txE"></span><span class="target" id="stm32f1_2dma_8cppm_1aa25e8e552a724da91065727cc9205e10a619a3f47efb8745d7e71c2b6661f85d1"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">usart1_tx</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f111dma_request9usart1_txE" title="Link to this definition">#</a><br /></dt>
+<dd><p>DMA1 channel 4. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f111dma_request9usart2_rxE">
+<span id="_CPPv3N3hal7stm32f111dma_request9usart2_rxE"></span><span id="_CPPv2N3hal7stm32f111dma_request9usart2_rxE"></span><span class="target" id="stm32f1_2dma_8cppm_1aa25e8e552a724da91065727cc9205e10ac7438d4951d3d483a18a6df37e06048b"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">usart2_rx</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f111dma_request9usart2_rxE" title="Link to this definition">#</a><br /></dt>
+<dd><p>DMA1 channel 6. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f111dma_request9usart2_txE">
+<span id="_CPPv3N3hal7stm32f111dma_request9usart2_txE"></span><span id="_CPPv2N3hal7stm32f111dma_request9usart2_txE"></span><span class="target" id="stm32f1_2dma_8cppm_1aa25e8e552a724da91065727cc9205e10aa380b3f96168427e36cfb5701888081d"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">usart2_tx</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f111dma_request9usart2_txE" title="Link to this definition">#</a><br /></dt>
+<dd><p>DMA1 channel 7. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f111dma_request9usart3_rxE">
+<span id="_CPPv3N3hal7stm32f111dma_request9usart3_rxE"></span><span id="_CPPv2N3hal7stm32f111dma_request9usart3_rxE"></span><span class="target" id="stm32f1_2dma_8cppm_1aa25e8e552a724da91065727cc9205e10a6877e928847c621252c917683ebcc347"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">usart3_rx</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f111dma_request9usart3_rxE" title="Link to this definition">#</a><br /></dt>
+<dd><p>DMA1 channel 3. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f111dma_request9usart3_txE">
+<span id="_CPPv3N3hal7stm32f111dma_request9usart3_txE"></span><span id="_CPPv2N3hal7stm32f111dma_request9usart3_txE"></span><span class="target" id="stm32f1_2dma_8cppm_1aa25e8e552a724da91065727cc9205e10a715fcfb58a172ef83a8a9872e5218a7f"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">usart3_tx</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f111dma_request9usart3_txE" title="Link to this definition">#</a><br /></dt>
+<dd><p>DMA1 channel 2. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f111dma_request7i2c1_rxE">
+<span id="_CPPv3N3hal7stm32f111dma_request7i2c1_rxE"></span><span id="_CPPv2N3hal7stm32f111dma_request7i2c1_rxE"></span><span class="target" id="stm32f1_2dma_8cppm_1aa25e8e552a724da91065727cc9205e10a148863d43789e370ba398e79d565b8b9"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">i2c1_rx</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f111dma_request7i2c1_rxE" title="Link to this definition">#</a><br /></dt>
+<dd><p>DMA1 channel 7. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f111dma_request7i2c1_txE">
+<span id="_CPPv3N3hal7stm32f111dma_request7i2c1_txE"></span><span id="_CPPv2N3hal7stm32f111dma_request7i2c1_txE"></span><span class="target" id="stm32f1_2dma_8cppm_1aa25e8e552a724da91065727cc9205e10a460aa29c19e30651dca6f58a5cebe26e"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">i2c1_tx</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f111dma_request7i2c1_txE" title="Link to this definition">#</a><br /></dt>
+<dd><p>DMA1 channel 6. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f111dma_request7i2c2_rxE">
+<span id="_CPPv3N3hal7stm32f111dma_request7i2c2_rxE"></span><span id="_CPPv2N3hal7stm32f111dma_request7i2c2_rxE"></span><span class="target" id="stm32f1_2dma_8cppm_1aa25e8e552a724da91065727cc9205e10ac4b1ec44e37c875b0ba83d9c8bf5ff18"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">i2c2_rx</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f111dma_request7i2c2_rxE" title="Link to this definition">#</a><br /></dt>
+<dd><p>DMA1 channel 5. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f111dma_request7i2c2_txE">
+<span id="_CPPv3N3hal7stm32f111dma_request7i2c2_txE"></span><span id="_CPPv2N3hal7stm32f111dma_request7i2c2_txE"></span><span class="target" id="stm32f1_2dma_8cppm_1aa25e8e552a724da91065727cc9205e10a0664ed9fb48f868c1348d398c3acdc5f"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">i2c2_tx</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f111dma_request7i2c2_txE" title="Link to this definition">#</a><br /></dt>
+<dd><p>DMA1 channel 4. </p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f114max_dma_lengthE">
+<span id="_CPPv3N3hal7stm32f114max_dma_lengthE"></span><span id="_CPPv2N3hal7stm32f114max_dma_lengthE"></span><span id="hal::stm32f1::max_dma_length__u32"></span><span class="target" id="stm32f1_2dma_8cppm_1afc28618872b42cae3583ed2b8a94a149"></span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="n"><span class="pre">u32</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">stm32f1</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">max_dma_length</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f114max_dma_lengthE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Maximum length of a buffer that the stm32f1xxx series dma controller can handle. </p>
+</dd></dl>
+
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="constants.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">STM32F1: constants</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="gpio.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">STM32F1: gpio</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f111dma_channelE"><code class="docutils literal notranslate"><span class="pre">hal::stm32f1::dma_channel</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f111dma_channel11dma_channelE11dma_request"><code class="docutils literal notranslate"><span class="pre">dma_channel()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f111dma_channel11dma_channelE11claimed_key2u8"><code class="docutils literal notranslate"><span class="pre">dma_channel()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f111dma_channelD0Ev"><code class="docutils literal notranslate"><span class="pre">~dma_channel()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f111dma_channel7receiveERVK3u32NSt4spanIN3hal4byteEEERN3hal8notifierE"><code class="docutils literal notranslate"><span class="pre">receive()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f111dma_channel18receive_discardingERVK3u32RN3hal4byteENSt6size_tERN3hal8notifierE"><code class="docutils literal notranslate"><span class="pre">receive_discarding()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f111dma_channel16receive_circularERVK3u32NSt4spanIN3hal4byteEEE"><code class="docutils literal notranslate"><span class="pre">receive_circular()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f111dma_channel8transmitERV3u32NSt4spanIKN3hal4byteEEERN3hal8notifierE"><code class="docutils literal notranslate"><span class="pre">transmit()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f111dma_channel17transmit_repeatedERV3u32RKN3hal4byteENSt6size_tERN3hal8notifierE"><code class="docutils literal notranslate"><span class="pre">transmit_repeated()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f111dma_channel4copyENSt4spanIKN3hal4byteEEENSt4spanIN3hal4byteEEERN3hal8notifierE"><code class="docutils literal notranslate"><span class="pre">copy()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f111dma_channel4stopEv"><code class="docutils literal notranslate"><span class="pre">stop()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hal7stm32f111dma_channel9remainingEv"><code class="docutils literal notranslate"><span class="pre">remaining()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hal7stm32f111dma_channel17circular_receivedEv"><code class="docutils literal notranslate"><span class="pre">circular_received()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hal7stm32f111dma_channel6failedEv"><code class="docutils literal notranslate"><span class="pre">failed()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f111dma_channel9try_claimE11dma_request"><code class="docutils literal notranslate"><span class="pre">try_claim()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f111dma_channel13try_claim_anyEv"><code class="docutils literal notranslate"><span class="pre">try_claim_any()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f111dma_requestE"><code class="docutils literal notranslate"><span class="pre">dma_request</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f111dma_request4adc1E"><code class="docutils literal notranslate"><span class="pre">adc1</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f111dma_request7spi1_rxE"><code class="docutils literal notranslate"><span class="pre">spi1_rx</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f111dma_request7spi1_txE"><code class="docutils literal notranslate"><span class="pre">spi1_tx</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f111dma_request7spi2_rxE"><code class="docutils literal notranslate"><span class="pre">spi2_rx</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f111dma_request7spi2_txE"><code class="docutils literal notranslate"><span class="pre">spi2_tx</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f111dma_request7spi3_rxE"><code class="docutils literal notranslate"><span class="pre">spi3_rx</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f111dma_request7spi3_txE"><code class="docutils literal notranslate"><span class="pre">spi3_tx</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f111dma_request9usart1_rxE"><code class="docutils literal notranslate"><span class="pre">usart1_rx</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f111dma_request9usart1_txE"><code class="docutils literal notranslate"><span class="pre">usart1_tx</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f111dma_request9usart2_rxE"><code class="docutils literal notranslate"><span class="pre">usart2_rx</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f111dma_request9usart2_txE"><code class="docutils literal notranslate"><span class="pre">usart2_tx</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f111dma_request9usart3_rxE"><code class="docutils literal notranslate"><span class="pre">usart3_rx</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f111dma_request9usart3_txE"><code class="docutils literal notranslate"><span class="pre">usart3_tx</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f111dma_request7i2c1_rxE"><code class="docutils literal notranslate"><span class="pre">i2c1_rx</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f111dma_request7i2c1_txE"><code class="docutils literal notranslate"><span class="pre">i2c1_tx</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f111dma_request7i2c2_rxE"><code class="docutils literal notranslate"><span class="pre">i2c2_rx</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f111dma_request7i2c2_txE"><code class="docutils literal notranslate"><span class="pre">i2c2_tx</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f114max_dma_lengthE"><code class="docutils literal notranslate"><span class="pre">max_dma_length</span></code></a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/stm32f1/dma.md.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>
