@@ -482,78 +482,95 @@
 <h1>STM32F1: usb<a class="headerlink" href="#stm32f1-usb" title="Link to this heading">#</a></h1>
 <dl class="cpp class">
 <dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f13usbE">
-<span id="_CPPv3N3hal7stm32f13usbE"></span><span id="_CPPv2N3hal7stm32f13usbE"></span><span id="hal::stm32f1::usb"></span><span class="target" id="classhal_1_1stm32f1_1_1usb"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">usb</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">pimpl</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N3hal7stm32f13usbE" title="hal::stm32f1::usb"><span class="n"><span class="pre">usb</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">mem</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">enable_strong_from_this</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N3hal7stm32f13usbE" title="hal::stm32f1::usb"><span class="n"><span class="pre">usb</span></span></a><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f13usbE" title="Link to this definition">#</a><br /></dt>
-<dd><p>STM32F1 USB device-controller peripheral manager. </p>
-<p>Owns the STM32F1’s USB register bank and its 512-byte packet memory area (PMA), vending the control endpoint plus interrupt/bulk endpoint pairs. The STM32F1’s USB peripheral physically shares its packet memory with CAN1, so only one of <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1stm32f1_1_1usb"><span class="std std-ref"><span class="pre">hal::stm32f1::usb</span></span></a></code> or <code class="docutils literal notranslate"><a class="reference internal" href="can.html#classhal_1_1stm32f1_1_1can"><span class="std std-ref"><span class="pre">hal::stm32f1::can</span></span></a></code> may be powered on at a time.</p>
-<p>Every endpoint is fixed at 16 bytes (RM0008’s example configuration); the peripheral supports at most <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1stm32f1_1_1usb_1a5ad8808f076b9910bb4ae56ea42db51d"><span class="std std-ref"><span class="pre">endpoint_count</span></span></a></code> (8) logical endpoints, including endpoint 0 which is always reserved for the control endpoint. </p>
+<span id="_CPPv3N3hal7stm32f13usbE"></span><span id="_CPPv2N3hal7stm32f13usbE"></span><span id="hal::stm32f1::usb"></span><span class="target" id="classhal_1_1stm32f1_1_1usb"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">usb</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">usb</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">control_endpoint</span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f13usbE" title="Link to this definition">#</a><br /></dt>
+<dd><p>STM32F1 USB device peripheral, and its control endpoint. </p>
+<p>Owns the USB peripheral and keeps it powered for as long as it lives. It is the <code class="docutils literal notranslate"><span class="pre">hal::usb::control_endpoint</span></code> (endpoint 0). The other endpoints come in IN/OUT pairs, <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1stm32f1_1_1usb_1af8d190cf038ffdade3779606a792d779"><span class="std std-ref"><span class="pre">usb::bulk_endpoints</span></span></a></code> and <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1stm32f1_1_1usb_1a795bddafc13d9ccce4128961fb70e73b"><span class="std std-ref"><span class="pre">usb::interrupt_endpoints</span></span></a></code>, constructed from a <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1stm32f1_1_1usb"><span class="std std-ref"><span class="pre">usb</span></span></a></code> and kept no longer than it.</p>
+<p>The peripheral has 8 endpoint numbers. Endpoint 0 is the control endpoint, so up to 7 pairs can exist at once. Each pair takes one number, and both of its halves share it, because the hardware gives the IN and OUT halves of a number the same transfer type.</p>
+<p>Packets live in the peripheral’s 512 bytes of packet memory. The table that points into it takes 64 bytes and the control endpoint 128 (64 each way), which leaves 320 bytes for the pairs. A pair takes twice its packet size.</p>
+<p>A write fills the endpoint’s packet memory and sends a packet each time it fills up. Writing nothing (<code class="docutils literal notranslate"><span class="pre">write({},</span> <span class="pre">time_limit)</span></code>) sends what is left, or a zero length packet if nothing is.</p>
+<p>On the STM32F103, USB and CAN1 share their packet memory and can’t run at the same time, so the driver also claims CAN1.</p>
+<p>
+The D+ pull-up resistor that tells the host a device is present is not part of this peripheral. Boards either fit one or drive one from a GPIO.</p>
+<p>Usage, a CDC serial port with libhal-usb’s enumerator:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">static</span><span class="w"> </span><span class="n">hal</span><span class="o">::</span><span class="n">stm32f1</span><span class="o">::</span><span class="n">usb</span><span class="w"> </span><span class="n">usb1</span><span class="p">;</span>
+<span class="k">static</span><span class="w"> </span><span class="n">hal</span><span class="o">::</span><span class="n">stm32f1</span><span class="o">::</span><span class="n">usb</span><span class="o">::</span><span class="n">bulk_endpoints</span><span class="w"> </span><span class="nf">data</span><span class="p">(</span><span class="n">usb1</span><span class="p">);</span>
+<span class="k">static</span><span class="w"> </span><span class="n">hal</span><span class="o">::</span><span class="n">stm32f1</span><span class="o">::</span><span class="n">usb</span><span class="o">::</span><span class="n">interrupt_endpoints</span><span class="w"> </span><span class="nf">status</span><span class="p">(</span><span class="n">usb1</span><span class="p">);</span>
+
+<span class="c1">// usb_cdc_serial is the application's hal::usb::interface</span>
+<span class="k">static</span><span class="w"> </span><span class="n">usb_cdc_serial</span><span class="w"> </span><span class="nf">serial</span><span class="p">(</span><span class="n">data</span><span class="p">.</span><span class="n">in</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="p">.</span><span class="n">out</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="p">.</span><span class="n">in</span><span class="p">);</span>
+<span class="k">static</span><span class="w"> </span><span class="n">hal</span><span class="o">::</span><span class="n">usb</span><span class="o">::</span><span class="n">inplace_enumerator</span><span class="w"> </span><span class="nf">enumerator</span><span class="p">(</span><span class="n">usb1</span><span class="p">,</span><span class="w"> </span><span class="n">device_info</span><span class="p">,</span><span class="w"> </span><span class="n">serial</span><span class="p">);</span>
+<span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="nb">true</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">enumerator</span><span class="p">.</span><span class="n">poll</span><span class="p">();</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Ported from v1 but not yet tested on hardware.</p>
+</div>
 <div class="breathe-sectiondef docutils container">
-<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f13usb24acquire_control_endpointEv">
-<span id="_CPPv3N3hal7stm32f13usb24acquire_control_endpointEv"></span><span id="_CPPv2N3hal7stm32f13usb24acquire_control_endpointEv"></span><span id="hal::stm32f1::usb::acquire_control_endpoint"></span><span class="target" id="classhal_1_1stm32f1_1_1usb_1a5e091643b69130a88a48c63b4d6d5fb0"></span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">ptr</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">usb</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">control_endpoint</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">acquire_control_endpoint</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal7stm32f13usb24acquire_control_endpointEv" title="Link to this definition">#</a><br /></dt>
-<dd><p>Acquire the control endpoint (endpoint 0). </p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>hal::ptr&lt;hal::usb::control_endpoint&gt; - type erased control endpoint </p>
-</dd>
-</dl>
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-types">Public Types</p>
+<dl class="cpp enum-class">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f13usb11packet_sizeE">
+<span id="_CPPv3N3hal7stm32f13usb11packet_sizeE"></span><span id="_CPPv2N3hal7stm32f13usb11packet_sizeE"></span><span class="target" id="classhal_1_1stm32f1_1_1usb_1a38ec29ff9fa2c3e1e4bf34e76c115334"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">packet_size</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">u8</span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f13usb11packet_sizeE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The most bytes one packet of an endpoint carries. </p>
+<p><em>Values:</em></p>
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f13usb11packet_size6bytes8E">
+<span id="_CPPv3N3hal7stm32f13usb11packet_size6bytes8E"></span><span id="_CPPv2N3hal7stm32f13usb11packet_size6bytes8E"></span><span class="target" id="classhal_1_1stm32f1_1_1usb_1a38ec29ff9fa2c3e1e4bf34e76c115334acf15b48971659a35f30030204cb46eac"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">bytes8</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f13usb11packet_size6bytes8E" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f13usb11packet_size7bytes16E">
+<span id="_CPPv3N3hal7stm32f13usb11packet_size7bytes16E"></span><span id="_CPPv2N3hal7stm32f13usb11packet_size7bytes16E"></span><span class="target" id="classhal_1_1stm32f1_1_1usb_1a38ec29ff9fa2c3e1e4bf34e76c115334a8bc699963f4606b242f58e91f3650d35"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">bytes16</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f13usb11packet_size7bytes16E" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f13usb11packet_size7bytes32E">
+<span id="_CPPv3N3hal7stm32f13usb11packet_size7bytes32E"></span><span id="_CPPv2N3hal7stm32f13usb11packet_size7bytes32E"></span><span class="target" id="classhal_1_1stm32f1_1_1usb_1a38ec29ff9fa2c3e1e4bf34e76c115334aa9f77da4726207efc6b2c460df0bacbc"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">bytes32</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f13usb11packet_size7bytes32E" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f13usb11packet_size7bytes64E">
+<span id="_CPPv3N3hal7stm32f13usb11packet_size7bytes64E"></span><span id="_CPPv2N3hal7stm32f13usb11packet_size7bytes64E"></span><span class="target" id="classhal_1_1stm32f1_1_1usb_1a38ec29ff9fa2c3e1e4bf34e76c115334a357ac81153e11bc25f73b84d20a21bd2"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">bytes64</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f13usb11packet_size7bytes64E" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
 </dd></dl>
 
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f13usb26acquire_interrupt_endpointEv">
-<span id="_CPPv3N3hal7stm32f13usb26acquire_interrupt_endpointEv"></span><span id="_CPPv2N3hal7stm32f13usb26acquire_interrupt_endpointEv"></span><span id="hal::stm32f1::usb::acquire_interrupt_endpoint"></span><span class="target" id="classhal_1_1stm32f1_1_1usb_1afec19f333a7337f4cf4f658ca4ff7d50"></span><a class="reference internal" href="#_CPPv4N3hal7stm32f127usb_interrupt_endpoint_pairE" title="hal::stm32f1::usb_interrupt_endpoint_pair"><span class="n"><span class="pre">usb_interrupt_endpoint_pair</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">acquire_interrupt_endpoint</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal7stm32f13usb26acquire_interrupt_endpointEv" title="Link to this definition">#</a><br /></dt>
-<dd><p>Acquire an interrupt endpoint pair. </p>
-<p>Claims the next unused logical endpoint number for both directions.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Throws<span class="colon">:</span></dt>
-<dd class="field-odd"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">hal</span><span class="p">::</span><span class="n">resource_unavailable_try_again</span></span></span> – - if every logical endpoint number has already been claimed </p>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference internal" href="#structhal_1_1stm32f1_1_1usb__interrupt__endpoint__pair"><span class="std std-ref">usb_interrupt_endpoint_pair</span></a> - IN and OUT interrupt endpoints sharing one logical endpoint number </p>
-</dd>
-</dl>
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f13usb14bulk_endpointsE">
+<span id="_CPPv3N3hal7stm32f13usb14bulk_endpointsE"></span><span id="_CPPv2N3hal7stm32f13usb14bulk_endpointsE"></span><span class="target" id="classhal_1_1stm32f1_1_1usb_1af8d190cf038ffdade3779606a792d779"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">bulk_endpoints</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I00EN3hal7stm32f13usb9endpointsE" title="hal::stm32f1::usb::endpoints"><span class="n"><span class="pre">endpoints</span></span></a><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">usb</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">bulk_in_endpoint</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">usb</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">bulk_out_endpoint</span></span><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f13usb14bulk_endpointsE" title="Link to this definition">#</a><br /></dt>
+<dd><p>An IN/OUT pair of bulk endpoints. </p>
 </dd></dl>
 
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f13usb21acquire_bulk_endpointEv">
-<span id="_CPPv3N3hal7stm32f13usb21acquire_bulk_endpointEv"></span><span id="_CPPv2N3hal7stm32f13usb21acquire_bulk_endpointEv"></span><span id="hal::stm32f1::usb::acquire_bulk_endpoint"></span><span class="target" id="classhal_1_1stm32f1_1_1usb_1ad69f98876c4daf7d3fa8c43ca6096312"></span><a class="reference internal" href="#_CPPv4N3hal7stm32f122usb_bulk_endpoint_pairE" title="hal::stm32f1::usb_bulk_endpoint_pair"><span class="n"><span class="pre">usb_bulk_endpoint_pair</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">acquire_bulk_endpoint</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal7stm32f13usb21acquire_bulk_endpointEv" title="Link to this definition">#</a><br /></dt>
-<dd><p>Acquire a bulk endpoint pair. </p>
-<p>Claims the next unused logical endpoint number for both directions.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Throws<span class="colon">:</span></dt>
-<dd class="field-odd"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">hal</span><span class="p">::</span><span class="n">resource_unavailable_try_again</span></span></span> – - if every logical endpoint number has already been claimed </p>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference internal" href="#structhal_1_1stm32f1_1_1usb__bulk__endpoint__pair"><span class="std std-ref">usb_bulk_endpoint_pair</span></a> - IN and OUT bulk endpoints sharing one logical endpoint number </p>
-</dd>
-</dl>
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f13usb19interrupt_endpointsE">
+<span id="_CPPv3N3hal7stm32f13usb19interrupt_endpointsE"></span><span id="_CPPv2N3hal7stm32f13usb19interrupt_endpointsE"></span><span class="target" id="classhal_1_1stm32f1_1_1usb_1a795bddafc13d9ccce4128961fb70e73b"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">interrupt_endpoints</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I00EN3hal7stm32f13usb9endpointsE" title="hal::stm32f1::usb::endpoints"><span class="n"><span class="pre">endpoints</span></span></a><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">usb</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">interrupt_in_endpoint</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">usb</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">interrupt_out_endpoint</span></span><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f13usb19interrupt_endpointsE" title="Link to this definition">#</a><br /></dt>
+<dd><p>An IN/OUT pair of interrupt endpoints. </p>
 </dd></dl>
 
 </div>
 <div class="breathe-sectiondef docutils container">
-<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-functions">Public Static Functions</p>
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
 <dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f13usb6createERN5async7contextEN3hal9allocatorE">
-<span id="_CPPv3N3hal7stm32f13usb6createERN5async7contextEN3hal9allocatorE"></span><span id="_CPPv2N3hal7stm32f13usb6createERN5async7contextEN3hal9allocatorE"></span><span id="hal::stm32f1::usb::create__async::contextR.hal::allocator"></span><span class="target" id="classhal_1_1stm32f1_1_1usb_1a95c5931271091f51059a18b2c1a981be"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">future_ptr</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N3hal7stm32f13usbE" title="hal::stm32f1::usb"><span class="n"><span class="pre">usb</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">create</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">async</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">context</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_context</span></span>, <span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">allocator</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_allocator</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal7stm32f13usb6createERN5async7contextEN3hal9allocatorE" title="Link to this definition">#</a><br /></dt>
-<dd><p>Acquire a USB peripheral manager. </p>
-<p>Powers on the USB peripheral and performs its power-up sequence (RM0008’s PDWN/FRES timed transition), which requires suspending for a few fixed settle-time delays — hence this factory is a coroutine rather than a synchronous call.</p>
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f13usb3usbEv">
+<span id="_CPPv3N3hal7stm32f13usb3usbEv"></span><span id="_CPPv2N3hal7stm32f13usb3usbEv"></span><span id="hal::stm32f1::usb::usb"></span><span class="target" id="classhal_1_1stm32f1_1_1usb_1a87b7ae4edf7628d126a3d1f0e64be3f5"></span><span class="sig-name descname"><span class="n"><span class="pre">usb</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal7stm32f13usb3usbEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Claim the USB peripheral and power it on. </p>
+<p>It starts with the device function enabled at address 0, ready for the host’s bus reset.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dt class="field-odd">Throws<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>p_context</strong> – - async context for coroutine suspension and resumption </p></li>
-<li><p><strong>p_allocator</strong> – - allocator used to allocate the memory for the object. Resources later acquired from this manager (control/interrupt/ bulk endpoints) are allocated from this same allocator via <code class="docutils literal notranslate"><span class="pre">memory_resource()</span></code>. </p></li>
+<li><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">hal</span><span class="p">::</span><span class="n">device_or_resource_busy</span></span></span> – - if another driver has claimed USB, CAN1 (which shares USB’s memory), PA11 or PA12 </p></li>
+<li><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">hal</span><span class="p">::</span><span class="n">operation_not_supported</span></span></span> – - if the USB clock isn’t 48 MHz </p></li>
 </ul>
-</dd>
-<dt class="field-even">Throws<span class="colon">:</span></dt>
-<dd class="field-even"><ul class="simple">
-<li><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">hal</span><span class="p">::</span><span class="n">operation_not_supported</span></span></span> – - if the USB peripheral’s input clock is not exactly 48 MHz. </p></li>
-<li><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">hal</span><span class="p">::</span><span class="n">device_or_resource_busy</span></span></span> – - if USB or CAN1 is already powered on and managed elsewhere (they share the same packet memory). </p></li>
-</ul>
-</dd>
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>hal::future_ptr&lt;usb&gt; - completes with the USB peripheral manager </p>
 </dd>
 </dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f13usbD0Ev">
+<span id="_CPPv3N3hal7stm32f13usbD0Ev"></span><span id="_CPPv2N3hal7stm32f13usbD0Ev"></span><span id="hal::stm32f1::usb::~usb"></span><span class="target" id="classhal_1_1stm32f1_1_1usb_1acc1f64b71151ccd4bd04a34c7f3e679a"></span><span class="sig-name descname"><span class="n"><span class="pre">~usb</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal7stm32f13usbD0Ev" title="Link to this definition">#</a><br /></dt>
+<dd><p>Disable USB’s interrupts, power it off and release its claims. </p>
 </dd></dl>
 
 </div>
@@ -561,55 +578,94 @@
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f13usb14endpoint_countE">
-<span id="_CPPv3N3hal7stm32f13usb14endpoint_countE"></span><span id="_CPPv2N3hal7stm32f13usb14endpoint_countE"></span><span id="hal::stm32f1::usb::endpoint_count__hal::u8"></span><span class="target" id="classhal_1_1stm32f1_1_1usb_1a5ad8808f076b9910bb4ae56ea42db51d"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">u8</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">endpoint_count</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f13usb14endpoint_countE" title="Link to this definition">#</a><br /></dt>
-<dd><p>Number of logical endpoints supported by the STM32F1 USB peripheral, including endpoint 0 (the control endpoint). </p>
+<span id="_CPPv3N3hal7stm32f13usb14endpoint_countE"></span><span id="_CPPv2N3hal7stm32f13usb14endpoint_countE"></span><span id="hal::stm32f1::usb::endpoint_count__u8"></span><span class="target" id="classhal_1_1stm32f1_1_1usb_1ae92891b0bf918a05dd2e19b5a0d6f849"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="n"><span class="pre">u8</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">endpoint_count</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f13usb14endpoint_countE" title="Link to this definition">#</a><br /></dt>
+<dd><p>How many endpoint numbers the peripheral has, including the control endpoint’s </p>
 </dd></dl>
 
 </div>
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4I00EN3hal7stm32f13usb9endpointsE">
+<span id="_CPPv3I00EN3hal7stm32f13usb9endpointsE"></span><span id="_CPPv2I00EN3hal7stm32f13usb9endpointsE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">In</span></span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Out</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="classhal_1_1stm32f1_1_1usb_1_1endpoints"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">endpoints</span></span></span><a class="headerlink" href="#_CPPv4I00EN3hal7stm32f13usb9endpointsE" title="Link to this definition">#</a><br /></dt>
+<dd><p>An IN/OUT endpoint pair of one transfer type. </p>
+<p>Claims a free endpoint number of a <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1stm32f1_1_1usb"><span class="std std-ref"><span class="pre">usb</span></span></a></code>, which must outlive it, and packet memory for both halves. <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1stm32f1_1_1usb_1_1endpoints_1a33f6fb937404376ed3fa453a49a5774c"><span class="std std-ref"><span class="pre">in</span></span></a></code> sends to the host and <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1stm32f1_1_1usb_1_1endpoints_1a09975334f3a1f54c6a37dac9261ccd0b"><span class="std std-ref"><span class="pre">out</span></span></a></code> receives from it. The pair can’t be moved, so build it where it will live.</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">static</span><span class="w"> </span><span class="n">hal</span><span class="o">::</span><span class="n">stm32f1</span><span class="o">::</span><span class="n">usb</span><span class="w"> </span><span class="n">usb1</span><span class="p">;</span>
+<span class="k">static</span><span class="w"> </span><span class="n">hal</span><span class="o">::</span><span class="n">stm32f1</span><span class="o">::</span><span class="n">usb</span><span class="o">::</span><span class="n">bulk_endpoints</span><span class="w"> </span><span class="nf">data</span><span class="p">(</span><span class="n">usb1</span><span class="p">);</span>
+<span class="n">hal</span><span class="o">::</span><span class="n">usb</span><span class="o">::</span><span class="n">bulk_in_endpoint</span><span class="o">&amp;</span><span class="w"> </span><span class="n">to_host</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">data</span><span class="p">.</span><span class="n">in</span><span class="p">;</span>
+<span class="n">hal</span><span class="o">::</span><span class="n">usb</span><span class="o">::</span><span class="n">bulk_out_endpoint</span><span class="o">&amp;</span><span class="w"> </span><span class="n">from_host</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">data</span><span class="p">.</span><span class="n">out</span><span class="p">;</span>
+</pre></div>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Template Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>In</strong> – - the IN interface: <code class="docutils literal notranslate"><span class="pre">hal::usb::bulk_in_endpoint</span></code> or <code class="docutils literal notranslate"><span class="pre">hal::usb::interrupt_in_endpoint</span></code></p></li>
+<li><p><strong>Out</strong> – - the OUT interface of the same transfer type </p></li>
+</ul>
+</dd>
+</dl>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f13usb9endpoints9endpointsEN3hal3refI3usbEE11packet_size">
+<span id="_CPPv3N3hal7stm32f13usb9endpoints9endpointsEN3hal3refI3usbEE11packet_size"></span><span id="_CPPv2N3hal7stm32f13usb9endpoints9endpointsEN3hal3refI3usbEE11packet_size"></span><span id="hal::stm32f1::usb::endpoints::endpoints__hal::ref:usb:.packet_size"></span><span class="target" id="classhal_1_1stm32f1_1_1usb_1_1endpoints_1a2ab0b02a89b7f78baf8e9731940c6515"></span><span class="k"><span class="pre">explicit</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">endpoints</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">ref</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N3hal7stm32f13usbE" title="hal::stm32f1::usb"><span class="n"><span class="pre">usb</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_usb</span></span>, <a class="reference internal" href="#_CPPv4N3hal7stm32f13usb11packet_sizeE" title="hal::stm32f1::usb::packet_size"><span class="n"><span class="pre">packet_size</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_packet_size</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal7stm32f13usb9endpoints19default_packet_sizeE" title="hal::stm32f1::usb::endpoints::default_packet_size"><span class="n"><span class="pre">default_packet_size</span></span></a><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal7stm32f13usb9endpoints9endpointsEN3hal3refI3usbEE11packet_size" title="Link to this definition">#</a><br /></dt>
+<dd><p>Claim a free endpoint number and packet memory for both halves. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>p_usb</strong> – - the USB driver to claim from </p></li>
+<li><p><strong>p_packet_size</strong> – - the most bytes one packet carries, each way </p></li>
+</ul>
+</dd>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">hal</span><span class="p">::</span><span class="n">device_or_resource_busy</span></span></span> – - if all 7 endpoint numbers are in use, or not enough packet memory is free </p>
+</dd>
+</dl>
 </dd></dl>
 
-<dl class="cpp struct">
-<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f122usb_bulk_endpoint_pairE">
-<span id="_CPPv3N3hal7stm32f122usb_bulk_endpoint_pairE"></span><span id="_CPPv2N3hal7stm32f122usb_bulk_endpoint_pairE"></span><span id="hal::stm32f1::usb_bulk_endpoint_pair"></span><span class="target" id="structhal_1_1stm32f1_1_1usb__bulk__endpoint__pair"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">usb_bulk_endpoint_pair</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f122usb_bulk_endpoint_pairE" title="Link to this definition">#</a><br /></dt>
-<dd><p>USB bulk endpoint pair returned from <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1stm32f1_1_1usb_1ad69f98876c4daf7d3fa8c43ca6096312"><span class="std std-ref"><span class="pre">usb::acquire_bulk_endpoint()</span></span></a></code>. </p>
-<p>Both endpoints share the same logical endpoint number (one direction each), as required by the STM32F1’s USB peripheral. </p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f13usb9endpointsD0Ev">
+<span id="_CPPv3N3hal7stm32f13usb9endpointsD0Ev"></span><span id="_CPPv2N3hal7stm32f13usb9endpointsD0Ev"></span><span id="hal::stm32f1::usb::endpoints::~endpoints"></span><span class="target" id="classhal_1_1stm32f1_1_1usb_1_1endpoints_1ad174e6b5d8409d708715fc68b7f721fc"></span><span class="sig-name descname"><span class="n"><span class="pre">~endpoints</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal7stm32f13usb9endpointsD0Ev" title="Link to this definition">#</a><br /></dt>
+<dd><p>Disable both halves and hand the number and memory back to the driver. </p>
+</dd></dl>
+
+</div>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
 <dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f122usb_bulk_endpoint_pair3outE">
-<span id="_CPPv3N3hal7stm32f122usb_bulk_endpoint_pair3outE"></span><span id="_CPPv2N3hal7stm32f122usb_bulk_endpoint_pair3outE"></span><span id="hal::stm32f1::usb_bulk_endpoint_pair::out__hal::ptr:hal::usb::bulk_out_endpoint:"></span><span class="target" id="structhal_1_1stm32f1_1_1usb__bulk__endpoint__pair_1a0c53089c3386f326af77998a0cb9f852"></span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">ptr</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">usb</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">bulk_out_endpoint</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">out</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f122usb_bulk_endpoint_pair3outE" title="Link to this definition">#</a><br /></dt>
-<dd><p>The OUT (host-to-device) half of this endpoint pair. </p>
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f13usb9endpoints2inE">
+<span id="_CPPv3N3hal7stm32f13usb9endpoints2inE"></span><span id="_CPPv2N3hal7stm32f13usb9endpoints2inE"></span><span id="hal::stm32f1::usb::endpoints::in__in_endpoint"></span><span class="target" id="classhal_1_1stm32f1_1_1usb_1_1endpoints_1a33f6fb937404376ed3fa453a49a5774c"></span><a class="reference internal" href="#_CPPv4N3hal7stm32f13usb9endpoints11in_endpointE" title="hal::stm32f1::usb::endpoints::in_endpoint"><span class="n"><span class="pre">in_endpoint</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">in</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f13usb9endpoints2inE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The IN half, which sends to the host. </p>
 </dd></dl>
 
 <dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f122usb_bulk_endpoint_pair2inE">
-<span id="_CPPv3N3hal7stm32f122usb_bulk_endpoint_pair2inE"></span><span id="_CPPv2N3hal7stm32f122usb_bulk_endpoint_pair2inE"></span><span id="hal::stm32f1::usb_bulk_endpoint_pair::in__hal::ptr:hal::usb::bulk_in_endpoint:"></span><span class="target" id="structhal_1_1stm32f1_1_1usb__bulk__endpoint__pair_1a4d4758757393bf9db9ab4d0770d45322"></span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">ptr</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">usb</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">bulk_in_endpoint</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">in</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f122usb_bulk_endpoint_pair2inE" title="Link to this definition">#</a><br /></dt>
-<dd><p>The IN (device-to-host) half of this endpoint pair. </p>
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f13usb9endpoints3outE">
+<span id="_CPPv3N3hal7stm32f13usb9endpoints3outE"></span><span id="_CPPv2N3hal7stm32f13usb9endpoints3outE"></span><span id="hal::stm32f1::usb::endpoints::out__out_endpoint"></span><span class="target" id="classhal_1_1stm32f1_1_1usb_1_1endpoints_1a09975334f3a1f54c6a37dac9261ccd0b"></span><a class="reference internal" href="#_CPPv4N3hal7stm32f13usb9endpoints12out_endpointE" title="hal::stm32f1::usb::endpoints::out_endpoint"><span class="n"><span class="pre">out_endpoint</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">out</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f13usb9endpoints3outE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The OUT half, which receives from the host. </p>
 </dd></dl>
 
 </div>
-</dd></dl>
-
-<dl class="cpp struct">
-<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f127usb_interrupt_endpoint_pairE">
-<span id="_CPPv3N3hal7stm32f127usb_interrupt_endpoint_pairE"></span><span id="_CPPv2N3hal7stm32f127usb_interrupt_endpoint_pairE"></span><span id="hal::stm32f1::usb_interrupt_endpoint_pair"></span><span class="target" id="structhal_1_1stm32f1_1_1usb__interrupt__endpoint__pair"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">usb_interrupt_endpoint_pair</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f127usb_interrupt_endpoint_pairE" title="Link to this definition">#</a><br /></dt>
-<dd><p>USB interrupt endpoint pair returned from <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1stm32f1_1_1usb_1afec19f333a7337f4cf4f658ca4ff7d50"><span class="std std-ref"><span class="pre">usb::acquire_interrupt_endpoint()</span></span></a></code>. </p>
-<p>Both endpoints share the same logical endpoint number (one direction each), as required by the STM32F1’s USB peripheral. </p>
 <div class="breathe-sectiondef docutils container">
-<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
 <dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f127usb_interrupt_endpoint_pair3outE">
-<span id="_CPPv3N3hal7stm32f127usb_interrupt_endpoint_pair3outE"></span><span id="_CPPv2N3hal7stm32f127usb_interrupt_endpoint_pair3outE"></span><span id="hal::stm32f1::usb_interrupt_endpoint_pair::out__hal::ptr:hal::usb::interrupt_out_endpoint:"></span><span class="target" id="structhal_1_1stm32f1_1_1usb__interrupt__endpoint__pair_1aab3a8679dd10d15c9642ffabbfb5c27f"></span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">ptr</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">usb</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">interrupt_out_endpoint</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">out</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f127usb_interrupt_endpoint_pair3outE" title="Link to this definition">#</a><br /></dt>
-<dd><p>The OUT (host-to-device) half of this endpoint pair. </p>
-</dd></dl>
-
-<dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f127usb_interrupt_endpoint_pair2inE">
-<span id="_CPPv3N3hal7stm32f127usb_interrupt_endpoint_pair2inE"></span><span id="_CPPv2N3hal7stm32f127usb_interrupt_endpoint_pair2inE"></span><span id="hal::stm32f1::usb_interrupt_endpoint_pair::in__hal::ptr:hal::usb::interrupt_in_endpoint:"></span><span class="target" id="structhal_1_1stm32f1_1_1usb__interrupt__endpoint__pair_1a887db3d2b0ce1ab5725e3ce240d80c05"></span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">ptr</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">usb</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">interrupt_in_endpoint</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">in</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f127usb_interrupt_endpoint_pair2inE" title="Link to this definition">#</a><br /></dt>
-<dd><p>The IN (device-to-host) half of this endpoint pair. </p>
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f13usb9endpoints19default_packet_sizeE">
+<span id="_CPPv3N3hal7stm32f13usb9endpoints19default_packet_sizeE"></span><span id="_CPPv2N3hal7stm32f13usb9endpoints19default_packet_sizeE"></span><span id="hal::stm32f1::usb::endpoints::default_packet_size__packet_size"></span><span class="target" id="classhal_1_1stm32f1_1_1usb_1_1endpoints_1a9ce1ddb2c74100df1b557d56283e9faa"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal7stm32f13usb11packet_sizeE" title="hal::stm32f1::usb::packet_size"><span class="n"><span class="pre">packet_size</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">default_packet_size</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f13usb9endpoints19default_packet_sizeE" title="Link to this definition">#</a><br /></dt>
+<dd><p>64 bytes for bulk pairs, 16 for interrupt pairs </p>
 </dd></dl>
 
 </div>
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f13usb9endpoints11in_endpointE">
+<span id="_CPPv3N3hal7stm32f13usb9endpoints11in_endpointE"></span><span id="_CPPv2N3hal7stm32f13usb9endpoints11in_endpointE"></span><span id="hal::stm32f1::usb::endpoints::in_endpoint"></span><span class="target" id="classhal_1_1stm32f1_1_1usb_1_1endpoints_1_1in__endpoint"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">in_endpoint</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I00EN3hal7stm32f13usb9endpointsE" title="hal::stm32f1::usb::endpoints::In"><span class="n"><span class="pre">In</span></span></a><a class="headerlink" href="#_CPPv4N3hal7stm32f13usb9endpoints11in_endpointE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The IN half, which sends to the host. </p>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f13usb9endpoints12out_endpointE">
+<span id="_CPPv3N3hal7stm32f13usb9endpoints12out_endpointE"></span><span id="_CPPv2N3hal7stm32f13usb9endpoints12out_endpointE"></span><span id="hal::stm32f1::usb::endpoints::out_endpoint"></span><span class="target" id="classhal_1_1stm32f1_1_1usb_1_1endpoints_1_1out__endpoint"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">out_endpoint</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I00EN3hal7stm32f13usb9endpointsE" title="hal::stm32f1::usb::endpoints::Out"><span class="n"><span class="pre">Out</span></span></a><a class="headerlink" href="#_CPPv4N3hal7stm32f13usb9endpoints12out_endpointE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The OUT half, which receives from the host. </p>
+</dd></dl>
+
+</dd></dl>
+
 </dd></dl>
 
 </section>
@@ -653,21 +709,28 @@
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f13usbE"><code class="docutils literal notranslate"><span class="pre">hal::stm32f1::usb</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f13usb24acquire_control_endpointEv"><code class="docutils literal notranslate"><span class="pre">acquire_control_endpoint()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f13usb26acquire_interrupt_endpointEv"><code class="docutils literal notranslate"><span class="pre">acquire_interrupt_endpoint()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f13usb21acquire_bulk_endpointEv"><code class="docutils literal notranslate"><span class="pre">acquire_bulk_endpoint()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f13usb6createERN5async7contextEN3hal9allocatorE"><code class="docutils literal notranslate"><span class="pre">create()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f13usb11packet_sizeE"><code class="docutils literal notranslate"><span class="pre">packet_size</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f13usb11packet_size6bytes8E"><code class="docutils literal notranslate"><span class="pre">bytes8</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f13usb11packet_size7bytes16E"><code class="docutils literal notranslate"><span class="pre">bytes16</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f13usb11packet_size7bytes32E"><code class="docutils literal notranslate"><span class="pre">bytes32</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f13usb11packet_size7bytes64E"><code class="docutils literal notranslate"><span class="pre">bytes64</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f13usb14bulk_endpointsE"><code class="docutils literal notranslate"><span class="pre">bulk_endpoints</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f13usb19interrupt_endpointsE"><code class="docutils literal notranslate"><span class="pre">interrupt_endpoints</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f13usb3usbEv"><code class="docutils literal notranslate"><span class="pre">usb()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f13usbD0Ev"><code class="docutils literal notranslate"><span class="pre">~usb()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f13usb14endpoint_countE"><code class="docutils literal notranslate"><span class="pre">endpoint_count</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I00EN3hal7stm32f13usb9endpointsE"><code class="docutils literal notranslate"><span class="pre">hal::stm32f1::usb::endpoints</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f13usb9endpoints9endpointsEN3hal3refI3usbEE11packet_size"><code class="docutils literal notranslate"><span class="pre">endpoints()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f13usb9endpointsD0Ev"><code class="docutils literal notranslate"><span class="pre">~endpoints()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f13usb9endpoints2inE"><code class="docutils literal notranslate"><span class="pre">in</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f13usb9endpoints3outE"><code class="docutils literal notranslate"><span class="pre">out</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f13usb9endpoints19default_packet_sizeE"><code class="docutils literal notranslate"><span class="pre">default_packet_size</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f13usb9endpoints11in_endpointE"><code class="docutils literal notranslate"><span class="pre">hal::stm32f1::usb::endpoints::in_endpoint</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f13usb9endpoints12out_endpointE"><code class="docutils literal notranslate"><span class="pre">hal::stm32f1::usb::endpoints::out_endpoint</span></code></a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f122usb_bulk_endpoint_pairE"><code class="docutils literal notranslate"><span class="pre">hal::stm32f1::usb_bulk_endpoint_pair</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f122usb_bulk_endpoint_pair3outE"><code class="docutils literal notranslate"><span class="pre">out</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f122usb_bulk_endpoint_pair2inE"><code class="docutils literal notranslate"><span class="pre">in</span></code></a></li>
-</ul>
-</li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f127usb_interrupt_endpoint_pairE"><code class="docutils literal notranslate"><span class="pre">hal::stm32f1::usb_interrupt_endpoint_pair</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f127usb_interrupt_endpoint_pair3outE"><code class="docutils literal notranslate"><span class="pre">out</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f127usb_interrupt_endpoint_pair2inE"><code class="docutils literal notranslate"><span class="pre">in</span></code></a></li>
 </ul>
 </li>
 </ul>
