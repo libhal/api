@@ -597,6 +597,106 @@
 <dd><p>The first core exception number; its magnitude is the core vector count. </p>
 </dd></dl>
 
+<section id="interrupt-priorities">
+<h2>Interrupt priorities<a class="headerlink" href="#interrupt-priorities" title="Link to this heading">#</a></h2>
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal8cortex_m27interrupt_priority_settingsE">
+<span id="_CPPv3N3hal8cortex_m27interrupt_priority_settingsE"></span><span id="_CPPv2N3hal8cortex_m27interrupt_priority_settingsE"></span><span id="hal::cortex_m::interrupt_priority_settings"></span><span class="target" id="structhal_1_1cortex__m_1_1interrupt__priority__settings"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">interrupt_priority_settings</span></span></span><a class="headerlink" href="#_CPPv4N3hal8cortex_m27interrupt_priority_settingsE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Interrupt priority settings. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal8cortex_m27interrupt_priority_settings8priorityE">
+<span id="_CPPv3N3hal8cortex_m27interrupt_priority_settings8priorityE"></span><span id="_CPPv2N3hal8cortex_m27interrupt_priority_settings8priorityE"></span><span id="hal::cortex_m::interrupt_priority_settings::priority__u8"></span><span class="target" id="structhal_1_1cortex__m_1_1interrupt__priority__settings_1a44a3b0f82122d64ec26fc745bbb5b275"></span><span class="n"><span class="pre">u8</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">priority</span></span></span><a class="headerlink" href="#_CPPv4N3hal8cortex_m27interrupt_priority_settings8priorityE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Priority level. 0 is the most urgent. If the level is larger than the chip supports, the least urgent level is used instead. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal8cortex_m18interrupt_priorityE5irq_t27interrupt_priority_settings">
+<span id="_CPPv3N3hal8cortex_m18interrupt_priorityE5irq_t27interrupt_priority_settings"></span><span id="_CPPv2N3hal8cortex_m18interrupt_priorityE5irq_t27interrupt_priority_settings"></span><span id="hal::cortex_m::interrupt_priority__irq_t.interrupt_priority_settings"></span><span class="target" id="namespacehal_1_1cortex__m_1a4f9cd8e4069efbd0bf911cac08830878"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">cortex_m</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">interrupt_priority</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hal8cortex_m5irq_tE" title="hal::cortex_m::irq_t"><span class="n"><span class="pre">irq_t</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_irq</span></span>, <a class="reference internal" href="#_CPPv4N3hal8cortex_m27interrupt_priority_settingsE" title="hal::cortex_m::interrupt_priority_settings"><span class="n"><span class="pre">interrupt_priority_settings</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_settings</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal8cortex_m18interrupt_priorityE5irq_t27interrupt_priority_settings" title="Link to this definition">#</a><br /></dt>
+<dd><p>Set an interrupt’s priority level. </p>
+<p>Smaller levels are more urgent. Each chip implements some number of priority bits, and so some number of levels: 16 for four bits (STM32F1), 4 for two bits (Cortex-M0). The level is shifted into the bits the chip implements, which this function finds by writing to the register and reading it back. If the level is larger than the chip supports, the least urgent level is used instead. This does not change interrupt priority grouping.</p>
+<p>Supports peripheral IRQs 0 through 239 and the configurable exceptions in <code class="docutils literal notranslate"><a class="reference internal" href="#namespacehal_1_1cortex__m_1a31e5e0bd0ddbd743d7dbfc3da2e9769c"><span class="std std-ref"><span class="pre">irq</span></span></a></code> that the core implements. Fixed-priority exceptions, reserved entries, and out-of-range IRQs are ignored. Vector-table initialization is not needed.</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="c1">// Level 5 of 16 on an STM32F1, which writes 0x50 to the register.</span>
+<span class="n">hal</span><span class="o">::</span><span class="n">cortex_m</span><span class="o">::</span><span class="n">interrupt_priority</span><span class="p">(</span><span class="n">hal</span><span class="o">::</span><span class="n">stm32f1</span><span class="o">::</span><span class="n">irq</span><span class="o">::</span><span class="n">usart1</span><span class="p">,</span>
+<span class="w">                                  </span><span class="p">{</span><span class="w"> </span><span class="p">.</span><span class="n">priority</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="p">});</span>
+</pre></div>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>p_irq</strong> – - peripheral interrupt number or core exception </p></li>
+<li><p><strong>p_settings</strong> – - priority level to set </p></li>
+</ul>
+</dd>
+<dt class="field-even">Pre<span class="colon">:</span></dt>
+<dd class="field-even"><p>Called with privileged access to the Cortex-M control registers. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal8cortex_m18interrupt_priorityE8irq_enum27interrupt_priority_settings">
+<span id="_CPPv3N3hal8cortex_m18interrupt_priorityE8irq_enum27interrupt_priority_settings"></span><span id="_CPPv2N3hal8cortex_m18interrupt_priorityE8irq_enum27interrupt_priority_settings"></span><span id="hal::cortex_m::interrupt_priority__irq_enum.interrupt_priority_settings"></span><span class="target" id="namespacehal_1_1cortex__m_1a7ba8ceea9277cedf59888bb600dfbca5"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">cortex_m</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">interrupt_priority</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4I0EN3hal8cortex_m8irq_enumE" title="hal::cortex_m::irq_enum"><span class="n"><span class="pre">irq_enum</span></span></a><span class="w"> </span><span class="k"><span class="pre">auto</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_irq</span></span>, <a class="reference internal" href="#_CPPv4N3hal8cortex_m27interrupt_priority_settingsE" title="hal::cortex_m::interrupt_priority_settings"><span class="n"><span class="pre">interrupt_priority_settings</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_settings</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal8cortex_m18interrupt_priorityE8irq_enum27interrupt_priority_settings" title="Link to this definition">#</a><br /></dt>
+<dd><p>Set an interrupt’s priority level using an IRQ enumeration. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>p_irq</strong> – - peripheral interrupt or core exception </p></li>
+<li><p><strong>p_settings</strong> – - priority level to set </p></li>
+</ul>
+</dd>
+<dt class="field-even">Pre<span class="colon">:</span></dt>
+<dd class="field-even"><p>Called with privileged access to the Cortex-M control registers. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal8cortex_m18interrupt_priorityE5irq_t">
+<span id="_CPPv3N3hal8cortex_m18interrupt_priorityE5irq_t"></span><span id="_CPPv2N3hal8cortex_m18interrupt_priorityE5irq_t"></span><span id="hal::cortex_m::interrupt_priority__irq_t"></span><span class="target" id="namespacehal_1_1cortex__m_1af63e9e7f451a28a2c1884f47f6bd993c"></span><span class="n"><span class="pre">u8</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">cortex_m</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">interrupt_priority</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hal8cortex_m5irq_tE" title="hal::cortex_m::irq_t"><span class="n"><span class="pre">irq_t</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_irq</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal8cortex_m18interrupt_priorityE5irq_t" title="Link to this definition">#</a><br /></dt>
+<dd><p>Read an interrupt’s priority level. </p>
+<p>Finds the bits the chip implements the same way the setter does, then restores the register.</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">auto</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">level</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hal</span><span class="o">::</span><span class="n">cortex_m</span><span class="o">::</span><span class="n">interrupt_priority</span><span class="p">(</span>
+<span class="w">  </span><span class="n">hal</span><span class="o">::</span><span class="n">stm32f1</span><span class="o">::</span><span class="n">irq</span><span class="o">::</span><span class="n">usart1</span><span class="p">);</span><span class="w">  </span><span class="c1">// 5 after the setter example above</span>
+</pre></div>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_irq</strong> – - peripheral interrupt number or core exception </p>
+</dd>
+<dt class="field-even">Pre<span class="colon">:</span></dt>
+<dd class="field-even"><p>Called with privileged access to the Cortex-M control registers. </p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>u8 - priority level, or zero for an unsupported exception or out-of-range IRQ </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal8cortex_m18interrupt_priorityE8irq_enum">
+<span id="_CPPv3N3hal8cortex_m18interrupt_priorityE8irq_enum"></span><span id="_CPPv2N3hal8cortex_m18interrupt_priorityE8irq_enum"></span><span id="hal::cortex_m::interrupt_priority__irq_enum"></span><span class="target" id="namespacehal_1_1cortex__m_1a2ed899b38b3581d438506a35d13051c4"></span><span class="n"><span class="pre">u8</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">cortex_m</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">interrupt_priority</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4I0EN3hal8cortex_m8irq_enumE" title="hal::cortex_m::irq_enum"><span class="n"><span class="pre">irq_enum</span></span></a><span class="w"> </span><span class="k"><span class="pre">auto</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_irq</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal8cortex_m18interrupt_priorityE8irq_enum" title="Link to this definition">#</a><br /></dt>
+<dd><p>Read an interrupt’s priority level using an IRQ enumeration. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_irq</strong> – - peripheral interrupt or core exception </p>
+</dd>
+<dt class="field-even">Pre<span class="colon">:</span></dt>
+<dd class="field-even"><p>Called with privileged access to the Cortex-M control registers. </p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>u8 - priority level, or zero for an unsupported IRQ </p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="interrupt-handlers">
+<h2>Interrupt handlers<a class="headerlink" href="#interrupt-handlers" title="Link to this heading">#</a></h2>
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hal8cortex_m25default_interrupt_handlerEv">
 <span id="_CPPv3N3hal8cortex_m25default_interrupt_handlerEv"></span><span id="_CPPv2N3hal8cortex_m25default_interrupt_handlerEv"></span><span id="hal::cortex_m::default_interrupt_handler"></span><span class="target" id="namespacehal_1_1cortex__m_1a450ee580a8b13120d8cfb63bcb013ef0"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">cortex_m</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">default_interrupt_handler</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal8cortex_m25default_interrupt_handlerEv" title="Link to this definition">#</a><br /></dt>
@@ -842,6 +942,7 @@
 </dl>
 </dd></dl>
 
+</section>
 <section id="enumeration-interrupt-apis">
 <h2>Enumeration interrupt APIs<a class="headerlink" href="#enumeration-interrupt-apis" title="Link to this heading">#</a></h2>
 <dl class="cpp function">
@@ -930,24 +1031,38 @@
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8cortex_m17interrupt_pointerE"><code class="docutils literal notranslate"><span class="pre">interrupt_pointer</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8cortex_m5irq_tE"><code class="docutils literal notranslate"><span class="pre">irq_t</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8cortex_m15core_interruptsE"><code class="docutils literal notranslate"><span class="pre">core_interrupts</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8cortex_m25default_interrupt_handlerEv"><code class="docutils literal notranslate"><span class="pre">default_interrupt_handler()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8cortex_m18hard_fault_handlerEv"><code class="docutils literal notranslate"><span class="pre">hard_fault_handler()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8cortex_m31memory_management_fault_handlerEv"><code class="docutils literal notranslate"><span class="pre">memory_management_fault_handler()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8cortex_m17bus_fault_handlerEv"><code class="docutils literal notranslate"><span class="pre">bus_fault_handler()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8cortex_m19usage_fault_handlerEv"><code class="docutils literal notranslate"><span class="pre">usage_fault_handler()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8cortex_m34interrupt_vector_table_initializedEv"><code class="docutils literal notranslate"><span class="pre">interrupt_vector_table_initialized()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8cortex_m16get_vector_tableEv"><code class="docutils literal notranslate"><span class="pre">get_vector_table()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8cortex_m16enable_interruptE5irq_t17interrupt_pointer"><code class="docutils literal notranslate"><span class="pre">enable_interrupt()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8cortex_m16enable_interruptE8irq_enum17interrupt_pointer"><code class="docutils literal notranslate"><span class="pre">enable_interrupt()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8cortex_m17disable_interruptE5irq_t"><code class="docutils literal notranslate"><span class="pre">disable_interrupt()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8cortex_m17disable_interruptE8irq_enum"><code class="docutils literal notranslate"><span class="pre">disable_interrupt()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8cortex_m20is_interrupt_enabledE5irq_t"><code class="docutils literal notranslate"><span class="pre">is_interrupt_enabled()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8cortex_m20is_interrupt_enabledE8irq_enum"><code class="docutils literal notranslate"><span class="pre">is_interrupt_enabled()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8cortex_m21verify_vector_enabledE5irq_t17interrupt_pointer"><code class="docutils literal notranslate"><span class="pre">verify_vector_enabled()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8cortex_m21verify_vector_enabledE8irq_enum17interrupt_pointer"><code class="docutils literal notranslate"><span class="pre">verify_vector_enabled()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8cortex_m29revert_interrupt_vector_tableEv"><code class="docutils literal notranslate"><span class="pre">revert_interrupt_vector_table()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8cortex_m21initialize_interruptsENSt4spanI17interrupt_pointerEE"><code class="docutils literal notranslate"><span class="pre">initialize_interrupts()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I_5irq_tEN3hal8cortex_m21initialize_interruptsEvv"><code class="docutils literal notranslate"><span class="pre">initialize_interrupts()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#interrupt-priorities">Interrupt priorities</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8cortex_m27interrupt_priority_settingsE"><code class="docutils literal notranslate"><span class="pre">hal::cortex_m::interrupt_priority_settings</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8cortex_m27interrupt_priority_settings8priorityE"><code class="docutils literal notranslate"><span class="pre">priority</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8cortex_m18interrupt_priorityE5irq_t27interrupt_priority_settings"><code class="docutils literal notranslate"><span class="pre">interrupt_priority()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8cortex_m18interrupt_priorityE8irq_enum27interrupt_priority_settings"><code class="docutils literal notranslate"><span class="pre">interrupt_priority()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8cortex_m18interrupt_priorityE5irq_t"><code class="docutils literal notranslate"><span class="pre">interrupt_priority()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8cortex_m18interrupt_priorityE8irq_enum"><code class="docutils literal notranslate"><span class="pre">interrupt_priority()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#interrupt-handlers">Interrupt handlers</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8cortex_m25default_interrupt_handlerEv"><code class="docutils literal notranslate"><span class="pre">default_interrupt_handler()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8cortex_m18hard_fault_handlerEv"><code class="docutils literal notranslate"><span class="pre">hard_fault_handler()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8cortex_m31memory_management_fault_handlerEv"><code class="docutils literal notranslate"><span class="pre">memory_management_fault_handler()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8cortex_m17bus_fault_handlerEv"><code class="docutils literal notranslate"><span class="pre">bus_fault_handler()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8cortex_m19usage_fault_handlerEv"><code class="docutils literal notranslate"><span class="pre">usage_fault_handler()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8cortex_m34interrupt_vector_table_initializedEv"><code class="docutils literal notranslate"><span class="pre">interrupt_vector_table_initialized()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8cortex_m16get_vector_tableEv"><code class="docutils literal notranslate"><span class="pre">get_vector_table()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8cortex_m16enable_interruptE5irq_t17interrupt_pointer"><code class="docutils literal notranslate"><span class="pre">enable_interrupt()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8cortex_m16enable_interruptE8irq_enum17interrupt_pointer"><code class="docutils literal notranslate"><span class="pre">enable_interrupt()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8cortex_m17disable_interruptE5irq_t"><code class="docutils literal notranslate"><span class="pre">disable_interrupt()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8cortex_m17disable_interruptE8irq_enum"><code class="docutils literal notranslate"><span class="pre">disable_interrupt()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8cortex_m20is_interrupt_enabledE5irq_t"><code class="docutils literal notranslate"><span class="pre">is_interrupt_enabled()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8cortex_m20is_interrupt_enabledE8irq_enum"><code class="docutils literal notranslate"><span class="pre">is_interrupt_enabled()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8cortex_m21verify_vector_enabledE5irq_t17interrupt_pointer"><code class="docutils literal notranslate"><span class="pre">verify_vector_enabled()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8cortex_m21verify_vector_enabledE8irq_enum17interrupt_pointer"><code class="docutils literal notranslate"><span class="pre">verify_vector_enabled()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8cortex_m29revert_interrupt_vector_tableEv"><code class="docutils literal notranslate"><span class="pre">revert_interrupt_vector_table()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8cortex_m21initialize_interruptsENSt4spanI17interrupt_pointerEE"><code class="docutils literal notranslate"><span class="pre">initialize_interrupts()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I_5irq_tEN3hal8cortex_m21initialize_interruptsEvv"><code class="docutils literal notranslate"><span class="pre">initialize_interrupts()</span></code></a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#enumeration-interrupt-apis">Enumeration interrupt APIs</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I_8irq_enumEN3hal8cortex_m21initialize_interruptsEvv"><code class="docutils literal notranslate"><span class="pre">initialize_interrupts()</span></code></a></li>
 </ul>
