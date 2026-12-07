@@ -1231,6 +1231,41 @@ registering an exit-time destructor on bare-metal targets.</p>
 </dd></dl>
 
 <dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4I0ENK3hal10static_ref6memberEDaMNSt14remove_const_tI1TEE1M">
+<span id="_CPPv3I0ENK3hal10static_ref6memberEMNSt14remove_const_tI1TEE1M"></span><span id="_CPPv2I0ENK3hal10static_ref6memberEMNSt14remove_const_tI1TEE1M"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">M</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="classhal_1_1static__ref_1a5f0630e6cf17260ac1217c41918c7d6c"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="kt"><span class="pre">auto</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">member</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4I0ENK3hal10static_ref6memberEDaMNSt14remove_const_tI1TEE1M" title="hal::static_ref::member::M"><span class="n"><span class="pre">M</span></span></a><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">remove_const_t</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I0EN3hal10static_refE" title="hal::static_ref::T"><span class="n"><span class="pre">T</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">::</span></span><span class="p"><span class="pre">*</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_member</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4I0ENK3hal10static_ref6memberEDaMNSt14remove_const_tI1TEE1M" title="Link to this definition">#</a><br /></dt>
+<dd><p>Reference a data member of the referenced object. </p>
+<p>A member of a static object is static too, so the result needs no unchecked step. Use it to hand out one part of a static object.</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">struct</span><span class="w"> </span><span class="nc">bus_pair</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="n">my_i2c</span><span class="w"> </span><span class="n">first</span><span class="p">;</span>
+<span class="w">  </span><span class="n">my_i2c</span><span class="w"> </span><span class="n">second</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="n">hal</span><span class="o">::</span><span class="n">static_ref</span><span class="o">&lt;</span><span class="n">bus_pair</span><span class="o">&gt;</span><span class="w"> </span><span class="n">buses</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="k">static</span><span class="w"> </span><span class="n">bus_pair</span><span class="w"> </span><span class="n">pair</span><span class="p">;</span>
+<span class="k">return</span><span class="w"> </span><span class="n">pair</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="c1">// A static_ref to buses().second, without unsafe_assume_static()</span>
+<span class="n">hal</span><span class="o">::</span><span class="n">static_ref</span><span class="o">&lt;</span><span class="n">my_i2c</span><span class="o">&gt;</span><span class="w"> </span><span class="n">second</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">buses</span><span class="p">().</span><span class="n">member</span><span class="p">(</span><span class="o">&amp;</span><span class="n">bus_pair</span><span class="o">::</span><span class="n">second</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>If T is const, the result refers to a const member.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Template Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>M</strong> – - the member’s type </p>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>p_member</strong> – - pointer to a data member of T </p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#classhal_1_1static__ref"><span class="std std-ref">static_ref</span></a> - reference to that member of the referenced object </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4NK3hal10static_ref3getEv">
 <span id="_CPPv3NK3hal10static_ref3getEv"></span><span id="_CPPv2NK3hal10static_ref3getEv"></span><span id="hal::static_ref::getCCE"></span><span class="target" id="classhal_1_1static__ref_1a38c0ba8040e10098dfd718aa089cd824"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I0EN3hal10static_refE" title="hal::static_ref::T"><span class="n"><span class="pre">T</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="n"><span class="pre">get</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4NK3hal10static_ref3getEv" title="Link to this definition">#</a><br /></dt>
 <dd><dl class="field-list simple">
@@ -1481,6 +1516,7 @@ registering an exit-time destructor on bare-metal targets.</p>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal10static_ref10static_refER1T"><code class="docutils literal notranslate"><span class="pre">static_ref()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I_22pointer_convertible_toI1TEEN3hal10static_ref10static_refER10no_destroyI1UE"><code class="docutils literal notranslate"><span class="pre">static_ref()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I_22pointer_convertible_toI1TEEN3hal10static_ref10static_refERK10static_refI1UE"><code class="docutils literal notranslate"><span class="pre">static_ref()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I0ENK3hal10static_ref6memberEDaMNSt14remove_const_tI1TEE1M"><code class="docutils literal notranslate"><span class="pre">member()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hal10static_ref3getEv"><code class="docutils literal notranslate"><span class="pre">get()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hal10static_refmlEv"><code class="docutils literal notranslate"><span class="pre">operator*()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hal10static_refptEv"><code class="docutils literal notranslate"><span class="pre">operator-&gt;()</span></code></a></li>
