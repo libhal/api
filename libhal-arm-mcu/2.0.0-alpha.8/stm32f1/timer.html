@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>STM32F1: timer &#8212; libhal-arm-mcu  documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/extra.css?v=e42c4877" />
+    <link rel="stylesheet" type="text/css" href="../_static/extra.css?v=e42c4877" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'stm32f1/timer';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://libhal.github.io/api/libhal-arm-mcu/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.0.0-alpha.8';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="STM32F1: usart" href="usart.html" />
+    <link rel="prev" title="STM32F1: spi" href="spi.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo.png" class="logo__image only-light" alt="libhal-arm-mcu  documentation - Home"/>
+    <img src="../_static/logo.png" class="logo__image only-dark pst-js-only" alt="libhal-arm-mcu  documentation - Home"/>
+  
+  
+</a></div>
+    
+      <div class="navbar-item">
+<nav class="navbar-nav">
+  <p
+    class="sidebar-header-items__title"
+    role="heading"
+    aria-level="2"
+    aria-label="Site Navigation"
+  ></p>
+  <ul class="bd-navbar-elements navbar-nav">
+    <li class="nav-item">
+      <a class="nav-link nav-external" href="https://libhal.github.io/api/">
+        All API docs
+      </a>
+    </li>
+    <li class="nav-item dropdown">
+      <button
+        class="btn dropdown-toggle nav-item"
+        type="button"
+        data-bs-toggle="dropdown"
+        aria-expanded="false"
+        aria-controls="pst-nav-more-links"
+      >
+        Guides
+      </button>
+      <ul id="pst-nav-more-links" class="dropdown-menu">
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/"
+          >
+            🏡 Introduction
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/getting_started/"
+          >
+            🚀 Getting Started
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/user_guide/fundamentals/"
+          >
+            📖 User Guide
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/contributor_guide/philosophy/"
+          >
+            📚 Contributor Guides
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/project_information/status/"
+          >
+            📊 Project Information
+          </a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</nav></div>
+    
+      <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../cortex_m/index.html">
+    Cortex M
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../stm32_generic/index.html">
+    STM32 Generic
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    STM32F1
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+    <div class="navbar-persistent--mobile">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../cortex_m/index.html">
+    Cortex M
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../stm32_generic/index.html">
+    STM32 Generic
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    STM32F1
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="adc.html">STM32F1: adc</a></li>
+<li class="toctree-l1"><a class="reference internal" href="can.html">STM32F1: can</a></li>
+<li class="toctree-l1"><a class="reference internal" href="clock.html">STM32F1: clock</a></li>
+<li class="toctree-l1"><a class="reference internal" href="constants.html">STM32F1: constants</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dma.html">STM32F1: dma</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gpio.html">STM32F1: gpio</a></li>
+<li class="toctree-l1"><a class="reference internal" href="i2c.html">STM32F1: i2c</a></li>
+<li class="toctree-l1"><a class="reference internal" href="independent_watchdog.html">STM32F1: independent_watchdog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pin.html">STM32F1: pin</a></li>
+<li class="toctree-l1"><a class="reference internal" href="power.html">STM32F1: power</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pwm.html">STM32F1: pwm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quadrature_encoder.html">STM32F1: quadrature_encoder</a></li>
+<li class="toctree-l1"><a class="reference internal" href="spi.html">STM32F1: spi</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">STM32F1: timer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="usart.html">STM32F1: usart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="usb.html">STM32F1: usb</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">STM32F1 APIs</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">STM32F1: timer</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="stm32f1-timer">
+<h1>STM32F1: timer<a class="headerlink" href="#stm32f1-timer" title="Link to this heading">#</a></h1>
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f125chained_32bit_timer_clockE">
+<span id="_CPPv3N3hal7stm32f125chained_32bit_timer_clockE"></span><span id="_CPPv2N3hal7stm32f125chained_32bit_timer_clockE"></span><span id="hal::stm32f1::chained_32bit_timer_clock"></span><span class="target" id="classhal_1_1stm32f1_1_1chained__32bit__timer__clock"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">chained_32bit_timer_clock</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">steady_clock</span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f125chained_32bit_timer_clockE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Two STM32F1 timers chained into a 64-bit <code class="docutils literal notranslate"><span class="pre">hal::steady_clock</span></code>. </p>
+<p>Claims both timers. The low timer counts every timer clock cycle and the high timer counts its wraps in hardware, so together they count 32 bits at the full timer clock: 13.9 ns ticks at 72 MHz. Only the 32-bit count’s wraps raise an interrupt, once every 59.6 s at 72 MHz, which extends it to 64 bits. <code class="docutils literal notranslate"><span class="pre">uptime()</span></code> stays right however rarely it is called, and interrupts may stay masked for up to one wrap, 59.6 s at 72 MHz.</p>
+<p>The pair must be one whose timers are wired to chain: see <code class="docutils literal notranslate"><span class="pre">timer_pair</span></code>. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f125chained_32bit_timer_clock25chained_32bit_timer_clockE10timer_pair">
+<span id="_CPPv3N3hal7stm32f125chained_32bit_timer_clock25chained_32bit_timer_clockE10timer_pair"></span><span id="_CPPv2N3hal7stm32f125chained_32bit_timer_clock25chained_32bit_timer_clockE10timer_pair"></span><span id="hal::stm32f1::chained_32bit_timer_clock::chained_32bit_timer_clock__timer_pair"></span><span class="target" id="classhal_1_1stm32f1_1_1chained__32bit__timer__clock_1a32d970741106448ee1f1a3d0381341a7"></span><span class="k"><span class="pre">explicit</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">chained_32bit_timer_clock</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hal7stm32f110timer_pairE" title="hal::stm32f1::timer_pair"><span class="n"><span class="pre">timer_pair</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_pair</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal7stm32f125chained_32bit_timer_clock25chained_32bit_timer_clockE10timer_pair" title="Link to this definition">#</a><br /></dt>
+<dd><p>Claim two timers, chain them and start them counting. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_pair</strong> – - the two timers </p>
+</dd>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">hal</span><span class="p">::</span><span class="n">device_or_resource_busy</span></span></span> – - if another driver has claimed either timer </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f125chained_32bit_timer_clockD0Ev">
+<span id="_CPPv3N3hal7stm32f125chained_32bit_timer_clockD0Ev"></span><span id="_CPPv2N3hal7stm32f125chained_32bit_timer_clockD0Ev"></span><span id="hal::stm32f1::chained_32bit_timer_clock::~chained_32bit_timer_clock"></span><span class="target" id="classhal_1_1stm32f1_1_1chained__32bit__timer__clock_1aa9516fe49934790dcc1ff3b6e2ae8b84"></span><span class="sig-name descname"><span class="n"><span class="pre">~chained_32bit_timer_clock</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal7stm32f125chained_32bit_timer_clockD0Ev" title="Link to this definition">#</a><br /></dt>
+<dd><p>Stop both timers, disable the interrupt, power them off and release them. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f15timerE">
+<span id="_CPPv3N3hal7stm32f15timerE"></span><span id="_CPPv2N3hal7stm32f15timerE"></span><span id="hal::stm32f1::timer"></span><span class="target" id="classhal_1_1stm32f1_1_1timer"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">timer</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">timed_interrupt</span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f15timerE" title="Link to this definition">#</a><br /></dt>
+<dd><p>One STM32F1 timer, TIM1 to TIM8, as a <code class="docutils literal notranslate"><span class="pre">hal::timed_interrupt</span></code>. </p>
+<p>Claims the whole timer: a timer that counts delays can’t also run PWM or a quadrature encoder, since those use the same counter.</p>
+<p>A periodic timer reloads in hardware, so it keeps its period exactly. One period counts up to 65,536 * 65,536 timer clock cycles, about 59.6 s at 72 MHz. A longer delay runs as several equal periods, counted by the update interrupt. Each period rounds up to a whole tick, so a delay runs less than one prescaled tick per period longer than asked, and never ends early.</p>
+<p>TIM5 to TIM8 exist only on high-density and larger parts, such as the STM32F103ZG. On other parts, constructing them is undefined behavior. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f15timer5timerE10peripheral">
+<span id="_CPPv3N3hal7stm32f15timer5timerE10peripheral"></span><span id="_CPPv2N3hal7stm32f15timer5timerE10peripheral"></span><span id="hal::stm32f1::timer::timer__peripheral"></span><span class="target" id="classhal_1_1stm32f1_1_1timer_1ad87ebcb2152c3599d893bc262d743f15"></span><span class="k"><span class="pre">explicit</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">timer</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="constants.html#_CPPv4N3hal7stm32f110peripheralE" title="hal::stm32f1::peripheral"><span class="n"><span class="pre">peripheral</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_id</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal7stm32f15timer5timerE10peripheral" title="Link to this definition">#</a><br /></dt>
+<dd><p>Claim a timer, power it on and route its update interrupt. </p>
+<p>Leaves the timer stopped.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_id</strong> – - the timer: <code class="docutils literal notranslate"><span class="pre">peripheral::timer1</span></code> to <code class="docutils literal notranslate"><span class="pre">peripheral::timer8</span></code></p>
+</dd>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">hal</span><span class="p">::</span><span class="n">operation_not_supported</span></span></span> – - if <code class="docutils literal notranslate"><span class="pre">p_id</span></code> isn’t TIM1 to TIM8 </p></li>
+<li><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">hal</span><span class="p">::</span><span class="n">device_or_resource_busy</span></span></span> – - if another driver has claimed the timer </p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f15timerD0Ev">
+<span id="_CPPv3N3hal7stm32f15timerD0Ev"></span><span id="_CPPv2N3hal7stm32f15timerD0Ev"></span><span id="hal::stm32f1::timer::~timer"></span><span class="target" id="classhal_1_1stm32f1_1_1timer_1af8caa5b0f226d87e66aca6b64795f49e"></span><span class="sig-name descname"><span class="n"><span class="pre">~timer</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal7stm32f15timerD0Ev" title="Link to this definition">#</a><br /></dt>
+<dd><p>Stop the timer, disable its interrupt, power it off and release it. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f16timer1E">
+<span id="_CPPv3N3hal7stm32f16timer1E"></span><span id="_CPPv2N3hal7stm32f16timer1E"></span><span id="hal::stm32f1::timer1"></span><span class="target" id="structhal_1_1stm32f1_1_1timer1"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">timer1</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f16timer1E" title="Link to this definition">#</a><br /></dt>
+<dd><p>TIM1’s channel pins (RM0008 Tables 43 to 46). </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f16timer13pa8E">
+<span id="_CPPv3N3hal7stm32f16timer13pa8E"></span><span id="_CPPv2N3hal7stm32f16timer13pa8E"></span><span id="hal::stm32f1::timer1::pa8__timer_pin"></span><span class="target" id="structhal_1_1stm32f1_1_1timer1_1a5241d4d5621558eb2ce52f376432df18"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal7stm32f19timer_pinE" title="hal::stm32f1::timer_pin"><span class="n"><span class="pre">timer_pin</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pa8</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f16timer13pa8E" title="Link to this definition">#</a><br /></dt>
+<dd><p>CH1 on PA8 (TIM1_REMAP = 0b00 or 0b01). </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f16timer13pa9E">
+<span id="_CPPv3N3hal7stm32f16timer13pa9E"></span><span id="_CPPv2N3hal7stm32f16timer13pa9E"></span><span id="hal::stm32f1::timer1::pa9__timer_pin"></span><span class="target" id="structhal_1_1stm32f1_1_1timer1_1a603c9817672ee31cde82240e53f6330c"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal7stm32f19timer_pinE" title="hal::stm32f1::timer_pin"><span class="n"><span class="pre">timer_pin</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pa9</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f16timer13pa9E" title="Link to this definition">#</a><br /></dt>
+<dd><p>CH2 on PA9 (TIM1_REMAP = 0b00 or 0b01). </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f16timer14pa10E">
+<span id="_CPPv3N3hal7stm32f16timer14pa10E"></span><span id="_CPPv2N3hal7stm32f16timer14pa10E"></span><span id="hal::stm32f1::timer1::pa10__timer_pin"></span><span class="target" id="structhal_1_1stm32f1_1_1timer1_1aa813021a7b0571d1ec31ca640e25dc69"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal7stm32f19timer_pinE" title="hal::stm32f1::timer_pin"><span class="n"><span class="pre">timer_pin</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pa10</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f16timer14pa10E" title="Link to this definition">#</a><br /></dt>
+<dd><p>CH3 on PA10 (TIM1_REMAP = 0b00 or 0b01). </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f16timer14pa11E">
+<span id="_CPPv3N3hal7stm32f16timer14pa11E"></span><span id="_CPPv2N3hal7stm32f16timer14pa11E"></span><span id="hal::stm32f1::timer1::pa11__timer_pin"></span><span class="target" id="structhal_1_1stm32f1_1_1timer1_1a29001bfc7b56004cb6c47548865a33b2"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal7stm32f19timer_pinE" title="hal::stm32f1::timer_pin"><span class="n"><span class="pre">timer_pin</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pa11</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f16timer14pa11E" title="Link to this definition">#</a><br /></dt>
+<dd><p>CH4 on PA11 (TIM1_REMAP = 0b00 or 0b01). </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f16timer13pe9E">
+<span id="_CPPv3N3hal7stm32f16timer13pe9E"></span><span id="_CPPv2N3hal7stm32f16timer13pe9E"></span><span id="hal::stm32f1::timer1::pe9__timer_pin"></span><span class="target" id="structhal_1_1stm32f1_1_1timer1_1a6f5f6c7ec79eca15cff0cb653a919d8e"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal7stm32f19timer_pinE" title="hal::stm32f1::timer_pin"><span class="n"><span class="pre">timer_pin</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pe9</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f16timer13pe9E" title="Link to this definition">#</a><br /></dt>
+<dd><p>CH1 on PE9 (TIM1_REMAP = 0b11; 100- and 144-pin packages). </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f16timer14pe11E">
+<span id="_CPPv3N3hal7stm32f16timer14pe11E"></span><span id="_CPPv2N3hal7stm32f16timer14pe11E"></span><span id="hal::stm32f1::timer1::pe11__timer_pin"></span><span class="target" id="structhal_1_1stm32f1_1_1timer1_1a1c8676111efab69a8a42a10039abc98c"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal7stm32f19timer_pinE" title="hal::stm32f1::timer_pin"><span class="n"><span class="pre">timer_pin</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pe11</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f16timer14pe11E" title="Link to this definition">#</a><br /></dt>
+<dd><p>CH2 on PE11 (TIM1_REMAP = 0b11; 100- and 144-pin packages). </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f16timer14pe13E">
+<span id="_CPPv3N3hal7stm32f16timer14pe13E"></span><span id="_CPPv2N3hal7stm32f16timer14pe13E"></span><span id="hal::stm32f1::timer1::pe13__timer_pin"></span><span class="target" id="structhal_1_1stm32f1_1_1timer1_1afe955e220416531a3e521ea9b1159b94"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal7stm32f19timer_pinE" title="hal::stm32f1::timer_pin"><span class="n"><span class="pre">timer_pin</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pe13</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f16timer14pe13E" title="Link to this definition">#</a><br /></dt>
+<dd><p>CH3 on PE13 (TIM1_REMAP = 0b11; 100- and 144-pin packages). </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f16timer14pe14E">
+<span id="_CPPv3N3hal7stm32f16timer14pe14E"></span><span id="_CPPv2N3hal7stm32f16timer14pe14E"></span><span id="hal::stm32f1::timer1::pe14__timer_pin"></span><span class="target" id="structhal_1_1stm32f1_1_1timer1_1a562a71d10a3ed05f3e35eb9a325238f0"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal7stm32f19timer_pinE" title="hal::stm32f1::timer_pin"><span class="n"><span class="pre">timer_pin</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pe14</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f16timer14pe14E" title="Link to this definition">#</a><br /></dt>
+<dd><p>CH4 on PE14 (TIM1_REMAP = 0b11; 100- and 144-pin packages). </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f16timer2E">
+<span id="_CPPv3N3hal7stm32f16timer2E"></span><span id="_CPPv2N3hal7stm32f16timer2E"></span><span id="hal::stm32f1::timer2"></span><span class="target" id="structhal_1_1stm32f1_1_1timer2"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">timer2</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f16timer2E" title="Link to this definition">#</a><br /></dt>
+<dd><p>TIM2’s channel pins (RM0008 Tables 43 to 46). </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f16timer23pa0E">
+<span id="_CPPv3N3hal7stm32f16timer23pa0E"></span><span id="_CPPv2N3hal7stm32f16timer23pa0E"></span><span id="hal::stm32f1::timer2::pa0__timer_pin"></span><span class="target" id="structhal_1_1stm32f1_1_1timer2_1acfe6c67d8da04f736ab8111789e51b2a"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal7stm32f19timer_pinE" title="hal::stm32f1::timer_pin"><span class="n"><span class="pre">timer_pin</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pa0</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f16timer23pa0E" title="Link to this definition">#</a><br /></dt>
+<dd><p>CH1 on PA0 (TIM2_REMAP = 0b00 or 0b10). </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f16timer23pa1E">
+<span id="_CPPv3N3hal7stm32f16timer23pa1E"></span><span id="_CPPv2N3hal7stm32f16timer23pa1E"></span><span id="hal::stm32f1::timer2::pa1__timer_pin"></span><span class="target" id="structhal_1_1stm32f1_1_1timer2_1aa17dd0cbec10200a46af8b8b96c530e6"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal7stm32f19timer_pinE" title="hal::stm32f1::timer_pin"><span class="n"><span class="pre">timer_pin</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pa1</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f16timer23pa1E" title="Link to this definition">#</a><br /></dt>
+<dd><p>CH2 on PA1 (TIM2_REMAP = 0b00 or 0b10). </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f16timer23pa2E">
+<span id="_CPPv3N3hal7stm32f16timer23pa2E"></span><span id="_CPPv2N3hal7stm32f16timer23pa2E"></span><span id="hal::stm32f1::timer2::pa2__timer_pin"></span><span class="target" id="structhal_1_1stm32f1_1_1timer2_1a0a3fb134ee3565d6770aa9b064f36456"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal7stm32f19timer_pinE" title="hal::stm32f1::timer_pin"><span class="n"><span class="pre">timer_pin</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pa2</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f16timer23pa2E" title="Link to this definition">#</a><br /></dt>
+<dd><p>CH3 on PA2 (TIM2_REMAP = 0b00 or 0b01). </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f16timer23pa3E">
+<span id="_CPPv3N3hal7stm32f16timer23pa3E"></span><span id="_CPPv2N3hal7stm32f16timer23pa3E"></span><span id="hal::stm32f1::timer2::pa3__timer_pin"></span><span class="target" id="structhal_1_1stm32f1_1_1timer2_1aae37799d64575e91e3951ea735e92c63"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal7stm32f19timer_pinE" title="hal::stm32f1::timer_pin"><span class="n"><span class="pre">timer_pin</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pa3</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f16timer23pa3E" title="Link to this definition">#</a><br /></dt>
+<dd><p>CH4 on PA3 (TIM2_REMAP = 0b00 or 0b01). </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f16timer24pa15E">
+<span id="_CPPv3N3hal7stm32f16timer24pa15E"></span><span id="_CPPv2N3hal7stm32f16timer24pa15E"></span><span id="hal::stm32f1::timer2::pa15__timer_pin"></span><span class="target" id="structhal_1_1stm32f1_1_1timer2_1a9be4892c2b2d1053a165144f26a9e249"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal7stm32f19timer_pinE" title="hal::stm32f1::timer_pin"><span class="n"><span class="pre">timer_pin</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pa15</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f16timer24pa15E" title="Link to this definition">#</a><br /></dt>
+<dd><p>CH1 on PA15 (TIM2_REMAP = 0b01 or 0b11; a JTAG pin). </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f16timer23pb3E">
+<span id="_CPPv3N3hal7stm32f16timer23pb3E"></span><span id="_CPPv2N3hal7stm32f16timer23pb3E"></span><span id="hal::stm32f1::timer2::pb3__timer_pin"></span><span class="target" id="structhal_1_1stm32f1_1_1timer2_1ab6832d30e46ecd7c247cb41b64273711"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal7stm32f19timer_pinE" title="hal::stm32f1::timer_pin"><span class="n"><span class="pre">timer_pin</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pb3</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f16timer23pb3E" title="Link to this definition">#</a><br /></dt>
+<dd><p>CH2 on PB3 (TIM2_REMAP = 0b01 or 0b11; a JTAG pin). </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f16timer24pb10E">
+<span id="_CPPv3N3hal7stm32f16timer24pb10E"></span><span id="_CPPv2N3hal7stm32f16timer24pb10E"></span><span id="hal::stm32f1::timer2::pb10__timer_pin"></span><span class="target" id="structhal_1_1stm32f1_1_1timer2_1ad698be5e74e52ebf039faad2bbcda547"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal7stm32f19timer_pinE" title="hal::stm32f1::timer_pin"><span class="n"><span class="pre">timer_pin</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pb10</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f16timer24pb10E" title="Link to this definition">#</a><br /></dt>
+<dd><p>CH3 on PB10 (TIM2_REMAP = 0b10 or 0b11). </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f16timer24pb11E">
+<span id="_CPPv3N3hal7stm32f16timer24pb11E"></span><span id="_CPPv2N3hal7stm32f16timer24pb11E"></span><span id="hal::stm32f1::timer2::pb11__timer_pin"></span><span class="target" id="structhal_1_1stm32f1_1_1timer2_1ae26eac8c4907e1257409c53bcb005e50"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal7stm32f19timer_pinE" title="hal::stm32f1::timer_pin"><span class="n"><span class="pre">timer_pin</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pb11</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f16timer24pb11E" title="Link to this definition">#</a><br /></dt>
+<dd><p>CH4 on PB11 (TIM2_REMAP = 0b10 or 0b11). </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f16timer3E">
+<span id="_CPPv3N3hal7stm32f16timer3E"></span><span id="_CPPv2N3hal7stm32f16timer3E"></span><span id="hal::stm32f1::timer3"></span><span class="target" id="structhal_1_1stm32f1_1_1timer3"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">timer3</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f16timer3E" title="Link to this definition">#</a><br /></dt>
+<dd><p>TIM3’s channel pins (RM0008 Tables 43 to 46). </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f16timer33pa6E">
+<span id="_CPPv3N3hal7stm32f16timer33pa6E"></span><span id="_CPPv2N3hal7stm32f16timer33pa6E"></span><span id="hal::stm32f1::timer3::pa6__timer_pin"></span><span class="target" id="structhal_1_1stm32f1_1_1timer3_1abc6ce66a1aa4f73993dbada09381a8de"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal7stm32f19timer_pinE" title="hal::stm32f1::timer_pin"><span class="n"><span class="pre">timer_pin</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pa6</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f16timer33pa6E" title="Link to this definition">#</a><br /></dt>
+<dd><p>CH1 on PA6 (TIM3_REMAP = 0b00). </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f16timer33pa7E">
+<span id="_CPPv3N3hal7stm32f16timer33pa7E"></span><span id="_CPPv2N3hal7stm32f16timer33pa7E"></span><span id="hal::stm32f1::timer3::pa7__timer_pin"></span><span class="target" id="structhal_1_1stm32f1_1_1timer3_1ab5369b8096f065b0aefa9e59cdb37ee8"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal7stm32f19timer_pinE" title="hal::stm32f1::timer_pin"><span class="n"><span class="pre">timer_pin</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pa7</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f16timer33pa7E" title="Link to this definition">#</a><br /></dt>
+<dd><p>CH2 on PA7 (TIM3_REMAP = 0b00). </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f16timer33pb0E">
+<span id="_CPPv3N3hal7stm32f16timer33pb0E"></span><span id="_CPPv2N3hal7stm32f16timer33pb0E"></span><span id="hal::stm32f1::timer3::pb0__timer_pin"></span><span class="target" id="structhal_1_1stm32f1_1_1timer3_1a4d017672604d571ecfae50888b75746a"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal7stm32f19timer_pinE" title="hal::stm32f1::timer_pin"><span class="n"><span class="pre">timer_pin</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pb0</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f16timer33pb0E" title="Link to this definition">#</a><br /></dt>
+<dd><p>CH3 on PB0 (TIM3_REMAP = 0b00 or 0b10). </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f16timer33pb1E">
+<span id="_CPPv3N3hal7stm32f16timer33pb1E"></span><span id="_CPPv2N3hal7stm32f16timer33pb1E"></span><span id="hal::stm32f1::timer3::pb1__timer_pin"></span><span class="target" id="structhal_1_1stm32f1_1_1timer3_1a5485a9bdb5db889c8977ad156f303e12"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal7stm32f19timer_pinE" title="hal::stm32f1::timer_pin"><span class="n"><span class="pre">timer_pin</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pb1</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f16timer33pb1E" title="Link to this definition">#</a><br /></dt>
+<dd><p>CH4 on PB1 (TIM3_REMAP = 0b00 or 0b10). </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f16timer33pb4E">
+<span id="_CPPv3N3hal7stm32f16timer33pb4E"></span><span id="_CPPv2N3hal7stm32f16timer33pb4E"></span><span id="hal::stm32f1::timer3::pb4__timer_pin"></span><span class="target" id="structhal_1_1stm32f1_1_1timer3_1a05b7ce07de9e6f216020c01646b68dbd"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal7stm32f19timer_pinE" title="hal::stm32f1::timer_pin"><span class="n"><span class="pre">timer_pin</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pb4</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f16timer33pb4E" title="Link to this definition">#</a><br /></dt>
+<dd><p>CH1 on PB4 (TIM3_REMAP = 0b10; a JTAG pin). </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f16timer33pb5E">
+<span id="_CPPv3N3hal7stm32f16timer33pb5E"></span><span id="_CPPv2N3hal7stm32f16timer33pb5E"></span><span id="hal::stm32f1::timer3::pb5__timer_pin"></span><span class="target" id="structhal_1_1stm32f1_1_1timer3_1a8e37d417c3b41f87cb67b101a8722347"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal7stm32f19timer_pinE" title="hal::stm32f1::timer_pin"><span class="n"><span class="pre">timer_pin</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pb5</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f16timer33pb5E" title="Link to this definition">#</a><br /></dt>
+<dd><p>CH2 on PB5 (TIM3_REMAP = 0b10). </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f16timer33pc6E">
+<span id="_CPPv3N3hal7stm32f16timer33pc6E"></span><span id="_CPPv2N3hal7stm32f16timer33pc6E"></span><span id="hal::stm32f1::timer3::pc6__timer_pin"></span><span class="target" id="structhal_1_1stm32f1_1_1timer3_1ab09da87518e9778d30e8caea9bb9469a"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal7stm32f19timer_pinE" title="hal::stm32f1::timer_pin"><span class="n"><span class="pre">timer_pin</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pc6</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f16timer33pc6E" title="Link to this definition">#</a><br /></dt>
+<dd><p>CH1 on PC6 (TIM3_REMAP = 0b11; 64-pin and larger packages). </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f16timer33pc7E">
+<span id="_CPPv3N3hal7stm32f16timer33pc7E"></span><span id="_CPPv2N3hal7stm32f16timer33pc7E"></span><span id="hal::stm32f1::timer3::pc7__timer_pin"></span><span class="target" id="structhal_1_1stm32f1_1_1timer3_1ab6eb423b35d9d4a7f936c55c0aee375f"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal7stm32f19timer_pinE" title="hal::stm32f1::timer_pin"><span class="n"><span class="pre">timer_pin</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pc7</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f16timer33pc7E" title="Link to this definition">#</a><br /></dt>
+<dd><p>CH2 on PC7 (TIM3_REMAP = 0b11; 64-pin and larger packages). </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f16timer33pc8E">
+<span id="_CPPv3N3hal7stm32f16timer33pc8E"></span><span id="_CPPv2N3hal7stm32f16timer33pc8E"></span><span id="hal::stm32f1::timer3::pc8__timer_pin"></span><span class="target" id="structhal_1_1stm32f1_1_1timer3_1a2129ea571d5a591dd52fa01aeff4a731"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal7stm32f19timer_pinE" title="hal::stm32f1::timer_pin"><span class="n"><span class="pre">timer_pin</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pc8</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f16timer33pc8E" title="Link to this definition">#</a><br /></dt>
+<dd><p>CH3 on PC8 (TIM3_REMAP = 0b11; 64-pin and larger packages). </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f16timer33pc9E">
+<span id="_CPPv3N3hal7stm32f16timer33pc9E"></span><span id="_CPPv2N3hal7stm32f16timer33pc9E"></span><span id="hal::stm32f1::timer3::pc9__timer_pin"></span><span class="target" id="structhal_1_1stm32f1_1_1timer3_1afdaab63ba836effed01ae3444f3d382b"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal7stm32f19timer_pinE" title="hal::stm32f1::timer_pin"><span class="n"><span class="pre">timer_pin</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pc9</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f16timer33pc9E" title="Link to this definition">#</a><br /></dt>
+<dd><p>CH4 on PC9 (TIM3_REMAP = 0b11; 64-pin and larger packages). </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f16timer4E">
+<span id="_CPPv3N3hal7stm32f16timer4E"></span><span id="_CPPv2N3hal7stm32f16timer4E"></span><span id="hal::stm32f1::timer4"></span><span class="target" id="structhal_1_1stm32f1_1_1timer4"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">timer4</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f16timer4E" title="Link to this definition">#</a><br /></dt>
+<dd><p>TIM4’s channel pins (RM0008 Tables 43 to 46). </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f16timer43pb6E">
+<span id="_CPPv3N3hal7stm32f16timer43pb6E"></span><span id="_CPPv2N3hal7stm32f16timer43pb6E"></span><span id="hal::stm32f1::timer4::pb6__timer_pin"></span><span class="target" id="structhal_1_1stm32f1_1_1timer4_1a8ebc778cee49ed36b7bc9032b05d5309"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal7stm32f19timer_pinE" title="hal::stm32f1::timer_pin"><span class="n"><span class="pre">timer_pin</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pb6</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f16timer43pb6E" title="Link to this definition">#</a><br /></dt>
+<dd><p>CH1 on PB6 (TIM4_REMAP = 0b0). </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f16timer43pb7E">
+<span id="_CPPv3N3hal7stm32f16timer43pb7E"></span><span id="_CPPv2N3hal7stm32f16timer43pb7E"></span><span id="hal::stm32f1::timer4::pb7__timer_pin"></span><span class="target" id="structhal_1_1stm32f1_1_1timer4_1ae762f391ae26f50bce069f238f3b6f35"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal7stm32f19timer_pinE" title="hal::stm32f1::timer_pin"><span class="n"><span class="pre">timer_pin</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pb7</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f16timer43pb7E" title="Link to this definition">#</a><br /></dt>
+<dd><p>CH2 on PB7 (TIM4_REMAP = 0b0). </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f16timer43pb8E">
+<span id="_CPPv3N3hal7stm32f16timer43pb8E"></span><span id="_CPPv2N3hal7stm32f16timer43pb8E"></span><span id="hal::stm32f1::timer4::pb8__timer_pin"></span><span class="target" id="structhal_1_1stm32f1_1_1timer4_1ac5c99157b6ca4c8ac22f5dda516246a8"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal7stm32f19timer_pinE" title="hal::stm32f1::timer_pin"><span class="n"><span class="pre">timer_pin</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pb8</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f16timer43pb8E" title="Link to this definition">#</a><br /></dt>
+<dd><p>CH3 on PB8 (TIM4_REMAP = 0b0). </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f16timer43pb9E">
+<span id="_CPPv3N3hal7stm32f16timer43pb9E"></span><span id="_CPPv2N3hal7stm32f16timer43pb9E"></span><span id="hal::stm32f1::timer4::pb9__timer_pin"></span><span class="target" id="structhal_1_1stm32f1_1_1timer4_1a52ced89167c6b7570b3435b36ebb6d90"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal7stm32f19timer_pinE" title="hal::stm32f1::timer_pin"><span class="n"><span class="pre">timer_pin</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pb9</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f16timer43pb9E" title="Link to this definition">#</a><br /></dt>
+<dd><p>CH4 on PB9 (TIM4_REMAP = 0b0). </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f16timer44pd12E">
+<span id="_CPPv3N3hal7stm32f16timer44pd12E"></span><span id="_CPPv2N3hal7stm32f16timer44pd12E"></span><span id="hal::stm32f1::timer4::pd12__timer_pin"></span><span class="target" id="structhal_1_1stm32f1_1_1timer4_1a2a5162e87e08f388f8e953fe68733372"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal7stm32f19timer_pinE" title="hal::stm32f1::timer_pin"><span class="n"><span class="pre">timer_pin</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pd12</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f16timer44pd12E" title="Link to this definition">#</a><br /></dt>
+<dd><p>CH1 on PD12 (TIM4_REMAP = 0b1; 100- and 144-pin packages). </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f16timer44pd13E">
+<span id="_CPPv3N3hal7stm32f16timer44pd13E"></span><span id="_CPPv2N3hal7stm32f16timer44pd13E"></span><span id="hal::stm32f1::timer4::pd13__timer_pin"></span><span class="target" id="structhal_1_1stm32f1_1_1timer4_1a7701c0cebbb65b2adcfb35d3d0ce5489"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal7stm32f19timer_pinE" title="hal::stm32f1::timer_pin"><span class="n"><span class="pre">timer_pin</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pd13</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f16timer44pd13E" title="Link to this definition">#</a><br /></dt>
+<dd><p>CH2 on PD13 (TIM4_REMAP = 0b1; 100- and 144-pin packages). </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f16timer44pd14E">
+<span id="_CPPv3N3hal7stm32f16timer44pd14E"></span><span id="_CPPv2N3hal7stm32f16timer44pd14E"></span><span id="hal::stm32f1::timer4::pd14__timer_pin"></span><span class="target" id="structhal_1_1stm32f1_1_1timer4_1acbcc96d5d897efe594db7a7bdefd9e38"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal7stm32f19timer_pinE" title="hal::stm32f1::timer_pin"><span class="n"><span class="pre">timer_pin</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pd14</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f16timer44pd14E" title="Link to this definition">#</a><br /></dt>
+<dd><p>CH3 on PD14 (TIM4_REMAP = 0b1; 100- and 144-pin packages). </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f16timer44pd15E">
+<span id="_CPPv3N3hal7stm32f16timer44pd15E"></span><span id="_CPPv2N3hal7stm32f16timer44pd15E"></span><span id="hal::stm32f1::timer4::pd15__timer_pin"></span><span class="target" id="structhal_1_1stm32f1_1_1timer4_1a8d7703edbfe533438ace2c67e6fb1968"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal7stm32f19timer_pinE" title="hal::stm32f1::timer_pin"><span class="n"><span class="pre">timer_pin</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pd15</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f16timer44pd15E" title="Link to this definition">#</a><br /></dt>
+<dd><p>CH4 on PD15 (TIM4_REMAP = 0b1; 100- and 144-pin packages). </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f16timer5E">
+<span id="_CPPv3N3hal7stm32f16timer5E"></span><span id="_CPPv2N3hal7stm32f16timer5E"></span><span id="hal::stm32f1::timer5"></span><span class="target" id="structhal_1_1stm32f1_1_1timer5"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">timer5</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f16timer5E" title="Link to this definition">#</a><br /></dt>
+<dd><p>TIM5’s channel pins (RM0008 Tables 43 to 46). </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f16timer53pa0E">
+<span id="_CPPv3N3hal7stm32f16timer53pa0E"></span><span id="_CPPv2N3hal7stm32f16timer53pa0E"></span><span id="hal::stm32f1::timer5::pa0__timer_pin"></span><span class="target" id="structhal_1_1stm32f1_1_1timer5_1a1ded76984e86900b78a307e71f3da648"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal7stm32f19timer_pinE" title="hal::stm32f1::timer_pin"><span class="n"><span class="pre">timer_pin</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pa0</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f16timer53pa0E" title="Link to this definition">#</a><br /></dt>
+<dd><p>CH1 on PA0 (high-density and larger parts). </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f16timer53pa1E">
+<span id="_CPPv3N3hal7stm32f16timer53pa1E"></span><span id="_CPPv2N3hal7stm32f16timer53pa1E"></span><span id="hal::stm32f1::timer5::pa1__timer_pin"></span><span class="target" id="structhal_1_1stm32f1_1_1timer5_1afb71c47000628098ceffac937143b94c"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal7stm32f19timer_pinE" title="hal::stm32f1::timer_pin"><span class="n"><span class="pre">timer_pin</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pa1</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f16timer53pa1E" title="Link to this definition">#</a><br /></dt>
+<dd><p>CH2 on PA1 (high-density and larger parts). </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f16timer53pa2E">
+<span id="_CPPv3N3hal7stm32f16timer53pa2E"></span><span id="_CPPv2N3hal7stm32f16timer53pa2E"></span><span id="hal::stm32f1::timer5::pa2__timer_pin"></span><span class="target" id="structhal_1_1stm32f1_1_1timer5_1a17ae4712a235e616978fa4a8003ea7d3"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal7stm32f19timer_pinE" title="hal::stm32f1::timer_pin"><span class="n"><span class="pre">timer_pin</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pa2</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f16timer53pa2E" title="Link to this definition">#</a><br /></dt>
+<dd><p>CH3 on PA2 (high-density and larger parts). </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f16timer53pa3E">
+<span id="_CPPv3N3hal7stm32f16timer53pa3E"></span><span id="_CPPv2N3hal7stm32f16timer53pa3E"></span><span id="hal::stm32f1::timer5::pa3__timer_pin"></span><span class="target" id="structhal_1_1stm32f1_1_1timer5_1aa6a7e72fe3a19ec9b09b11404d0fdb62"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal7stm32f19timer_pinE" title="hal::stm32f1::timer_pin"><span class="n"><span class="pre">timer_pin</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pa3</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f16timer53pa3E" title="Link to this definition">#</a><br /></dt>
+<dd><p>CH4 on PA3 (high-density and larger parts). </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f16timer8E">
+<span id="_CPPv3N3hal7stm32f16timer8E"></span><span id="_CPPv2N3hal7stm32f16timer8E"></span><span id="hal::stm32f1::timer8"></span><span class="target" id="structhal_1_1stm32f1_1_1timer8"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">timer8</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f16timer8E" title="Link to this definition">#</a><br /></dt>
+<dd><p>TIM8’s channel pins (RM0008 Tables 43 to 46). </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f16timer83pc6E">
+<span id="_CPPv3N3hal7stm32f16timer83pc6E"></span><span id="_CPPv2N3hal7stm32f16timer83pc6E"></span><span id="hal::stm32f1::timer8::pc6__timer_pin"></span><span class="target" id="structhal_1_1stm32f1_1_1timer8_1ac35eb39591ef1e0fac4fa205964a0546"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal7stm32f19timer_pinE" title="hal::stm32f1::timer_pin"><span class="n"><span class="pre">timer_pin</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pc6</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f16timer83pc6E" title="Link to this definition">#</a><br /></dt>
+<dd><p>CH1 on PC6 (high-density and larger parts). </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f16timer83pc7E">
+<span id="_CPPv3N3hal7stm32f16timer83pc7E"></span><span id="_CPPv2N3hal7stm32f16timer83pc7E"></span><span id="hal::stm32f1::timer8::pc7__timer_pin"></span><span class="target" id="structhal_1_1stm32f1_1_1timer8_1a33ec453933cd901bdffdd445b22cb598"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal7stm32f19timer_pinE" title="hal::stm32f1::timer_pin"><span class="n"><span class="pre">timer_pin</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pc7</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f16timer83pc7E" title="Link to this definition">#</a><br /></dt>
+<dd><p>CH2 on PC7 (high-density and larger parts). </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f16timer83pc8E">
+<span id="_CPPv3N3hal7stm32f16timer83pc8E"></span><span id="_CPPv2N3hal7stm32f16timer83pc8E"></span><span id="hal::stm32f1::timer8::pc8__timer_pin"></span><span class="target" id="structhal_1_1stm32f1_1_1timer8_1a7489c7ffed502a8f6441cfce918775ad"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal7stm32f19timer_pinE" title="hal::stm32f1::timer_pin"><span class="n"><span class="pre">timer_pin</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pc8</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f16timer83pc8E" title="Link to this definition">#</a><br /></dt>
+<dd><p>CH3 on PC8 (high-density and larger parts). </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f16timer83pc9E">
+<span id="_CPPv3N3hal7stm32f16timer83pc9E"></span><span id="_CPPv2N3hal7stm32f16timer83pc9E"></span><span id="hal::stm32f1::timer8::pc9__timer_pin"></span><span class="target" id="structhal_1_1stm32f1_1_1timer8_1a645a42bd06c7562400d70ef621507909"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal7stm32f19timer_pinE" title="hal::stm32f1::timer_pin"><span class="n"><span class="pre">timer_pin</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pc9</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f16timer83pc9E" title="Link to this definition">#</a><br /></dt>
+<dd><p>CH4 on PC9 (high-density and larger parts). </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f117timer_clock_16bitE">
+<span id="_CPPv3N3hal7stm32f117timer_clock_16bitE"></span><span id="_CPPv2N3hal7stm32f117timer_clock_16bitE"></span><span id="hal::stm32f1::timer_clock_16bit"></span><span class="target" id="classhal_1_1stm32f1_1_1timer__clock__16bit"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">timer_clock_16bit</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">steady_clock</span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f117timer_clock_16bitE" title="Link to this definition">#</a><br /></dt>
+<dd><p>One STM32F1 timer, TIM1 to TIM8, as a 64-bit <code class="docutils literal notranslate"><span class="pre">hal::steady_clock</span></code>. </p>
+<p>Claims the whole timer. Its 16-bit counter counts prescaled ticks, and the update interrupt counts each wrap, so <code class="docutils literal notranslate"><span class="pre">uptime()</span></code> never needs to be called on a schedule to keep the time right.</p>
+<p>Finer ticks mean more interrupts: the counter wraps <code class="docutils literal notranslate"><span class="pre">frequency()</span> <span class="pre">/</span> <span class="pre">65,536</span></code> times a second. The settings give the most interrupts a second the application accepts, and the clock picks the finest tick that stays under it. At a 72 MHz timer clock:</p>
+<p><div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>max_interrupt_rate  </p></th>
+<th class="head"><p>tick rate  </p></th>
+<th class="head"><p>tick  </p></th>
+<th class="head"><p>interrupts/s  </p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1,099 Hz or more  </p></td>
+<td><p>72 MHz  </p></td>
+<td><p>13.9 ns  </p></td>
+<td><p>1,098.6  </p></td>
+</tr>
+<tr class="row-odd"><td><p>20 Hz (default)  </p></td>
+<td><p>1.309 MHz  </p></td>
+<td><p>0.76 us  </p></td>
+<td><p>19.98  </p></td>
+</tr>
+<tr class="row-even"><td><p>15 Hz  </p></td>
+<td><p>0.973 MHz  </p></td>
+<td><p>1.03 us  </p></td>
+<td><p>14.85  </p></td>
+</tr>
+<tr class="row-odd"><td><p>1 Hz  </p></td>
+<td><p>65,514 Hz  </p></td>
+<td><p>15.3 us  </p></td>
+<td><p>1.0  </p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</p>
+<p>The rate also bounds how long interrupts may stay masked: if they are masked for longer than one wrap period (1 / the interrupt rate), a wrap is lost and the clock falls behind by 65,536 ticks.</p>
+<p><code class="docutils literal notranslate"><span class="pre">frequency()</span></code> reports the tick rate rounded down to a whole hertz, which reads it less than 1 Hz low: under 16 ppm at 65 kHz, and under 1 ppm at 1 MHz or more.</p>
+<p>TIM5 to TIM8 exist only on high-density and larger parts, such as the STM32F103ZG. On other parts, constructing them is undefined behavior. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f117timer_clock_16bit17timer_clock_16bitE10peripheralRK26timer_clock_16bit_settings">
+<span id="_CPPv3N3hal7stm32f117timer_clock_16bit17timer_clock_16bitE10peripheralRK26timer_clock_16bit_settings"></span><span id="_CPPv2N3hal7stm32f117timer_clock_16bit17timer_clock_16bitE10peripheralRK26timer_clock_16bit_settings"></span><span id="hal::stm32f1::timer_clock_16bit::timer_clock_16bit__peripheral.timer_clock_16bit_settingsCR"></span><span class="target" id="classhal_1_1stm32f1_1_1timer__clock__16bit_1abb44ffd98a67047992b5132b22dd758f"></span><span class="k"><span class="pre">explicit</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">timer_clock_16bit</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="constants.html#_CPPv4N3hal7stm32f110peripheralE" title="hal::stm32f1::peripheral"><span class="n"><span class="pre">peripheral</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_id</span></span>, <a class="reference internal" href="#_CPPv4N3hal7stm32f126timer_clock_16bit_settingsE" title="hal::stm32f1::timer_clock_16bit_settings"><span class="n"><span class="pre">timer_clock_16bit_settings</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_settings</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="p"><span class="pre">}</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal7stm32f117timer_clock_16bit17timer_clock_16bitE10peripheralRK26timer_clock_16bit_settings" title="Link to this definition">#</a><br /></dt>
+<dd><p>Claim a timer, power it on and start it counting. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>p_id</strong> – - the timer: <code class="docutils literal notranslate"><span class="pre">peripheral::timer1</span></code> to <code class="docutils literal notranslate"><span class="pre">peripheral::timer8</span></code></p></li>
+<li><p><strong>p_settings</strong> – - the most interrupts a second to accept. A rate too low to reach, 0 Hz included, gets the fewest: one wrap every 59.6 s at 72 MHz. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">hal</span><span class="p">::</span><span class="n">operation_not_supported</span></span></span> – - if <code class="docutils literal notranslate"><span class="pre">p_id</span></code> isn’t TIM1 to TIM8 </p></li>
+<li><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">hal</span><span class="p">::</span><span class="n">device_or_resource_busy</span></span></span> – - if another driver has claimed the timer </p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f117timer_clock_16bitD0Ev">
+<span id="_CPPv3N3hal7stm32f117timer_clock_16bitD0Ev"></span><span id="_CPPv2N3hal7stm32f117timer_clock_16bitD0Ev"></span><span id="hal::stm32f1::timer_clock_16bit::~timer_clock_16bit"></span><span class="target" id="classhal_1_1stm32f1_1_1timer__clock__16bit_1a670713c45669e4af407aee5e35a43f34"></span><span class="sig-name descname"><span class="n"><span class="pre">~timer_clock_16bit</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal7stm32f117timer_clock_16bitD0Ev" title="Link to this definition">#</a><br /></dt>
+<dd><p>Stop the timer, disable its interrupt, power it off and release it. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f126timer_clock_16bit_settingsE">
+<span id="_CPPv3N3hal7stm32f126timer_clock_16bit_settingsE"></span><span id="_CPPv2N3hal7stm32f126timer_clock_16bit_settingsE"></span><span id="hal::stm32f1::timer_clock_16bit_settings"></span><span class="target" id="structhal_1_1stm32f1_1_1timer__clock__16bit__settings"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">timer_clock_16bit_settings</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f126timer_clock_16bit_settingsE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Settings for a <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1stm32f1_1_1timer__clock__16bit"><span class="std std-ref"><span class="pre">timer_clock_16bit</span></span></a></code>. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f126timer_clock_16bit_settings18max_interrupt_rateE">
+<span id="_CPPv3N3hal7stm32f126timer_clock_16bit_settings18max_interrupt_rateE"></span><span id="_CPPv2N3hal7stm32f126timer_clock_16bit_settings18max_interrupt_rateE"></span><span id="hal::stm32f1::timer_clock_16bit_settings::max_interrupt_rate__hal::hertz"></span><span class="target" id="structhal_1_1stm32f1_1_1timer__clock__16bit__settings_1ac403e298476e250c3b48993bec381ccc"></span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">hertz</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">max_interrupt_rate</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f126timer_clock_16bit_settings18max_interrupt_rateE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The most update interrupts a second the clock may take. The clock picks the finest tick rate that stays at or under it. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f19timer_pinE">
+<span id="_CPPv3N3hal7stm32f19timer_pinE"></span><span id="_CPPv2N3hal7stm32f19timer_pinE"></span><span id="hal::stm32f1::timer_pin"></span><span class="target" id="structhal_1_1stm32f1_1_1timer__pin"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">timer_pin</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f19timer_pinE" title="Link to this definition">#</a><br /></dt>
+<dd><p>One of a timer’s channel pins: the timer, the channel, the pin, and the AFIO remaps that put the channel on that pin. </p>
+<p>Use the constants in the structs that follow, one per timer with channel pins (<code class="docutils literal notranslate"><a class="reference internal" href="#structhal_1_1stm32f1_1_1timer1"><span class="std std-ref"><span class="pre">timer1</span></span></a></code> to <code class="docutils literal notranslate"><a class="reference internal" href="#structhal_1_1stm32f1_1_1timer5"><span class="std std-ref"><span class="pre">timer5</span></span></a></code> and <code class="docutils literal notranslate"><a class="reference internal" href="#structhal_1_1stm32f1_1_1timer8"><span class="std std-ref"><span class="pre">timer8</span></span></a></code>), named for the pin: <code class="docutils literal notranslate"><a class="reference internal" href="#structhal_1_1stm32f1_1_1timer3_1a05b7ce07de9e6f216020c01646b68dbd"><span class="std std-ref"><span class="pre">timer3::pb4</span></span></a></code> is TIM3’s CH1 on PB4. Drivers such as <code class="docutils literal notranslate"><a class="reference internal" href="pwm.html#classhal_1_1stm32f1_1_1pwm"><span class="std std-ref"><span class="pre">pwm</span></span></a></code> and <code class="docutils literal notranslate"><a class="reference internal" href="quadrature_encoder.html#classhal_1_1stm32f1_1_1quadrature__encoder"><span class="std std-ref"><span class="pre">quadrature_encoder</span></span></a></code> take them as template arguments, and check at compile time that their pins fit together on one timer and one remap (RM0008 Tables 43 to 46).</p>
+<p>TIM1’s partial remap moves only ETR, BKIN and the complementary outputs, so its CH1 to CH4 pins are the same as with no remap. TIM5 and TIM8 exist only on high-density and larger parts, such as the STM32F103ZG; on other parts, using them is undefined behavior. PA15, PB3 and PB4 are JTAG pins: they do nothing for a timer until the debug port is switched to SWD only or off. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f19timer_pin5timerE">
+<span id="_CPPv3N3hal7stm32f19timer_pin5timerE"></span><span id="_CPPv2N3hal7stm32f19timer_pin5timerE"></span><span id="hal::stm32f1::timer_pin::timer__peripheral"></span><span class="target" id="structhal_1_1stm32f1_1_1timer__pin_1a4db17a51532dcb37ee95f72cdccefbe4"></span><a class="reference internal" href="constants.html#_CPPv4N3hal7stm32f110peripheralE" title="hal::stm32f1::peripheral"><span class="n"><span class="pre">peripheral</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">timer</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f19timer_pin5timerE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The timer. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f19timer_pin7channelE">
+<span id="_CPPv3N3hal7stm32f19timer_pin7channelE"></span><span id="_CPPv2N3hal7stm32f19timer_pin7channelE"></span><span id="hal::stm32f1::timer_pin::channel__hal::stm32_generic::timer_channel"></span><span class="target" id="structhal_1_1stm32f1_1_1timer__pin_1a84740a73ab57eaf7afb4ce0eb61b2808"></span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">stm32_generic</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../stm32_generic/timer.html#_CPPv4N3hal13stm32_generic13timer_channelE" title="hal::stm32_generic::timer_channel"><span class="n"><span class="pre">timer_channel</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">channel</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f19timer_pin7channelE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The timer’s channel on this pin. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f19timer_pin3pinE">
+<span id="_CPPv3N3hal7stm32f19timer_pin3pinE"></span><span id="_CPPv2N3hal7stm32f19timer_pin3pinE"></span><span id="hal::stm32f1::timer_pin::pin__stm32f1::pin"></span><span class="target" id="structhal_1_1stm32f1_1_1timer__pin_1ab8e14977d278d303510c74134a87bc2b"></span><span class="n"><span class="pre">stm32f1</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="pin.html#_CPPv4N3hal7stm32f13pinE" title="hal::stm32f1::pin"><span class="n"><span class="pre">pin</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pin</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f19timer_pin3pinE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The pin. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f19timer_pin6remapsE">
+<span id="_CPPv3N3hal7stm32f19timer_pin6remapsE"></span><span id="_CPPv2N3hal7stm32f19timer_pin6remapsE"></span><span id="hal::stm32f1::timer_pin::remaps__u8"></span><span class="target" id="structhal_1_1stm32f1_1_1timer__pin_1acfe9909c428d77c41f843f9c35ae0f6f"></span><span class="n"><span class="pre">u8</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">remaps</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f19timer_pin6remapsE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Bit n set: remap field value n puts the channel on this pin. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp enum-class">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f110timer_pairE">
+<span id="_CPPv3N3hal7stm32f110timer_pairE"></span><span id="_CPPv2N3hal7stm32f110timer_pairE"></span><span class="target" id="stm32f1_2timer_8cppm_1ac02f8b00a44733780e5c1fc85783b7b1"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">stm32f1</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">timer_pair</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">u8</span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f110timer_pairE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Two timers that can chain into a <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1stm32f1_1_1chained__32bit__timer__clock"><span class="std std-ref"><span class="pre">chained_32bit_timer_clock</span></span></a></code>. </p>
+<p>One timer counts the timer clock and the other counts its wraps through an internal trigger input, which only some pairs are wired for (RM0008 Tables 82 and 86). The clock picks which timer does which, so every pair here works. TIM6 and TIM7 can’t chain, and neither can TIM3 with TIM8.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">_high_density</span></code> pairs use TIM5 or TIM8, which exist only on high-density and larger parts, such as the STM32F103ZG. On other parts, constructing a clock from one of them is undefined behavior. </p>
+<p><em>Values:</em></p>
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f110timer_pair13timer1_timer2E">
+<span id="_CPPv3N3hal7stm32f110timer_pair13timer1_timer2E"></span><span id="_CPPv2N3hal7stm32f110timer_pair13timer1_timer2E"></span><span class="target" id="stm32f1_2timer_8cppm_1ac02f8b00a44733780e5c1fc85783b7b1a5aac155526ff9268bb191a4143cf2000"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">timer1_timer2</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f110timer_pair13timer1_timer2E" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f110timer_pair13timer1_timer3E">
+<span id="_CPPv3N3hal7stm32f110timer_pair13timer1_timer3E"></span><span id="_CPPv2N3hal7stm32f110timer_pair13timer1_timer3E"></span><span class="target" id="stm32f1_2timer_8cppm_1ac02f8b00a44733780e5c1fc85783b7b1a35541c149f0a9835907bf3fa81a6fbdf"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">timer1_timer3</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f110timer_pair13timer1_timer3E" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f110timer_pair13timer1_timer4E">
+<span id="_CPPv3N3hal7stm32f110timer_pair13timer1_timer4E"></span><span id="_CPPv2N3hal7stm32f110timer_pair13timer1_timer4E"></span><span class="target" id="stm32f1_2timer_8cppm_1ac02f8b00a44733780e5c1fc85783b7b1a147d3c604c63131dd1478a65ed1e1a37"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">timer1_timer4</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f110timer_pair13timer1_timer4E" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f110timer_pair13timer2_timer3E">
+<span id="_CPPv3N3hal7stm32f110timer_pair13timer2_timer3E"></span><span id="_CPPv2N3hal7stm32f110timer_pair13timer2_timer3E"></span><span class="target" id="stm32f1_2timer_8cppm_1ac02f8b00a44733780e5c1fc85783b7b1a79d44b44948e3469a02961d28a030ce3"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">timer2_timer3</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f110timer_pair13timer2_timer3E" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f110timer_pair13timer2_timer4E">
+<span id="_CPPv3N3hal7stm32f110timer_pair13timer2_timer4E"></span><span id="_CPPv2N3hal7stm32f110timer_pair13timer2_timer4E"></span><span class="target" id="stm32f1_2timer_8cppm_1ac02f8b00a44733780e5c1fc85783b7b1a55bc004e10e08e939412a9f351036a89"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">timer2_timer4</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f110timer_pair13timer2_timer4E" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f110timer_pair13timer3_timer4E">
+<span id="_CPPv3N3hal7stm32f110timer_pair13timer3_timer4E"></span><span id="_CPPv2N3hal7stm32f110timer_pair13timer3_timer4E"></span><span class="target" id="stm32f1_2timer_8cppm_1ac02f8b00a44733780e5c1fc85783b7b1af5973f937bb19b4b7a932605156041b4"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">timer3_timer4</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f110timer_pair13timer3_timer4E" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f110timer_pair26timer1_timer5_high_densityE">
+<span id="_CPPv3N3hal7stm32f110timer_pair26timer1_timer5_high_densityE"></span><span id="_CPPv2N3hal7stm32f110timer_pair26timer1_timer5_high_densityE"></span><span class="target" id="stm32f1_2timer_8cppm_1ac02f8b00a44733780e5c1fc85783b7b1a8fc9aa87b375c45ab8f1dd0b44a86c5d"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">timer1_timer5_high_density</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f110timer_pair26timer1_timer5_high_densityE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f110timer_pair26timer1_timer8_high_densityE">
+<span id="_CPPv3N3hal7stm32f110timer_pair26timer1_timer8_high_densityE"></span><span id="_CPPv2N3hal7stm32f110timer_pair26timer1_timer8_high_densityE"></span><span class="target" id="stm32f1_2timer_8cppm_1ac02f8b00a44733780e5c1fc85783b7b1ad2ed82c816f08f3dd1ea9d298bce36e6"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">timer1_timer8_high_density</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f110timer_pair26timer1_timer8_high_densityE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f110timer_pair26timer2_timer5_high_densityE">
+<span id="_CPPv3N3hal7stm32f110timer_pair26timer2_timer5_high_densityE"></span><span id="_CPPv2N3hal7stm32f110timer_pair26timer2_timer5_high_densityE"></span><span class="target" id="stm32f1_2timer_8cppm_1ac02f8b00a44733780e5c1fc85783b7b1afce3970d8a9243def211cd1057f12c85"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">timer2_timer5_high_density</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f110timer_pair26timer2_timer5_high_densityE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f110timer_pair26timer2_timer8_high_densityE">
+<span id="_CPPv3N3hal7stm32f110timer_pair26timer2_timer8_high_densityE"></span><span id="_CPPv2N3hal7stm32f110timer_pair26timer2_timer8_high_densityE"></span><span class="target" id="stm32f1_2timer_8cppm_1ac02f8b00a44733780e5c1fc85783b7b1acaabd83103f9af1fa7fe79e7e6c45f01"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">timer2_timer8_high_density</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f110timer_pair26timer2_timer8_high_densityE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f110timer_pair26timer3_timer5_high_densityE">
+<span id="_CPPv3N3hal7stm32f110timer_pair26timer3_timer5_high_densityE"></span><span id="_CPPv2N3hal7stm32f110timer_pair26timer3_timer5_high_densityE"></span><span class="target" id="stm32f1_2timer_8cppm_1ac02f8b00a44733780e5c1fc85783b7b1aefe08f6f1db2171fa2cfb0c988240111"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">timer3_timer5_high_density</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f110timer_pair26timer3_timer5_high_densityE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f110timer_pair26timer4_timer5_high_densityE">
+<span id="_CPPv3N3hal7stm32f110timer_pair26timer4_timer5_high_densityE"></span><span id="_CPPv2N3hal7stm32f110timer_pair26timer4_timer5_high_densityE"></span><span class="target" id="stm32f1_2timer_8cppm_1ac02f8b00a44733780e5c1fc85783b7b1a306993cd3eb880328f43d12536c16c3e"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">timer4_timer5_high_density</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f110timer_pair26timer4_timer5_high_densityE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f110timer_pair26timer4_timer8_high_densityE">
+<span id="_CPPv3N3hal7stm32f110timer_pair26timer4_timer8_high_densityE"></span><span id="_CPPv2N3hal7stm32f110timer_pair26timer4_timer8_high_densityE"></span><span class="target" id="stm32f1_2timer_8cppm_1ac02f8b00a44733780e5c1fc85783b7b1a08c54ba6f5fbf9361e539aed13d214c1"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">timer4_timer8_high_density</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f110timer_pair26timer4_timer8_high_densityE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f110timer_pair26timer5_timer8_high_densityE">
+<span id="_CPPv3N3hal7stm32f110timer_pair26timer5_timer8_high_densityE"></span><span id="_CPPv2N3hal7stm32f110timer_pair26timer5_timer8_high_densityE"></span><span class="target" id="stm32f1_2timer_8cppm_1ac02f8b00a44733780e5c1fc85783b7b1acd22b3afa9e4f47a2d1c428708ea0341"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">timer5_timer8_high_density</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f110timer_pair26timer5_timer8_high_densityE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f113timer_channelE">
+<span id="_CPPv3N3hal7stm32f113timer_channelE"></span><span id="_CPPv2N3hal7stm32f113timer_channelE"></span><span class="target" id="stm32f1_2timer_8cppm_1aefe305204d9d2e403c137bd20a9a3824"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">stm32f1</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">timer_channel</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">stm32_generic</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../stm32_generic/timer.html#_CPPv4N3hal13stm32_generic13timer_channelE" title="hal::stm32_generic::timer_channel"><span class="n"><span class="pre">timer_channel</span></span></a><a class="headerlink" href="#_CPPv4N3hal7stm32f113timer_channelE" title="Link to this definition">#</a><br /></dt>
+<dd><p>One of a timer’s four channels. </p>
+</dd></dl>
+
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="spi.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">STM32F1: spi</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="usart.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">STM32F1: usart</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f125chained_32bit_timer_clockE"><code class="docutils literal notranslate"><span class="pre">hal::stm32f1::chained_32bit_timer_clock</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f125chained_32bit_timer_clock25chained_32bit_timer_clockE10timer_pair"><code class="docutils literal notranslate"><span class="pre">chained_32bit_timer_clock()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f125chained_32bit_timer_clockD0Ev"><code class="docutils literal notranslate"><span class="pre">~chained_32bit_timer_clock()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f15timerE"><code class="docutils literal notranslate"><span class="pre">hal::stm32f1::timer</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f15timer5timerE10peripheral"><code class="docutils literal notranslate"><span class="pre">timer()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f15timerD0Ev"><code class="docutils literal notranslate"><span class="pre">~timer()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f16timer1E"><code class="docutils literal notranslate"><span class="pre">hal::stm32f1::timer1</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f16timer13pa8E"><code class="docutils literal notranslate"><span class="pre">pa8</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f16timer13pa9E"><code class="docutils literal notranslate"><span class="pre">pa9</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f16timer14pa10E"><code class="docutils literal notranslate"><span class="pre">pa10</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f16timer14pa11E"><code class="docutils literal notranslate"><span class="pre">pa11</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f16timer13pe9E"><code class="docutils literal notranslate"><span class="pre">pe9</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f16timer14pe11E"><code class="docutils literal notranslate"><span class="pre">pe11</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f16timer14pe13E"><code class="docutils literal notranslate"><span class="pre">pe13</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f16timer14pe14E"><code class="docutils literal notranslate"><span class="pre">pe14</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f16timer2E"><code class="docutils literal notranslate"><span class="pre">hal::stm32f1::timer2</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f16timer23pa0E"><code class="docutils literal notranslate"><span class="pre">pa0</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f16timer23pa1E"><code class="docutils literal notranslate"><span class="pre">pa1</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f16timer23pa2E"><code class="docutils literal notranslate"><span class="pre">pa2</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f16timer23pa3E"><code class="docutils literal notranslate"><span class="pre">pa3</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f16timer24pa15E"><code class="docutils literal notranslate"><span class="pre">pa15</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f16timer23pb3E"><code class="docutils literal notranslate"><span class="pre">pb3</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f16timer24pb10E"><code class="docutils literal notranslate"><span class="pre">pb10</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f16timer24pb11E"><code class="docutils literal notranslate"><span class="pre">pb11</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f16timer3E"><code class="docutils literal notranslate"><span class="pre">hal::stm32f1::timer3</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f16timer33pa6E"><code class="docutils literal notranslate"><span class="pre">pa6</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f16timer33pa7E"><code class="docutils literal notranslate"><span class="pre">pa7</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f16timer33pb0E"><code class="docutils literal notranslate"><span class="pre">pb0</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f16timer33pb1E"><code class="docutils literal notranslate"><span class="pre">pb1</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f16timer33pb4E"><code class="docutils literal notranslate"><span class="pre">pb4</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f16timer33pb5E"><code class="docutils literal notranslate"><span class="pre">pb5</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f16timer33pc6E"><code class="docutils literal notranslate"><span class="pre">pc6</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f16timer33pc7E"><code class="docutils literal notranslate"><span class="pre">pc7</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f16timer33pc8E"><code class="docutils literal notranslate"><span class="pre">pc8</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f16timer33pc9E"><code class="docutils literal notranslate"><span class="pre">pc9</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f16timer4E"><code class="docutils literal notranslate"><span class="pre">hal::stm32f1::timer4</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f16timer43pb6E"><code class="docutils literal notranslate"><span class="pre">pb6</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f16timer43pb7E"><code class="docutils literal notranslate"><span class="pre">pb7</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f16timer43pb8E"><code class="docutils literal notranslate"><span class="pre">pb8</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f16timer43pb9E"><code class="docutils literal notranslate"><span class="pre">pb9</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f16timer44pd12E"><code class="docutils literal notranslate"><span class="pre">pd12</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f16timer44pd13E"><code class="docutils literal notranslate"><span class="pre">pd13</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f16timer44pd14E"><code class="docutils literal notranslate"><span class="pre">pd14</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f16timer44pd15E"><code class="docutils literal notranslate"><span class="pre">pd15</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f16timer5E"><code class="docutils literal notranslate"><span class="pre">hal::stm32f1::timer5</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f16timer53pa0E"><code class="docutils literal notranslate"><span class="pre">pa0</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f16timer53pa1E"><code class="docutils literal notranslate"><span class="pre">pa1</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f16timer53pa2E"><code class="docutils literal notranslate"><span class="pre">pa2</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f16timer53pa3E"><code class="docutils literal notranslate"><span class="pre">pa3</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f16timer8E"><code class="docutils literal notranslate"><span class="pre">hal::stm32f1::timer8</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f16timer83pc6E"><code class="docutils literal notranslate"><span class="pre">pc6</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f16timer83pc7E"><code class="docutils literal notranslate"><span class="pre">pc7</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f16timer83pc8E"><code class="docutils literal notranslate"><span class="pre">pc8</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f16timer83pc9E"><code class="docutils literal notranslate"><span class="pre">pc9</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f117timer_clock_16bitE"><code class="docutils literal notranslate"><span class="pre">hal::stm32f1::timer_clock_16bit</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f117timer_clock_16bit17timer_clock_16bitE10peripheralRK26timer_clock_16bit_settings"><code class="docutils literal notranslate"><span class="pre">timer_clock_16bit()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f117timer_clock_16bitD0Ev"><code class="docutils literal notranslate"><span class="pre">~timer_clock_16bit()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f126timer_clock_16bit_settingsE"><code class="docutils literal notranslate"><span class="pre">hal::stm32f1::timer_clock_16bit_settings</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f126timer_clock_16bit_settings18max_interrupt_rateE"><code class="docutils literal notranslate"><span class="pre">max_interrupt_rate</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f19timer_pinE"><code class="docutils literal notranslate"><span class="pre">hal::stm32f1::timer_pin</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f19timer_pin5timerE"><code class="docutils literal notranslate"><span class="pre">timer</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f19timer_pin7channelE"><code class="docutils literal notranslate"><span class="pre">channel</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f19timer_pin3pinE"><code class="docutils literal notranslate"><span class="pre">pin</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f19timer_pin6remapsE"><code class="docutils literal notranslate"><span class="pre">remaps</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f110timer_pairE"><code class="docutils literal notranslate"><span class="pre">timer_pair</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f110timer_pair13timer1_timer2E"><code class="docutils literal notranslate"><span class="pre">timer1_timer2</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f110timer_pair13timer1_timer3E"><code class="docutils literal notranslate"><span class="pre">timer1_timer3</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f110timer_pair13timer1_timer4E"><code class="docutils literal notranslate"><span class="pre">timer1_timer4</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f110timer_pair13timer2_timer3E"><code class="docutils literal notranslate"><span class="pre">timer2_timer3</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f110timer_pair13timer2_timer4E"><code class="docutils literal notranslate"><span class="pre">timer2_timer4</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f110timer_pair13timer3_timer4E"><code class="docutils literal notranslate"><span class="pre">timer3_timer4</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f110timer_pair26timer1_timer5_high_densityE"><code class="docutils literal notranslate"><span class="pre">timer1_timer5_high_density</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f110timer_pair26timer1_timer8_high_densityE"><code class="docutils literal notranslate"><span class="pre">timer1_timer8_high_density</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f110timer_pair26timer2_timer5_high_densityE"><code class="docutils literal notranslate"><span class="pre">timer2_timer5_high_density</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f110timer_pair26timer2_timer8_high_densityE"><code class="docutils literal notranslate"><span class="pre">timer2_timer8_high_density</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f110timer_pair26timer3_timer5_high_densityE"><code class="docutils literal notranslate"><span class="pre">timer3_timer5_high_density</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f110timer_pair26timer4_timer5_high_densityE"><code class="docutils literal notranslate"><span class="pre">timer4_timer5_high_density</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f110timer_pair26timer4_timer8_high_densityE"><code class="docutils literal notranslate"><span class="pre">timer4_timer8_high_density</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f110timer_pair26timer5_timer8_high_densityE"><code class="docutils literal notranslate"><span class="pre">timer5_timer8_high_density</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f113timer_channelE"><code class="docutils literal notranslate"><span class="pre">timer_channel</span></code></a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/stm32f1/timer.md.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>
