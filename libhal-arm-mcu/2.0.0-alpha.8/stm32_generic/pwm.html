@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>STM32 Generic: pwm &#8212; libhal-arm-mcu  documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/extra.css?v=e42c4877" />
+    <link rel="stylesheet" type="text/css" href="../_static/extra.css?v=e42c4877" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'stm32_generic/pwm';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://libhal.github.io/api/libhal-arm-mcu/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.0.0-alpha.8';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="STM32 Generic: quadrature_encoder" href="quadrature_encoder.html" />
+    <link rel="prev" title="STM32 Generic: i2c" href="i2c.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo.png" class="logo__image only-light" alt="libhal-arm-mcu  documentation - Home"/>
+    <img src="../_static/logo.png" class="logo__image only-dark pst-js-only" alt="libhal-arm-mcu  documentation - Home"/>
+  
+  
+</a></div>
+    
+      <div class="navbar-item">
+<nav class="navbar-nav">
+  <p
+    class="sidebar-header-items__title"
+    role="heading"
+    aria-level="2"
+    aria-label="Site Navigation"
+  ></p>
+  <ul class="bd-navbar-elements navbar-nav">
+    <li class="nav-item">
+      <a class="nav-link nav-external" href="https://libhal.github.io/api/">
+        All API docs
+      </a>
+    </li>
+    <li class="nav-item dropdown">
+      <button
+        class="btn dropdown-toggle nav-item"
+        type="button"
+        data-bs-toggle="dropdown"
+        aria-expanded="false"
+        aria-controls="pst-nav-more-links"
+      >
+        Guides
+      </button>
+      <ul id="pst-nav-more-links" class="dropdown-menu">
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/"
+          >
+            🏡 Introduction
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/getting_started/"
+          >
+            🚀 Getting Started
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/user_guide/fundamentals/"
+          >
+            📖 User Guide
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/contributor_guide/philosophy/"
+          >
+            📚 Contributor Guides
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/project_information/status/"
+          >
+            📊 Project Information
+          </a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</nav></div>
+    
+      <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../cortex_m/index.html">
+    Cortex M
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    STM32 Generic
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../stm32f1/index.html">
+    STM32F1
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+    <div class="navbar-persistent--mobile">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../cortex_m/index.html">
+    Cortex M
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    STM32 Generic
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../stm32f1/index.html">
+    STM32F1
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="dma.html">STM32 Generic: dma</a></li>
+<li class="toctree-l1"><a class="reference internal" href="i2c.html">STM32 Generic: i2c</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">STM32 Generic: pwm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quadrature_encoder.html">STM32 Generic: quadrature_encoder</a></li>
+<li class="toctree-l1"><a class="reference internal" href="spi.html">STM32 Generic: spi</a></li>
+<li class="toctree-l1"><a class="reference internal" href="timer.html">STM32 Generic: timer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="uart.html">STM32 Generic: uart</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">STM32 Generic APIs</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">STM32 Generic: pwm</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="stm32-generic-pwm">
+<h1>STM32 Generic: pwm<a class="headerlink" href="#stm32-generic-pwm" title="Link to this heading">#</a></h1>
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal13stm32_generic3pwmE">
+<span id="_CPPv3N3hal13stm32_generic3pwmE"></span><span id="_CPPv2N3hal13stm32_generic3pwmE"></span><span id="hal::stm32_generic::pwm"></span><span class="target" id="classhal_1_1stm32__generic_1_1pwm"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pwm</span></span></span><a class="headerlink" href="#_CPPv4N3hal13stm32_generic3pwmE" title="Link to this definition">#</a><br /></dt>
+<dd><p>PWM output shared by the STM32 general-purpose and advanced timers. </p>
+<p>The counter counts up from 0 to ARR, and each channel in PWM mode 1 drives its output high while the counter is below its compare value. ARR and the compare values are preloaded, so a new frequency or duty cycle takes effect at the next period, without a glitch.</p>
+<p>This class is meant to only be used by platform libraries or drivers. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal13stm32_generic3pwm3pwmEPv">
+<span id="_CPPv3N3hal13stm32_generic3pwm3pwmEPv"></span><span id="_CPPv2N3hal13stm32_generic3pwm3pwmEPv"></span><span id="hal::stm32_generic::pwm::pwm__voidP"></span><span class="target" id="classhal_1_1stm32__generic_1_1pwm_1a2a9e9c7103c785bca4b4ed44513f3f87"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">explicit</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pwm</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">p_address</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal13stm32_generic3pwm3pwmEPv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Construct over a timer’s registers. </p>
+<p>Doesn’t touch the hardware.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_address</strong> – - the timer’s base address </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal13stm32_generic3pwm5startE10pwm_period">
+<span id="_CPPv3N3hal13stm32_generic3pwm5startE10pwm_period"></span><span id="_CPPv2N3hal13stm32_generic3pwm5startE10pwm_period"></span><span id="hal::stm32_generic::pwm::start__pwm_period"></span><span class="target" id="classhal_1_1stm32__generic_1_1pwm_1ad69779dd4cea0067f9672bea51a15cf9"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">start</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hal13stm32_generic10pwm_periodE" title="hal::stm32_generic::pwm_period"><span class="n"><span class="pre">pwm_period</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_period</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hal13stm32_generic3pwm5startE10pwm_period" title="Link to this definition">#</a><br /></dt>
+<dd><p>Start the counter with every channel’s output off. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_period</strong> – - the counter settings, from <code class="docutils literal notranslate"><span class="pre">pwm_periods()</span></code></p>
+</dd>
+<dt class="field-even">Pre<span class="colon">:</span></dt>
+<dd class="field-even"><p>The timer is powered on. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal13stm32_generic3pwm4stopEv">
+<span id="_CPPv3N3hal13stm32_generic3pwm4stopEv"></span><span id="_CPPv2N3hal13stm32_generic3pwm4stopEv"></span><span id="hal::stm32_generic::pwm::stop"></span><span class="target" id="classhal_1_1stm32__generic_1_1pwm_1a9105cd463df7e37a9d4b22bf4cb929a7"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">stop</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hal13stm32_generic3pwm4stopEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Stop the counter and turn every channel’s output off. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Pre<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The timer is powered on. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal13stm32_generic3pwm18enable_main_outputEv">
+<span id="_CPPv3N3hal13stm32_generic3pwm18enable_main_outputEv"></span><span id="_CPPv2N3hal13stm32_generic3pwm18enable_main_outputEv"></span><span id="hal::stm32_generic::pwm::enable_main_output"></span><span class="target" id="classhal_1_1stm32__generic_1_1pwm_1a88d1c83285bb9d5702d294ffb089d1b2"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">enable_main_output</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hal13stm32_generic3pwm18enable_main_outputEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Enable the advanced timer outputs (MOE). </p>
+<p>TIM1 and TIM8 drive no output until this is set, whatever the channels are set to. Not for the general-purpose timers, which don’t have it.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Pre<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The timer is powered on. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal13stm32_generic3pwm6periodE10pwm_period">
+<span id="_CPPv3N3hal13stm32_generic3pwm6periodE10pwm_period"></span><span id="_CPPv2N3hal13stm32_generic3pwm6periodE10pwm_period"></span><span id="hal::stm32_generic::pwm::period__pwm_period"></span><span class="target" id="classhal_1_1stm32__generic_1_1pwm_1affa38b77ccd75bf9e254c75d7af8e471"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">period</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hal13stm32_generic10pwm_periodE" title="hal::stm32_generic::pwm_period"><span class="n"><span class="pre">pwm_period</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_period</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hal13stm32_generic3pwm6periodE10pwm_period" title="Link to this definition">#</a><br /></dt>
+<dd><p>Change the period, from the next period on. </p>
+<p>The prescaler always waits for the next update, and so does ARR, which is preloaded. Call <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1stm32__generic_1_1pwm_1a21d8b583d0248e183fe8f56881970d1e"><span class="std std-ref"><span class="pre">compare()</span></span></a></code> for each channel after this.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_period</strong> – - the counter settings, from <code class="docutils literal notranslate"><span class="pre">pwm_periods()</span></code></p>
+</dd>
+<dt class="field-even">Pre<span class="colon">:</span></dt>
+<dd class="field-even"><p>The timer is powered on. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK3hal13stm32_generic3pwm11read_periodEv">
+<span id="_CPPv3NK3hal13stm32_generic3pwm11read_periodEv"></span><span id="_CPPv2NK3hal13stm32_generic3pwm11read_periodEv"></span><span id="hal::stm32_generic::pwm::read_periodC"></span><span class="target" id="classhal_1_1stm32__generic_1_1pwm_1a075ee62f91804154f0cab57e1b72e420"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal13stm32_generic10pwm_periodE" title="hal::stm32_generic::pwm_period"><span class="n"><span class="pre">pwm_period</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">read_period</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4NK3hal13stm32_generic3pwm11read_periodEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>The period in the registers. </p>
+<p>PSC and ARR are preloaded, so after <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1stm32__generic_1_1pwm_1affa38b77ccd75bf9e254c75d7af8e471"><span class="std std-ref"><span class="pre">period()</span></span></a></code> this is the new period, from the next period on.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#structhal_1_1stm32__generic_1_1pwm__period"><span class="std std-ref">pwm_period</span></a> - the prescaler and reload </p>
+</dd>
+<dt class="field-even">Pre<span class="colon">:</span></dt>
+<dd class="field-even"><p>The timer is powered on. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal13stm32_generic3pwm12hold_updatesEv">
+<span id="_CPPv3N3hal13stm32_generic3pwm12hold_updatesEv"></span><span id="_CPPv2N3hal13stm32_generic3pwm12hold_updatesEv"></span><span id="hal::stm32_generic::pwm::hold_updates"></span><span class="target" id="classhal_1_1stm32__generic_1_1pwm_1a194cf5b45b43cee05ff46a40a7a23486"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">hold_updates</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hal13stm32_generic3pwm12hold_updatesEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Hold new compare values and the period until <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1stm32__generic_1_1pwm_1a0734268bd8b8e5955f3d2fe4e5a0b8fb"><span class="std std-ref"><span class="pre">resume_updates()</span></span></a></code>. </p>
+<p>Sets UDIS, so no update event loads the preloaded registers: the outputs keep running with the values they have. Values written in between then take effect together, at the first period after <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1stm32__generic_1_1pwm_1a0734268bd8b8e5955f3d2fe4e5a0b8fb"><span class="std std-ref"><span class="pre">resume_updates()</span></span></a></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Pre<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The timer is powered on. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal13stm32_generic3pwm14resume_updatesEv">
+<span id="_CPPv3N3hal13stm32_generic3pwm14resume_updatesEv"></span><span id="_CPPv2N3hal13stm32_generic3pwm14resume_updatesEv"></span><span id="hal::stm32_generic::pwm::resume_updates"></span><span class="target" id="classhal_1_1stm32__generic_1_1pwm_1a0734268bd8b8e5955f3d2fe4e5a0b8fb"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">resume_updates</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hal13stm32_generic3pwm14resume_updatesEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Let held values take effect, from the next period on. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Pre<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The timer is powered on. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal13stm32_generic3pwm6enableE13timer_channel">
+<span id="_CPPv3N3hal13stm32_generic3pwm6enableE13timer_channel"></span><span id="_CPPv2N3hal13stm32_generic3pwm6enableE13timer_channel"></span><span id="hal::stm32_generic::pwm::enable__timer_channel"></span><span class="target" id="classhal_1_1stm32__generic_1_1pwm_1aaba75bb25714640f0eff05934f55d016"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">enable</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="timer.html#_CPPv4N3hal13stm32_generic13timer_channelE" title="hal::stm32_generic::timer_channel"><span class="n"><span class="pre">timer_channel</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_channel</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hal13stm32_generic3pwm6enableE13timer_channel" title="Link to this definition">#</a><br /></dt>
+<dd><p>Drive a channel’s output in PWM mode 1, starting low. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_channel</strong> – - the channel </p>
+</dd>
+<dt class="field-even">Pre<span class="colon">:</span></dt>
+<dd class="field-even"><p>The timer is powered on. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal13stm32_generic3pwm7disableE13timer_channel">
+<span id="_CPPv3N3hal13stm32_generic3pwm7disableE13timer_channel"></span><span id="_CPPv2N3hal13stm32_generic3pwm7disableE13timer_channel"></span><span id="hal::stm32_generic::pwm::disable__timer_channel"></span><span class="target" id="classhal_1_1stm32__generic_1_1pwm_1ae01a4160fd85f8b5af8fdbdacfc26404"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">disable</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="timer.html#_CPPv4N3hal13stm32_generic13timer_channelE" title="hal::stm32_generic::timer_channel"><span class="n"><span class="pre">timer_channel</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_channel</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hal13stm32_generic3pwm7disableE13timer_channel" title="Link to this definition">#</a><br /></dt>
+<dd><p>Turn a channel’s output off. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_channel</strong> – - the channel </p>
+</dd>
+<dt class="field-even">Pre<span class="colon">:</span></dt>
+<dd class="field-even"><p>The timer is powered on. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal13stm32_generic3pwm7compareE13timer_channel3u32">
+<span id="_CPPv3N3hal13stm32_generic3pwm7compareE13timer_channel3u32"></span><span id="_CPPv2N3hal13stm32_generic3pwm7compareE13timer_channel3u32"></span><span id="hal::stm32_generic::pwm::compare__timer_channel.u32"></span><span class="target" id="classhal_1_1stm32__generic_1_1pwm_1a21d8b583d0248e183fe8f56881970d1e"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">compare</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="timer.html#_CPPv4N3hal13stm32_generic13timer_channelE" title="hal::stm32_generic::timer_channel"><span class="n"><span class="pre">timer_channel</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_channel</span></span>, <span class="n"><span class="pre">u32</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_value</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hal13stm32_generic3pwm7compareE13timer_channel3u32" title="Link to this definition">#</a><br /></dt>
+<dd><p>Set a channel’s compare value, from the next period on. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>p_channel</strong> – - the channel </p></li>
+<li><p><strong>p_value</strong> – - the value for CCRx, from <code class="docutils literal notranslate"><span class="pre">pwm_compare()</span></code></p></li>
+</ul>
+</dd>
+<dt class="field-even">Pre<span class="colon">:</span></dt>
+<dd class="field-even"><p>The timer is powered on. </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal13stm32_generic10pwm_periodE">
+<span id="_CPPv3N3hal13stm32_generic10pwm_periodE"></span><span id="_CPPv2N3hal13stm32_generic10pwm_periodE"></span><span id="hal::stm32_generic::pwm_period"></span><span class="target" id="structhal_1_1stm32__generic_1_1pwm__period"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pwm_period</span></span></span><a class="headerlink" href="#_CPPv4N3hal13stm32_generic10pwm_periodE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The counter settings for a PWM frequency. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal13stm32_generic10pwm_period9prescalerE">
+<span id="_CPPv3N3hal13stm32_generic10pwm_period9prescalerE"></span><span id="_CPPv2N3hal13stm32_generic10pwm_period9prescalerE"></span><span id="hal::stm32_generic::pwm_period::prescaler__u32"></span><span class="target" id="structhal_1_1stm32__generic_1_1pwm__period_1a2762a2218ba6b8ffa18eab04dc488c1f"></span><span class="n"><span class="pre">u32</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">prescaler</span></span></span><a class="headerlink" href="#_CPPv4N3hal13stm32_generic10pwm_period9prescalerE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The prescaler’s divider, 1 to 65,536 (PSC + 1). </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal13stm32_generic10pwm_period6reloadE">
+<span id="_CPPv3N3hal13stm32_generic10pwm_period6reloadE"></span><span id="_CPPv2N3hal13stm32_generic10pwm_period6reloadE"></span><span id="hal::stm32_generic::pwm_period::reload__u32"></span><span class="target" id="structhal_1_1stm32__generic_1_1pwm__period_1a68cf3a6d24cc34a89b2b54e13aba1e20"></span><span class="n"><span class="pre">u32</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">reload</span></span></span><a class="headerlink" href="#_CPPv4N3hal13stm32_generic10pwm_period6reloadE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Prescaled ticks per period, 2 to 65,535 (ARR + 1). It is also how many duty cycle steps the channels have. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal13stm32_generic8pwm_rateE">
+<span id="_CPPv3N3hal13stm32_generic8pwm_rateE"></span><span id="_CPPv2N3hal13stm32_generic8pwm_rateE"></span><span id="hal::stm32_generic::pwm_rate"></span><span class="target" id="structhal_1_1stm32__generic_1_1pwm__rate"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pwm_rate</span></span></span><a class="headerlink" href="#_CPPv4N3hal13stm32_generic8pwm_rateE" title="Link to this definition">#</a><br /></dt>
+<dd><p>A timer clock and a PWM frequency, for <code class="docutils literal notranslate"><span class="pre">pwm_periods()</span></code>. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal13stm32_generic8pwm_rate8clock_hzE">
+<span id="_CPPv3N3hal13stm32_generic8pwm_rate8clock_hzE"></span><span id="_CPPv2N3hal13stm32_generic8pwm_rate8clock_hzE"></span><span id="hal::stm32_generic::pwm_rate::clock_hz__u32"></span><span class="target" id="structhal_1_1stm32__generic_1_1pwm__rate_1a0ce51a21cdea0a4bffb917ffb388fd73"></span><span class="n"><span class="pre">u32</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">clock_hz</span></span></span><a class="headerlink" href="#_CPPv4N3hal13stm32_generic8pwm_rate8clock_hzE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The timer clock. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal13stm32_generic8pwm_rate12frequency_hzE">
+<span id="_CPPv3N3hal13stm32_generic8pwm_rate12frequency_hzE"></span><span id="_CPPv2N3hal13stm32_generic8pwm_rate12frequency_hzE"></span><span id="hal::stm32_generic::pwm_rate::frequency_hz__u32"></span><span class="target" id="structhal_1_1stm32__generic_1_1pwm__rate_1ace405f721452e91852b4551daed1389f"></span><span class="n"><span class="pre">u32</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">frequency_hz</span></span></span><a class="headerlink" href="#_CPPv4N3hal13stm32_generic8pwm_rate12frequency_hzE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The PWM frequency. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal13stm32_generic11pwm_periodsE8pwm_rate">
+<span id="_CPPv3N3hal13stm32_generic11pwm_periodsE8pwm_rate"></span><span id="_CPPv2N3hal13stm32_generic11pwm_periodsE8pwm_rate"></span><span id="hal::stm32_generic::pwm_periods__pwm_rateCE"></span><span class="target" id="stm32__generic_2pwm_8cppm_1ad68d521987ffaed49ac33b71f7db68e6"></span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal13stm32_generic10pwm_periodE" title="hal::stm32_generic::pwm_period"><span class="n"><span class="pre">pwm_period</span></span></a><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">stm32_generic</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">pwm_periods</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hal13stm32_generic8pwm_rateE" title="hal::stm32_generic::pwm_rate"><span class="n"><span class="pre">pwm_rate</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_rate</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal13stm32_generic11pwm_periodsE8pwm_rate" title="Link to this definition">#</a><br /></dt>
+<dd><p>The counter settings closest to a PWM frequency. </p>
+<p>Picks the smallest prescaler that fits, so the channels get the most duty cycle steps, then the period closest to the request. Frequencies above half the timer clock run at half the timer clock, the fastest a 2-step period goes, and 0 Hz runs at the lowest frequency.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_rate</strong> – - the timer clock and the PWM frequency </p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#structhal_1_1stm32__generic_1_1pwm__period"><span class="std std-ref">pwm_period</span></a> - the prescaler and reload </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal13stm32_generic11pwm_compareE3u163u32">
+<span id="_CPPv3N3hal13stm32_generic11pwm_compareE3u163u32"></span><span id="_CPPv2N3hal13stm32_generic11pwm_compareE3u163u32"></span><span id="hal::stm32_generic::pwm_compare__u16.u32CE"></span><span class="target" id="stm32__generic_2pwm_8cppm_1aa7f14a75f8cc04081d13b542bcbe750f"></span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="n"><span class="pre">u32</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">stm32_generic</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">pwm_compare</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">u16</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_duty_cycle</span></span>, <span class="n"><span class="pre">u32</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_reload</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal13stm32_generic11pwm_compareE3u163u32" title="Link to this definition">#</a><br /></dt>
+<dd><p>The compare value for a duty cycle. </p>
+<p>Rounds to the nearest step. 0 keeps the output low, and 65,535 keeps it high for the whole period.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>p_duty_cycle</strong> – - 0 to 65,535 for 0% to 100% </p></li>
+<li><p><strong>p_reload</strong> – - prescaled ticks per period (ARR + 1) </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>u32 - the value for CCRx, 0 to <code class="docutils literal notranslate"><span class="pre">p_reload</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="i2c.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">STM32 Generic: i2c</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="quadrature_encoder.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">STM32 Generic: quadrature_encoder</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal13stm32_generic3pwmE"><code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::pwm</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal13stm32_generic3pwm3pwmEPv"><code class="docutils literal notranslate"><span class="pre">pwm()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal13stm32_generic3pwm5startE10pwm_period"><code class="docutils literal notranslate"><span class="pre">start()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal13stm32_generic3pwm4stopEv"><code class="docutils literal notranslate"><span class="pre">stop()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal13stm32_generic3pwm18enable_main_outputEv"><code class="docutils literal notranslate"><span class="pre">enable_main_output()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal13stm32_generic3pwm6periodE10pwm_period"><code class="docutils literal notranslate"><span class="pre">period()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hal13stm32_generic3pwm11read_periodEv"><code class="docutils literal notranslate"><span class="pre">read_period()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal13stm32_generic3pwm12hold_updatesEv"><code class="docutils literal notranslate"><span class="pre">hold_updates()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal13stm32_generic3pwm14resume_updatesEv"><code class="docutils literal notranslate"><span class="pre">resume_updates()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal13stm32_generic3pwm6enableE13timer_channel"><code class="docutils literal notranslate"><span class="pre">enable()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal13stm32_generic3pwm7disableE13timer_channel"><code class="docutils literal notranslate"><span class="pre">disable()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal13stm32_generic3pwm7compareE13timer_channel3u32"><code class="docutils literal notranslate"><span class="pre">compare()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal13stm32_generic10pwm_periodE"><code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::pwm_period</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal13stm32_generic10pwm_period9prescalerE"><code class="docutils literal notranslate"><span class="pre">prescaler</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal13stm32_generic10pwm_period6reloadE"><code class="docutils literal notranslate"><span class="pre">reload</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal13stm32_generic8pwm_rateE"><code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::pwm_rate</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal13stm32_generic8pwm_rate8clock_hzE"><code class="docutils literal notranslate"><span class="pre">clock_hz</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal13stm32_generic8pwm_rate12frequency_hzE"><code class="docutils literal notranslate"><span class="pre">frequency_hz</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal13stm32_generic11pwm_periodsE8pwm_rate"><code class="docutils literal notranslate"><span class="pre">pwm_periods()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal13stm32_generic11pwm_compareE3u163u32"><code class="docutils literal notranslate"><span class="pre">pwm_compare()</span></code></a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/stm32_generic/pwm.md.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>
