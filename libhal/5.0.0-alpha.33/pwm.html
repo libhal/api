@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>pwm &#8212; libhal  documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="_static/extra.css?v=e42c4877" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'pwm';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://libhal.github.io/api/libhal/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '5.0.0-alpha.33';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="_static/favicon.ico"/>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="sensors" href="sensors.html" />
+    <link rel="prev" title="motor" href="motor.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/logo.png" class="logo__image only-light" alt="libhal  documentation - Home"/>
+    <img src="_static/logo.png" class="logo__image only-dark pst-js-only" alt="libhal  documentation - Home"/>
+  
+  
+</a></div>
+    
+      <div class="navbar-item">
+<nav class="navbar-nav">
+  <p
+    class="sidebar-header-items__title"
+    role="heading"
+    aria-level="2"
+    aria-label="Site Navigation"
+  ></p>
+  <ul class="bd-navbar-elements navbar-nav">
+    <li class="nav-item">
+      <a class="nav-link nav-external" href="https://libhal.github.io/api/">
+        All API docs
+      </a>
+    </li>
+    <li class="nav-item dropdown">
+      <button
+        class="btn dropdown-toggle nav-item"
+        type="button"
+        data-bs-toggle="dropdown"
+        aria-expanded="false"
+        aria-controls="pst-nav-more-links"
+      >
+        Guides
+      </button>
+      <ul id="pst-nav-more-links" class="dropdown-menu">
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/"
+          >
+            🏡 Introduction
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/getting_started/"
+          >
+            🚀 Getting Started
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/user_guide/fundamentals/"
+          >
+            📖 User Guide
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/contributor_guide/philosophy/"
+          >
+            📚 Contributor Guides
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/project_information/status/"
+          >
+            📊 Project Information
+          </a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</nav></div>
+    
+      <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="analog.html">
+    analog
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="can.html">
+    can
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="gpio.html">
+    gpio
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="i2c.html">
+    i2c
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="interrupts.html">
+    interrupts
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="memory_copier.html">
+    memory copier
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="motor.html">
+    motor
+  </a>
+</li>
+
+
+<li class=" current active">
+  <a class="nav-link dropdown-item nav-internal" href="#" aria-current="page">
+    pwm
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="sensors.html">
+    sensors
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="serial.html">
+    serial
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="servo.html">
+    servo
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="spi.html">
+    spi
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="steady_clock.html">
+    steady clock
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="usb.html">
+    usb
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="lifetime.html">
+    lifetime
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="lock.html">
+    lock
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="memory.html">
+    memory
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="subscription.html">
+    subscription
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="waiter.html">
+    waiter
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="hal.html">
+    hal
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="containers.html">
+    containers
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="error.html">
+    error
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="functional.html">
+    functional
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="units.html">
+    units
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+    <div class="navbar-persistent--mobile">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="analog.html">
+    analog
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="can.html">
+    can
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="gpio.html">
+    gpio
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="i2c.html">
+    i2c
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="interrupts.html">
+    interrupts
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="memory_copier.html">
+    memory copier
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="motor.html">
+    motor
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
+    pwm
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="sensors.html">
+    sensors
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="serial.html">
+    serial
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="servo.html">
+    servo
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="spi.html">
+    spi
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="steady_clock.html">
+    steady clock
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="usb.html">
+    usb
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="lifetime.html">
+    lifetime
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="lock.html">
+    lock
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="memory.html">
+    memory
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="subscription.html">
+    subscription
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="waiter.html">
+    waiter
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="hal.html">
+    hal
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="containers.html">
+    containers
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="error.html">
+    error
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="functional.html">
+    functional
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="units.html">
+    units
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"></div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">pwm</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="pwm">
+<h1>pwm<a class="headerlink" href="#pwm" title="Link to this heading">#</a></h1>
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal5pwm16E">
+<span id="_CPPv3N3hal5pwm16E"></span><span id="_CPPv2N3hal5pwm16E"></span><span id="hal::pwm16"></span><span class="target" id="classhal_1_1pwm16"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pwm16</span></span></span><a class="headerlink" href="#_CPPv4N3hal5pwm16E" title="Link to this definition">#</a><br /></dt>
+<dd><p>Pulse Width Modulation (PWM) hardware abstraction: a group of outputs that share one frequency. </p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>  ____________________       _
+ |                    |     |
+_|                    |_____|
+ ^                    ^     ^
+ |&lt;------ high ------&gt;|&lt;low&gt;|
+
+ HIGH Duration = 20 segments
+ LOW Duration =  5 segments
+ Duty Cycle = 20 / (20 + 5) = 80%
+
+ If each segment is 1us then the period is 25us
+ Thus frequency is (1 / 25us) = 40kHz
+</pre></div>
+</div>
+<p>The outputs are <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1pwm16__channel"><span class="std std-ref"><span class="pre">hal::pwm16_channel</span></span></a></code>s, from <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1pwm16_1af549d24b40199948782e6e150d7d1e10"><span class="std std-ref"><span class="pre">channels()</span></span></a></code>. Most PWM hardware has several outputs that share a frequency, so this one interface covers a single output too: an implementation with one output has one channel. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal5pwm168channelsEv">
+<span id="_CPPv3N3hal5pwm168channelsEv"></span><span id="_CPPv2N3hal5pwm168channelsEv"></span><span id="hal::pwm16::channels"></span><span class="target" id="classhal_1_1pwm16_1af549d24b40199948782e6e150d7d1e10"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal18pwm16_channel_viewE" title="hal::pwm16_channel_view"><span class="n"><span class="pre">pwm16_channel_view</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">channels</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal5pwm168channelsEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>This PWM’s outputs, in order: channel <code class="docutils literal notranslate"><span class="pre">n</span></code> is output <code class="docutils literal notranslate"><span class="pre">n</span></code>. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#classhal_1_1pwm16__channel__view"><span class="std std-ref">pwm16_channel_view</span></a> - every channel. It refers to this object and must not outlive it. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal5pwm169frequencyE5hertz">
+<span id="_CPPv3N3hal5pwm169frequencyE5hertz"></span><span id="_CPPv2N3hal5pwm169frequencyE5hertz"></span><span id="hal::pwm16::frequency__hertz"></span><span class="target" id="classhal_1_1pwm16_1af03fd1d996218d8f67b918d1cc53687d"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">frequency</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="units.html#_CPPv4N3hal5hertzE" title="hal::hertz"><span class="n"><span class="pre">hertz</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_frequency</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal5pwm169frequencyE5hertz" title="Link to this definition">#</a><br /></dt>
+<dd><p>Set the frequency of every channel. </p>
+<p>The hardware may not be able to make <code class="docutils literal notranslate"><span class="pre">p_frequency</span></code> exactly; it makes the closest it can. <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1pwm16_1aea8d7fa19a5b354916a5b1a27fcd78ae"><span class="std std-ref"><span class="pre">frequency()</span></span></a></code> reports what it made.</p>
+<p>Each channel keeps its duty cycle, up to the precision the new frequency allows.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_frequency</strong> – - the frequency to run at </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal5pwm169frequencyEv">
+<span id="_CPPv3N3hal5pwm169frequencyEv"></span><span id="_CPPv2N3hal5pwm169frequencyEv"></span><span id="hal::pwm16::frequency"></span><span class="target" id="classhal_1_1pwm16_1aea8d7fa19a5b354916a5b1a27fcd78ae"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="units.html#_CPPv4N3hal5hertzE" title="hal::hertz"><span class="n"><span class="pre">hertz</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">frequency</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal5pwm169frequencyEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>The frequency every channel runs at, read from the hardware. </p>
+<p>Derived from the hardware’s settings, not from a stored request, so it is what the outputs actually run at, apart from jitter in the hardware’s own clock.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>hertz - the frequency </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal13pwm16_channelE">
+<span id="_CPPv3N3hal13pwm16_channelE"></span><span id="_CPPv2N3hal13pwm16_channelE"></span><span id="hal::pwm16_channel"></span><span class="target" id="classhal_1_1pwm16__channel"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pwm16_channel</span></span></span><a class="headerlink" href="#_CPPv4N3hal13pwm16_channelE" title="Link to this definition">#</a><br /></dt>
+<dd><p>One output of a <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1pwm16"><span class="std std-ref"><span class="pre">hal::pwm16</span></span></a></code>: a view that sets its duty cycle. </p>
+<p>A channel is a <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1pwm16"><span class="std std-ref"><span class="pre">hal::pwm16</span></span></a></code> and the number of one of its outputs. Only a <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1pwm16__channel__view"><span class="std std-ref"><span class="pre">hal::pwm16_channel_view</span></span></a></code> makes channels, so a channel always names an output that exists. Get one from <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1pwm16_1af549d24b40199948782e6e150d7d1e10"><span class="std std-ref"><span class="pre">hal::pwm16::channels()</span></span></a></code>.</p>
+<p>A device driver that drives one output takes a <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1pwm16__channel"><span class="std std-ref"><span class="pre">hal::pwm16_channel</span></span></a></code> by value. One that drives several consecutive outputs together takes a <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1pwm16__channel__view"><span class="std std-ref"><span class="pre">hal::pwm16_channel_view</span></span></a></code>; one that drives outputs that may not be consecutive takes a <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1pwm16__channel"><span class="std std-ref"><span class="pre">hal::pwm16_channel</span></span></a></code> for each. None of them can change the frequency, which all of a <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1pwm16"><span class="std std-ref"><span class="pre">hal::pwm16</span></span></a></code>’s channels share: a driver that needs to set it takes the whole <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1pwm16"><span class="std std-ref"><span class="pre">hal::pwm16</span></span></a></code>.</p>
+<p>Channels can be copied. Every copy drives the same output, and the last duty cycle written wins: nothing stops two drivers from sharing one.</p>
+<p>Its layout is part of the ABI, since libraries hold channels by value. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK3hal13pwm16_channel10duty_cycleE10upercent16">
+<span id="_CPPv3NK3hal13pwm16_channel10duty_cycleE10upercent16"></span><span id="_CPPv2NK3hal13pwm16_channel10duty_cycleE10upercent16"></span><span id="hal::pwm16_channel::duty_cycle__upercent16C"></span><span class="target" id="classhal_1_1pwm16__channel_1a8ad6e89ac387efe97acc365575a2e521"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">duty_cycle</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="units.html#_CPPv4N3hal10upercent16E" title="hal::upercent16"><span class="n"><span class="pre">upercent16</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_duty_cycle</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK3hal13pwm16_channel10duty_cycleE10upercent16" title="Link to this definition">#</a><br /></dt>
+<dd><p>Set the duty cycle, from the next period on where the hardware allows. </p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">channel</span><span class="p">.</span><span class="n">duty_cycle</span><span class="p">(</span><span class="mf">0.25f</span><span class="p">);</span><span class="w">                   </span><span class="c1">// 25%</span>
+<span class="n">channel</span><span class="p">.</span><span class="n">duty_cycle</span><span class="p">(</span><span class="n">hal</span><span class="o">::</span><span class="n">scale</span><span class="p">{</span><span class="w"> </span><span class="mi">25</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span><span class="w"> </span><span class="p">});</span><span class="w">   </span><span class="c1">// 25%</span>
+<span class="n">channel</span><span class="p">.</span><span class="n">duty_cycle</span><span class="p">(</span><span class="n">hal</span><span class="o">::</span><span class="n">upercent16</span><span class="p">(</span><span class="mi">16'384</span><span class="p">));</span><span class="w"> </span><span class="c1">// 25%, already scaled</span>
+</pre></div>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_duty_cycle</strong> – - 0% to 100%; see <code class="docutils literal notranslate"><a class="reference internal" href="units.html#classhal_1_1upercent"><span class="std std-ref"><span class="pre">hal::upercent</span></span></a></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK3hal13pwm16_channel9frequencyEv">
+<span id="_CPPv3NK3hal13pwm16_channel9frequencyEv"></span><span id="_CPPv2NK3hal13pwm16_channel9frequencyEv"></span><span id="hal::pwm16_channel::frequencyC"></span><span class="target" id="classhal_1_1pwm16__channel_1a3b95ee9868a89ef0fb0a5b3296670ade"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="units.html#_CPPv4N3hal5hertzE" title="hal::hertz"><span class="n"><span class="pre">hertz</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">frequency</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK3hal13pwm16_channel9frequencyEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>The frequency this channel runs at, read from the hardware. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>hertz - the frequency, shared by every channel of its <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1pwm16"><span class="std std-ref"><span class="pre">pwm16</span></span></a></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal18pwm16_channel_viewE">
+<span id="_CPPv3N3hal18pwm16_channel_viewE"></span><span id="_CPPv2N3hal18pwm16_channel_viewE"></span><span id="hal::pwm16_channel_view"></span><span class="target" id="classhal_1_1pwm16__channel__view"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pwm16_channel_view</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">ranges</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">view_interface</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N3hal18pwm16_channel_viewE" title="hal::pwm16_channel_view"><span class="n"><span class="pre">pwm16_channel_view</span></span></a><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv4N3hal18pwm16_channel_viewE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Consecutive outputs of a <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1pwm16"><span class="std std-ref"><span class="pre">hal::pwm16</span></span></a></code>, as a range of channels. </p>
+<p>A non-owning view, like <code class="docutils literal notranslate"><span class="pre">std::span</span></code>, and sliced like one: <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1pwm16__channel__view_1a752bf40a38634aaed92702fc449a295b"><span class="std std-ref"><span class="pre">first()</span></span></a></code>, <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1pwm16__channel__view_1a4dd4e5c4e99792c237440938f801590b"><span class="std std-ref"><span class="pre">last()</span></span></a></code> and <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1pwm16__channel__view_1ac3262a2c4b9a2e6540b0339ad8282158"><span class="std std-ref"><span class="pre">subspan()</span></span></a></code>. Its channels are made as they are read, so it holds no memory of its own. It models <code class="docutils literal notranslate"><span class="pre">std::ranges::view</span></code>, <code class="docutils literal notranslate"><span class="pre">std::ranges::random_access_range</span></code>, <code class="docutils literal notranslate"><span class="pre">std::ranges::sized_range</span></code> and <code class="docutils literal notranslate"><span class="pre">std::ranges::borrowed_range</span></code>, so it works with range-for and <code class="docutils literal notranslate"><span class="pre">std::ranges</span></code> algorithms.</p>
+<p><code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1pwm16__channel__view_1abbf4b9b9e6e16a314220ec5d31a73199"><span class="std std-ref"><span class="pre">duty_cycles()</span></span></a></code> sets all of its channels with one call to the implementation, which can set them together: in one bus transaction for a chip such as the PCA9685, or in the same period for a timer.</p>
+<p>Slicing past the end gives a shorter view instead of undefined behavior, and <code class="docutils literal notranslate"><span class="pre">operator[]</span></code> checks its index, so a channel from a view always names an output that exists.</p>
+<p>Its layout is part of the ABI, since libraries hold views by value. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal18pwm16_channel_view5beginEv">
+<span id="_CPPv3N3hal18pwm16_channel_view5beginEv"></span><span id="_CPPv2N3hal18pwm16_channel_view5beginEv"></span><span id="hal::pwm16_channel_view::beginCE"></span><span class="target" id="classhal_1_1pwm16__channel__view_1a5036c319def76877c4b343ab88a25135"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal18pwm16_channel_view8iteratorE" title="hal::pwm16_channel_view::iterator"><span class="n"><span class="pre">iterator</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">begin</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hal18pwm16_channel_view5beginEv" title="Link to this definition">#</a><br /></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>iterator - at the first channel </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal18pwm16_channel_view3endEv">
+<span id="_CPPv3N3hal18pwm16_channel_view3endEv"></span><span id="_CPPv2N3hal18pwm16_channel_view3endEv"></span><span id="hal::pwm16_channel_view::endCE"></span><span class="target" id="classhal_1_1pwm16__channel__view_1a3bf0cdc60e16eff859d865d34df19c6c"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal18pwm16_channel_view8iteratorE" title="hal::pwm16_channel_view::iterator"><span class="n"><span class="pre">iterator</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">end</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hal18pwm16_channel_view3endEv" title="Link to this definition">#</a><br /></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>iterator - just past the last channel </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK3hal18pwm16_channel_view4sizeEv">
+<span id="_CPPv3NK3hal18pwm16_channel_view4sizeEv"></span><span id="_CPPv2NK3hal18pwm16_channel_view4sizeEv"></span><span id="hal::pwm16_channel_view::sizeCCE"></span><span class="target" id="classhal_1_1pwm16__channel__view_1a1324f68d99818fd8a152879f0df675b4"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">size</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4NK3hal18pwm16_channel_view4sizeEv" title="Link to this definition">#</a><br /></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>std::size_t - the number of channels </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal18pwm16_channel_viewixENSt6size_tE">
+<span id="_CPPv3N3hal18pwm16_channel_viewixENSt6size_tE"></span><span id="_CPPv2N3hal18pwm16_channel_viewixENSt6size_tE"></span><span id="hal::pwm16_channel_view::subscript-operator__std::s"></span><span class="target" id="classhal_1_1pwm16__channel__view_1abaa825cabed72e6f34bb504e50267ae6"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal13pwm16_channelE" title="hal::pwm16_channel"><span class="n"><span class="pre">pwm16_channel</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">[]</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_index</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal18pwm16_channel_viewixENSt6size_tE" title="Link to this definition">#</a><br /></dt>
+<dd><p>One channel of the view. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_index</strong> – - 0 for the view’s first channel </p>
+</dd>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">hal</span><span class="p">::</span><a class="reference internal" href="error.html#_CPPv4N3hal22argument_out_of_domainE" title="hal::argument_out_of_domain"><span class="n">argument_out_of_domain</span></a></span></span> – - if <code class="docutils literal notranslate"><span class="pre">p_index</span></code> is <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1pwm16__channel__view_1a1324f68d99818fd8a152879f0df675b4"><span class="std std-ref"><span class="pre">size()</span></span></a></code> or more </p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#classhal_1_1pwm16__channel"><span class="std std-ref">pwm16_channel</span></a> - the channel </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal18pwm16_channel_view5firstENSt6size_tE">
+<span id="_CPPv3N3hal18pwm16_channel_view5firstENSt6size_tE"></span><span id="_CPPv2N3hal18pwm16_channel_view5firstENSt6size_tE"></span><span id="hal::pwm16_channel_view::first__std::sCE"></span><span class="target" id="classhal_1_1pwm16__channel__view_1a752bf40a38634aaed92702fc449a295b"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal18pwm16_channel_viewE" title="hal::pwm16_channel_view"><span class="n"><span class="pre">pwm16_channel_view</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">first</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_count</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hal18pwm16_channel_view5firstENSt6size_tE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The first <code class="docutils literal notranslate"><span class="pre">p_count</span></code> channels, or all of them if there are fewer. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_count</strong> – - how many </p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#classhal_1_1pwm16__channel__view"><span class="std std-ref">pwm16_channel_view</span></a> - the channels </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal18pwm16_channel_view4lastENSt6size_tE">
+<span id="_CPPv3N3hal18pwm16_channel_view4lastENSt6size_tE"></span><span id="_CPPv2N3hal18pwm16_channel_view4lastENSt6size_tE"></span><span id="hal::pwm16_channel_view::last__std::sCE"></span><span class="target" id="classhal_1_1pwm16__channel__view_1a4dd4e5c4e99792c237440938f801590b"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal18pwm16_channel_viewE" title="hal::pwm16_channel_view"><span class="n"><span class="pre">pwm16_channel_view</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">last</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_count</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hal18pwm16_channel_view4lastENSt6size_tE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The last <code class="docutils literal notranslate"><span class="pre">p_count</span></code> channels, or all of them if there are fewer. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_count</strong> – - how many </p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#classhal_1_1pwm16__channel__view"><span class="std std-ref">pwm16_channel_view</span></a> - the channels </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal18pwm16_channel_view7subspanENSt6size_tENSt6size_tE">
+<span id="_CPPv3N3hal18pwm16_channel_view7subspanENSt6size_tENSt6size_tE"></span><span id="_CPPv2N3hal18pwm16_channel_view7subspanENSt6size_tENSt6size_tE"></span><span id="hal::pwm16_channel_view::subspan__std::s.std::sCE"></span><span class="target" id="classhal_1_1pwm16__channel__view_1ac3262a2c4b9a2e6540b0339ad8282158"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal18pwm16_channel_viewE" title="hal::pwm16_channel_view"><span class="n"><span class="pre">pwm16_channel_view</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">subspan</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_offset</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_count</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hal18pwm16_channel_view7subspanENSt6size_tENSt6size_tE" title="Link to this definition">#</a><br /></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">p_count</span></code> channels from <code class="docutils literal notranslate"><span class="pre">p_offset</span></code>, cut off at the end </p>
+<p>An offset past the end gives an empty view.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>p_offset</strong> – - the index of the first channel </p></li>
+<li><p><strong>p_count</strong> – - how many </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#classhal_1_1pwm16__channel__view"><span class="std std-ref">pwm16_channel_view</span></a> - the channels </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK3hal18pwm16_channel_view11duty_cyclesENSt4spanIK10upercent16EE">
+<span id="_CPPv3NK3hal18pwm16_channel_view11duty_cyclesENSt4spanIK10upercent16EE"></span><span id="_CPPv2NK3hal18pwm16_channel_view11duty_cyclesENSt4spanIK10upercent16EE"></span><span id="hal::pwm16_channel_view::duty_cycles__std::span:upercent16C:C"></span><span class="target" id="classhal_1_1pwm16__channel__view_1abbf4b9b9e6e16a314220ec5d31a73199"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">duty_cycles</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">span</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="units.html#_CPPv4N3hal10upercent16E" title="hal::upercent16"><span class="n"><span class="pre">upercent16</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_duty_cycles</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK3hal18pwm16_channel_view11duty_cyclesENSt4spanIK10upercent16EE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Set the channels’ duty cycles together. </p>
+<p>Channel <code class="docutils literal notranslate"><span class="pre">n</span></code> gets duty cycle <code class="docutils literal notranslate"><span class="pre">n</span></code>; if one is longer, its extra entries are left out. One call to the implementation sets them all.</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">phases</span><span class="p">.</span><span class="n">duty_cycles</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">array</span><span class="o">&lt;</span><span class="n">hal</span><span class="o">::</span><span class="n">upercent16</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="o">&gt;</span><span class="p">{</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="p">});</span>
+</pre></div>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_duty_cycles</strong> – - a duty cycle for each channel </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal18pwm16_channel_view8iteratorE">
+<span id="_CPPv3N3hal18pwm16_channel_view8iteratorE"></span><span id="_CPPv2N3hal18pwm16_channel_view8iteratorE"></span><span id="hal::pwm16_channel_view::iterator"></span><span class="target" id="classhal_1_1pwm16__channel__view_1_1iterator"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">iterator</span></span></span><a class="headerlink" href="#_CPPv4N3hal18pwm16_channel_view8iteratorE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Walks the channels in order, making each as it is read. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-types">Public Types</p>
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal18pwm16_channel_view8iterator16iterator_conceptE">
+<span id="_CPPv3N3hal18pwm16_channel_view8iterator16iterator_conceptE"></span><span id="_CPPv2N3hal18pwm16_channel_view8iterator16iterator_conceptE"></span><span class="target" id="classhal_1_1pwm16__channel__view_1_1iterator_1aeaa3a65f9d4f2f285317c56c5fd20634"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">iterator_concept</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">random_access_iterator_tag</span></span><a class="headerlink" href="#_CPPv4N3hal18pwm16_channel_view8iterator16iterator_conceptE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Random access, like <code class="docutils literal notranslate"><span class="pre">std::ranges::iota_view</span></code>’s iterator. </p>
+</dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal18pwm16_channel_view8iterator17iterator_categoryE">
+<span id="_CPPv3N3hal18pwm16_channel_view8iterator17iterator_categoryE"></span><span id="_CPPv2N3hal18pwm16_channel_view8iterator17iterator_categoryE"></span><span class="target" id="classhal_1_1pwm16__channel__view_1_1iterator_1ac0a8d1448c87ad620e66754eaffe2eb6"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">iterator_category</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">input_iterator_tag</span></span><a class="headerlink" href="#_CPPv4N3hal18pwm16_channel_view8iterator17iterator_categoryE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Input only for algorithms from before C++20: it returns channels by value </p>
+</dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal18pwm16_channel_view8iterator10value_typeE">
+<span id="_CPPv3N3hal18pwm16_channel_view8iterator10value_typeE"></span><span id="_CPPv2N3hal18pwm16_channel_view8iterator10value_typeE"></span><span class="target" id="classhal_1_1pwm16__channel__view_1_1iterator_1ac22a89908c45bf98feb8b1cf718d961c"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">value_type</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal13pwm16_channelE" title="hal::pwm16_channel"><span class="n"><span class="pre">pwm16_channel</span></span></a><a class="headerlink" href="#_CPPv4N3hal18pwm16_channel_view8iterator10value_typeE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The channel it reads. </p>
+</dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal18pwm16_channel_view8iterator15difference_typeE">
+<span id="_CPPv3N3hal18pwm16_channel_view8iterator15difference_typeE"></span><span id="_CPPv2N3hal18pwm16_channel_view8iterator15difference_typeE"></span><span class="target" id="classhal_1_1pwm16__channel__view_1_1iterator_1ac5ac57aac7825667e337996e28af24bd"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">difference_type</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">ptrdiff_t</span></span><a class="headerlink" href="#_CPPv4N3hal18pwm16_channel_view8iterator15difference_typeE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The type of the distance between two iterators. </p>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal18pwm16_channel_view8iterator8iteratorEv">
+<span id="_CPPv3N3hal18pwm16_channel_view8iterator8iteratorEv"></span><span id="_CPPv2N3hal18pwm16_channel_view8iterator8iteratorEv"></span><span id="hal::pwm16_channel_view::iterator::iteratorCE"></span><span class="target" id="classhal_1_1pwm16__channel__view_1_1iterator_1af27b9127892babd478dc0f2d3d54784e"></span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">iterator</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">default</span></span><a class="headerlink" href="#_CPPv4N3hal18pwm16_channel_view8iterator8iteratorEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>An iterator that refers to no view. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK3hal18pwm16_channel_view8iteratormlEv">
+<span id="_CPPv3NK3hal18pwm16_channel_view8iteratormlEv"></span><span id="_CPPv2NK3hal18pwm16_channel_view8iteratormlEv"></span><span id="hal::pwm16_channel_view::iterator::mul-operatorCCE"></span><span class="target" id="classhal_1_1pwm16__channel__view_1_1iterator_1a47b5d23f8ebbc52b39e714ae6e9ac3ca"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal13pwm16_channelE" title="hal::pwm16_channel"><span class="n"><span class="pre">pwm16_channel</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">*</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4NK3hal18pwm16_channel_view8iteratormlEv" title="Link to this definition">#</a><br /></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#classhal_1_1pwm16__channel"><span class="std std-ref">pwm16_channel</span></a> - the channel it points at </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK3hal18pwm16_channel_view8iteratorixE15difference_type">
+<span id="_CPPv3NK3hal18pwm16_channel_view8iteratorixE15difference_type"></span><span id="_CPPv2NK3hal18pwm16_channel_view8iteratorixE15difference_type"></span><span id="hal::pwm16_channel_view::iterator::subscript-operator__difference_typeCCE"></span><span class="target" id="classhal_1_1pwm16__channel__view_1_1iterator_1a2e240342317e1471dfd29b00dee07a45"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal13pwm16_channelE" title="hal::pwm16_channel"><span class="n"><span class="pre">pwm16_channel</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">[]</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hal18pwm16_channel_view8iterator15difference_typeE" title="hal::pwm16_channel_view::iterator::difference_type"><span class="n"><span class="pre">difference_type</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_offset</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4NK3hal18pwm16_channel_view8iteratorixE15difference_type" title="Link to this definition">#</a><br /></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#classhal_1_1pwm16__channel"><span class="std std-ref">pwm16_channel</span></a> - the channel <code class="docutils literal notranslate"><span class="pre">p_offset</span></code> after this one </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal18pwm16_channel_view8iteratorppEv">
+<span id="_CPPv3N3hal18pwm16_channel_view8iteratorppEv"></span><span id="_CPPv2N3hal18pwm16_channel_view8iteratorppEv"></span><span id="hal::pwm16_channel_view::iterator::inc-operatorCE"></span><span class="target" id="classhal_1_1pwm16__channel__view_1_1iterator_1a17a56a518fcbca88da3557e67042b339"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal18pwm16_channel_view8iteratorE" title="hal::pwm16_channel_view::iterator"><span class="n"><span class="pre">iterator</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">++</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hal18pwm16_channel_view8iteratorppEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Move to the next channel. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal18pwm16_channel_view8iteratorppEi">
+<span id="_CPPv3N3hal18pwm16_channel_view8iteratorppEi"></span><span id="_CPPv2N3hal18pwm16_channel_view8iteratorppEi"></span><span id="hal::pwm16_channel_view::iterator::inc-operator__iCE"></span><span class="target" id="classhal_1_1pwm16__channel__view_1_1iterator_1a2aaddd668d0beda99ad24b7241e92e8e"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal18pwm16_channel_view8iteratorE" title="hal::pwm16_channel_view::iterator"><span class="n"><span class="pre">iterator</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">++</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hal18pwm16_channel_view8iteratorppEi" title="Link to this definition">#</a><br /></dt>
+<dd><p>Move to the next channel, returning where it was. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal18pwm16_channel_view8iteratormmEv">
+<span id="_CPPv3N3hal18pwm16_channel_view8iteratormmEv"></span><span id="_CPPv2N3hal18pwm16_channel_view8iteratormmEv"></span><span id="hal::pwm16_channel_view::iterator::dec-operatorCE"></span><span class="target" id="classhal_1_1pwm16__channel__view_1_1iterator_1a3f51d90d72ac6ea62fcfa84ec6f2cdd4"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal18pwm16_channel_view8iteratorE" title="hal::pwm16_channel_view::iterator"><span class="n"><span class="pre">iterator</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">--</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hal18pwm16_channel_view8iteratormmEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Move to the previous channel. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal18pwm16_channel_view8iteratormmEi">
+<span id="_CPPv3N3hal18pwm16_channel_view8iteratormmEi"></span><span id="_CPPv2N3hal18pwm16_channel_view8iteratormmEi"></span><span id="hal::pwm16_channel_view::iterator::dec-operator__iCE"></span><span class="target" id="classhal_1_1pwm16__channel__view_1_1iterator_1aaac7ed0a201bbf80ee37b9c675984554"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal18pwm16_channel_view8iteratorE" title="hal::pwm16_channel_view::iterator"><span class="n"><span class="pre">iterator</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">--</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hal18pwm16_channel_view8iteratormmEi" title="Link to this definition">#</a><br /></dt>
+<dd><p>Move to the previous channel, returning where it was. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal18pwm16_channel_view8iteratorpLE15difference_type">
+<span id="_CPPv3N3hal18pwm16_channel_view8iteratorpLE15difference_type"></span><span id="_CPPv2N3hal18pwm16_channel_view8iteratorpLE15difference_type"></span><span id="hal::pwm16_channel_view::iterator::add-assign-operator__difference_typeCE"></span><span class="target" id="classhal_1_1pwm16__channel__view_1_1iterator_1aa548a42231d4559926240cfded9a15d6"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal18pwm16_channel_view8iteratorE" title="hal::pwm16_channel_view::iterator"><span class="n"><span class="pre">iterator</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">+=</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hal18pwm16_channel_view8iterator15difference_typeE" title="hal::pwm16_channel_view::iterator::difference_type"><span class="n"><span class="pre">difference_type</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_offset</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hal18pwm16_channel_view8iteratorpLE15difference_type" title="Link to this definition">#</a><br /></dt>
+<dd><p>Move <code class="docutils literal notranslate"><span class="pre">p_offset</span></code> channels. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal18pwm16_channel_view8iteratormIE15difference_type">
+<span id="_CPPv3N3hal18pwm16_channel_view8iteratormIE15difference_type"></span><span id="_CPPv2N3hal18pwm16_channel_view8iteratormIE15difference_type"></span><span id="hal::pwm16_channel_view::iterator::sub-assign-operator__difference_typeCE"></span><span class="target" id="classhal_1_1pwm16__channel__view_1_1iterator_1a4e2167d6f2571532201400734b1d9457"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal18pwm16_channel_view8iteratorE" title="hal::pwm16_channel_view::iterator"><span class="n"><span class="pre">iterator</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">-=</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hal18pwm16_channel_view8iterator15difference_typeE" title="hal::pwm16_channel_view::iterator::difference_type"><span class="n"><span class="pre">difference_type</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_offset</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hal18pwm16_channel_view8iteratormIE15difference_type" title="Link to this definition">#</a><br /></dt>
+<dd><p>Move <code class="docutils literal notranslate"><span class="pre">p_offset</span></code> channels back. </p>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-friends">Friends</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal18pwm16_channel_view8iteratorplE8iterator15difference_type">
+<span id="_CPPv3N3hal18pwm16_channel_view8iteratorplE8iterator15difference_type"></span><span id="_CPPv2N3hal18pwm16_channel_view8iteratorplE8iterator15difference_type"></span><span id="hal::pwm16_channel_view::iterator::add-operator__iterator.difference_typeCE"></span><span class="target" id="classhal_1_1pwm16__channel__view_1_1iterator_1a6e7ebc3a85b7e6f5485caf007fdf5060"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">friend</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal18pwm16_channel_view8iteratorE" title="hal::pwm16_channel_view::iterator"><span class="n"><span class="pre">iterator</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">+</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hal18pwm16_channel_view8iteratorE" title="hal::pwm16_channel_view::iterator"><span class="n"><span class="pre">iterator</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_iterator</span></span>, <a class="reference internal" href="#_CPPv4N3hal18pwm16_channel_view8iterator15difference_typeE" title="hal::pwm16_channel_view::iterator::difference_type"><span class="n"><span class="pre">difference_type</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_offset</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hal18pwm16_channel_view8iteratorplE8iterator15difference_type" title="Link to this definition">#</a><br /></dt>
+<dd><p>An iterator <code class="docutils literal notranslate"><span class="pre">p_offset</span></code> channels after <code class="docutils literal notranslate"><span class="pre">p_iterator</span></code>. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal18pwm16_channel_view8iteratorplE15difference_type8iterator">
+<span id="_CPPv3N3hal18pwm16_channel_view8iteratorplE15difference_type8iterator"></span><span id="_CPPv2N3hal18pwm16_channel_view8iteratorplE15difference_type8iterator"></span><span id="hal::pwm16_channel_view::iterator::add-operator__difference_type.iteratorCE"></span><span class="target" id="classhal_1_1pwm16__channel__view_1_1iterator_1a14e3aa7b7b84218fe3ecc87a459da242"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">friend</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal18pwm16_channel_view8iteratorE" title="hal::pwm16_channel_view::iterator"><span class="n"><span class="pre">iterator</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">+</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hal18pwm16_channel_view8iterator15difference_typeE" title="hal::pwm16_channel_view::iterator::difference_type"><span class="n"><span class="pre">difference_type</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_offset</span></span>, <a class="reference internal" href="#_CPPv4N3hal18pwm16_channel_view8iteratorE" title="hal::pwm16_channel_view::iterator"><span class="n"><span class="pre">iterator</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_iterator</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hal18pwm16_channel_view8iteratorplE15difference_type8iterator" title="Link to this definition">#</a><br /></dt>
+<dd><p>An iterator <code class="docutils literal notranslate"><span class="pre">p_offset</span></code> channels after <code class="docutils literal notranslate"><span class="pre">p_iterator</span></code>. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal18pwm16_channel_view8iteratormiE8iterator15difference_type">
+<span id="_CPPv3N3hal18pwm16_channel_view8iteratormiE8iterator15difference_type"></span><span id="_CPPv2N3hal18pwm16_channel_view8iteratormiE8iterator15difference_type"></span><span id="hal::pwm16_channel_view::iterator::sub-operator__iterator.difference_typeCE"></span><span class="target" id="classhal_1_1pwm16__channel__view_1_1iterator_1a47100759819efb8edb3358c8c2c9f1c7"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">friend</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal18pwm16_channel_view8iteratorE" title="hal::pwm16_channel_view::iterator"><span class="n"><span class="pre">iterator</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">-</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hal18pwm16_channel_view8iteratorE" title="hal::pwm16_channel_view::iterator"><span class="n"><span class="pre">iterator</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_iterator</span></span>, <a class="reference internal" href="#_CPPv4N3hal18pwm16_channel_view8iterator15difference_typeE" title="hal::pwm16_channel_view::iterator::difference_type"><span class="n"><span class="pre">difference_type</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_offset</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hal18pwm16_channel_view8iteratormiE8iterator15difference_type" title="Link to this definition">#</a><br /></dt>
+<dd><p>An iterator <code class="docutils literal notranslate"><span class="pre">p_offset</span></code> channels before <code class="docutils literal notranslate"><span class="pre">p_iterator</span></code>. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal18pwm16_channel_view8iteratormiERK8iteratorRK8iterator">
+<span id="_CPPv3N3hal18pwm16_channel_view8iteratormiERK8iteratorRK8iterator"></span><span id="_CPPv2N3hal18pwm16_channel_view8iteratormiERK8iteratorRK8iterator"></span><span id="hal::pwm16_channel_view::iterator::sub-operator__iteratorCR.iteratorCRCE"></span><span class="target" id="classhal_1_1pwm16__channel__view_1_1iterator_1acd1f6fd99afa7017a161646b61e92fc6"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">friend</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal18pwm16_channel_view8iterator15difference_typeE" title="hal::pwm16_channel_view::iterator::difference_type"><span class="n"><span class="pre">difference_type</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">-</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hal18pwm16_channel_view8iteratorE" title="hal::pwm16_channel_view::iterator"><span class="n"><span class="pre">iterator</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_left</span></span>, <a class="reference internal" href="#_CPPv4N3hal18pwm16_channel_view8iteratorE" title="hal::pwm16_channel_view::iterator"><span class="n"><span class="pre">iterator</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_right</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hal18pwm16_channel_view8iteratormiERK8iteratorRK8iterator" title="Link to this definition">#</a><br /></dt>
+<dd><p>The number of channels from <code class="docutils literal notranslate"><span class="pre">p_right</span></code> to <code class="docutils literal notranslate"><span class="pre">p_left</span></code>. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal18pwm16_channel_view8iteratoreqERK8iteratorRK8iterator">
+<span id="_CPPv3N3hal18pwm16_channel_view8iteratoreqERK8iteratorRK8iterator"></span><span id="_CPPv2N3hal18pwm16_channel_view8iteratoreqERK8iteratorRK8iterator"></span><span id="hal::pwm16_channel_view::iterator::eq-operator__iteratorCR.iteratorCRCE"></span><span class="target" id="classhal_1_1pwm16__channel__view_1_1iterator_1a387e302e57d854dba8f029ba2c03c765"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">friend</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">==</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hal18pwm16_channel_view8iteratorE" title="hal::pwm16_channel_view::iterator"><span class="n"><span class="pre">iterator</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_left</span></span>, <a class="reference internal" href="#_CPPv4N3hal18pwm16_channel_view8iteratorE" title="hal::pwm16_channel_view::iterator"><span class="n"><span class="pre">iterator</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_right</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hal18pwm16_channel_view8iteratoreqERK8iteratorRK8iterator" title="Link to this definition">#</a><br /></dt>
+<dd><p>Iterators of one view are equal at the same channel. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal18pwm16_channel_view8iteratorssERK8iteratorRK8iterator">
+<span id="_CPPv3N3hal18pwm16_channel_view8iteratorssERK8iteratorRK8iterator"></span><span id="_CPPv2N3hal18pwm16_channel_view8iteratorssERK8iteratorRK8iterator"></span><span class="target" id="classhal_1_1pwm16__channel__view_1_1iterator_1ae6b268647c97899d81f4774a43526c24"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">friend</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">strong_ordering</span></span><span class="w"> </span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">&lt;=&gt;</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hal18pwm16_channel_view8iteratorE" title="hal::pwm16_channel_view::iterator"><span class="n"><span class="pre">iterator</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_left</span></span>, <a class="reference internal" href="#_CPPv4N3hal18pwm16_channel_view8iteratorE" title="hal::pwm16_channel_view::iterator"><span class="n"><span class="pre">iterator</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_right</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hal18pwm16_channel_view8iteratorssERK8iteratorRK8iterator" title="Link to this definition">#</a><br /></dt>
+<dd><p>Iterators of one view order by channel. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal26throw_channel_out_of_rangeEPKv">
+<span id="_CPPv3N3hal26throw_channel_out_of_rangeEPKv"></span><span id="_CPPv2N3hal26throw_channel_out_of_rangeEPKv"></span><span id="hal::throw_channel_out_of_range__voidCP"></span><span class="target" id="namespacehal_1ad6dc1af97bde0e7b5f7f1502d22b626c"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">throw_channel_out_of_range</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">p_instance</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal26throw_channel_out_of_rangeEPKv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Kept out of line, so a checked index costs callers a compare and a call. </p>
+</dd></dl>
+
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="motor.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">motor</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="sensors.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">sensors</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal5pwm16E"><code class="docutils literal notranslate"><span class="pre">hal::pwm16</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal5pwm168channelsEv"><code class="docutils literal notranslate"><span class="pre">channels()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal5pwm169frequencyE5hertz"><code class="docutils literal notranslate"><span class="pre">frequency()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal5pwm169frequencyEv"><code class="docutils literal notranslate"><span class="pre">frequency()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal13pwm16_channelE"><code class="docutils literal notranslate"><span class="pre">hal::pwm16_channel</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hal13pwm16_channel10duty_cycleE10upercent16"><code class="docutils literal notranslate"><span class="pre">duty_cycle()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hal13pwm16_channel9frequencyEv"><code class="docutils literal notranslate"><span class="pre">frequency()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal18pwm16_channel_viewE"><code class="docutils literal notranslate"><span class="pre">hal::pwm16_channel_view</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal18pwm16_channel_view5beginEv"><code class="docutils literal notranslate"><span class="pre">begin()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal18pwm16_channel_view3endEv"><code class="docutils literal notranslate"><span class="pre">end()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hal18pwm16_channel_view4sizeEv"><code class="docutils literal notranslate"><span class="pre">size()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal18pwm16_channel_viewixENSt6size_tE"><code class="docutils literal notranslate"><span class="pre">operator[]()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal18pwm16_channel_view5firstENSt6size_tE"><code class="docutils literal notranslate"><span class="pre">first()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal18pwm16_channel_view4lastENSt6size_tE"><code class="docutils literal notranslate"><span class="pre">last()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal18pwm16_channel_view7subspanENSt6size_tENSt6size_tE"><code class="docutils literal notranslate"><span class="pre">subspan()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hal18pwm16_channel_view11duty_cyclesENSt4spanIK10upercent16EE"><code class="docutils literal notranslate"><span class="pre">duty_cycles()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal18pwm16_channel_view8iteratorE"><code class="docutils literal notranslate"><span class="pre">hal::pwm16_channel_view::iterator</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal18pwm16_channel_view8iterator16iterator_conceptE"><code class="docutils literal notranslate"><span class="pre">iterator_concept</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal18pwm16_channel_view8iterator17iterator_categoryE"><code class="docutils literal notranslate"><span class="pre">iterator_category</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal18pwm16_channel_view8iterator10value_typeE"><code class="docutils literal notranslate"><span class="pre">value_type</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal18pwm16_channel_view8iterator15difference_typeE"><code class="docutils literal notranslate"><span class="pre">difference_type</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal18pwm16_channel_view8iterator8iteratorEv"><code class="docutils literal notranslate"><span class="pre">iterator()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hal18pwm16_channel_view8iteratormlEv"><code class="docutils literal notranslate"><span class="pre">operator*()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hal18pwm16_channel_view8iteratorixE15difference_type"><code class="docutils literal notranslate"><span class="pre">operator[]()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal18pwm16_channel_view8iteratorppEv"><code class="docutils literal notranslate"><span class="pre">operator++()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal18pwm16_channel_view8iteratorppEi"><code class="docutils literal notranslate"><span class="pre">operator++()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal18pwm16_channel_view8iteratormmEv"><code class="docutils literal notranslate"><span class="pre">operator--()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal18pwm16_channel_view8iteratormmEi"><code class="docutils literal notranslate"><span class="pre">operator--()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal18pwm16_channel_view8iteratorpLE15difference_type"><code class="docutils literal notranslate"><span class="pre">operator+=()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal18pwm16_channel_view8iteratormIE15difference_type"><code class="docutils literal notranslate"><span class="pre">operator-=()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal18pwm16_channel_view8iteratorplE8iterator15difference_type"><code class="docutils literal notranslate"><span class="pre">operator+</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal18pwm16_channel_view8iteratorplE15difference_type8iterator"><code class="docutils literal notranslate"><span class="pre">operator+</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal18pwm16_channel_view8iteratormiE8iterator15difference_type"><code class="docutils literal notranslate"><span class="pre">operator-</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal18pwm16_channel_view8iteratormiERK8iteratorRK8iterator"><code class="docutils literal notranslate"><span class="pre">operator-</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal18pwm16_channel_view8iteratoreqERK8iteratorRK8iterator"><code class="docutils literal notranslate"><span class="pre">operator==</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal18pwm16_channel_view8iteratorssERK8iteratorRK8iterator"><code class="docutils literal notranslate"><span class="pre">operator&lt;=&gt;</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal26throw_channel_out_of_rangeEPKv"><code class="docutils literal notranslate"><span class="pre">throw_channel_out_of_range()</span></code></a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="_sources/pwm.md.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>
