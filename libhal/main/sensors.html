@@ -26,24 +26,24 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
-<link href="_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+  <link href="_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="_static/extra.css?v=e42c4877" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
-<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
     <script src="_static/documentation_options.js?v=5929fcd5"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'sensors';</script>
     <script>
-        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://libhal.github.io/api/libhal/switcher.json';
         DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'main';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
@@ -767,6 +767,7 @@
 <dt class="sig sig-object cpp" id="_CPPv4N3hal13accelerometerE">
 <span id="_CPPv3N3hal13accelerometerE"></span><span id="_CPPv2N3hal13accelerometerE"></span><span id="hal::accelerometer"></span><span class="target" id="classhal_1_1accelerometer"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">accelerometer</span></span></span><a class="headerlink" href="#_CPPv4N3hal13accelerometerE" title="Link to this definition">#</a><br /></dt>
 <dd><p>Acceleration sensing hardware abstraction interface. </p>
+<p>Each axis is a whole number of millionths of standard gravity (µg) in an <a class="reference internal" href="units.html#namespacehal_1a151d495998bf8da3a998d133343aca28"><span class="std std-ref">i64</span></a>. Accelerometer datasheets use g and mg. <code class="docutils literal notranslate"><span class="pre">hal::to_gravity()</span></code>, <code class="docutils literal notranslate"><span class="pre">hal::to_milli_gravity()</span></code> and <code class="docutils literal notranslate"><span class="pre">hal::to_meters_per_second_squared()</span></code> convert an axis for display. </p>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
 <dl class="cpp function">
@@ -789,19 +790,19 @@
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N3hal13accelerometer6read_t1xE">
-<span id="_CPPv3N3hal13accelerometer6read_t1xE"></span><span id="_CPPv2N3hal13accelerometer6read_t1xE"></span><span id="hal::accelerometer::read_t::x__acceleration"></span><span class="target" id="structhal_1_1accelerometer_1_1read__t_1a3b97b150a96c1ac77788e93097828794"></span><a class="reference internal" href="units.html#_CPPv4N3hal12accelerationE" title="hal::acceleration"><span class="n"><span class="pre">acceleration</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">x</span></span></span><a class="headerlink" href="#_CPPv4N3hal13accelerometer6read_t1xE" title="Link to this definition">#</a><br /></dt>
+<span id="_CPPv3N3hal13accelerometer6read_t1xE"></span><span id="_CPPv2N3hal13accelerometer6read_t1xE"></span><span id="hal::accelerometer::read_t::x__micro_gravity"></span><span class="target" id="structhal_1_1accelerometer_1_1read__t_1a535806a5c5097805a245a36dd49e346b"></span><span class="n"><span class="pre">micro_gravity</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">x</span></span></span><a class="headerlink" href="#_CPPv4N3hal13accelerometer6read_t1xE" title="Link to this definition">#</a><br /></dt>
 <dd><p>Acceleration in the X axis, relative to the device’s reference frame. </p>
 </dd></dl>
 
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N3hal13accelerometer6read_t1yE">
-<span id="_CPPv3N3hal13accelerometer6read_t1yE"></span><span id="_CPPv2N3hal13accelerometer6read_t1yE"></span><span id="hal::accelerometer::read_t::y__acceleration"></span><span class="target" id="structhal_1_1accelerometer_1_1read__t_1a468160d82ca01a3f753c0775f86b721d"></span><a class="reference internal" href="units.html#_CPPv4N3hal12accelerationE" title="hal::acceleration"><span class="n"><span class="pre">acceleration</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">y</span></span></span><a class="headerlink" href="#_CPPv4N3hal13accelerometer6read_t1yE" title="Link to this definition">#</a><br /></dt>
+<span id="_CPPv3N3hal13accelerometer6read_t1yE"></span><span id="_CPPv2N3hal13accelerometer6read_t1yE"></span><span id="hal::accelerometer::read_t::y__micro_gravity"></span><span class="target" id="structhal_1_1accelerometer_1_1read__t_1a1cb68c095b55ccbe9ed7ece64ffb8ce0"></span><span class="n"><span class="pre">micro_gravity</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">y</span></span></span><a class="headerlink" href="#_CPPv4N3hal13accelerometer6read_t1yE" title="Link to this definition">#</a><br /></dt>
 <dd><p>Acceleration in the Y axis, relative to the device’s reference frame. </p>
 </dd></dl>
 
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N3hal13accelerometer6read_t1zE">
-<span id="_CPPv3N3hal13accelerometer6read_t1zE"></span><span id="_CPPv2N3hal13accelerometer6read_t1zE"></span><span id="hal::accelerometer::read_t::z__acceleration"></span><span class="target" id="structhal_1_1accelerometer_1_1read__t_1affa5d8c4dbaa2469fcdb4818778ae499"></span><a class="reference internal" href="units.html#_CPPv4N3hal12accelerationE" title="hal::acceleration"><span class="n"><span class="pre">acceleration</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">z</span></span></span><a class="headerlink" href="#_CPPv4N3hal13accelerometer6read_t1zE" title="Link to this definition">#</a><br /></dt>
+<span id="_CPPv3N3hal13accelerometer6read_t1zE"></span><span id="_CPPv2N3hal13accelerometer6read_t1zE"></span><span id="hal::accelerometer::read_t::z__micro_gravity"></span><span class="target" id="structhal_1_1accelerometer_1_1read__t_1ad906cc925da19da9faae0ddc3fb9c52a"></span><span class="n"><span class="pre">micro_gravity</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">z</span></span></span><a class="headerlink" href="#_CPPv4N3hal13accelerometer6read_t1zE" title="Link to this definition">#</a><br /></dt>
 <dd><p>Acceleration in the Z axis, relative to the device’s reference frame. </p>
 </dd></dl>
 
@@ -814,15 +815,16 @@
 <dt class="sig sig-object cpp" id="_CPPv4N3hal23angular_velocity_sensorE">
 <span id="_CPPv3N3hal23angular_velocity_sensorE"></span><span id="_CPPv2N3hal23angular_velocity_sensorE"></span><span id="hal::angular_velocity_sensor"></span><span class="target" id="classhal_1_1angular__velocity__sensor"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">angular_velocity_sensor</span></span></span><a class="headerlink" href="#_CPPv4N3hal23angular_velocity_sensorE" title="Link to this definition">#</a><br /></dt>
 <dd><p>angular velocity sensor hardware abstraction interface </p>
+<p>Readings are whole microdegrees per second in an <a class="reference internal" href="units.html#namespacehal_1a151d495998bf8da3a998d133343aca28"><span class="std std-ref">i64</span></a>. Gyroscope and motor datasheets use degrees per second. The range is far past any motor or gyroscope. <code class="docutils literal notranslate"><span class="pre">hal::to_degrees_per_second()</span></code> and <code class="docutils literal notranslate"><span class="pre">hal::to_rpm()</span></code> convert a reading for display. </p>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hal23angular_velocity_sensor4readEv">
-<span id="_CPPv3N3hal23angular_velocity_sensor4readEv"></span><span id="_CPPv2N3hal23angular_velocity_sensor4readEv"></span><span id="hal::angular_velocity_sensor::read"></span><span class="target" id="classhal_1_1angular__velocity__sensor_1a2adc924b64201b25f9c01d8a70c552fd"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="units.html#_CPPv4N3hal16angular_velocityE" title="hal::angular_velocity"><span class="n"><span class="pre">angular_velocity</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">read</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal23angular_velocity_sensor4readEv" title="Link to this definition">#</a><br /></dt>
+<span id="_CPPv3N3hal23angular_velocity_sensor4readEv"></span><span id="_CPPv2N3hal23angular_velocity_sensor4readEv"></span><span id="hal::angular_velocity_sensor::read"></span><span class="target" id="classhal_1_1angular__velocity__sensor_1a4acfbc04d4e317fe3229b14fb32231ad"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="n"><span class="pre">microdegrees_per_second</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">read</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal23angular_velocity_sensor4readEv" title="Link to this definition">#</a><br /></dt>
 <dd><p>Reads the most up to date angular velocity from the sensor. </p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference internal" href="units.html#namespacehal_1a3758432be79552317081837f5e067e8a"><span class="std std-ref">angular_velocity</span></a> - angular velocity measured in revolutions per second </p>
+<dd class="field-odd"><p>microdegrees_per_second - the angular velocity, rounded to the nearest microdegree per second </p>
 </dd>
 </dl>
 </dd></dl>
@@ -834,15 +836,23 @@
 <dt class="sig sig-object cpp" id="_CPPv4N3hal14current_sensorE">
 <span id="_CPPv3N3hal14current_sensorE"></span><span id="_CPPv2N3hal14current_sensorE"></span><span id="hal::current_sensor"></span><span class="target" id="classhal_1_1current__sensor"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">current_sensor</span></span></span><a class="headerlink" href="#_CPPv4N3hal14current_sensorE" title="Link to this definition">#</a><br /></dt>
 <dd><p>current sensor hardware abstraction interface </p>
+<p>Readings are whole microamperes in an <a class="reference internal" href="units.html#namespacehal_1a151d495998bf8da3a998d133343aca28"><span class="std std-ref">i64</span></a>: up to about ±9.2 × 10¹² amperes, in 1 µA steps. Products and running totals of readings don’t overflow in practice. <code class="docutils literal notranslate"><span class="pre">hal::to_amperes()</span></code> and <code class="docutils literal notranslate"><span class="pre">hal::to_milliamperes()</span></code> convert a reading for display, as an integer or, with <code class="docutils literal notranslate"><span class="pre">&lt;float&gt;</span></code>, with its fraction.</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">auto</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">current</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sensor</span><span class="p">.</span><span class="n">read</span><span class="p">();</span>
+<span class="k">auto</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">power</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">current</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">voltage</span><span class="p">.</span><span class="n">read</span><span class="p">();</span><span class="w">  </span><span class="c1">// pW, exact up to 9.2 MW</span>
+<span class="k">auto</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">milliamps</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hal</span><span class="o">::</span><span class="n">to_milliamperes</span><span class="p">(</span><span class="n">current</span><span class="p">);</span>
+<span class="k">auto</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">amps</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hal</span><span class="o">::</span><span class="n">to_amperes</span><span class="o">&lt;</span><span class="kt">float</span><span class="o">&gt;</span><span class="p">(</span><span class="n">current</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>Dividing an <a class="reference internal" href="units.html#namespacehal_1a151d495998bf8da3a998d133343aca28"><span class="std std-ref">i64</span></a> by a value known only at run time is slow on 32-bit microcontrollers, over 1,000 cycles on a Cortex-M3 for a large value. Divide by constants, multiply by an inverse, or narrow to <a class="reference internal" href="units.html#namespacehal_1ad2a58ae3469955d5dfb02bd01bf381b8"><span class="std std-ref">i32</span></a> first. </p>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hal14current_sensor4readEv">
-<span id="_CPPv3N3hal14current_sensor4readEv"></span><span id="_CPPv2N3hal14current_sensor4readEv"></span><span id="hal::current_sensor::read"></span><span class="target" id="classhal_1_1current__sensor_1a13dad237956347fb037164493d2eda26"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="units.html#_CPPv4N3hal7amperesE" title="hal::amperes"><span class="n"><span class="pre">amperes</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">read</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal14current_sensor4readEv" title="Link to this definition">#</a><br /></dt>
+<span id="_CPPv3N3hal14current_sensor4readEv"></span><span id="_CPPv2N3hal14current_sensor4readEv"></span><span id="hal::current_sensor::read"></span><span class="target" id="classhal_1_1current__sensor_1a8e067eb4fca59481ce7851d8773e3313"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="n"><span class="pre">microamperes</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">read</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal14current_sensor4readEv" title="Link to this definition">#</a><br /></dt>
 <dd><p>Reads the most up to date current from the sensor. </p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>amperes - measured current in amps </p>
+<dd class="field-odd"><p>microamperes - the current, rounded to the nearest microampere </p>
 </dd>
 </dl>
 </dd></dl>
@@ -854,11 +864,11 @@
 <dt class="sig sig-object cpp" id="_CPPv4N3hal15distance_sensorE">
 <span id="_CPPv3N3hal15distance_sensorE"></span><span id="_CPPv2N3hal15distance_sensorE"></span><span id="hal::distance_sensor"></span><span class="target" id="classhal_1_1distance__sensor"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">distance_sensor</span></span></span><a class="headerlink" href="#_CPPv4N3hal15distance_sensorE" title="Link to this definition">#</a><br /></dt>
 <dd><p>Linear distance hardware abstraction interface. </p>
-<p>Examples of distance encoder are:</p>
+<p>A distance sensor reports either the distance to an object or how far something has moved along a line. Examples of distance sensors are:</p>
 <p><ul class="simple">
 <li><p>Linear Potentiometers</p></li>
-<li><p>LIDAR or TOF (time of flight) sensor</p></li>
-<li><p>Ultrasonic range finder</p></li>
+<li><p>LIDAR or TOF (time of flight) sensors</p></li>
+<li><p>Ultrasonic range finders</p></li>
 <li><p>Infrared Distance Sensors</p></li>
 <li><p>Linear Quadrature Encoders</p></li>
 <li><p>Linear Incremental Encoders</p></li>
@@ -866,46 +876,46 @@
 <li><p>Linear Magnetic Encoders</p></li>
 </ul>
 </p>
-<p>Distance sensors can be relative or absolute. Relative position means that the sensor can only see changes in rotation from where measurement started. In other words, at application start, relative encoders will start at 0. Absolute encoders know their position at all times. At application start, the absolute encoder will be able to determine its exact orientation relative to a frame of reference when read.</p>
-<p>Examples of relative rotation sensors are:</p>
+<p>Distance sensors can be relative or absolute. A relative sensor only sees movement since measurement started, so it reads 0 at application start. An absolute sensor knows its position, or the distance to its target, as soon as it is read.</p>
+<p>Examples of relative distance sensors are:</p>
 <p><ul class="simple">
-<li><p>Quadrature Encoders</p></li>
-<li><p>Incremental Encoders</p></li>
+<li><p>Linear Quadrature Encoders</p></li>
+<li><p>Linear Incremental Encoders</p></li>
 </ul>
 </p>
-<p>Examples of absolute rotation sensors are:</p>
+<p>Examples of absolute distance sensors are:</p>
 <p><ul class="simple">
-<li><p>Potentiometers</p></li>
-<li><p>Absolute Encoders</p></li>
-<li><p>Rotary Magnetic Encoders</p></li>
-<li><p>IMUs</p></li>
+<li><p>Linear Potentiometers</p></li>
+<li><p>Linear Absolute Encoders</p></li>
+<li><p>LIDAR, TOF, ultrasonic and infrared range finders</p></li>
 </ul>
 </p>
-<p>Distance sensors can also be finite or infinite. Finite meaning that the angle that can be reported is a fixed amount for the device. Infinite means that the encoder can continue rotating and adding more to its angle reading forever. Infinite rotation sensors tend to not have a physical stop that limits how much they can be rotated.</p>
-<p>Examples of finite rotation sensors are:</p>
+<p>Distance sensors can also be finite or infinite. A finite sensor reports within a fixed range, such as a potentiometer’s travel or a range finder’s maximum distance. An infinite sensor keeps adding to its reading for as long as the thing it measures moves, such as an encoder on a conveyor belt. Its reading is signed and never wraps: micrometers in an <a class="reference internal" href="units.html#namespacehal_1a151d495998bf8da3a998d133343aca28"><span class="std std-ref">i64</span></a> reach about 9.2 billion kilometers, so a lifetime of travel fits.</p>
+<p>Examples of finite distance sensors are:</p>
 <p><ul class="simple">
-<li><p>Potentiometers</p></li>
-<li><p>Absolute Encoders</p></li>
-<li><p>IMUs</p></li>
+<li><p>Linear Potentiometers</p></li>
+<li><p>Linear Absolute Encoders</p></li>
+<li><p>LIDAR, TOF, ultrasonic and infrared range finders</p></li>
 </ul>
 </p>
-<p>Examples of infinite rotation sensors are:</p>
+<p>Examples of infinite distance sensors are:</p>
 <p><ul class="simple">
-<li><p>Rotary Magnetic Encoders</p></li>
-<li><p>Quadrature Encoders</p></li>
-<li><p>Incremental Encoders</p></li>
+<li><p>Linear Quadrature Encoders</p></li>
+<li><p>Linear Incremental Encoders</p></li>
+<li><p>Linear Magnetic Encoders</p></li>
 </ul>
 </p>
-<p>This interface does not provide a means to determine these attributes of a rotation sensor as this is an application architecture decision. Drivers that implement this interface should document what kind of distance sensor it is such that a developer can determine its applicability to their application. The context of which sensor ought to be used for an application is solely known at architecture definition time and software should not be expected to at runtime, if the right type of rotation sensor was passed into the object. </p>
+<p>This interface does not report these attributes, because choosing a sensor is an application architecture decision. Drivers that implement this interface should document what kind of distance sensor they are, so a developer can judge whether one fits their application. Software should not be expected to check at run time whether it was given the right kind of sensor. </p>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hal15distance_sensor4readEv">
-<span id="_CPPv3N3hal15distance_sensor4readEv"></span><span id="_CPPv2N3hal15distance_sensor4readEv"></span><span id="hal::distance_sensor::read"></span><span class="target" id="classhal_1_1distance__sensor_1ac56e391b27c977e38b2457158722ef1b"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="units.html#_CPPv4N3hal6metersE" title="hal::meters"><span class="n"><span class="pre">meters</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">read</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal15distance_sensor4readEv" title="Link to this definition">#</a><br /></dt>
+<span id="_CPPv3N3hal15distance_sensor4readEv"></span><span id="_CPPv2N3hal15distance_sensor4readEv"></span><span id="hal::distance_sensor::read"></span><span class="target" id="classhal_1_1distance__sensor_1a1fae45bdf24ffb36a26bad03a6386ca4"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="n"><span class="pre">micrometers</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">read</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal15distance_sensor4readEv" title="Link to this definition">#</a><br /></dt>
 <dd><p>Read the current distance measured by the device. </p>
+<p>Readings are whole micrometers in an <a class="reference internal" href="units.html#namespacehal_1a151d495998bf8da3a998d133343aca28"><span class="std std-ref">i64</span></a>: up to about ±9.2 × 10¹² meters, in 1 µm steps. <code class="docutils literal notranslate"><span class="pre">hal::to_meters()</span></code> and <code class="docutils literal notranslate"><span class="pre">hal::to_millimeters()</span></code> convert a reading for display.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>meters - measured distance in meters </p>
+<dd class="field-odd"><p>micrometers - the distance, rounded to the nearest micrometer </p>
 </dd>
 </dl>
 </dd></dl>
@@ -917,6 +927,7 @@
 <dt class="sig sig-object cpp" id="_CPPv4N3hal9gyroscopeE">
 <span id="_CPPv3N3hal9gyroscopeE"></span><span id="_CPPv2N3hal9gyroscopeE"></span><span id="hal::gyroscope"></span><span class="target" id="classhal_1_1gyroscope"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">gyroscope</span></span></span><a class="headerlink" href="#_CPPv4N3hal9gyroscopeE" title="Link to this definition">#</a><br /></dt>
 <dd><p>Angular velocity sensing hardware abstraction interface. </p>
+<p>Each axis is a whole number of microdegrees per second in an <a class="reference internal" href="units.html#namespacehal_1a151d495998bf8da3a998d133343aca28"><span class="std std-ref">i64</span></a>. Gyroscope datasheets use degrees per second. <code class="docutils literal notranslate"><span class="pre">hal::to_degrees_per_second()</span></code> and <code class="docutils literal notranslate"><span class="pre">hal::to_rpm()</span></code> convert an axis for display. </p>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
 <dl class="cpp function">
@@ -925,7 +936,7 @@
 <dd><p>Read the latest angular velocity sensed by the device. </p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference internal" href="#structhal_1_1gyroscope_1_1read__t"><span class="std std-ref">read_t</span></a> - measured angular velocity on each axis, in revolutions per second </p>
+<dd class="field-odd"><p><a class="reference internal" href="#structhal_1_1gyroscope_1_1read__t"><span class="std std-ref">read_t</span></a> - measured angular velocity on each axis, in microdegrees per second </p>
 </dd>
 </dl>
 </dd></dl>
@@ -939,19 +950,19 @@
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N3hal9gyroscope6read_t1xE">
-<span id="_CPPv3N3hal9gyroscope6read_t1xE"></span><span id="_CPPv2N3hal9gyroscope6read_t1xE"></span><span id="hal::gyroscope::read_t::x__angular_velocity"></span><span class="target" id="structhal_1_1gyroscope_1_1read__t_1ac9cd83241bf3afc14eeb64693c271c77"></span><a class="reference internal" href="units.html#_CPPv4N3hal16angular_velocityE" title="hal::angular_velocity"><span class="n"><span class="pre">angular_velocity</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">x</span></span></span><a class="headerlink" href="#_CPPv4N3hal9gyroscope6read_t1xE" title="Link to this definition">#</a><br /></dt>
+<span id="_CPPv3N3hal9gyroscope6read_t1xE"></span><span id="_CPPv2N3hal9gyroscope6read_t1xE"></span><span id="hal::gyroscope::read_t::x__microdegrees_per_second"></span><span class="target" id="structhal_1_1gyroscope_1_1read__t_1ac635b10d87a4f0c4c074dca89ca00d31"></span><span class="n"><span class="pre">microdegrees_per_second</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">x</span></span></span><a class="headerlink" href="#_CPPv4N3hal9gyroscope6read_t1xE" title="Link to this definition">#</a><br /></dt>
 <dd><p>Angular velocity in the X axis, relative to the device’s reference frame. </p>
 </dd></dl>
 
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N3hal9gyroscope6read_t1yE">
-<span id="_CPPv3N3hal9gyroscope6read_t1yE"></span><span id="_CPPv2N3hal9gyroscope6read_t1yE"></span><span id="hal::gyroscope::read_t::y__angular_velocity"></span><span class="target" id="structhal_1_1gyroscope_1_1read__t_1a5d947e230e235ecbf1a83a135e14605b"></span><a class="reference internal" href="units.html#_CPPv4N3hal16angular_velocityE" title="hal::angular_velocity"><span class="n"><span class="pre">angular_velocity</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">y</span></span></span><a class="headerlink" href="#_CPPv4N3hal9gyroscope6read_t1yE" title="Link to this definition">#</a><br /></dt>
+<span id="_CPPv3N3hal9gyroscope6read_t1yE"></span><span id="_CPPv2N3hal9gyroscope6read_t1yE"></span><span id="hal::gyroscope::read_t::y__microdegrees_per_second"></span><span class="target" id="structhal_1_1gyroscope_1_1read__t_1a7326644c7ba2ec7ca9ffd8a2a7403563"></span><span class="n"><span class="pre">microdegrees_per_second</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">y</span></span></span><a class="headerlink" href="#_CPPv4N3hal9gyroscope6read_t1yE" title="Link to this definition">#</a><br /></dt>
 <dd><p>Angular velocity in the Y axis, relative to the device’s reference frame. </p>
 </dd></dl>
 
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N3hal9gyroscope6read_t1zE">
-<span id="_CPPv3N3hal9gyroscope6read_t1zE"></span><span id="_CPPv2N3hal9gyroscope6read_t1zE"></span><span id="hal::gyroscope::read_t::z__angular_velocity"></span><span class="target" id="structhal_1_1gyroscope_1_1read__t_1a5281d293f03a339b40d8c85287afced0"></span><a class="reference internal" href="units.html#_CPPv4N3hal16angular_velocityE" title="hal::angular_velocity"><span class="n"><span class="pre">angular_velocity</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">z</span></span></span><a class="headerlink" href="#_CPPv4N3hal9gyroscope6read_t1zE" title="Link to this definition">#</a><br /></dt>
+<span id="_CPPv3N3hal9gyroscope6read_t1zE"></span><span id="_CPPv2N3hal9gyroscope6read_t1zE"></span><span id="hal::gyroscope::read_t::z__microdegrees_per_second"></span><span class="target" id="structhal_1_1gyroscope_1_1read__t_1a50b51c03a0c3eb1d6eed8b3171acd8b4"></span><span class="n"><span class="pre">microdegrees_per_second</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">z</span></span></span><a class="headerlink" href="#_CPPv4N3hal9gyroscope6read_t1zE" title="Link to this definition">#</a><br /></dt>
 <dd><p>Angular velocity in the Z axis, relative to the device’s reference frame. </p>
 </dd></dl>
 
@@ -964,7 +975,8 @@
 <dt class="sig sig-object cpp" id="_CPPv4N3hal12magnetometerE">
 <span id="_CPPv3N3hal12magnetometerE"></span><span id="_CPPv2N3hal12magnetometerE"></span><span id="hal::magnetometer"></span><span class="target" id="classhal_1_1magnetometer"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">magnetometer</span></span></span><a class="headerlink" href="#_CPPv4N3hal12magnetometerE" title="Link to this definition">#</a><br /></dt>
 <dd><p>Magnetic field strength sensing hardware abstraction interface. </p>
-<p>Magnetometers are usually used for determining the strength of a magnetic field, or calculating compass headings. If the device that the magnetometer is mounted on, tends to move, or change its own orientation, then it is helpful to use an accelerometer or tilt sensor in order to determine appropriate heading for compass calculations. </p>
+<p>Magnetometers are usually used for determining the strength of a magnetic field, or calculating compass headings. If the device that the magnetometer is mounted on, tends to move, or change its own orientation, then it is helpful to use an accelerometer or tilt sensor in order to determine appropriate heading for compass calculations.</p>
+<p>Each axis is a whole number of nanoteslas in an <a class="reference internal" href="units.html#namespacehal_1a151d495998bf8da3a998d133343aca28"><span class="std std-ref">i64</span></a>. One gauss is 100,000 nT. <code class="docutils literal notranslate"><span class="pre">hal::to_microteslas()</span></code> converts an axis for display. </p>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
 <dl class="cpp function">
@@ -973,7 +985,7 @@
 <dd><p>Read the latest magnetic field strength sensed by the device. </p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference internal" href="#structhal_1_1magnetometer_1_1read__t"><span class="std std-ref">read_t</span></a> - measured magnetic field strength on each axis, in teslas </p>
+<dd class="field-odd"><p><a class="reference internal" href="#structhal_1_1magnetometer_1_1read__t"><span class="std std-ref">read_t</span></a> - measured magnetic field strength on each axis, in nanoteslas </p>
 </dd>
 </dl>
 </dd></dl>
@@ -987,19 +999,19 @@
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N3hal12magnetometer6read_t1xE">
-<span id="_CPPv3N3hal12magnetometer6read_t1xE"></span><span id="_CPPv2N3hal12magnetometer6read_t1xE"></span><span id="hal::magnetometer::read_t::x__teslas"></span><span class="target" id="structhal_1_1magnetometer_1_1read__t_1a54fef85fb43e89713bb44799ec1ef56e"></span><a class="reference internal" href="units.html#_CPPv4N3hal6teslasE" title="hal::teslas"><span class="n"><span class="pre">teslas</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">x</span></span></span><a class="headerlink" href="#_CPPv4N3hal12magnetometer6read_t1xE" title="Link to this definition">#</a><br /></dt>
+<span id="_CPPv3N3hal12magnetometer6read_t1xE"></span><span id="_CPPv2N3hal12magnetometer6read_t1xE"></span><span id="hal::magnetometer::read_t::x__nanoteslas"></span><span class="target" id="structhal_1_1magnetometer_1_1read__t_1aa15a31f2285dae8d9c885181e83ddf84"></span><span class="n"><span class="pre">nanoteslas</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">x</span></span></span><a class="headerlink" href="#_CPPv4N3hal12magnetometer6read_t1xE" title="Link to this definition">#</a><br /></dt>
 <dd><p>Magnetic field strength in the X axis, relative to the device’s reference frame. </p>
 </dd></dl>
 
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N3hal12magnetometer6read_t1yE">
-<span id="_CPPv3N3hal12magnetometer6read_t1yE"></span><span id="_CPPv2N3hal12magnetometer6read_t1yE"></span><span id="hal::magnetometer::read_t::y__teslas"></span><span class="target" id="structhal_1_1magnetometer_1_1read__t_1af2581700e490514ca1f1b20bf84edeb8"></span><a class="reference internal" href="units.html#_CPPv4N3hal6teslasE" title="hal::teslas"><span class="n"><span class="pre">teslas</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">y</span></span></span><a class="headerlink" href="#_CPPv4N3hal12magnetometer6read_t1yE" title="Link to this definition">#</a><br /></dt>
+<span id="_CPPv3N3hal12magnetometer6read_t1yE"></span><span id="_CPPv2N3hal12magnetometer6read_t1yE"></span><span id="hal::magnetometer::read_t::y__nanoteslas"></span><span class="target" id="structhal_1_1magnetometer_1_1read__t_1a4cd38a8b7bfd8aa431ac6e7a78690554"></span><span class="n"><span class="pre">nanoteslas</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">y</span></span></span><a class="headerlink" href="#_CPPv4N3hal12magnetometer6read_t1yE" title="Link to this definition">#</a><br /></dt>
 <dd><p>Magnetic field strength in the Y axis, relative to the device’s reference frame. </p>
 </dd></dl>
 
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N3hal12magnetometer6read_t1zE">
-<span id="_CPPv3N3hal12magnetometer6read_t1zE"></span><span id="_CPPv2N3hal12magnetometer6read_t1zE"></span><span id="hal::magnetometer::read_t::z__teslas"></span><span class="target" id="structhal_1_1magnetometer_1_1read__t_1ae4f5e614186e94073ad815121d28d165"></span><a class="reference internal" href="units.html#_CPPv4N3hal6teslasE" title="hal::teslas"><span class="n"><span class="pre">teslas</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">z</span></span></span><a class="headerlink" href="#_CPPv4N3hal12magnetometer6read_t1zE" title="Link to this definition">#</a><br /></dt>
+<span id="_CPPv3N3hal12magnetometer6read_t1zE"></span><span id="_CPPv2N3hal12magnetometer6read_t1zE"></span><span id="hal::magnetometer::read_t::z__nanoteslas"></span><span class="target" id="structhal_1_1magnetometer_1_1read__t_1ae4e65072551d8c5a2cc039170941a271"></span><span class="n"><span class="pre">nanoteslas</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">z</span></span></span><a class="headerlink" href="#_CPPv4N3hal12magnetometer6read_t1zE" title="Link to this definition">#</a><br /></dt>
 <dd><p>Magnetic field strength in the Z axis, relative to the device’s reference frame. </p>
 </dd></dl>
 
@@ -1135,15 +1147,16 @@
 <dt class="sig sig-object cpp" id="_CPPv4N3hal11volt_sensorE">
 <span id="_CPPv3N3hal11volt_sensorE"></span><span id="_CPPv2N3hal11volt_sensorE"></span><span id="hal::volt_sensor"></span><span class="target" id="classhal_1_1volt__sensor"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">volt_sensor</span></span></span><a class="headerlink" href="#_CPPv4N3hal11volt_sensorE" title="Link to this definition">#</a><br /></dt>
 <dd><p>A voltage sensor hardware abstraction interface. </p>
+<p>Readings are whole microvolts in an <a class="reference internal" href="units.html#namespacehal_1a151d495998bf8da3a998d133343aca28"><span class="std std-ref">i64</span></a>: up to about ±9.2 × 10¹² volts, in 1 µV steps. <code class="docutils literal notranslate"><span class="pre">hal::to_volts()</span></code> and <code class="docutils literal notranslate"><span class="pre">hal::to_millivolts()</span></code> convert a reading for display. See <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1current__sensor"><span class="std std-ref"><span class="pre">hal::current_sensor</span></span></a></code> for why to avoid dividing readings by run-time values. </p>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hal11volt_sensor4readEv">
-<span id="_CPPv3N3hal11volt_sensor4readEv"></span><span id="_CPPv2N3hal11volt_sensor4readEv"></span><span id="hal::volt_sensor::read"></span><span class="target" id="classhal_1_1volt__sensor_1a2c3d2e4e35ca404a99b5abd1f8e9b5c8"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="units.html#_CPPv4N3hal5voltsE" title="hal::volts"><span class="n"><span class="pre">volts</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">read</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal11volt_sensor4readEv" title="Link to this definition">#</a><br /></dt>
+<span id="_CPPv3N3hal11volt_sensor4readEv"></span><span id="_CPPv2N3hal11volt_sensor4readEv"></span><span id="hal::volt_sensor::read"></span><span class="target" id="classhal_1_1volt__sensor_1a9cf4805fbe5e7fcc87b2db472554f40e"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="n"><span class="pre">microvolts</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">read</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal11volt_sensor4readEv" title="Link to this definition">#</a><br /></dt>
 <dd><p>Reads the most up to date voltage measured from the sensor. </p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>volts - measured voltage in volts </p>
+<dd class="field-odd"><p>microvolts - the voltage, rounded to the nearest microvolt </p>
 </dd>
 </dl>
 </dd></dl>
@@ -1304,8 +1317,8 @@
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
-<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -1328,7 +1341,7 @@
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
 </p></div>
       
     </div>
