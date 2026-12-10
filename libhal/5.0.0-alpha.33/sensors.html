@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>sensors &#8212; libhal  documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="_static/extra.css?v=e42c4877" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'sensors';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://libhal.github.io/api/libhal/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '5.0.0-alpha.33';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="_static/favicon.ico"/>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="serial" href="serial.html" />
+    <link rel="prev" title="pwm" href="pwm.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/logo.png" class="logo__image only-light" alt="libhal  documentation - Home"/>
+    <img src="_static/logo.png" class="logo__image only-dark pst-js-only" alt="libhal  documentation - Home"/>
+  
+  
+</a></div>
+    
+      <div class="navbar-item">
+<nav class="navbar-nav">
+  <p
+    class="sidebar-header-items__title"
+    role="heading"
+    aria-level="2"
+    aria-label="Site Navigation"
+  ></p>
+  <ul class="bd-navbar-elements navbar-nav">
+    <li class="nav-item">
+      <a class="nav-link nav-external" href="https://libhal.github.io/api/">
+        All API docs
+      </a>
+    </li>
+    <li class="nav-item dropdown">
+      <button
+        class="btn dropdown-toggle nav-item"
+        type="button"
+        data-bs-toggle="dropdown"
+        aria-expanded="false"
+        aria-controls="pst-nav-more-links"
+      >
+        Guides
+      </button>
+      <ul id="pst-nav-more-links" class="dropdown-menu">
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/"
+          >
+            🏡 Introduction
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/getting_started/"
+          >
+            🚀 Getting Started
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/user_guide/fundamentals/"
+          >
+            📖 User Guide
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/contributor_guide/philosophy/"
+          >
+            📚 Contributor Guides
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/project_information/status/"
+          >
+            📊 Project Information
+          </a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</nav></div>
+    
+      <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="analog.html">
+    analog
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="can.html">
+    can
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="gpio.html">
+    gpio
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="i2c.html">
+    i2c
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="interrupts.html">
+    interrupts
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="memory_copier.html">
+    memory copier
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="motor.html">
+    motor
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="pwm.html">
+    pwm
+  </a>
+</li>
+
+
+<li class=" current active">
+  <a class="nav-link dropdown-item nav-internal" href="#" aria-current="page">
+    sensors
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="serial.html">
+    serial
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="servo.html">
+    servo
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="spi.html">
+    spi
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="steady_clock.html">
+    steady clock
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="usb.html">
+    usb
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="lifetime.html">
+    lifetime
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="lock.html">
+    lock
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="memory.html">
+    memory
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="subscription.html">
+    subscription
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="waiter.html">
+    waiter
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="hal.html">
+    hal
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="containers.html">
+    containers
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="error.html">
+    error
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="functional.html">
+    functional
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="units.html">
+    units
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+    <div class="navbar-persistent--mobile">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="analog.html">
+    analog
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="can.html">
+    can
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="gpio.html">
+    gpio
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="i2c.html">
+    i2c
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="interrupts.html">
+    interrupts
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="memory_copier.html">
+    memory copier
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="motor.html">
+    motor
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="pwm.html">
+    pwm
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
+    sensors
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="serial.html">
+    serial
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="servo.html">
+    servo
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="spi.html">
+    spi
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="steady_clock.html">
+    steady clock
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="usb.html">
+    usb
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="lifetime.html">
+    lifetime
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="lock.html">
+    lock
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="memory.html">
+    memory
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="subscription.html">
+    subscription
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="waiter.html">
+    waiter
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="hal.html">
+    hal
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="containers.html">
+    containers
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="error.html">
+    error
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="functional.html">
+    functional
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="units.html">
+    units
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"></div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">sensors</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="sensors">
+<h1>sensors<a class="headerlink" href="#sensors" title="Link to this heading">#</a></h1>
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal13accelerometerE">
+<span id="_CPPv3N3hal13accelerometerE"></span><span id="_CPPv2N3hal13accelerometerE"></span><span id="hal::accelerometer"></span><span class="target" id="classhal_1_1accelerometer"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">accelerometer</span></span></span><a class="headerlink" href="#_CPPv4N3hal13accelerometerE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Acceleration sensing hardware abstraction interface. </p>
+<p>Each axis is a whole number of millionths of standard gravity (µg) in an <a class="reference internal" href="units.html#namespacehal_1a151d495998bf8da3a998d133343aca28"><span class="std std-ref">i64</span></a>. Accelerometer datasheets use g and mg. <code class="docutils literal notranslate"><span class="pre">hal::to_gravity()</span></code>, <code class="docutils literal notranslate"><span class="pre">hal::to_milli_gravity()</span></code> and <code class="docutils literal notranslate"><span class="pre">hal::to_meters_per_second_squared()</span></code> convert an axis for display. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal13accelerometer4readEv">
+<span id="_CPPv3N3hal13accelerometer4readEv"></span><span id="_CPPv2N3hal13accelerometer4readEv"></span><span id="hal::accelerometer::read"></span><span class="target" id="classhal_1_1accelerometer_1abb27776c6a5b80fd6494c3a143ed08ea"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal13accelerometer6read_tE" title="hal::accelerometer::read_t"><span class="n"><span class="pre">read_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">read</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal13accelerometer4readEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Read the latest acceleration sensed by the device. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#structhal_1_1accelerometer_1_1read__t"><span class="std std-ref">read_t</span></a> - measured acceleration data </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal13accelerometer6read_tE">
+<span id="_CPPv3N3hal13accelerometer6read_tE"></span><span id="_CPPv2N3hal13accelerometer6read_tE"></span><span id="hal::accelerometer::read_t"></span><span class="target" id="structhal_1_1accelerometer_1_1read__t"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">read_t</span></span></span><a class="headerlink" href="#_CPPv4N3hal13accelerometer6read_tE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Result from reading the accelerometer. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal13accelerometer6read_t1xE">
+<span id="_CPPv3N3hal13accelerometer6read_t1xE"></span><span id="_CPPv2N3hal13accelerometer6read_t1xE"></span><span id="hal::accelerometer::read_t::x__micro_gravity"></span><span class="target" id="structhal_1_1accelerometer_1_1read__t_1a535806a5c5097805a245a36dd49e346b"></span><span class="n"><span class="pre">micro_gravity</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">x</span></span></span><a class="headerlink" href="#_CPPv4N3hal13accelerometer6read_t1xE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Acceleration in the X axis, relative to the device’s reference frame. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal13accelerometer6read_t1yE">
+<span id="_CPPv3N3hal13accelerometer6read_t1yE"></span><span id="_CPPv2N3hal13accelerometer6read_t1yE"></span><span id="hal::accelerometer::read_t::y__micro_gravity"></span><span class="target" id="structhal_1_1accelerometer_1_1read__t_1a1cb68c095b55ccbe9ed7ece64ffb8ce0"></span><span class="n"><span class="pre">micro_gravity</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">y</span></span></span><a class="headerlink" href="#_CPPv4N3hal13accelerometer6read_t1yE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Acceleration in the Y axis, relative to the device’s reference frame. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal13accelerometer6read_t1zE">
+<span id="_CPPv3N3hal13accelerometer6read_t1zE"></span><span id="_CPPv2N3hal13accelerometer6read_t1zE"></span><span id="hal::accelerometer::read_t::z__micro_gravity"></span><span class="target" id="structhal_1_1accelerometer_1_1read__t_1ad906cc925da19da9faae0ddc3fb9c52a"></span><span class="n"><span class="pre">micro_gravity</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">z</span></span></span><a class="headerlink" href="#_CPPv4N3hal13accelerometer6read_t1zE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Acceleration in the Z axis, relative to the device’s reference frame. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal23angular_velocity_sensorE">
+<span id="_CPPv3N3hal23angular_velocity_sensorE"></span><span id="_CPPv2N3hal23angular_velocity_sensorE"></span><span id="hal::angular_velocity_sensor"></span><span class="target" id="classhal_1_1angular__velocity__sensor"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">angular_velocity_sensor</span></span></span><a class="headerlink" href="#_CPPv4N3hal23angular_velocity_sensorE" title="Link to this definition">#</a><br /></dt>
+<dd><p>angular velocity sensor hardware abstraction interface </p>
+<p>Readings are whole microdegrees per second in an <a class="reference internal" href="units.html#namespacehal_1a151d495998bf8da3a998d133343aca28"><span class="std std-ref">i64</span></a>. Gyroscope and motor datasheets use degrees per second. The range is far past any motor or gyroscope. <code class="docutils literal notranslate"><span class="pre">hal::to_degrees_per_second()</span></code> and <code class="docutils literal notranslate"><span class="pre">hal::to_rpm()</span></code> convert a reading for display. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal23angular_velocity_sensor4readEv">
+<span id="_CPPv3N3hal23angular_velocity_sensor4readEv"></span><span id="_CPPv2N3hal23angular_velocity_sensor4readEv"></span><span id="hal::angular_velocity_sensor::read"></span><span class="target" id="classhal_1_1angular__velocity__sensor_1a4acfbc04d4e317fe3229b14fb32231ad"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="n"><span class="pre">microdegrees_per_second</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">read</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal23angular_velocity_sensor4readEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Reads the most up to date angular velocity from the sensor. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>microdegrees_per_second - the angular velocity, rounded to the nearest microdegree per second </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal14current_sensorE">
+<span id="_CPPv3N3hal14current_sensorE"></span><span id="_CPPv2N3hal14current_sensorE"></span><span id="hal::current_sensor"></span><span class="target" id="classhal_1_1current__sensor"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">current_sensor</span></span></span><a class="headerlink" href="#_CPPv4N3hal14current_sensorE" title="Link to this definition">#</a><br /></dt>
+<dd><p>current sensor hardware abstraction interface </p>
+<p>Readings are whole microamperes in an <a class="reference internal" href="units.html#namespacehal_1a151d495998bf8da3a998d133343aca28"><span class="std std-ref">i64</span></a>: up to about ±9.2 × 10¹² amperes, in 1 µA steps. Products and running totals of readings don’t overflow in practice. <code class="docutils literal notranslate"><span class="pre">hal::to_amperes()</span></code> and <code class="docutils literal notranslate"><span class="pre">hal::to_milliamperes()</span></code> convert a reading for display, as an integer or, with <code class="docutils literal notranslate"><span class="pre">&lt;float&gt;</span></code>, with its fraction.</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">auto</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">current</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sensor</span><span class="p">.</span><span class="n">read</span><span class="p">();</span>
+<span class="k">auto</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">power</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">current</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">voltage</span><span class="p">.</span><span class="n">read</span><span class="p">();</span><span class="w">  </span><span class="c1">// pW, exact up to 9.2 MW</span>
+<span class="k">auto</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">milliamps</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hal</span><span class="o">::</span><span class="n">to_milliamperes</span><span class="p">(</span><span class="n">current</span><span class="p">);</span>
+<span class="k">auto</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">amps</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hal</span><span class="o">::</span><span class="n">to_amperes</span><span class="o">&lt;</span><span class="kt">float</span><span class="o">&gt;</span><span class="p">(</span><span class="n">current</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>Dividing an <a class="reference internal" href="units.html#namespacehal_1a151d495998bf8da3a998d133343aca28"><span class="std std-ref">i64</span></a> by a value known only at run time is slow on 32-bit microcontrollers, over 1,000 cycles on a Cortex-M3 for a large value. Divide by constants, multiply by an inverse, or narrow to <a class="reference internal" href="units.html#namespacehal_1ad2a58ae3469955d5dfb02bd01bf381b8"><span class="std std-ref">i32</span></a> first. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal14current_sensor4readEv">
+<span id="_CPPv3N3hal14current_sensor4readEv"></span><span id="_CPPv2N3hal14current_sensor4readEv"></span><span id="hal::current_sensor::read"></span><span class="target" id="classhal_1_1current__sensor_1a8e067eb4fca59481ce7851d8773e3313"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="n"><span class="pre">microamperes</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">read</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal14current_sensor4readEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Reads the most up to date current from the sensor. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>microamperes - the current, rounded to the nearest microampere </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal15distance_sensorE">
+<span id="_CPPv3N3hal15distance_sensorE"></span><span id="_CPPv2N3hal15distance_sensorE"></span><span id="hal::distance_sensor"></span><span class="target" id="classhal_1_1distance__sensor"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">distance_sensor</span></span></span><a class="headerlink" href="#_CPPv4N3hal15distance_sensorE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Linear distance hardware abstraction interface. </p>
+<p>A distance sensor reports either the distance to an object or how far something has moved along a line. Examples of distance sensors are:</p>
+<p><ul class="simple">
+<li><p>Linear Potentiometers</p></li>
+<li><p>LIDAR or TOF (time of flight) sensors</p></li>
+<li><p>Ultrasonic range finders</p></li>
+<li><p>Infrared Distance Sensors</p></li>
+<li><p>Linear Quadrature Encoders</p></li>
+<li><p>Linear Incremental Encoders</p></li>
+<li><p>Linear Absolute Encoders</p></li>
+<li><p>Linear Magnetic Encoders</p></li>
+</ul>
+</p>
+<p>Distance sensors can be relative or absolute. A relative sensor only sees movement since measurement started, so it reads 0 at application start. An absolute sensor knows its position, or the distance to its target, as soon as it is read.</p>
+<p>Examples of relative distance sensors are:</p>
+<p><ul class="simple">
+<li><p>Linear Quadrature Encoders</p></li>
+<li><p>Linear Incremental Encoders</p></li>
+</ul>
+</p>
+<p>Examples of absolute distance sensors are:</p>
+<p><ul class="simple">
+<li><p>Linear Potentiometers</p></li>
+<li><p>Linear Absolute Encoders</p></li>
+<li><p>LIDAR, TOF, ultrasonic and infrared range finders</p></li>
+</ul>
+</p>
+<p>Distance sensors can also be finite or infinite. A finite sensor reports within a fixed range, such as a potentiometer’s travel or a range finder’s maximum distance. An infinite sensor keeps adding to its reading for as long as the thing it measures moves, such as an encoder on a conveyor belt. Its reading is signed and never wraps: micrometers in an <a class="reference internal" href="units.html#namespacehal_1a151d495998bf8da3a998d133343aca28"><span class="std std-ref">i64</span></a> reach about 9.2 billion kilometers, so a lifetime of travel fits.</p>
+<p>Examples of finite distance sensors are:</p>
+<p><ul class="simple">
+<li><p>Linear Potentiometers</p></li>
+<li><p>Linear Absolute Encoders</p></li>
+<li><p>LIDAR, TOF, ultrasonic and infrared range finders</p></li>
+</ul>
+</p>
+<p>Examples of infinite distance sensors are:</p>
+<p><ul class="simple">
+<li><p>Linear Quadrature Encoders</p></li>
+<li><p>Linear Incremental Encoders</p></li>
+<li><p>Linear Magnetic Encoders</p></li>
+</ul>
+</p>
+<p>This interface does not report these attributes, because choosing a sensor is an application architecture decision. Drivers that implement this interface should document what kind of distance sensor they are, so a developer can judge whether one fits their application. Software should not be expected to check at run time whether it was given the right kind of sensor. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal15distance_sensor4readEv">
+<span id="_CPPv3N3hal15distance_sensor4readEv"></span><span id="_CPPv2N3hal15distance_sensor4readEv"></span><span id="hal::distance_sensor::read"></span><span class="target" id="classhal_1_1distance__sensor_1a1fae45bdf24ffb36a26bad03a6386ca4"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="n"><span class="pre">micrometers</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">read</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal15distance_sensor4readEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Read the current distance measured by the device. </p>
+<p>Readings are whole micrometers in an <a class="reference internal" href="units.html#namespacehal_1a151d495998bf8da3a998d133343aca28"><span class="std std-ref">i64</span></a>: up to about ±9.2 × 10¹² meters, in 1 µm steps. <code class="docutils literal notranslate"><span class="pre">hal::to_meters()</span></code> and <code class="docutils literal notranslate"><span class="pre">hal::to_millimeters()</span></code> convert a reading for display.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>micrometers - the distance, rounded to the nearest micrometer </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal9gyroscopeE">
+<span id="_CPPv3N3hal9gyroscopeE"></span><span id="_CPPv2N3hal9gyroscopeE"></span><span id="hal::gyroscope"></span><span class="target" id="classhal_1_1gyroscope"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">gyroscope</span></span></span><a class="headerlink" href="#_CPPv4N3hal9gyroscopeE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Angular velocity sensing hardware abstraction interface. </p>
+<p>Each axis is a whole number of microdegrees per second in an <a class="reference internal" href="units.html#namespacehal_1a151d495998bf8da3a998d133343aca28"><span class="std std-ref">i64</span></a>. Gyroscope datasheets use degrees per second. <code class="docutils literal notranslate"><span class="pre">hal::to_degrees_per_second()</span></code> and <code class="docutils literal notranslate"><span class="pre">hal::to_rpm()</span></code> convert an axis for display. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal9gyroscope4readEv">
+<span id="_CPPv3N3hal9gyroscope4readEv"></span><span id="_CPPv2N3hal9gyroscope4readEv"></span><span id="hal::gyroscope::read"></span><span class="target" id="classhal_1_1gyroscope_1af9014bde6cdd2c51c84196b6d7f652d6"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal9gyroscope6read_tE" title="hal::gyroscope::read_t"><span class="n"><span class="pre">read_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">read</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal9gyroscope4readEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Read the latest angular velocity sensed by the device. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#structhal_1_1gyroscope_1_1read__t"><span class="std std-ref">read_t</span></a> - measured angular velocity on each axis, in microdegrees per second </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal9gyroscope6read_tE">
+<span id="_CPPv3N3hal9gyroscope6read_tE"></span><span id="_CPPv2N3hal9gyroscope6read_tE"></span><span id="hal::gyroscope::read_t"></span><span class="target" id="structhal_1_1gyroscope_1_1read__t"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">read_t</span></span></span><a class="headerlink" href="#_CPPv4N3hal9gyroscope6read_tE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Result from reading the gyroscope. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal9gyroscope6read_t1xE">
+<span id="_CPPv3N3hal9gyroscope6read_t1xE"></span><span id="_CPPv2N3hal9gyroscope6read_t1xE"></span><span id="hal::gyroscope::read_t::x__microdegrees_per_second"></span><span class="target" id="structhal_1_1gyroscope_1_1read__t_1ac635b10d87a4f0c4c074dca89ca00d31"></span><span class="n"><span class="pre">microdegrees_per_second</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">x</span></span></span><a class="headerlink" href="#_CPPv4N3hal9gyroscope6read_t1xE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Angular velocity in the X axis, relative to the device’s reference frame. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal9gyroscope6read_t1yE">
+<span id="_CPPv3N3hal9gyroscope6read_t1yE"></span><span id="_CPPv2N3hal9gyroscope6read_t1yE"></span><span id="hal::gyroscope::read_t::y__microdegrees_per_second"></span><span class="target" id="structhal_1_1gyroscope_1_1read__t_1a7326644c7ba2ec7ca9ffd8a2a7403563"></span><span class="n"><span class="pre">microdegrees_per_second</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">y</span></span></span><a class="headerlink" href="#_CPPv4N3hal9gyroscope6read_t1yE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Angular velocity in the Y axis, relative to the device’s reference frame. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal9gyroscope6read_t1zE">
+<span id="_CPPv3N3hal9gyroscope6read_t1zE"></span><span id="_CPPv2N3hal9gyroscope6read_t1zE"></span><span id="hal::gyroscope::read_t::z__microdegrees_per_second"></span><span class="target" id="structhal_1_1gyroscope_1_1read__t_1a50b51c03a0c3eb1d6eed8b3171acd8b4"></span><span class="n"><span class="pre">microdegrees_per_second</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">z</span></span></span><a class="headerlink" href="#_CPPv4N3hal9gyroscope6read_t1zE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Angular velocity in the Z axis, relative to the device’s reference frame. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal12magnetometerE">
+<span id="_CPPv3N3hal12magnetometerE"></span><span id="_CPPv2N3hal12magnetometerE"></span><span id="hal::magnetometer"></span><span class="target" id="classhal_1_1magnetometer"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">magnetometer</span></span></span><a class="headerlink" href="#_CPPv4N3hal12magnetometerE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Magnetic field strength sensing hardware abstraction interface. </p>
+<p>Magnetometers are usually used for determining the strength of a magnetic field, or calculating compass headings. If the device that the magnetometer is mounted on, tends to move, or change its own orientation, then it is helpful to use an accelerometer or tilt sensor in order to determine appropriate heading for compass calculations.</p>
+<p>Each axis is a whole number of nanoteslas in an <a class="reference internal" href="units.html#namespacehal_1a151d495998bf8da3a998d133343aca28"><span class="std std-ref">i64</span></a>. One gauss is 100,000 nT. <code class="docutils literal notranslate"><span class="pre">hal::to_microteslas()</span></code> converts an axis for display. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal12magnetometer4readEv">
+<span id="_CPPv3N3hal12magnetometer4readEv"></span><span id="_CPPv2N3hal12magnetometer4readEv"></span><span id="hal::magnetometer::read"></span><span class="target" id="classhal_1_1magnetometer_1aefa275cc22a83f83f2b0dd50761f8656"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal12magnetometer6read_tE" title="hal::magnetometer::read_t"><span class="n"><span class="pre">read_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">read</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal12magnetometer4readEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Read the latest magnetic field strength sensed by the device. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#structhal_1_1magnetometer_1_1read__t"><span class="std std-ref">read_t</span></a> - measured magnetic field strength on each axis, in nanoteslas </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal12magnetometer6read_tE">
+<span id="_CPPv3N3hal12magnetometer6read_tE"></span><span id="_CPPv2N3hal12magnetometer6read_tE"></span><span id="hal::magnetometer::read_t"></span><span class="target" id="structhal_1_1magnetometer_1_1read__t"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">read_t</span></span></span><a class="headerlink" href="#_CPPv4N3hal12magnetometer6read_tE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Result from reading the magnetometer. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal12magnetometer6read_t1xE">
+<span id="_CPPv3N3hal12magnetometer6read_t1xE"></span><span id="_CPPv2N3hal12magnetometer6read_t1xE"></span><span id="hal::magnetometer::read_t::x__nanoteslas"></span><span class="target" id="structhal_1_1magnetometer_1_1read__t_1aa15a31f2285dae8d9c885181e83ddf84"></span><span class="n"><span class="pre">nanoteslas</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">x</span></span></span><a class="headerlink" href="#_CPPv4N3hal12magnetometer6read_t1xE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Magnetic field strength in the X axis, relative to the device’s reference frame. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal12magnetometer6read_t1yE">
+<span id="_CPPv3N3hal12magnetometer6read_t1yE"></span><span id="_CPPv2N3hal12magnetometer6read_t1yE"></span><span id="hal::magnetometer::read_t::y__nanoteslas"></span><span class="target" id="structhal_1_1magnetometer_1_1read__t_1a4cd38a8b7bfd8aa431ac6e7a78690554"></span><span class="n"><span class="pre">nanoteslas</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">y</span></span></span><a class="headerlink" href="#_CPPv4N3hal12magnetometer6read_t1yE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Magnetic field strength in the Y axis, relative to the device’s reference frame. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal12magnetometer6read_t1zE">
+<span id="_CPPv3N3hal12magnetometer6read_t1zE"></span><span id="_CPPv2N3hal12magnetometer6read_t1zE"></span><span id="hal::magnetometer::read_t::z__nanoteslas"></span><span class="target" id="structhal_1_1magnetometer_1_1read__t_1ae4e65072551d8c5a2cc039170941a271"></span><span class="n"><span class="pre">nanoteslas</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">z</span></span></span><a class="headerlink" href="#_CPPv4N3hal12magnetometer6read_t1zE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Magnetic field strength in the Z axis, relative to the device’s reference frame. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal14rotation_scaleE">
+<span id="_CPPv3N3hal14rotation_scaleE"></span><span id="_CPPv2N3hal14rotation_scaleE"></span><span id="hal::rotation_scale"></span><span class="target" id="structhal_1_1rotation__scale"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">rotation_scale</span></span></span><a class="headerlink" href="#_CPPv4N3hal14rotation_scaleE" title="Link to this definition">#</a><br /></dt>
+<dd><p>How many counts of a rotation sensor make how many turns. </p>
+<p>A ratio, so every sensor’s scale is exact, including ranges that aren’t a whole number of counts per turn:</p>
+<p><ul class="simple">
+<li><p>A 1,000-line quadrature encoder, counting every edge: 4,000 counts in 1 turn, <code class="docutils literal notranslate"><span class="pre">{</span> <span class="pre">.</span><a class="reference internal" href="#structhal_1_1rotation__scale_1a41abd8ba8a24d3c7f4e9f6bde0d91778"><span class="std std-ref"><span class="pre">counts</span></span></a> <span class="pre">=</span> <span class="pre">4'000,</span> <span class="pre">.</span><a class="reference internal" href="#structhal_1_1rotation__scale_1a2d864a8243660081122b3c923a0abea2"><span class="std std-ref"><span class="pre">revolutions</span></span></a> <span class="pre">=</span> <span class="pre">1</span> <span class="pre">}</span></code>.</p></li>
+<li><p>A 14-bit absolute magnetic encoder: <code class="docutils literal notranslate"><span class="pre">{</span> <span class="pre">.</span><a class="reference internal" href="#structhal_1_1rotation__scale_1a41abd8ba8a24d3c7f4e9f6bde0d91778"><span class="std std-ref"><span class="pre">counts</span></span></a> <span class="pre">=</span> <span class="pre">16'384,</span> <span class="pre">.</span><a class="reference internal" href="#structhal_1_1rotation__scale_1a2d864a8243660081122b3c923a0abea2"><span class="std std-ref"><span class="pre">revolutions</span></span></a> <span class="pre">=</span> <span class="pre">1</span> <span class="pre">}</span></code>.</p></li>
+<li><p>A 12-bit potentiometer that turns 270 degrees: 4,096 counts in 3/4 of a turn, <code class="docutils literal notranslate"><span class="pre">{</span> <span class="pre">.</span><a class="reference internal" href="#structhal_1_1rotation__scale_1a41abd8ba8a24d3c7f4e9f6bde0d91778"><span class="std std-ref"><span class="pre">counts</span></span></a> <span class="pre">=</span> <span class="pre">16'384,</span> <span class="pre">.</span><a class="reference internal" href="#structhal_1_1rotation__scale_1a2d864a8243660081122b3c923a0abea2"><span class="std std-ref"><span class="pre">revolutions</span></span></a> <span class="pre">=</span> <span class="pre">3</span> <span class="pre">}</span></code>.</p></li>
+</ul>
+</p>
+<p>Both are at least 1 in any scale a sensor returns. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal14rotation_scale6countsE">
+<span id="_CPPv3N3hal14rotation_scale6countsE"></span><span id="_CPPv2N3hal14rotation_scale6countsE"></span><span id="hal::rotation_scale::counts__u32"></span><span class="target" id="structhal_1_1rotation__scale_1a41abd8ba8a24d3c7f4e9f6bde0d91778"></span><a class="reference internal" href="units.html#_CPPv4N3hal3u32E" title="hal::u32"><span class="n"><span class="pre">u32</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">counts</span></span></span><a class="headerlink" href="#_CPPv4N3hal14rotation_scale6countsE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The number of counts in <code class="docutils literal notranslate"><a class="reference internal" href="#structhal_1_1rotation__scale_1a2d864a8243660081122b3c923a0abea2"><span class="std std-ref"><span class="pre">revolutions</span></span></a></code> turns. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal14rotation_scale11revolutionsE">
+<span id="_CPPv3N3hal14rotation_scale11revolutionsE"></span><span id="_CPPv2N3hal14rotation_scale11revolutionsE"></span><span id="hal::rotation_scale::revolutions__u32"></span><span class="target" id="structhal_1_1rotation__scale_1a2d864a8243660081122b3c923a0abea2"></span><a class="reference internal" href="units.html#_CPPv4N3hal3u32E" title="hal::u32"><span class="n"><span class="pre">u32</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">revolutions</span></span></span><a class="headerlink" href="#_CPPv4N3hal14rotation_scale11revolutionsE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The number of turns that <code class="docutils literal notranslate"><a class="reference internal" href="#structhal_1_1rotation__scale_1a41abd8ba8a24d3c7f4e9f6bde0d91778"><span class="std std-ref"><span class="pre">counts</span></span></a></code> counts make. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal15rotation_sensorE">
+<span id="_CPPv3N3hal15rotation_sensorE"></span><span id="_CPPv2N3hal15rotation_sensorE"></span><span id="hal::rotation_sensor"></span><span class="target" id="classhal_1_1rotation__sensor"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">rotation_sensor</span></span></span><a class="headerlink" href="#_CPPv4N3hal15rotation_sensorE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Rotation measuring hardware abstraction interface. </p>
+<p>A rotation sensor reports its position as a count, and its scale as how many counts make how many turns. Counts are exact and keep all of the sensor’s resolution, however far it turns. Converting them, to revolutions as a <code class="docutils literal notranslate"><span class="pre">float</span></code> with <code class="docutils literal notranslate"><a class="reference internal" href="#namespacehal_1aa7ad220d6839bc12ea09768925db35eb"><span class="std std-ref"><span class="pre">hal::to_revolutions()</span></span></a></code> or to anything else, is left to the application, which knows what precision it needs.</p>
+<p>Examples of rotary encoder are:</p>
+<p><ul class="simple">
+<li><p>Rotary Potentiometers</p></li>
+<li><p>Quadrature Encoders</p></li>
+<li><p>Incremental Encoders</p></li>
+<li><p>Absolute Encoders</p></li>
+<li><p>Rotary Magnetic Encoders</p></li>
+<li><p>Inertial Measurement Unit or IMU</p></li>
+</ul>
+</p>
+<p>Rotation sensors can be relative or absolute. Relative position means that the sensor can only see changes in rotation from where measurement started. In other words, at application start, relative encoders will start at 0. Absolute encoders know their position at all times. At application start, the absolute encoder will be able to determine its exact orientation relative to a frame of reference when read.</p>
+<p>Examples of relative rotation sensors are:</p>
+<p><ul class="simple">
+<li><p>Quadrature Encoders</p></li>
+<li><p>Incremental Encoders</p></li>
+</ul>
+</p>
+<p>Examples of absolute rotation sensors are:</p>
+<p><ul class="simple">
+<li><p>Rotary Potentiometers</p></li>
+<li><p>Absolute Encoders</p></li>
+<li><p>Rotary Magnetic Encoders</p></li>
+<li><p>IMUs</p></li>
+</ul>
+</p>
+<p>Rotation sensors can also be finite or infinite. Finite meaning that the angle that can be reported is a fixed amount for the device. Infinite means that the encoder can continue rotating and adding more to its angle reading forever. Infinite rotation sensors tend to not have a physical stop that limits how much they can be rotated. A finite sensor’s count stays within its range, such as 0 to 4,095 for a 12-bit potentiometer; an infinite sensor’s count is signed and never wraps.</p>
+<p>Examples of finite rotation sensors are:</p>
+<p><ul class="simple">
+<li><p>Rotary Potentiometers</p></li>
+<li><p>Absolute Encoders</p></li>
+<li><p>IMUs</p></li>
+</ul>
+</p>
+<p>Examples of infinite rotation sensors are:</p>
+<p><ul class="simple">
+<li><p>Rotary Magnetic Encoders</p></li>
+<li><p>Quadrature Encoders</p></li>
+<li><p>Incremental Encoders</p></li>
+</ul>
+</p>
+<p>This interface does not provide a means to determine these attributes of a rotation sensor as this is an application architecture decision. Drivers that implement this interface should document what kind of rotary sensor it is such that a developer can determine its applicability to their application. The context of which sensor ought to be used for an application is solely known at architecture definition time and software should not be expected to at runtime, if the right type of rotation sensor was passed into the object. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal15rotation_sensor4readEv">
+<span id="_CPPv3N3hal15rotation_sensor4readEv"></span><span id="_CPPv2N3hal15rotation_sensor4readEv"></span><span id="hal::rotation_sensor::read"></span><span class="target" id="classhal_1_1rotation__sensor_1a648fc91b4c5b412d69902c271a4c897d"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="units.html#_CPPv4N3hal3i64E" title="hal::i64"><span class="n"><span class="pre">i64</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">read</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal15rotation_sensor4readEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Read the current position, in counts. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="units.html#namespacehal_1a151d495998bf8da3a998d133343aca28"><span class="std std-ref">i64</span></a> - counts from the sensor’s zero. <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1rotation__sensor_1a4947b651f340464d09b018a9836cec54"><span class="std std-ref"><span class="pre">scale()</span></span></a></code> says how many make how many turns. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal15rotation_sensor5scaleEv">
+<span id="_CPPv3N3hal15rotation_sensor5scaleEv"></span><span id="_CPPv2N3hal15rotation_sensor5scaleEv"></span><span id="hal::rotation_sensor::scale"></span><span class="target" id="classhal_1_1rotation__sensor_1a4947b651f340464d09b018a9836cec54"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal14rotation_scaleE" title="hal::rotation_scale"><span class="n"><span class="pre">rotation_scale</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">scale</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal15rotation_sensor5scaleEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>How many counts make how many turns. </p>
+<p>Never changes for the life of the sensor, so callers can read it once and keep it.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#structhal_1_1rotation__scale"><span class="std std-ref">rotation_scale</span></a> - the sensor’s scale </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal18temperature_sensorE">
+<span id="_CPPv3N3hal18temperature_sensorE"></span><span id="_CPPv2N3hal18temperature_sensorE"></span><span id="hal::temperature_sensor"></span><span class="target" id="classhal_1_1temperature__sensor"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">temperature_sensor</span></span></span><a class="headerlink" href="#_CPPv4N3hal18temperature_sensorE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Interface for acquiring temperature samples from a device. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal18temperature_sensor4readEv">
+<span id="_CPPv3N3hal18temperature_sensor4readEv"></span><span id="_CPPv2N3hal18temperature_sensor4readEv"></span><span id="hal::temperature_sensor::read"></span><span class="target" id="classhal_1_1temperature__sensor_1a4e3fb18a9f99100e3850488f8ddc19f7"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="units.html#_CPPv4N3hal6kelvinE" title="hal::kelvin"><span class="n"><span class="pre">kelvin</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">read</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal18temperature_sensor4readEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Read the current temperature measured by the device. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>kelvin - measured temperature </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal11volt_sensorE">
+<span id="_CPPv3N3hal11volt_sensorE"></span><span id="_CPPv2N3hal11volt_sensorE"></span><span id="hal::volt_sensor"></span><span class="target" id="classhal_1_1volt__sensor"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">volt_sensor</span></span></span><a class="headerlink" href="#_CPPv4N3hal11volt_sensorE" title="Link to this definition">#</a><br /></dt>
+<dd><p>A voltage sensor hardware abstraction interface. </p>
+<p>Readings are whole microvolts in an <a class="reference internal" href="units.html#namespacehal_1a151d495998bf8da3a998d133343aca28"><span class="std std-ref">i64</span></a>: up to about ±9.2 × 10¹² volts, in 1 µV steps. <code class="docutils literal notranslate"><span class="pre">hal::to_volts()</span></code> and <code class="docutils literal notranslate"><span class="pre">hal::to_millivolts()</span></code> convert a reading for display. See <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1current__sensor"><span class="std std-ref"><span class="pre">hal::current_sensor</span></span></a></code> for why to avoid dividing readings by run-time values. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal11volt_sensor4readEv">
+<span id="_CPPv3N3hal11volt_sensor4readEv"></span><span id="_CPPv2N3hal11volt_sensor4readEv"></span><span id="hal::volt_sensor::read"></span><span class="target" id="classhal_1_1volt__sensor_1a9cf4805fbe5e7fcc87b2db472554f40e"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="n"><span class="pre">microvolts</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">read</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal11volt_sensor4readEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Reads the most up to date voltage measured from the sensor. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>microvolts - the voltage, rounded to the nearest microvolt </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal14to_revolutionsE3i6414rotation_scale">
+<span id="_CPPv3N3hal14to_revolutionsE3i6414rotation_scale"></span><span id="_CPPv2N3hal14to_revolutionsE3i6414rotation_scale"></span><span id="hal::to_revolutions__i64.rotation_scaleCE"></span><span class="target" id="namespacehal_1aa7ad220d6839bc12ea09768925db35eb"></span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="units.html#_CPPv4N3hal11revolutionsE" title="hal::revolutions"><span class="n"><span class="pre">revolutions</span></span></a><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">to_revolutions</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="units.html#_CPPv4N3hal3i64E" title="hal::i64"><span class="n"><span class="pre">i64</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_position</span></span>, <a class="reference internal" href="#_CPPv4N3hal14rotation_scaleE" title="hal::rotation_scale"><span class="n"><span class="pre">rotation_scale</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_scale</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal14to_revolutionsE3i6414rotation_scale" title="Link to this definition">#</a><br /></dt>
+<dd><p>Convert a rotation sensor’s count to revolutions. </p>
+<p>A <code class="docutils literal notranslate"><span class="pre">float</span></code> keeps 24 bits, so past 16,777,216 counts the result loses whole counts; keep the count for anything that must stay exact, such as odometry.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>p_position</strong> – - a count from <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1rotation__sensor_1a648fc91b4c5b412d69902c271a4c897d"><span class="std std-ref"><span class="pre">hal::rotation_sensor::read()</span></span></a></code></p></li>
+<li><p><strong>p_scale</strong> – - the sensor’s <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1rotation__sensor_1a4947b651f340464d09b018a9836cec54"><span class="std std-ref"><span class="pre">hal::rotation_sensor::scale()</span></span></a></code></p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>revolutions - the position in turns </p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="pwm.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">pwm</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="serial.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">serial</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal13accelerometerE"><code class="docutils literal notranslate"><span class="pre">hal::accelerometer</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal13accelerometer4readEv"><code class="docutils literal notranslate"><span class="pre">read()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal13accelerometer6read_tE"><code class="docutils literal notranslate"><span class="pre">hal::accelerometer::read_t</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal13accelerometer6read_t1xE"><code class="docutils literal notranslate"><span class="pre">x</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal13accelerometer6read_t1yE"><code class="docutils literal notranslate"><span class="pre">y</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal13accelerometer6read_t1zE"><code class="docutils literal notranslate"><span class="pre">z</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal23angular_velocity_sensorE"><code class="docutils literal notranslate"><span class="pre">hal::angular_velocity_sensor</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal23angular_velocity_sensor4readEv"><code class="docutils literal notranslate"><span class="pre">read()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal14current_sensorE"><code class="docutils literal notranslate"><span class="pre">hal::current_sensor</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal14current_sensor4readEv"><code class="docutils literal notranslate"><span class="pre">read()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal15distance_sensorE"><code class="docutils literal notranslate"><span class="pre">hal::distance_sensor</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal15distance_sensor4readEv"><code class="docutils literal notranslate"><span class="pre">read()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal9gyroscopeE"><code class="docutils literal notranslate"><span class="pre">hal::gyroscope</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal9gyroscope4readEv"><code class="docutils literal notranslate"><span class="pre">read()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal9gyroscope6read_tE"><code class="docutils literal notranslate"><span class="pre">hal::gyroscope::read_t</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal9gyroscope6read_t1xE"><code class="docutils literal notranslate"><span class="pre">x</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal9gyroscope6read_t1yE"><code class="docutils literal notranslate"><span class="pre">y</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal9gyroscope6read_t1zE"><code class="docutils literal notranslate"><span class="pre">z</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal12magnetometerE"><code class="docutils literal notranslate"><span class="pre">hal::magnetometer</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal12magnetometer4readEv"><code class="docutils literal notranslate"><span class="pre">read()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal12magnetometer6read_tE"><code class="docutils literal notranslate"><span class="pre">hal::magnetometer::read_t</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal12magnetometer6read_t1xE"><code class="docutils literal notranslate"><span class="pre">x</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal12magnetometer6read_t1yE"><code class="docutils literal notranslate"><span class="pre">y</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal12magnetometer6read_t1zE"><code class="docutils literal notranslate"><span class="pre">z</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal14rotation_scaleE"><code class="docutils literal notranslate"><span class="pre">hal::rotation_scale</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal14rotation_scale6countsE"><code class="docutils literal notranslate"><span class="pre">counts</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal14rotation_scale11revolutionsE"><code class="docutils literal notranslate"><span class="pre">revolutions</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal15rotation_sensorE"><code class="docutils literal notranslate"><span class="pre">hal::rotation_sensor</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal15rotation_sensor4readEv"><code class="docutils literal notranslate"><span class="pre">read()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal15rotation_sensor5scaleEv"><code class="docutils literal notranslate"><span class="pre">scale()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal18temperature_sensorE"><code class="docutils literal notranslate"><span class="pre">hal::temperature_sensor</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal18temperature_sensor4readEv"><code class="docutils literal notranslate"><span class="pre">read()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal11volt_sensorE"><code class="docutils literal notranslate"><span class="pre">hal::volt_sensor</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal11volt_sensor4readEv"><code class="docutils literal notranslate"><span class="pre">read()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal14to_revolutionsE3i6414rotation_scale"><code class="docutils literal notranslate"><span class="pre">to_revolutions()</span></code></a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="_sources/sensors.md.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>
