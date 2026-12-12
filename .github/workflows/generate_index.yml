@@ -4,11 +4,11 @@ on:
     branches:
       - main
 
-# Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
-# However, do NOT cancel in-progress runs as we want to allow these production deployments to complete.
+# Each run rebuilds libraries.json from main as it is, so a newer push makes
+# any older run pointless. Cancel the older run when a new one starts.
 concurrency:
   group: "generate_index"
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   generate-index:

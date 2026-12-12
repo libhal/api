@@ -30,6 +30,10 @@ git config --local user.email 'libhal-bot@users.noreply.github.com'
 git add libraries.json
 git commit -m "Update libraries.json from CI"
 
+# Fetch the branch if an earlier run already pushed it. Without this,
+# --force-with-lease has nothing to compare against and refuses the push.
+git fetch origin "$BRANCH_NAME:refs/remotes/origin/$BRANCH_NAME" || true
+
 # Push to remote with force (to update existing PRs)
 git push origin "$BRANCH_NAME" --force-with-lease
 
