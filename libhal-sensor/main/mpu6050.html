@@ -53,6 +53,7 @@
     <link rel="icon" href="_static/favicon.ico"/>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="ICM-20948 accelerometer, gyroscope and magnetometer" href="icm20948.html" />
     <link rel="prev" title="AS5600 magnetic rotary encoder" href="as5600.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
@@ -259,6 +260,13 @@
   </a>
 </li>
 
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="icm20948.html">
+    ICM-20948 accelerometer, gyroscope and magnetometer
+  </a>
+</li>
+
   </ul>
 </nav></div>
       
@@ -377,6 +385,13 @@
   </a>
 </li>
 
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="icm20948.html">
+    ICM-20948 accelerometer, gyroscope and magnetometer
+  </a>
+</li>
+
   </ul>
 </nav></div>
           
@@ -463,7 +478,7 @@
 <span id="_CPPv3N3hal6sensor7mpu6050E"></span><span id="_CPPv2N3hal6sensor7mpu6050E"></span><span id="hal::sensor::mpu6050"></span><span class="target" id="classhal_1_1sensor_1_1mpu6050"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">mpu6050</span></span></span><a class="headerlink" href="#_CPPv4N3hal6sensor7mpu6050E" title="Link to this definition">#</a><br /></dt>
 <dd><p>MPU-6050 driver: 6-axis accelerometer and gyroscope on I2C. </p>
 <p>
-The chip has two sensors, so this class doesn’t implement an interface itself. Read it directly with <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1sensor_1_1mpu6050_1a5eaac585504ac05be8e393542c52425c"><span class="std std-ref"><span class="pre">acceleration()</span></span></a></code> and <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1sensor_1_1mpu6050_1a5a6484bb3322d7bb3bea605ae752eb5f"><span class="std std-ref"><span class="pre">angular_velocity()</span></span></a></code>, or wrap it in <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1sensor_1_1mpu6050_1_1accelerometer"><span class="std std-ref"><span class="pre">mpu6050::accelerometer</span></span></a></code> and <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1sensor_1_1mpu6050_1_1gyroscope"><span class="std std-ref"><span class="pre">mpu6050::gyroscope</span></span></a></code> to pass it to code that takes <code class="docutils literal notranslate"><span class="pre">hal::accelerometer</span></code> or <code class="docutils literal notranslate"><span class="pre">hal::gyroscope</span></code>. The chip’s temperature sensor isn’t supported yet.</p>
+The chip has two sensors, so this class doesn’t implement an interface itself. Read them directly with <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1sensor_1_1mpu6050_1a5eaac585504ac05be8e393542c52425c"><span class="std std-ref"><span class="pre">acceleration()</span></span></a></code> and <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1sensor_1_1mpu6050_1a5a6484bb3322d7bb3bea605ae752eb5f"><span class="std std-ref"><span class="pre">angular_velocity()</span></span></a></code>, or wrap it in <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1sensor_1_1mpu6050_1_1accelerometer"><span class="std std-ref"><span class="pre">mpu6050::accelerometer</span></span></a></code> and <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1sensor_1_1mpu6050_1_1gyroscope"><span class="std std-ref"><span class="pre">mpu6050::gyroscope</span></span></a></code> to pass it to code that takes <code class="docutils literal notranslate"><span class="pre">hal::accelerometer</span></code> or <code class="docutils literal notranslate"><span class="pre">hal::gyroscope</span></code>. The chip’s temperature sensor isn’t supported yet.</p>
 <p>Usage:</p>
 <div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">hal</span><span class="o">::</span><span class="n">sensor</span><span class="o">::</span><span class="n">mpu6050</span><span class="w"> </span><span class="nf">imu</span><span class="p">(</span><span class="n">i2c</span><span class="p">);</span>
 <span class="n">imu</span><span class="p">.</span><span class="n">accelerometer_full_scale</span><span class="p">(</span><span class="n">hal</span><span class="o">::</span><span class="n">sensor</span><span class="o">::</span><span class="n">mpu6050</span><span class="o">::</span><span class="n">max_acceleration</span><span class="o">::</span><span class="n">g4</span><span class="p">);</span>
@@ -766,6 +781,15 @@ The chip has two sensors, so this class doesn’t implement an interface itself.
         <p class="prev-next-subtitle">previous</p>
         <p class="prev-next-title">AS5600 magnetic rotary encoder</p>
       </div>
+    </a>
+    <a class="right-next"
+       href="icm20948.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">ICM-20948 accelerometer, gyroscope and magnetometer</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
     </a>
 </div>
                 </footer>
