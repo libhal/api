@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>spi &#8212; libhal  documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="_static/extra.css?v=e42c4877" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'spi';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://libhal.github.io/api/libhal/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '5.0.0-alpha.34';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="_static/favicon.ico"/>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="steady clock" href="steady_clock.html" />
+    <link rel="prev" title="servo" href="servo.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/logo.png" class="logo__image only-light" alt="libhal  documentation - Home"/>
+    <img src="_static/logo.png" class="logo__image only-dark pst-js-only" alt="libhal  documentation - Home"/>
+  
+  
+</a></div>
+    
+      <div class="navbar-item">
+<nav class="navbar-nav">
+  <p
+    class="sidebar-header-items__title"
+    role="heading"
+    aria-level="2"
+    aria-label="Site Navigation"
+  ></p>
+  <ul class="bd-navbar-elements navbar-nav">
+    <li class="nav-item">
+      <a class="nav-link nav-external" href="https://libhal.github.io/api/">
+        All API docs
+      </a>
+    </li>
+    <li class="nav-item dropdown">
+      <button
+        class="btn dropdown-toggle nav-item"
+        type="button"
+        data-bs-toggle="dropdown"
+        aria-expanded="false"
+        aria-controls="pst-nav-more-links"
+      >
+        Guides
+      </button>
+      <ul id="pst-nav-more-links" class="dropdown-menu">
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/"
+          >
+            🏡 Introduction
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/getting_started/"
+          >
+            🚀 Getting Started
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/user_guide/fundamentals/"
+          >
+            📖 User Guide
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/contributor_guide/philosophy/"
+          >
+            📚 Contributor Guides
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/project_information/status/"
+          >
+            📊 Project Information
+          </a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</nav></div>
+    
+      <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="analog.html">
+    analog
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="can.html">
+    can
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="gpio.html">
+    gpio
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="i2c.html">
+    i2c
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="interrupts.html">
+    interrupts
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="memory_copier.html">
+    memory copier
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="motor.html">
+    motor
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="pwm.html">
+    pwm
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="sensors.html">
+    sensors
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="serial.html">
+    serial
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="servo.html">
+    servo
+  </a>
+</li>
+
+
+<li class=" current active">
+  <a class="nav-link dropdown-item nav-internal" href="#" aria-current="page">
+    spi
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="steady_clock.html">
+    steady clock
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="usb.html">
+    usb
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="lifetime.html">
+    lifetime
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="lock.html">
+    lock
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="memory.html">
+    memory
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="subscription.html">
+    subscription
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="waiter.html">
+    waiter
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="hal.html">
+    hal
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="containers.html">
+    containers
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="error.html">
+    error
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="functional.html">
+    functional
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="units.html">
+    units
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+    <div class="navbar-persistent--mobile">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="analog.html">
+    analog
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="can.html">
+    can
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="gpio.html">
+    gpio
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="i2c.html">
+    i2c
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="interrupts.html">
+    interrupts
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="memory_copier.html">
+    memory copier
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="motor.html">
+    motor
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="pwm.html">
+    pwm
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="sensors.html">
+    sensors
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="serial.html">
+    serial
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="servo.html">
+    servo
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
+    spi
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="steady_clock.html">
+    steady clock
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="usb.html">
+    usb
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="lifetime.html">
+    lifetime
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="lock.html">
+    lock
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="memory.html">
+    memory
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="subscription.html">
+    subscription
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="waiter.html">
+    waiter
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="hal.html">
+    hal
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="containers.html">
+    containers
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="error.html">
+    error
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="functional.html">
+    functional
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="units.html">
+    units
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"></div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">spi</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="spi">
+<h1>spi<a class="headerlink" href="#spi" title="Link to this heading">#</a></h1>
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal11raw_spi_busE">
+<span id="_CPPv3N3hal11raw_spi_busE"></span><span id="_CPPv2N3hal11raw_spi_busE"></span><span id="hal::raw_spi_bus"></span><span class="target" id="classhal_1_1raw__spi__bus"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">raw_spi_bus</span></span></span><a class="headerlink" href="#_CPPv4N3hal11raw_spi_busE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Serial peripheral interface (SPI) bus hardware abstraction interface. </p>
+<p>A bus shifts bytes out and in. It has no chip select and no notion of devices. It is what a platform implements for its SPI peripheral, and what a driver that uses SPI as a signal generator (for example, for WS2812 LEDs) uses directly.</p>
+<p>A driver for a device that shares a bus with others takes a <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1spi__channel"><span class="std std-ref"><span class="pre">hal::spi_channel</span></span></a></code> instead. <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1spi__bus__manager"><span class="std std-ref"><span class="pre">hal::spi_bus_manager</span></span></a></code> makes channels from a bus: it selects one device at a time and applies each channel’s settings when it selects it.</p>
+<p>Platforms implement this interface, not <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1spi__channel"><span class="std std-ref"><span class="pre">hal::spi_channel</span></span></a></code>. The manager gives device drivers channels, so the logic that keeps devices from talking over each other is written once, in one place.</p>
+<p>This interface supports the most common SPI features:</p>
+<p><ol class="loweralpha simple">
+<li><p>Word length locked to 8-bits</p></li>
+<li><p>Byte transfer is always MSB first</p></li>
+</ol>
+</p>
+<section id="classhal_1_1raw__spi__bus_1autotoc_md33">
+<h2>Design Philosophy<a class="headerlink" href="#classhal_1_1raw__spi__bus_1autotoc_md33" title="Link to this heading">#</a></h2>
+<p id="classhal_1_1raw__spi__bus_1autotoc_md33">By restricting the SPI interface requirements, we ensure compatibility with nearly all devices that communicate over SPI. This approach simplifies both the requirements and the code for SPI drivers and implementations.</p>
+<section id="classhal_1_1raw__spi__bus_1autotoc_md34">
+<h3>8-bit Transfers<a class="headerlink" href="#classhal_1_1raw__spi__bus_1autotoc_md34" title="Link to this heading">#</a></h3>
+<p id="classhal_1_1raw__spi__bus_1autotoc_md34">The 8-bit word length is the most common SPI word length, compatible with almost any SPI peripheral driver, SPI converter driver, and most devices. Devices that support 16-bit word transfers can split the 16-bit word into two bytes. Devices using word formats that aren’t multiples of 8 bits are very rare.</p>
+</section>
+<section id="classhal_1_1raw__spi__bus_1autotoc_md35">
+<h3>MSB First Transfers<a class="headerlink" href="#classhal_1_1raw__spi__bus_1autotoc_md35" title="Link to this heading">#</a></h3>
+<p id="classhal_1_1raw__spi__bus_1autotoc_md35">The most common bit order for SPI is MSB first. Devices that use LSB first are rare. Drivers using this SPI interface must handle bit reversal to comply with the MSB first requirement. This decision helps to eliminate rare and potentially unsupportable configurations, optimizing the interface for the majority of use cases.</p>
+</section>
+<section id="classhal_1_1raw__spi__bus_1autotoc_md36">
+<h3>No Chip Select on the Bus<a class="headerlink" href="#classhal_1_1raw__spi__bus_1autotoc_md36" title="Link to this heading">#</a></h3>
+<p id="classhal_1_1raw__spi__bus_1autotoc_md36">Many SPI peripherals have a dedicated chip select pin that can be controlled automatically. Automatic chip select control asserts the chip select for the duration of the transfer and de-asserts it at the end, which can be problematic for drivers needing to perform multiple transfers while keeping the chip select asserted. For instance, if there are components of a payload in read-only memory that are not contiguous, the driver or application would have to copy the contents of those components to a buffer before a full transfer can occur. This requirement for a memory buffer equal to the length of the whole transaction is wasteful and can be prohibitively expensive in some applications.</p>
+<p>SD cards, for example, require the chip select to be held with a sequence of clock cycles until the SD card responds with actual data. The number of cycles can vary, so manual chip select control allows more precise and memory-efficient operations.</p>
+<p>So the bus leaves chip select to its user, and implementations should leave a peripheral’s hardware chip select unused. <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1spi__bus__manager"><span class="std std-ref"><span class="pre">hal::spi_bus_manager</span></span></a></code> drives a <code class="docutils literal notranslate"><a class="reference internal" href="gpio.html#classhal_1_1output__pin"><span class="std std-ref"><span class="pre">hal::output_pin</span></span></a></code> for each channel instead. </p>
+</section>
+</section>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal11raw_spi_bus9configureERK12spi_settings">
+<span id="_CPPv3N3hal11raw_spi_bus9configureERK12spi_settings"></span><span id="_CPPv2N3hal11raw_spi_bus9configureERK12spi_settings"></span><span id="hal::raw_spi_bus::configure__spi_settingsCR"></span><span class="target" id="classhal_1_1raw__spi__bus_1a858e99c6fa3099367fbf0e65688de62a"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">configure</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hal12spi_settingsE" title="hal::spi_settings"><span class="n"><span class="pre">spi_settings</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_settings</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal11raw_spi_bus9configureERK12spi_settings" title="Link to this definition">#</a><br /></dt>
+<dd><p>Configure the bus. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_settings</strong> – - settings to apply. The bus runs at the clock rate that <code class="docutils literal notranslate"><span class="pre">clock_rate(p_settings)</span></code> returns. </p>
+</dd>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">hal</span><span class="p">::</span><a class="reference internal" href="error.html#_CPPv4N3hal23operation_not_supportedE" title="hal::operation_not_supported"><span class="n">operation_not_supported</span></a></span></span> – - if the bus can’t use the mode, or can’t run as slowly as the requested clock rate (<code class="docutils literal notranslate"><span class="pre">clock_rate(p_settings)</span></code> is greater than <code class="docutils literal notranslate"><span class="pre">p_settings.clock_rate</span></code>). </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal11raw_spi_bus10clock_rateERK12spi_settings">
+<span id="_CPPv3N3hal11raw_spi_bus10clock_rateERK12spi_settings"></span><span id="_CPPv2N3hal11raw_spi_bus10clock_rateERK12spi_settings"></span><span id="hal::raw_spi_bus::clock_rate__spi_settingsCR"></span><span class="target" id="classhal_1_1raw__spi__bus_1a164569b12dc7a6475334a4897b6e9428"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="units.html#_CPPv4N3hal5hertzE" title="hal::hertz"><span class="n"><span class="pre">hertz</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">clock_rate</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hal12spi_settingsE" title="hal::spi_settings"><span class="n"><span class="pre">spi_settings</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_settings</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal11raw_spi_bus10clock_rateERK12spi_settings" title="Link to this definition">#</a><br /></dt>
+<dd><p>Report the exact clock rate the bus would run at with these settings. </p>
+<p>Doesn’t change the bus, and doesn’t reject anything: a request outside the bus’s range gets the nearest rate it can do. For example, a bus that runs from 1 kHz to 50 MHz reports 50 MHz for a 100 MHz request and 1 kHz for a 1 Hz request.</p>
+<p>A result greater than <code class="docutils literal notranslate"><span class="pre">p_settings.clock_rate</span></code> means the bus can’t go that slowly, and <code class="docutils literal notranslate"><span class="pre">configure(p_settings)</span></code> would throw. Otherwise it is the rate <code class="docutils literal notranslate"><span class="pre">configure(p_settings)</span></code> gives.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_settings</strong> – - settings to check. Only the clock rate matters. </p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>hertz - the clock rate for <code class="docutils literal notranslate"><span class="pre">p_settings</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal11raw_spi_bus8transferEN3mem12scatter_spanIK4byteEEN3mem12scatter_spanI4byteEE4byte">
+<span id="_CPPv3N3hal11raw_spi_bus8transferEN3mem12scatter_spanIK4byteEEN3mem12scatter_spanI4byteEE4byte"></span><span id="_CPPv2N3hal11raw_spi_bus8transferEN3mem12scatter_spanIK4byteEEN3mem12scatter_spanI4byteEE4byte"></span><span id="hal::raw_spi_bus::transfer__mem::scatter_span:byteC:.mem::scatter_span:byte:.byte"></span><span class="target" id="classhal_1_1raw__spi__bus_1a48af2dac270a005d6733a9e550e410d5"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">transfer</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">mem</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">scatter_span</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="units.html#_CPPv4N3hal4byteE" title="hal::byte"><span class="n"><span class="pre">byte</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_data_out</span></span>, <span class="n"><span class="pre">mem</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">scatter_span</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="units.html#_CPPv4N3hal4byteE" title="hal::byte"><span class="n"><span class="pre">byte</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_data_in</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="p"><span class="pre">}</span></span>, <a class="reference internal" href="units.html#_CPPv4N3hal4byteE" title="hal::byte"><span class="n"><span class="pre">byte</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_filler</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal11raw_spi_bus14default_fillerE" title="hal::raw_spi_bus::default_filler"><span class="n"><span class="pre">default_filler</span></span></a><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal11raw_spi_bus8transferEN3mem12scatter_spanIK4byteEEN3mem12scatter_spanI4byteEE4byte" title="Link to this definition">#</a><br /></dt>
+<dd><p>Exchange bytes over the bus. </p>
+<p>Blocks until every byte has been exchanged. Asserting a chip select, if any, is up to the caller.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>p_data_out</strong> – - bytes to send. Once they run out, <code class="docutils literal notranslate"><span class="pre">p_filler</span></code> is sent until <code class="docutils literal notranslate"><span class="pre">p_data_in</span></code> is full. </p></li>
+<li><p><strong>p_data_in</strong> – - buffer for the received bytes. Once it is full, the remaining received bytes are dropped. </p></li>
+<li><p><strong>p_filler</strong> – - byte sent after <code class="docutils literal notranslate"><span class="pre">p_data_out</span></code> runs out </p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal11raw_spi_bus14default_fillerE">
+<span id="_CPPv3N3hal11raw_spi_bus14default_fillerE"></span><span id="_CPPv2N3hal11raw_spi_bus14default_fillerE"></span><span id="hal::raw_spi_bus::default_filler__hal::byte"></span><span class="target" id="classhal_1_1raw__spi__bus_1a0d99d8fa0ef6052fdced754a3a9827af"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="units.html#_CPPv4N3hal4byteE" title="hal::byte"><span class="n"><span class="pre">byte</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">default_filler</span></span></span><a class="headerlink" href="#_CPPv4N3hal11raw_spi_bus14default_fillerE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Default filler data placed on the bus in place of actual write data when the write buffer has been exhausted. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4I0EN3hal15spi_bus_managerE">
+<span id="_CPPv3I0EN3hal15spi_bus_managerE"></span><span id="_CPPv2I0EN3hal15spi_bus_managerE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Bus</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal11raw_spi_busE" title="hal::raw_spi_bus"><span class="n"><span class="pre">raw_spi_bus</span></span></a><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="classhal_1_1spi__bus__manager"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">spi_bus_manager</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">private</span></span><span class="w"> </span><span class="n"><span class="pre">spi_bus_storage</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N3hal11raw_spi_busE" title="hal::raw_spi_bus"><span class="n"><span class="pre">raw_spi_bus</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4N3hal20spi_bus_manager_baseE" title="hal::spi_bus_manager_base"><span class="n"><span class="pre">spi_bus_manager_base</span></span></a><a class="headerlink" href="#_CPPv4I0EN3hal15spi_bus_managerE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Makes <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1spi__channel"><span class="std std-ref"><span class="pre">hal::spi_channel</span></span></a></code>s from a <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1raw__spi__bus"><span class="std std-ref"><span class="pre">hal::raw_spi_bus</span></span></a></code>, selecting one device at a time. </p>
+<p>Each channel drives one device’s chip select pin and remembers that device’s settings. Selecting a channel configures the bus with its settings and drives its chip select low. This is how a platform’s <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1raw__spi__bus"><span class="std std-ref"><span class="pre">hal::raw_spi_bus</span></span></a></code> becomes channels for device drivers, without each platform implementing channels itself.</p>
+<p>Only one channel may have its device selected at a time. Every manager takes a <code class="docutils literal notranslate"><a class="reference internal" href="lock.html#classhal_1_1basic__lock"><span class="std std-ref"><span class="pre">hal::basic_lock</span></span></a></code>: selecting takes it and deselecting releases it.</p>
+<p><ul class="simple">
+<li><p>With a lock that blocks, such as an RTOS mutex, channels can be used from different contexts (threads, fibers). A second context waits for the bus. One context selecting two channels at once deadlocks on the lock, so don’t.</p></li>
+<li><p>If every channel is used from one context, pass a <code class="docutils literal notranslate"><a class="reference internal" href="lock.html#classhal_1_1no__op__lock"><span class="std std-ref"><span class="pre">hal::no_op_lock</span></span></a></code>. A channel that selects while another channel has its device selected then throws <code class="docutils literal notranslate"><a class="reference internal" href="error.html#structhal_1_1device__or__resource__busy"><span class="std std-ref"><span class="pre">hal::device_or_resource_busy</span></span></a></code>, instead of putting two devices on the bus. A <code class="docutils literal notranslate"><a class="reference internal" href="lock.html#classhal_1_1no__op__lock"><span class="std std-ref"><span class="pre">hal::no_op_lock</span></span></a></code> doesn’t stop two contexts from using the bus at once.</p></li>
+</ul>
+</p>
+<p>The manager either owns its bus or refers to one that lives elsewhere. Owning it is safer: built from a factory, the bus exists only inside the manager, so nothing else can use it behind the manager’s back.</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="c1">// Every channel below is used from one thread.</span>
+<span class="k">static</span><span class="w"> </span><span class="n">hal</span><span class="o">::</span><span class="n">no_op_lock</span><span class="w"> </span><span class="n">single_context</span><span class="p">;</span>
+
+<span class="c1">// Owns the bus. The factory's return type is the bus type.</span>
+<span class="k">static</span><span class="w"> </span><span class="n">hal</span><span class="o">::</span><span class="n">spi_bus_manager</span><span class="w"> </span><span class="nf">spi1</span><span class="p">(</span>
+<span class="w">  </span><span class="p">[]</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">hal</span><span class="o">::</span><span class="n">stm32f1</span><span class="o">::</span><span class="n">spi</span><span class="p">(</span><span class="n">hal</span><span class="o">::</span><span class="n">stm32f1</span><span class="o">::</span><span class="n">peripheral</span><span class="o">::</span><span class="n">spi1</span><span class="p">);</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="n">single_context</span><span class="p">);</span>
+
+<span class="c1">// Refers to a bus that lives elsewhere. Nothing else may use it.</span>
+<span class="k">static</span><span class="w"> </span><span class="n">hal</span><span class="o">::</span><span class="n">stm32f1</span><span class="o">::</span><span class="n">spi</span><span class="w"> </span><span class="nf">bus2</span><span class="p">(</span><span class="n">hal</span><span class="o">::</span><span class="n">stm32f1</span><span class="o">::</span><span class="n">peripheral</span><span class="o">::</span><span class="n">spi2</span><span class="p">);</span>
+<span class="k">static</span><span class="w"> </span><span class="n">hal</span><span class="o">::</span><span class="n">spi_bus_manager</span><span class="w"> </span><span class="nf">spi2</span><span class="p">(</span><span class="n">bus2</span><span class="p">,</span><span class="w"> </span><span class="n">single_context</span><span class="p">);</span>
+
+<span class="k">static</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">flash</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">spi1</span><span class="p">.</span><span class="n">acquire_channel</span><span class="p">(</span><span class="n">flash_chip_select</span><span class="p">);</span>
+<span class="k">static</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">imu</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">spi1</span><span class="p">.</span><span class="n">acquire_channel</span><span class="p">(</span><span class="n">imu_chip_select</span><span class="p">,</span><span class="w"> </span><span class="n">imu_settings</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>Every manager hands out the same channel type, <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1spi__bus__manager"><span class="std std-ref"><span class="pre">hal::spi_bus_manager</span></span></a><span class="pre">&lt;&gt;::</span><a class="reference internal" href="#classhal_1_1spi__bus__manager__base_1_1channel"><span class="std std-ref"><span class="pre">channel</span></span></a></code>, whatever bus type it holds.</p>
+<p>The lock, every chip select pin, and a bus the manager doesn’t own must outlive the manager, and the manager must outlive its channels.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Template Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>Bus</strong> – - the bus type the manager owns, or <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1raw__spi__bus"><span class="std std-ref"><span class="pre">hal::raw_spi_bus</span></span></a></code> (the default) to refer to a bus that lives elsewhere </p>
+</dd>
+</dl>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal15spi_bus_manager15spi_bus_managerEN3hal3refI11raw_spi_busEEN3hal3refI10basic_lockEE">
+<span id="_CPPv3N3hal15spi_bus_manager15spi_bus_managerEN3hal3refI11raw_spi_busEEN3hal3refI10basic_lockEE"></span><span id="_CPPv2N3hal15spi_bus_manager15spi_bus_managerEN3hal3refI11raw_spi_busEEN3hal3refI10basic_lockEE"></span><span id="hal::spi_bus_manager::spi_bus_manager__hal::ref:raw_spi_bus:.hal::ref:basic_lock:"></span><span class="target" id="classhal_1_1spi__bus__manager_1aa0c71c2abef2bda9a65553a6ced1aa53"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">spi_bus_manager</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="lifetime.html#_CPPv4I0EN3hal3refE" title="hal::ref"><span class="n"><span class="pre">ref</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N3hal11raw_spi_busE" title="hal::raw_spi_bus"><span class="n"><span class="pre">raw_spi_bus</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_bus</span></span>, <span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="lifetime.html#_CPPv4I0EN3hal3refE" title="hal::ref"><span class="n"><span class="pre">ref</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="lock.html#_CPPv4N3hal10basic_lockE" title="hal::basic_lock"><span class="n"><span class="pre">basic_lock</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_lock</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal15spi_bus_manager15spi_bus_managerEN3hal3refI11raw_spi_busEEN3hal3refI10basic_lockEE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Manage a bus that lives elsewhere. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>p_bus</strong> – - the bus to share between devices </p></li>
+<li><p><strong>p_lock</strong> – - lock held from selecting a device until deselecting it. Use <code class="docutils literal notranslate"><a class="reference internal" href="lock.html#classhal_1_1no__op__lock"><span class="std std-ref"><span class="pre">hal::no_op_lock</span></span></a></code> if every channel is used from one context. </p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4I0EN3hal15spi_bus_manager15spi_bus_managerE7FactoryN3hal3refI10basic_lockEE">
+<span id="_CPPv3I0EN3hal15spi_bus_manager15spi_bus_managerE7FactoryN3hal3refI10basic_lockEE"></span><span id="_CPPv2I0EN3hal15spi_bus_manager15spi_bus_managerE7FactoryN3hal3refI10basic_lockEE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Factory</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="classhal_1_1spi__bus__manager_1a354cb1a86319939692692fe4b317776d"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">spi_bus_manager</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4I0EN3hal15spi_bus_manager15spi_bus_managerE7FactoryN3hal3refI10basic_lockEE" title="hal::spi_bus_manager::spi_bus_manager::Factory"><span class="n"><span class="pre">Factory</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_factory</span></span>, <span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="lifetime.html#_CPPv4I0EN3hal3refE" title="hal::ref"><span class="n"><span class="pre">ref</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="lock.html#_CPPv4N3hal10basic_lockE" title="hal::basic_lock"><span class="n"><span class="pre">basic_lock</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_lock</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4I0EN3hal15spi_bus_manager15spi_bus_managerE7FactoryN3hal3refI10basic_lockEE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Build the bus inside the manager. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>p_factory</strong> – - called once to build the bus in place. The bus can be non-movable. </p></li>
+<li><p><strong>p_lock</strong> – - lock held from selecting a device until deselecting it. Use <code class="docutils literal notranslate"><a class="reference internal" href="lock.html#classhal_1_1no__op__lock"><span class="std std-ref"><span class="pre">hal::no_op_lock</span></span></a></code> if every channel is used from one context. </p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal20spi_bus_manager_baseE">
+<span id="_CPPv3N3hal20spi_bus_manager_baseE"></span><span id="_CPPv2N3hal20spi_bus_manager_baseE"></span><span id="hal::spi_bus_manager_base"></span><span class="target" id="classhal_1_1spi__bus__manager__base"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">spi_bus_manager_base</span></span></span><a class="headerlink" href="#_CPPv4N3hal20spi_bus_manager_baseE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The part of <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1spi__bus__manager"><span class="std std-ref"><span class="pre">hal::spi_bus_manager</span></span></a></code> that doesn’t depend on the bus type. </p>
+<p>Every manager, whatever bus type it holds, hands out this one channel type. </p>
+<p>Subclassed by <a class="reference internal" href="#classhal_1_1spi__bus__manager"><span class="std std-ref">hal::spi_bus_manager&lt; Bus &gt;</span></a></p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal20spi_bus_manager_base15acquire_channelEN3hal3refI10output_pinEERK12spi_settings">
+<span id="_CPPv3N3hal20spi_bus_manager_base15acquire_channelEN3hal3refI10output_pinEERK12spi_settings"></span><span id="_CPPv2N3hal20spi_bus_manager_base15acquire_channelEN3hal3refI10output_pinEERK12spi_settings"></span><span id="hal::spi_bus_manager_base::acquire_channel__hal::ref:output_pin:.spi_settingsCR"></span><span class="target" id="classhal_1_1spi__bus__manager__base_1afe4e569088f4612fc37239d926e3ed2c"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal20spi_bus_manager_base7channelE" title="hal::spi_bus_manager_base::channel"><span class="n"><span class="pre">channel</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">acquire_channel</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="lifetime.html#_CPPv4I0EN3hal3refE" title="hal::ref"><span class="n"><span class="pre">ref</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="gpio.html#_CPPv4N3hal10output_pinE" title="hal::output_pin"><span class="n"><span class="pre">output_pin</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_chip_select</span></span>, <a class="reference internal" href="#_CPPv4N3hal12spi_settingsE" title="hal::spi_settings"><span class="n"><span class="pre">spi_settings</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_settings</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="p"><span class="pre">}</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal20spi_bus_manager_base15acquire_channelEN3hal3refI10output_pinEERK12spi_settings" title="Link to this definition">#</a><br /></dt>
+<dd><p>Acquire a channel for one device on the bus. </p>
+<p>Drives the chip select pin high (deselected).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>p_chip_select</strong> – - output pin that selects the device. It is driven low while the channel has the device selected and high otherwise. </p></li>
+<li><p><strong>p_settings</strong> – - settings applied to the bus whenever this channel selects its device </p></li>
+</ul>
+</dd>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">hal</span><span class="p">::</span><a class="reference internal" href="error.html#_CPPv4N3hal23operation_not_supportedE" title="hal::operation_not_supported"><span class="n">operation_not_supported</span></a></span></span> – - if the bus can’t run as slowly as <code class="docutils literal notranslate"><span class="pre">p_settings.clock_rate</span></code>. A mode the bus can’t use is reported when the channel selects its device. </p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>channel - the channel, which can’t be copied or moved </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal20spi_bus_manager_base7channelE">
+<span id="_CPPv3N3hal20spi_bus_manager_base7channelE"></span><span id="_CPPv2N3hal20spi_bus_manager_base7channelE"></span><span id="hal::spi_bus_manager_base::channel"></span><span class="target" id="classhal_1_1spi__bus__manager__base_1_1channel"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">channel</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4N3hal11spi_channelE" title="hal::spi_channel"><span class="n"><span class="pre">spi_channel</span></span></a><a class="headerlink" href="#_CPPv4N3hal20spi_bus_manager_base7channelE" title="Link to this definition">#</a><br /></dt>
+<dd><p>One device on a bus shared by <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1spi__bus__manager"><span class="std std-ref"><span class="pre">hal::spi_bus_manager</span></span></a></code>. </p>
+<p>Only a manager’s <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1spi__bus__manager__base_1afe4e569088f4612fc37239d926e3ed2c"><span class="std std-ref"><span class="pre">acquire_channel()</span></span></a></code> creates one. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal20spi_bus_manager_base7channelD0Ev">
+<span id="_CPPv3N3hal20spi_bus_manager_base7channelD0Ev"></span><span id="_CPPv2N3hal20spi_bus_manager_base7channelD0Ev"></span><span id="hal::spi_bus_manager_base::channel::~channel"></span><span class="target" id="classhal_1_1spi__bus__manager__base_1_1channel_1a1ad112081331130a621b99929e66dbef"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">~channel</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal20spi_bus_manager_base7channelD0Ev" title="Link to this definition">#</a><br /></dt>
+<dd><p>Deselect the device if this channel still has it selected. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal11spi_channelE">
+<span id="_CPPv3N3hal11spi_channelE"></span><span id="_CPPv2N3hal11spi_channelE"></span><span id="hal::spi_channel"></span><span class="target" id="classhal_1_1spi__channel"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">spi_channel</span></span></span><a class="headerlink" href="#_CPPv4N3hal11spi_channelE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Serial peripheral interface (SPI) communication protocol hardware abstraction interface for individual channels. </p>
+<p>A channel is one device on a bus. Device drivers take this interface. Words are 8 bits and are sent MSB first, and the device’s chip select is under the driver’s control; see <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1raw__spi__bus"><span class="std std-ref"><span class="pre">hal::raw_spi_bus</span></span></a></code> for why.</p>
+<section id="classhal_1_1spi__channel_1autotoc_md37">
+<h2>Implementing this interface<a class="headerlink" href="#classhal_1_1spi__channel_1autotoc_md37" title="Link to this heading">#</a></h2>
+<p id="classhal_1_1spi__channel_1autotoc_md37">Don’t, if you can implement <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1raw__spi__bus"><span class="std std-ref"><span class="pre">hal::raw_spi_bus</span></span></a></code> instead. <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1spi__bus__manager"><span class="std std-ref"><span class="pre">hal::spi_bus_manager</span></span></a></code> turns any <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1raw__spi__bus"><span class="std std-ref"><span class="pre">hal::raw_spi_bus</span></span></a></code> into channels that meet every requirement below, so a platform with an SPI peripheral and GPIOs implements only the bus.</p>
+<p>Implement <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1spi__channel"><span class="std std-ref"><span class="pre">hal::spi_channel</span></span></a></code> directly only when you don’t control chip select or bus arbitration, for example:</p>
+<p><ul class="simple">
+<li><p>An operating system SPI driver such as Linux spidev, where the kernel owns the chip select line and shares the bus between processes.</p></li>
+<li><p>A bridge chip whose transfer command carries the chip select, so it can’t be driven as a separate pin.</p></li>
+<li><p>A test fake for a device driver’s unit tests.</p></li>
+</ul>
+</p>
+<section id="classhal_1_1spi__channel_1autotoc_md38">
+<h3>Chip Select as Bus Access Control<a class="headerlink" href="#classhal_1_1spi__channel_1autotoc_md38" title="Link to this heading">#</a></h3>
+<p id="classhal_1_1spi__channel_1autotoc_md38">A single spi bus can communicate with different devices via a chip select pin. The chip select pin acts like a binary decoder where only one output is active at a time based on its inputs. It is important that two chip select signals are not active at one time as this could cause bus contention where multiple devices are attempting to communicate on the spi controller input data line, known as CIPO (controller in, peripheral out) also known as MISO (master in slave out).</p>
+<p>This interface mandates that spi channels utilizing the same physical spi bus enforce bus mutual exclusion on that bus via the <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1spi__channel_1adc792ff5e4dff981e39e2f6155d32c3c"><span class="std std-ref"><span class="pre">chip_select()</span></span></a></code> API. The spi channel can lock/acquire control over the spi bus with <code class="docutils literal notranslate"><span class="pre">chip_select(true)</span></code> and releases control via <code class="docutils literal notranslate"><span class="pre">chip_select(false)</span></code>. See API documentation for more details.</p>
+</section>
+<section id="classhal_1_1spi__channel_1autotoc_md39">
+<h3>Each channel remembers its configuration<a class="headerlink" href="#classhal_1_1spi__channel_1autotoc_md39" title="Link to this heading">#</a></h3>
+<p id="classhal_1_1spi__channel_1autotoc_md39">Each channel is mandated to remember its last configuration so that, when the API <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1spi__channel_1adc792ff5e4dff981e39e2f6155d32c3c"><span class="std std-ref"><span class="pre">chip_select()</span></span></a></code> is called with value <code class="docutils literal notranslate"><span class="pre">true</span></code>, the spi bus is configured to the last configuration passed to <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1spi__channel_1a7f2b3d8ee2e2310f1b88cdc27805e8cc"><span class="std std-ref"><span class="pre">configure()</span></span></a></code>. This allows each spi channels to be configured to their use case. For example, a spi channel can be passed to an SD card driver and operate at 12 MHz whereas another spi channel can be set to 1 MHz to communicate with a sensor that can only handle speeds up to 1 MHz maximum. </p>
+</section>
+</section>
+<p>Subclassed by <a class="reference internal" href="#classhal_1_1spi__bus__manager__base_1_1channel"><span class="std std-ref">hal::spi_bus_manager_base::channel</span></a></p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-types">Public Types</p>
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal11spi_channel4modeE">
+<span id="_CPPv3N3hal11spi_channel4modeE"></span><span id="_CPPv2N3hal11spi_channel4modeE"></span><span class="target" id="classhal_1_1spi__channel_1aa6548aebb19f2da13527d7c4f90b8ea1"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">mode</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal8spi_modeE" title="hal::spi_mode"><span class="n"><span class="pre">spi_mode</span></span></a><a class="headerlink" href="#_CPPv4N3hal11spi_channel4modeE" title="Link to this definition">#</a><br /></dt>
+<dd><p>SPI mode. The same type as <code class="docutils literal notranslate"><a class="reference internal" href="#namespacehal_1a1fbb46d2c19dc5014111fc5270e2dcc5"><span class="std std-ref"><span class="pre">hal::spi_mode</span></span></a></code>. </p>
+</dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal11spi_channel8settingsE">
+<span id="_CPPv3N3hal11spi_channel8settingsE"></span><span id="_CPPv2N3hal11spi_channel8settingsE"></span><span class="target" id="classhal_1_1spi__channel_1a518740e47d573adf7983e9ece36a0f42"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">settings</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal12spi_settingsE" title="hal::spi_settings"><span class="n"><span class="pre">spi_settings</span></span></a><a class="headerlink" href="#_CPPv4N3hal11spi_channel8settingsE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Channel settings. The same type as <code class="docutils literal notranslate"><a class="reference internal" href="#structhal_1_1spi__settings"><span class="std std-ref"><span class="pre">hal::spi_settings</span></span></a></code>. </p>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal11spi_channel9configureERK8settings">
+<span id="_CPPv3N3hal11spi_channel9configureERK8settings"></span><span id="_CPPv2N3hal11spi_channel9configureERK8settings"></span><span id="hal::spi_channel::configure__settingsCR"></span><span class="target" id="classhal_1_1spi__channel_1a7f2b3d8ee2e2310f1b88cdc27805e8cc"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">configure</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hal11spi_channel8settingsE" title="hal::spi_channel::settings"><span class="n"><span class="pre">settings</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_settings</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal11spi_channel9configureERK8settings" title="Link to this definition">#</a><br /></dt>
+<dd><p>Set the spi settings for this channel. </p>
+<p>The settings passed to this API will be stored by the implementation of this interface for use when <code class="docutils literal notranslate"><span class="pre">chip_select(true)</span></code> is called.</p>
+<p>On construction, the default settings are defined by the default values within the <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1spi__channel_1a518740e47d573adf7983e9ece36a0f42"><span class="std std-ref"><span class="pre">settings</span></span></a></code> structure.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_settings</strong> – - settings to configure the spi bus to when control is acquired by this channel. </p>
+</dd>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">hal</span><span class="p">::</span><a class="reference internal" href="error.html#_CPPv4N3hal23operation_not_supportedE" title="hal::operation_not_supported"><span class="n">operation_not_supported</span></a></span></span> – - if the bus can’t run as slowly as the requested clock rate, or can’t use the mode. An implementation that can only find out about the mode when it configures the bus throws from <code class="docutils literal notranslate"><span class="pre">chip_select(true)</span></code> instead. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal11spi_channel10clock_rateEv">
+<span id="_CPPv3N3hal11spi_channel10clock_rateEv"></span><span id="_CPPv2N3hal11spi_channel10clock_rateEv"></span><span id="hal::spi_channel::clock_rate"></span><span class="target" id="classhal_1_1spi__channel_1a7599ecc36698710f91b0691c9d642fea"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="units.html#_CPPv4N3hal5hertzE" title="hal::hertz"><span class="n"><span class="pre">hertz</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">clock_rate</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal11spi_channel10clock_rateEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Return the clock rate that the SPI channel will operate at when a transfer occurs. </p>
+<p>The the clock rate returned is the clock rate the spi channel will be configured to when <code class="docutils literal notranslate"><span class="pre">chip_select(true)</span></code> and is not the current clock rate of the bus.</p>
+<p>The clock rate reported here is the exact rate, and is less than or equal to the value <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1spi__channel_1a7599ecc36698710f91b0691c9d642fea"><span class="std std-ref"><span class="pre">clock_rate</span></span></a></code> provided to the configure API, since <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1spi__channel_1a7f2b3d8ee2e2310f1b88cdc27805e8cc"><span class="std std-ref"><span class="pre">configure()</span></span></a></code> rejects rates the bus can’t go down to. This function can be called by the program to determine the delta between the requested frequency passed to <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1spi__channel_1a7f2b3d8ee2e2310f1b88cdc27805e8cc"><span class="std std-ref"><span class="pre">configure()</span></span></a></code> and the actual clock frequency the bus will be set to.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>hertz - the clock rate of this spi channel when <code class="docutils literal notranslate"><span class="pre">chip_select(true)</span></code> is called. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal11spi_channel11chip_selectEb">
+<span id="_CPPv3N3hal11spi_channel11chip_selectEb"></span><span id="_CPPv2N3hal11spi_channel11chip_selectEb"></span><span id="hal::spi_channel::chip_select__b"></span><span class="target" id="classhal_1_1spi__channel_1adc792ff5e4dff981e39e2f6155d32c3c"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">chip_select</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_select</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal11spi_channel11chip_selectEb" title="Link to this definition">#</a><br /></dt>
+<dd><p>Control both chip select &amp; exclusive access to the spi bus. </p>
+<p>This API controls access over a shared spi bus and controls the state of the channel’s chip select voltage signal. When this API is called with the value <code class="docutils literal notranslate"><span class="pre">true</span></code>, this function returns when the spi channel gains exclusive control over the spi bus. Implementation must do the following:</p>
+<p><ol class="lowerroman simple">
+<li><p>Wait until the bus is no longer currently in use. This happens when another <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1spi__channel"><span class="std std-ref"><span class="pre">spi_channel</span></span></a></code> object that uses the same spi bus is currently using the bus.</p></li>
+<li><p>Acquire exclusive access over the bus in such a way that other <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1spi__channel"><span class="std std-ref"><span class="pre">spi_channel</span></span></a></code> objects using the same underlying spi are blocked until the bus is available.</p></li>
+<li><p>Configure spi bus to the settings of this spi channel.</p></li>
+</ol>
+<ol class="lowerroman simple">
+<li><p>Assert the chip select signal. libhal considers “chip select” as negative polarity meaning that a LOW voltage is required to assert them. If the chip select is driven by a <code class="docutils literal notranslate"><a class="reference internal" href="gpio.html#classhal_1_1output__pin"><span class="std std-ref"><span class="pre">hal::output_pin</span></span></a></code> then call the API <code class="docutils literal notranslate"><span class="pre">hal::output_pin::level(false)</span></code> should be called to assert the chip select.</p></li>
+<li><p>Return</p></li>
+</ol>
+</p>
+<p>Implementations are encouraged to use a <code class="docutils literal notranslate"><a class="reference internal" href="lock.html#classhal_1_1basic__lock"><span class="std std-ref"><span class="pre">hal::basic_lock</span></span></a></code> for steps 1 and 2.</p>
+<p>If this API is called with the value <code class="docutils literal notranslate"><span class="pre">false</span></code> and exclusive access has been granted over the bus, then following should occur:</p>
+<p><ol class="lowerroman simple">
+<li><p>De-assert chip select signal. If the chip select is driven by a <code class="docutils literal notranslate"><a class="reference internal" href="gpio.html#classhal_1_1output__pin"><span class="std std-ref"><span class="pre">hal::output_pin</span></span></a></code> then call the API <code class="docutils literal notranslate"><span class="pre">hal::output_pin::level(true)</span></code> should be called to assert the chip select.</p></li>
+<li><p>Release access to the bus. If a <code class="docutils literal notranslate"><a class="reference internal" href="lock.html#classhal_1_1basic__lock"><span class="std std-ref"><span class="pre">hal::basic_lock</span></span></a></code> is used, then call the <code class="docutils literal notranslate"><a class="reference internal" href="lock.html#classhal_1_1basic__lock_1adec79f11c98d6f0b392ec1d34886c3e2"><span class="std std-ref"><span class="pre">hal::basic_lock::unlock()</span></span></a></code> API.</p></li>
+</ol>
+</p>
+<p>If exclusive access has not been granted over the bus and this is called with the value <code class="docutils literal notranslate"><span class="pre">false</span></code>, then nothing should occur. Implementations can utilize a boolean variable or the state of their chip select to determine if the bus previously acquired.</p>
+<p>Notice that there is no step to configure the spi bus on de-assertion. This is because configuration should only occur during bus acquisition. There is no need to perform work twice.</p>
+<p>On construction, the chip select state should be as if this API was called with <code class="docutils literal notranslate"><span class="pre">false</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_select</strong> – - if set to true will acquire exclusive access to the spi bus and asserts chip select. If another channel already has exclusive access over the spi bus, then this function waits until access is made available. Implementations are encouraged to block through a <code class="docutils literal notranslate"><a class="reference internal" href="waiter.html#classhal_1_1notifier"><span class="std std-ref"><span class="pre">hal::notifier</span></span></a></code> for this. When set to false, releases exclusive control over the bus and de-asserts chip select. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal11spi_channel8transferEN3mem12scatter_spanIK4byteEEN3mem12scatter_spanI4byteEE4byte">
+<span id="_CPPv3N3hal11spi_channel8transferEN3mem12scatter_spanIK4byteEEN3mem12scatter_spanI4byteEE4byte"></span><span id="_CPPv2N3hal11spi_channel8transferEN3mem12scatter_spanIK4byteEEN3mem12scatter_spanI4byteEE4byte"></span><span id="hal::spi_channel::transfer__mem::scatter_span:byteC:.mem::scatter_span:byte:.byte"></span><span class="target" id="classhal_1_1spi__channel_1af8f3cffe227f7e6f743d8cd6f9c268d4"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">transfer</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">mem</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">scatter_span</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="units.html#_CPPv4N3hal4byteE" title="hal::byte"><span class="n"><span class="pre">byte</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_data_out</span></span>, <span class="n"><span class="pre">mem</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">scatter_span</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="units.html#_CPPv4N3hal4byteE" title="hal::byte"><span class="n"><span class="pre">byte</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_data_in</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="p"><span class="pre">}</span></span>, <a class="reference internal" href="units.html#_CPPv4N3hal4byteE" title="hal::byte"><span class="n"><span class="pre">byte</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_filler</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal11spi_channel14default_fillerE" title="hal::spi_channel::default_filler"><span class="n"><span class="pre">default_filler</span></span></a><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal11spi_channel8transferEN3mem12scatter_spanIK4byteEEN3mem12scatter_spanI4byteEE4byte" title="Link to this definition">#</a><br /></dt>
+<dd><p>Send and receive data between a selected device on the spi bus. </p>
+<p>This function will block until the entire transfer is finished. This API’s behavior changes depending on the last call to <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1spi__channel_1adc792ff5e4dff981e39e2f6155d32c3c"><span class="std std-ref"><span class="pre">chip_select()</span></span></a></code>:</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">chip_select(true)</span></code> was called, then this function transfers the data on the bus as defined by the parameter descriptions.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">chip_select(false)</span></code> was called prior to this API being called, then this function will temporarily acquire access over the bus in the following way:</p>
+<p><ol class="lowerroman simple">
+<li><p>Wait to gain exclusive control over the bus</p></li>
+<li><p>Assert chip select</p></li>
+<li><p>Perform data transfer over the bus</p></li>
+<li><p>De-assert chip select</p></li>
+<li><p>Release exclusive control over the bus</p></li>
+<li><p>Return</p></li>
+</ol>
+</p>
+<p>This temporary access ensures that this API is always safe to call without concern of bus contention.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>p_data_out</strong> – - buffer to write data to the bus. If this is set to null/empty then writing is ignored and the p_filler will be written to the bus. If the length is less than p_data_in, then p_filler will be written to the bus after this buffer has been sent. </p></li>
+<li><p><strong>p_data_in</strong> – - buffer to read the data off of the bus. If this is null/empty, then the transfer will be write only and the incoming data will be ignored. If the length of this buffer is less than p_data_out, once this buffer has been filled, the rest of the received bytes on the bus will be dropped. </p></li>
+<li><p><strong>p_filler</strong> – - filler data placed on the bus in place of actual write data when p_data_out has been exhausted. </p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal11spi_channel4lockEv">
+<span id="_CPPv3N3hal11spi_channel4lockEv"></span><span id="_CPPv2N3hal11spi_channel4lockEv"></span><span id="hal::spi_channel::lock"></span><span class="target" id="classhal_1_1spi__channel_1aae2991dd32d983049b90d65c3a9d1a30"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">lock</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal11spi_channel4lockEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>API to satisfy the <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1spi__channel_1aae2991dd32d983049b90d65c3a9d1a30"><span class="std std-ref"><span class="pre">lock()</span></span></a></code> API of C++’s BasicLockable trait. </p>
+<p>Calls <code class="docutils literal notranslate"><span class="pre">chip_select(true)</span></code></p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal11spi_channel6unlockEv">
+<span id="_CPPv3N3hal11spi_channel6unlockEv"></span><span id="_CPPv2N3hal11spi_channel6unlockEv"></span><span id="hal::spi_channel::unlock"></span><span class="target" id="classhal_1_1spi__channel_1a3640c6053b612d2d4df011a7ddf028d2"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">unlock</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal11spi_channel6unlockEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>API to satisfy the <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1spi__channel_1a3640c6053b612d2d4df011a7ddf028d2"><span class="std std-ref"><span class="pre">unlock()</span></span></a></code> API of C++’s BasicLockable trait. </p>
+<p>Calls <code class="docutils literal notranslate"><span class="pre">chip_select(false)</span></code></p>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal11spi_channel14default_fillerE">
+<span id="_CPPv3N3hal11spi_channel14default_fillerE"></span><span id="_CPPv2N3hal11spi_channel14default_fillerE"></span><span id="hal::spi_channel::default_filler__hal::byte"></span><span class="target" id="classhal_1_1spi__channel_1a5c66a755caa42c4c2e2049cd12c67f0b"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="units.html#_CPPv4N3hal4byteE" title="hal::byte"><span class="n"><span class="pre">byte</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">default_filler</span></span></span><a class="headerlink" href="#_CPPv4N3hal11spi_channel14default_fillerE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Default filler data placed on the bus in place of actual write data when the write buffer has been exhausted. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal12spi_settingsE">
+<span id="_CPPv3N3hal12spi_settingsE"></span><span id="_CPPv2N3hal12spi_settingsE"></span><span id="hal::spi_settings"></span><span class="target" id="structhal_1_1spi__settings"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">spi_settings</span></span></span><a class="headerlink" href="#_CPPv4N3hal12spi_settingsE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Generic settings for a standard SPI device or bus. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK3hal12spi_settingseqERK12spi_settings">
+<span id="_CPPv3NK3hal12spi_settingseqERK12spi_settings"></span><span id="_CPPv2NK3hal12spi_settingseqERK12spi_settings"></span><span id="hal::spi_settings::eq-operator__spi_settingsCRC"></span><span class="target" id="structhal_1_1spi__settings_1a4812736cfb52b5455a1645449cb03bb6"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">==</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hal12spi_settingsE" title="hal::spi_settings"><span class="n"><span class="pre">spi_settings</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="p"><span class="pre">&amp;</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">default</span></span><a class="headerlink" href="#_CPPv4NK3hal12spi_settingseqERK12spi_settings" title="Link to this definition">#</a><br /></dt>
+<dd><p>Enables default equality comparison. </p>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal12spi_settings10clock_rateE">
+<span id="_CPPv3N3hal12spi_settings10clock_rateE"></span><span id="_CPPv2N3hal12spi_settings10clock_rateE"></span><span id="hal::spi_settings::clock_rate__hertz"></span><span class="target" id="structhal_1_1spi__settings_1ae2334576cdf6a656499176e768573f56"></span><a class="reference internal" href="units.html#_CPPv4N3hal5hertzE" title="hal::hertz"><span class="n"><span class="pre">hertz</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">clock_rate</span></span></span><a class="headerlink" href="#_CPPv4N3hal12spi_settings10clock_rateE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Best-effort clock rate to set the spi bus to. </p>
+<p>This field denotes the clock rate that an application or driver would like to set the bus to. This clock rate is “best-effort” meaning that the spi bus or channel will try its best to reach this clock rate but will not guarantee the exact clock rate.</p>
+<p>A request faster than the bus can go runs at the bus’s fastest rate, since running a device slower than asked is safe. A request slower than the bus can go is rejected by <code class="docutils literal notranslate"><span class="pre">configure()</span></code>, since running a device faster than asked is not. <code class="docutils literal notranslate"><a class="reference internal" href="#structhal_1_1spi__settings_1ae2334576cdf6a656499176e768573f56"><span class="std std-ref"><span class="pre">clock_rate()</span></span></a></code> reports the exact rate either way, so a driver can check before configuring. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal12spi_settings8bus_modeE">
+<span id="_CPPv3N3hal12spi_settings8bus_modeE"></span><span id="_CPPv2N3hal12spi_settings8bus_modeE"></span><span id="hal::spi_settings::bus_mode__spi_mode"></span><span class="target" id="structhal_1_1spi__settings_1a38540aa8a2b03de97f353e2a5d3857c2"></span><a class="reference internal" href="#_CPPv4N3hal8spi_modeE" title="hal::spi_mode"><span class="n"><span class="pre">spi_mode</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">bus_mode</span></span></span><a class="headerlink" href="#_CPPv4N3hal12spi_settings8bus_modeE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Bus mode select field. </p>
+<p>Use this to select how the spi data and clock are sampled. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp enum-class">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal8spi_modeE">
+<span id="_CPPv3N3hal8spi_modeE"></span><span id="_CPPv2N3hal8spi_modeE"></span><span class="target" id="namespacehal_1a1fbb46d2c19dc5014111fc5270e2dcc5"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">spi_mode</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="units.html#_CPPv4N3hal2u8E" title="hal::u8"><span class="n"><span class="pre">u8</span></span></a><a class="headerlink" href="#_CPPv4N3hal8spi_modeE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Mode settings which control when data is sampled and shifted out. </p>
+<p><em>Values:</em></p>
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal8spi_mode2m0E">
+<span id="_CPPv3N3hal8spi_mode2m0E"></span><span id="_CPPv2N3hal8spi_mode2m0E"></span><span class="target" id="namespacehal_1a1fbb46d2c19dc5014111fc5270e2dcc5aced6bfe1f650f6b338594d37eb7850d2"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">m0</span></span></span><a class="headerlink" href="#_CPPv4N3hal8spi_mode2m0E" title="Link to this definition">#</a><br /></dt>
+<dd><p>spi mode 0 </p>
+<p><ul class="simple">
+<li><p>Data is shifted out on: falling SCLK, and when CS activates</p></li>
+<li><p>Data is sampled on: rising SCLK</p></li>
+<li><p>CPOL (clock polarity): 0</p></li>
+<li><p>CPHA (clock phase): 0 </p></li>
+</ul>
+</p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal8spi_mode2m1E">
+<span id="_CPPv3N3hal8spi_mode2m1E"></span><span id="_CPPv2N3hal8spi_mode2m1E"></span><span class="target" id="namespacehal_1a1fbb46d2c19dc5014111fc5270e2dcc5aae7be26cdaa742ca148068d5ac90eaca"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">m1</span></span></span><a class="headerlink" href="#_CPPv4N3hal8spi_mode2m1E" title="Link to this definition">#</a><br /></dt>
+<dd><p>spi mode 1 </p>
+<p><ul class="simple">
+<li><p>Data is shifted out on: rising SCLK</p></li>
+<li><p>Data is sampled on: falling SCLK</p></li>
+<li><p>CPOL (clock polarity): 0</p></li>
+<li><p>CPHA (clock phase): 1 </p></li>
+</ul>
+</p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal8spi_mode2m2E">
+<span id="_CPPv3N3hal8spi_mode2m2E"></span><span id="_CPPv2N3hal8spi_mode2m2E"></span><span class="target" id="namespacehal_1a1fbb46d2c19dc5014111fc5270e2dcc5aaaf2f89992379705dac844c0a2a1d45f"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">m2</span></span></span><a class="headerlink" href="#_CPPv4N3hal8spi_mode2m2E" title="Link to this definition">#</a><br /></dt>
+<dd><p>spi mode 2 </p>
+<p><ul class="simple">
+<li><p>Data is shifted out on: rising SCLK, and when CS activates</p></li>
+<li><p>Data is sampled on: falling SCLK</p></li>
+<li><p>CPOL (clock polarity): 1</p></li>
+<li><p>CPHA (clock phase): 0 </p></li>
+</ul>
+</p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal8spi_mode2m3E">
+<span id="_CPPv3N3hal8spi_mode2m3E"></span><span id="_CPPv2N3hal8spi_mode2m3E"></span><span class="target" id="namespacehal_1a1fbb46d2c19dc5014111fc5270e2dcc5a9678f7a7939f457fa0d9353761e189c7"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">m3</span></span></span><a class="headerlink" href="#_CPPv4N3hal8spi_mode2m3E" title="Link to this definition">#</a><br /></dt>
+<dd><p>spi mode 3 </p>
+<p><ul class="simple">
+<li><p>Data is shifted out on: falling SCLK</p></li>
+<li><p>Data is sampled on: rising SCLK</p></li>
+<li><p>CPOL (clock polarity): 1</p></li>
+<li><p>CPHA (clock phase): 1 </p></li>
+</ul>
+</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal15spi_bus_managerER11raw_spi_busR10basic_lock">
+<span id="_CPPv3N3hal15spi_bus_managerER11raw_spi_busR10basic_lock"></span><span id="_CPPv2N3hal15spi_bus_managerER11raw_spi_busR10basic_lock"></span><span id="hal::spi_bus_manager__raw_spi_busR.basic_lockR"></span><span class="target" id="namespacehal_1aad836ec797516ee487b3fec2d9077d62"></span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">spi_bus_manager</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hal11raw_spi_busE" title="hal::raw_spi_bus"><span class="n"><span class="pre">raw_spi_bus</span></span></a><span class="p"><span class="pre">&amp;</span></span>, <a class="reference internal" href="lock.html#_CPPv4N3hal10basic_lockE" title="hal::basic_lock"><span class="n"><span class="pre">basic_lock</span></span></a><span class="p"><span class="pre">&amp;</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="o"><span class="pre">-&gt;</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal15spi_bus_managerER11raw_spi_busR10basic_lock" title="hal::spi_bus_manager"><span class="n"><span class="pre">spi_bus_manager</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N3hal11raw_spi_busE" title="hal::raw_spi_bus"><span class="n"><span class="pre">raw_spi_bus</span></span></a><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv4N3hal15spi_bus_managerER11raw_spi_busR10basic_lock" title="Link to this definition">#</a><br /></dt>
+<dd><p>A bus object and a lock: the manager refers to the bus. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4I0EN3hal15spi_bus_managerE15spi_bus_managerINSt15invoke_result_tIR7FactoryEEE7FactoryR10basic_lock">
+<span id="_CPPv3I0EN3hal15spi_bus_managerE7FactoryR10basic_lock"></span><span id="_CPPv2I0EN3hal15spi_bus_managerE7FactoryR10basic_lock"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Factory</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="namespacehal_1a01773233c848e305f20569876a738ebc"></span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">spi_bus_manager</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4I0EN3hal15spi_bus_managerE15spi_bus_managerINSt15invoke_result_tIR7FactoryEEE7FactoryR10basic_lock" title="hal::spi_bus_manager::Factory"><span class="n"><span class="pre">Factory</span></span></a>, <a class="reference internal" href="lock.html#_CPPv4N3hal10basic_lockE" title="hal::basic_lock"><span class="n"><span class="pre">basic_lock</span></span></a><span class="p"><span class="pre">&amp;</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="o"><span class="pre">-&gt;</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I0EN3hal15spi_bus_managerE15spi_bus_managerINSt15invoke_result_tIR7FactoryEEE7FactoryR10basic_lock" title="hal::spi_bus_manager"><span class="n"><span class="pre">spi_bus_manager</span></span></a><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">invoke_result_t</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I0EN3hal15spi_bus_managerE15spi_bus_managerINSt15invoke_result_tIR7FactoryEEE7FactoryR10basic_lock" title="hal::spi_bus_manager::Factory"><span class="n"><span class="pre">Factory</span></span></a><span class="p"><span class="pre">&amp;</span></span><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv4I0EN3hal15spi_bus_managerE15spi_bus_managerINSt15invoke_result_tIR7FactoryEEE7FactoryR10basic_lock" title="Link to this definition">#</a><br /></dt>
+<dd><p>A factory and a lock: the manager owns the bus the factory returns. </p>
+</dd></dl>
+
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="servo.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">servo</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="steady_clock.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">steady clock</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal11raw_spi_busE"><code class="docutils literal notranslate"><span class="pre">hal::raw_spi_bus</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal11raw_spi_bus9configureERK12spi_settings"><code class="docutils literal notranslate"><span class="pre">configure()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal11raw_spi_bus10clock_rateERK12spi_settings"><code class="docutils literal notranslate"><span class="pre">clock_rate()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal11raw_spi_bus8transferEN3mem12scatter_spanIK4byteEEN3mem12scatter_spanI4byteEE4byte"><code class="docutils literal notranslate"><span class="pre">transfer()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal11raw_spi_bus14default_fillerE"><code class="docutils literal notranslate"><span class="pre">default_filler</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I0EN3hal15spi_bus_managerE"><code class="docutils literal notranslate"><span class="pre">hal::spi_bus_manager</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal15spi_bus_manager15spi_bus_managerEN3hal3refI11raw_spi_busEEN3hal3refI10basic_lockEE"><code class="docutils literal notranslate"><span class="pre">spi_bus_manager()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I0EN3hal15spi_bus_manager15spi_bus_managerE7FactoryN3hal3refI10basic_lockEE"><code class="docutils literal notranslate"><span class="pre">spi_bus_manager()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal20spi_bus_manager_baseE"><code class="docutils literal notranslate"><span class="pre">hal::spi_bus_manager_base</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal20spi_bus_manager_base15acquire_channelEN3hal3refI10output_pinEERK12spi_settings"><code class="docutils literal notranslate"><span class="pre">acquire_channel()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal20spi_bus_manager_base7channelE"><code class="docutils literal notranslate"><span class="pre">hal::spi_bus_manager_base::channel</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal20spi_bus_manager_base7channelD0Ev"><code class="docutils literal notranslate"><span class="pre">~channel()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal11spi_channelE"><code class="docutils literal notranslate"><span class="pre">hal::spi_channel</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal11spi_channel4modeE"><code class="docutils literal notranslate"><span class="pre">mode</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal11spi_channel8settingsE"><code class="docutils literal notranslate"><span class="pre">settings</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal11spi_channel9configureERK8settings"><code class="docutils literal notranslate"><span class="pre">configure()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal11spi_channel10clock_rateEv"><code class="docutils literal notranslate"><span class="pre">clock_rate()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal11spi_channel11chip_selectEb"><code class="docutils literal notranslate"><span class="pre">chip_select()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal11spi_channel8transferEN3mem12scatter_spanIK4byteEEN3mem12scatter_spanI4byteEE4byte"><code class="docutils literal notranslate"><span class="pre">transfer()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal11spi_channel4lockEv"><code class="docutils literal notranslate"><span class="pre">lock()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal11spi_channel6unlockEv"><code class="docutils literal notranslate"><span class="pre">unlock()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal11spi_channel14default_fillerE"><code class="docutils literal notranslate"><span class="pre">default_filler</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal12spi_settingsE"><code class="docutils literal notranslate"><span class="pre">hal::spi_settings</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hal12spi_settingseqERK12spi_settings"><code class="docutils literal notranslate"><span class="pre">operator==()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal12spi_settings10clock_rateE"><code class="docutils literal notranslate"><span class="pre">clock_rate</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal12spi_settings8bus_modeE"><code class="docutils literal notranslate"><span class="pre">bus_mode</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8spi_modeE"><code class="docutils literal notranslate"><span class="pre">spi_mode</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8spi_mode2m0E"><code class="docutils literal notranslate"><span class="pre">m0</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8spi_mode2m1E"><code class="docutils literal notranslate"><span class="pre">m1</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8spi_mode2m2E"><code class="docutils literal notranslate"><span class="pre">m2</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8spi_mode2m3E"><code class="docutils literal notranslate"><span class="pre">m3</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal15spi_bus_managerER11raw_spi_busR10basic_lock"><code class="docutils literal notranslate"><span class="pre">spi_bus_manager()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I0EN3hal15spi_bus_managerE15spi_bus_managerINSt15invoke_result_tIR7FactoryEEE7FactoryR10basic_lock"><code class="docutils literal notranslate"><span class="pre">spi_bus_manager()</span></code></a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="_sources/spi.md.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>
