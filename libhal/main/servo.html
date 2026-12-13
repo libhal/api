@@ -887,13 +887,10 @@
 <dt class="sig sig-object cpp" id="_CPPv4N3hal12torque_servo9configureERK8settings">
 <span id="_CPPv3N3hal12torque_servo9configureERK8settings"></span><span id="_CPPv2N3hal12torque_servo9configureERK8settings"></span><span id="hal::torque_servo::configure__settingsCR"></span><span class="target" id="classhal_1_1torque__servo_1a9c5314899f6dcd40b2f5405354291888"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">configure</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hal12torque_servo8settingsE" title="hal::torque_servo::settings"><span class="n"><span class="pre">settings</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_settings</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal12torque_servo9configureERK8settings" title="Link to this definition">#</a><br /></dt>
 <dd><p>Configure the torque parameters for the servo. </p>
-<p>Sets the torque limit that will be applied during position commands.</p>
+<p>Sets the torque limit that will be applied during position commands. A torque beyond <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1torque__servo_1a9740be6db58bbbffbc6bf79be5660dac"><span class="std std-ref"><span class="pre">torque_range()</span></span></a><span class="pre">.max</span></code>, in either direction, saturates at it.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>p_settings</strong> – - Structure containing torque parameters </p>
-</dd>
-<dt class="field-even">Throws<span class="colon">:</span></dt>
-<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">hal</span><span class="p">::</span><a class="reference internal" href="error.html#_CPPv4N3hal23operation_not_supportedE" title="hal::operation_not_supported"><span class="n">operation_not_supported</span></a></span></span> – - if the settings cannot be accommodated by the servo. This occurs if the magnitude of the value is greater than the value returned from range(). </p>
 </dd>
 </dl>
 </dd></dl>
@@ -960,7 +957,7 @@
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N3hal12torque_servo7range_t3maxE">
 <span id="_CPPv3N3hal12torque_servo7range_t3maxE"></span><span id="_CPPv2N3hal12torque_servo7range_t3maxE"></span><span id="hal::torque_servo::range_t::max__micronewton_meters"></span><span class="target" id="structhal_1_1torque__servo_1_1range__t_1a5a9127f65e2aa8935caed15b7c12d575"></span><span class="n"><span class="pre">micronewton_meters</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">max</span></span></span><a class="headerlink" href="#_CPPv4N3hal12torque_servo7range_t3maxE" title="Link to this definition">#</a><br /></dt>
-<dd><p>Maximum torque. </p>
+<dd><p>Maximum torque; larger ones saturate. </p>
 </dd></dl>
 
 </div>
@@ -979,13 +976,11 @@
 <dt class="sig sig-object cpp" id="_CPPv4N3hal14velocity_servo9configureERK8settings">
 <span id="_CPPv3N3hal14velocity_servo9configureERK8settings"></span><span id="_CPPv2N3hal14velocity_servo9configureERK8settings"></span><span id="hal::velocity_servo::configure__settingsCR"></span><span class="target" id="classhal_1_1velocity__servo_1af7e85379300a381e65b1fa2a87846c10"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">configure</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hal14velocity_servo8settingsE" title="hal::velocity_servo::settings"><span class="n"><span class="pre">settings</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_settings</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal14velocity_servo9configureERK8settings" title="Link to this definition">#</a><br /></dt>
 <dd><p>Configure the velocity parameters for the servo. </p>
-<p>Sets the velocity that will be used for subsequent position commands.</p>
+<p>Sets the velocity that will be used for subsequent position commands. A velocity beyond <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1velocity__servo_1abd8b8334e21eb5d9bd9e8fa522182d8e"><span class="std std-ref"><span class="pre">velocity_range()</span></span></a><span class="pre">.max</span></code>, in either direction, saturates at it.</p>
+<p>When servos must keep a ratio, such as the joints of an arm that should arrive together, scale all of their velocities to fit the range before calling this. If only one servo saturates, the ratio changes, and that servo arrives late.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>p_settings</strong> – - Structure containing velocity parameters </p>
-</dd>
-<dt class="field-even">Throws<span class="colon">:</span></dt>
-<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">hal</span><span class="p">::</span><a class="reference internal" href="error.html#_CPPv4N3hal23operation_not_supportedE" title="hal::operation_not_supported"><span class="n">operation_not_supported</span></a></span></span> – - if the settings cannot be accommodated by the servo. This occurs if the magnitude of the value is greater than the value returned from range(). </p>
 </dd>
 </dl>
 </dd></dl>
@@ -1052,7 +1047,7 @@
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N3hal14velocity_servo7range_t3maxE">
 <span id="_CPPv3N3hal14velocity_servo7range_t3maxE"></span><span id="_CPPv2N3hal14velocity_servo7range_t3maxE"></span><span id="hal::velocity_servo::range_t::max__microdegrees_per_second"></span><span class="target" id="structhal_1_1velocity__servo_1_1range__t_1a486b6e0b6fbbb6496041ff7128a5b858"></span><span class="n"><span class="pre">microdegrees_per_second</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">max</span></span></span><a class="headerlink" href="#_CPPv4N3hal14velocity_servo7range_t3maxE" title="Link to this definition">#</a><br /></dt>
-<dd><p>Maximum velocity. </p>
+<dd><p>Maximum velocity; larger ones saturate. </p>
 </dd></dl>
 
 </div>
@@ -1071,13 +1066,11 @@
 <dt class="sig sig-object cpp" id="_CPPv4N3hal12veltor_servo9configureERK8settings">
 <span id="_CPPv3N3hal12veltor_servo9configureERK8settings"></span><span id="_CPPv2N3hal12veltor_servo9configureERK8settings"></span><span id="hal::veltor_servo::configure__settingsCR"></span><span class="target" id="classhal_1_1veltor__servo_1a0f8e5986bd0fbc453e18d378b408d38a"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">configure</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hal12veltor_servo8settingsE" title="hal::veltor_servo::settings"><span class="n"><span class="pre">settings</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_settings</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal12veltor_servo9configureERK8settings" title="Link to this definition">#</a><br /></dt>
 <dd><p>Configure velocity and torque parameters. </p>
-<p>Sets both velocity and torque values to be used for subsequent position commands. Only the magnitude (absolute values) of the values are taken.</p>
+<p>Sets both velocity and torque values to be used for subsequent position commands. Only the magnitude (absolute values) of the values are taken. Each value beyond its maximum in <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1veltor__servo_1ac07b5da03262bcd4a63b7d5957ea644a"><span class="std std-ref"><span class="pre">range()</span></span></a></code> saturates at it.</p>
+<p>When servos must keep a ratio, scale all of their velocities to fit the range first, as described in <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1velocity__servo_1af7e85379300a381e65b1fa2a87846c10"><span class="std std-ref"><span class="pre">velocity_servo::configure()</span></span></a></code>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>p_settings</strong> – - Structure containing velocity and torque parameters </p>
-</dd>
-<dt class="field-even">Throws<span class="colon">:</span></dt>
-<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">hal</span><span class="p">::</span><a class="reference internal" href="error.html#_CPPv4N3hal23operation_not_supportedE" title="hal::operation_not_supported"><span class="n">operation_not_supported</span></a></span></span> – - if the settings cannot be accommodated by the servo. This occurs if the magnitude of the value is greater than the value returned from <a class="reference internal" href="#classhal_1_1veltor__servo_1ac07b5da03262bcd4a63b7d5957ea644a"><span class="std std-ref">range()</span></a>. </p>
 </dd>
 </dl>
 </dd></dl>
@@ -1086,7 +1079,7 @@
 <dt class="sig sig-object cpp" id="_CPPv4N3hal12veltor_servo8velocityE23microdegrees_per_second">
 <span id="_CPPv3N3hal12veltor_servo8velocityE23microdegrees_per_second"></span><span id="_CPPv2N3hal12veltor_servo8velocityE23microdegrees_per_second"></span><span id="hal::veltor_servo::velocity__microdegrees_per_second"></span><span class="target" id="classhal_1_1veltor__servo_1a9d188473bc0cc1ae651ed982c71862ef"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">velocity</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">microdegrees_per_second</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_target_velocity</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal12veltor_servo8velocityE23microdegrees_per_second" title="Link to this definition">#</a><br /></dt>
 <dd><p>Set the target velocity. </p>
-<p>Directly sets just the velocity parameter while maintaining other settings.</p>
+<p>Directly sets just the velocity parameter while maintaining other settings. A velocity beyond its maximum in <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1veltor__servo_1ac07b5da03262bcd4a63b7d5957ea644a"><span class="std std-ref"><span class="pre">range()</span></span></a></code> saturates at it.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>p_target_velocity</strong> – - Target velocity </p>

@@ -1126,16 +1126,17 @@
 <dl class="cpp class">
 <dt class="sig sig-object cpp" id="_CPPv4N3hal18temperature_sensorE">
 <span id="_CPPv3N3hal18temperature_sensorE"></span><span id="_CPPv2N3hal18temperature_sensorE"></span><span id="hal::temperature_sensor"></span><span class="target" id="classhal_1_1temperature__sensor"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">temperature_sensor</span></span></span><a class="headerlink" href="#_CPPv4N3hal18temperature_sensorE" title="Link to this definition">#</a><br /></dt>
-<dd><p>Interface for acquiring temperature samples from a device. </p>
+<dd><p>A temperature sensor hardware abstraction interface. </p>
+<p>Readings are whole nanokelvin in an <a class="reference internal" href="units.html#namespacehal_1a151d495998bf8da3a998d133343aca28"><span class="std std-ref">i64</span></a>, counted from absolute zero, in 1 nK steps. 0 °C is exactly 273,150,000,000 nK, so a driver converts from Celsius with one integer add. Sensors with 1/16 °C or 1/128 °C steps convert exactly: one step is 62,500,000 nK or 7,812,500 nK. <code class="docutils literal notranslate"><span class="pre">hal::to_kelvin()</span></code>, <code class="docutils literal notranslate"><span class="pre">hal::to_millikelvin()</span></code> and <code class="docutils literal notranslate"><span class="pre">hal::to_celsius()</span></code> convert a reading for display. See <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1current__sensor"><span class="std std-ref"><span class="pre">hal::current_sensor</span></span></a></code> for why to avoid dividing readings by run-time values. </p>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hal18temperature_sensor4readEv">
-<span id="_CPPv3N3hal18temperature_sensor4readEv"></span><span id="_CPPv2N3hal18temperature_sensor4readEv"></span><span id="hal::temperature_sensor::read"></span><span class="target" id="classhal_1_1temperature__sensor_1a4e3fb18a9f99100e3850488f8ddc19f7"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="units.html#_CPPv4N3hal6kelvinE" title="hal::kelvin"><span class="n"><span class="pre">kelvin</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">read</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal18temperature_sensor4readEv" title="Link to this definition">#</a><br /></dt>
+<span id="_CPPv3N3hal18temperature_sensor4readEv"></span><span id="_CPPv2N3hal18temperature_sensor4readEv"></span><span id="hal::temperature_sensor::read"></span><span class="target" id="classhal_1_1temperature__sensor_1a329ee16ee9d4717a7c69b691d0e19416"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="n"><span class="pre">nanokelvin</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">read</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal18temperature_sensor4readEv" title="Link to this definition">#</a><br /></dt>
 <dd><p>Read the current temperature measured by the device. </p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>kelvin - measured temperature </p>
+<dd class="field-odd"><p>nanokelvin - the temperature, rounded to the nearest nanokelvin </p>
 </dd>
 </dl>
 </dd></dl>
