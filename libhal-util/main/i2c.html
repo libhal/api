@@ -26,24 +26,24 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
-<link href="_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+  <link href="_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="_static/extra.css?v=2ded0ca0" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
-<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
     <script src="_static/documentation_options.js?v=5929fcd5"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'i2c';</script>
     <script>
-        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://libhal.github.io/api/libhal-util/switcher.json';
         DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'main';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
@@ -732,6 +732,50 @@
 <p>Subclassed by <a class="reference internal" href="#classhal_1_1thread__safe__i2c"><span class="std std-ref">hal::thread_safe_i2c&lt; Bus &gt;</span></a></p>
 </dd></dl>
 
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal12bit_bang_i2cE">
+<span id="_CPPv3N3hal12bit_bang_i2cE"></span><span id="_CPPv2N3hal12bit_bang_i2cE"></span><span id="hal::bit_bang_i2c"></span><span class="target" id="classhal_1_1bit__bang__i2c"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">bit_bang_i2c</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">i2c</span></span><a class="headerlink" href="#_CPPv4N3hal12bit_bang_i2cE" title="Link to this definition">#</a><br /></dt>
+<dd><p>An i2c bus driven in software on two pins. </p>
+<p>For a board whose processor has no i2c peripheral on the pins it needs, or whose platform library doesn’t have an i2c driver yet. A hardware i2c peripheral is faster and doesn’t tie up the processor, so prefer one when it exists.</p>
+<p>SCL and SDA are output pins in open-drain mode with pull-ups. The driver reads each pin back to see what the bus is doing, so an output pin’s <code class="docutils literal notranslate"><span class="pre">level()</span></code> must report the pin’s real state, as it does in open-drain mode. The low and high parts of each SCL period are timed by busy-waiting on a steady clock.</p>
+<p>The bus runs at or below the clock rate in <code class="docutils literal notranslate"><span class="pre">hal::i2c_settings</span></code>. SCL is low for 52% of each period and high for 48%, which meets the minimum low and high times of standard mode, fast mode and fast mode plus. Each part is rounded up to whole ticks of the steady clock, so pick a steady clock much faster than the bus: at least 20 times the clock rate keeps the rounding under 10%. Each part is counted from when the previous edge was due, so the time the driver’s calls take falls inside it. A part runs long only when those calls take longer than the part itself.</p>
+<p>The bus can’t run faster than the driver’s own work allows. Each bit makes at least seven virtual calls: three pin writes, two pin reads and two <code class="docutils literal notranslate"><span class="pre">uptime()</span></code> calls, plus more <code class="docutils literal notranslate"><span class="pre">uptime()</span></code> calls while it waits. For example, on an STM32F103 at 72 MHz, each call takes about 35 cycles and a bit takes about 400 cycles in all, so the bus tops out near 180 kHz. Asking for fast mode’s 400 kHz there gives about 180 kHz. The low and high times still meet their minimums; the bus is only slower than asked. On processors like this, use 100 kHz, and measure the real rate.</p>
+<p>The driver follows <code class="docutils literal notranslate"><span class="pre">hal::i2c</span></code>’s rules for every failure. It throws <code class="docutils literal notranslate"><span class="pre">hal::resource_unavailable_try_again</span></code> if SCL or SDA is low when a transaction starts, or if it loses arbitration: it sent a 1 and read a 0. The time limit counts only the bus’s own time and the time devices hold SCL low. When the driver runs late, because its calls are slow or an interrupt ran, the deadline moves back by as much. So a slow processor or slow pins never cause <code class="docutils literal notranslate"><span class="pre">hal::timed_out</span></code>; only a device holding SCL low does.</p>
+<p>The processor busy-waits for the whole transaction, so only interrupts can run until it ends. An interrupt in the middle holds SCL where it is, which stretches the bus. i2c allows this. Its time counts toward the time limit only if it runs while a device is holding SCL low.</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">hal</span><span class="o">::</span><span class="n">bit_bang_i2c</span><span class="w"> </span><span class="nf">i2c</span><span class="p">(</span><span class="n">scl_pin</span><span class="p">,</span><span class="w"> </span><span class="n">sda_pin</span><span class="p">,</span><span class="w"> </span><span class="n">steady_clock</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="p">.</span><span class="n">clock_rate</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">100</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">kHz</span><span class="p">,</span>
+<span class="p">});</span>
+<span class="n">hal</span><span class="o">::</span><span class="n">sensor</span><span class="o">::</span><span class="n">tmp102</span><span class="w"> </span><span class="nf">thermometer</span><span class="p">(</span><span class="n">i2c</span><span class="p">);</span>
+</pre></div>
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal12bit_bang_i2c12bit_bang_i2cEN3hal3refIN3hal10output_pinEEEN3hal3refIN3hal10output_pinEEEN3hal3refIN3hal12steady_clockEEERKN3hal12i2c_settingsE">
+<span id="_CPPv3N3hal12bit_bang_i2c12bit_bang_i2cEN3hal3refIN3hal10output_pinEEEN3hal3refIN3hal10output_pinEEEN3hal3refIN3hal12steady_clockEEERKN3hal12i2c_settingsE"></span><span id="_CPPv2N3hal12bit_bang_i2c12bit_bang_i2cEN3hal3refIN3hal10output_pinEEEN3hal3refIN3hal10output_pinEEEN3hal3refIN3hal12steady_clockEEERKN3hal12i2c_settingsE"></span><span id="hal::bit_bang_i2c::bit_bang_i2c__hal::ref:hal::output_pin:.hal::ref:hal::output_pin:.hal::ref:hal::steady_clock:.hal::i2c_settingsCR"></span><span class="target" id="classhal_1_1bit__bang__i2c_1aef5ff04241487ba797ea5a7302cf61ff"></span><span class="sig-name descname"><span class="n"><span class="pre">bit_bang_i2c</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">ref</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">output_pin</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_scl</span></span>, <span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">ref</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">output_pin</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_sda</span></span>, <span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">ref</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">steady_clock</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_steady_clock</span></span>, <span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">i2c_settings</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_settings</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="p"><span class="pre">}</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal12bit_bang_i2c12bit_bang_i2cEN3hal3refIN3hal10output_pinEEEN3hal3refIN3hal10output_pinEEEN3hal3refIN3hal12steady_clockEEERKN3hal12i2c_settingsE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Create an i2c bus on two pins and release both lines. </p>
+<p>Configures both pins as open drain with pull-ups, and sets both high, so the bus is idle.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>p_scl</strong> – - the clock pin. It must outlive the bus. </p></li>
+<li><p><strong>p_sda</strong> – - the data pin. It must outlive the bus. </p></li>
+<li><p><strong>p_steady_clock</strong> – - the clock that times each SCL period. It must outlive the bus. </p></li>
+<li><p><strong>p_settings</strong> – - the bus’s clock rate and slack </p></li>
+</ul>
+</dd>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">hal</span><span class="p">::</span><span class="n">operation_not_supported</span></span></span> – - if a pin can’t be configured as open drain with a pull-up. </p>
+</dd>
+<dt class="field-odd">Pre<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">p_settings.clock_rate</span></code> is above 0 Hz. </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+</dd></dl>
+
 <dl class="cpp concept">
 <dt class="sig sig-object cpp" id="_CPPv4I0EN3hal16i2c_rated_deviceE">
 <span id="_CPPv3I0EN3hal16i2c_rated_deviceE"></span><span id="_CPPv2I0EN3hal16i2c_rated_deviceE"></span><span class="target" id="concepthal_1_1i2c__rated__device"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">T</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="k"><span class="pre">concept</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">i2c_rated_device</span></span></span><a class="headerlink" href="#_CPPv4I0EN3hal16i2c_rated_deviceE" title="Link to this definition">#</a><br /></dt>
@@ -1030,6 +1074,10 @@
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal20thread_safe_i2c_baseE"><code class="docutils literal notranslate"><span class="pre">hal::thread_safe_i2c_base</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal12bit_bang_i2cE"><code class="docutils literal notranslate"><span class="pre">hal::bit_bang_i2c</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal12bit_bang_i2c12bit_bang_i2cEN3hal3refIN3hal10output_pinEEEN3hal3refIN3hal10output_pinEEEN3hal3refIN3hal12steady_clockEEERKN3hal12i2c_settingsE"><code class="docutils literal notranslate"><span class="pre">bit_bang_i2c()</span></code></a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I0EN3hal16i2c_rated_deviceE"><code class="docutils literal notranslate"><span class="pre">i2c_rated_device</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I0EN3hal21i2c_stretching_deviceE"><code class="docutils literal notranslate"><span class="pre">i2c_stretching_device</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal15thread_safe_i2cERN3hal3i2cERN3hal10basic_lockE"><code class="docutils literal notranslate"><span class="pre">thread_safe_i2c()</span></code></a></li>
@@ -1074,8 +1122,8 @@
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
-<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -1098,7 +1146,7 @@
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
 </p></div>
       
     </div>
