@@ -827,26 +827,23 @@
 <span id="_CPPv3N3hal5dac16E"></span><span id="_CPPv2N3hal5dac16E"></span><span id="hal::dac16"></span><span class="target" id="classhal_1_1dac16"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dac16</span></span></span><a class="headerlink" href="#_CPPv4N3hal5dac16E" title="Link to this definition">#</a><br /></dt>
 <dd><p>16-bit Digital to Analog Converter (DAC) hardware abstraction interface. </p>
 <p>Use this interface for devices and peripherals that can create arbitrary analog voltages between a defined Vss (negative reference) and Vcc (positive reference) voltage.</p>
-<p>This interface can represent DAC’s with precision 16-bits and below. See the <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1dac16_1ad8dc4fbadfd7ebf9fb2f50027bf092a6"><span class="std std-ref"><span class="pre">hal::dac16::write()</span></span></a></code> API for more details. </p>
+<p>This interface can represent DAC’s with precision 16-bits and below. See the <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1dac16_1ad67189f7d4aca05c065e000a4e3e1321"><span class="std std-ref"><span class="pre">hal::dac16::write()</span></span></a></code> API for more details. </p>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
 <dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N3hal5dac165writeE3u16">
-<span id="_CPPv3N3hal5dac165writeE3u16"></span><span id="_CPPv2N3hal5dac165writeE3u16"></span><span id="hal::dac16::write__u16"></span><span class="target" id="classhal_1_1dac16_1ad8dc4fbadfd7ebf9fb2f50027bf092a6"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">write</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="units.html#_CPPv4N3hal3u16E" title="hal::u16"><span class="n"><span class="pre">u16</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_percentage</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal5dac165writeE3u16" title="Link to this definition">#</a><br /></dt>
+<dt class="sig sig-object cpp" id="_CPPv4N3hal5dac165writeE10upercent16">
+<span id="_CPPv3N3hal5dac165writeE10upercent16"></span><span id="_CPPv2N3hal5dac165writeE10upercent16"></span><span id="hal::dac16::write__upercent16"></span><span class="target" id="classhal_1_1dac16_1ad67189f7d4aca05c065e000a4e3e1321"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">write</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="units.html#_CPPv4N3hal10upercent16E" title="hal::upercent16"><span class="n"><span class="pre">upercent16</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_level</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal5dac165writeE10upercent16" title="Link to this definition">#</a><br /></dt>
 <dd><p>Set the output voltage of the DAC. </p>
-<p>The input value <code class="docutils literal notranslate"><span class="pre">p_percentage</span></code> is a 16-bit unsigned number from 0 (0x0000) to 65535 (0xFFFF).</p>
-<p>The floating point value is linearly proportional to the output voltage relative to the Vss and Vcc such that if Vss is 0V (gnd) and Vcc is 5V then:</p>
-<p><ul class="simple">
-<li><p>0.000V (0.000%) is 65535 * 0.000 = 0</p></li>
-<li><p>1.250V (25.00%) is 65535 * 0.250 = 16383</p></li>
-<li><p>2.225V (44.50%) is 65535 * 0.445 = 29163</p></li>
-<li><p>5.000V (100.0%) is 65535 * 1.000 = 65535</p></li>
-</ul>
-</p>
-<p>For drivers where the underlying hardware has a DAC precision below 16-bits, the behavior of this API is to set the DAC output register value to the most significant bits of the <a class="reference internal" href="units.html#namespacehal_1a5410a25dc754add531f63876e471687b"><span class="std std-ref">u16</span></a> value. This preserves the most significant information about the intended dac percentage value.</p>
+<p>The output is proportional to the level: 0% is Vss (negative reference) and 100% is Vcc (positive reference). With Vss at 0 V and Vcc at 5 V:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">dac</span><span class="p">.</span><span class="n">write</span><span class="p">(</span><span class="mf">0.25f</span><span class="p">);</span><span class="w">                    </span><span class="c1">// 1.25 V</span>
+<span class="n">dac</span><span class="p">.</span><span class="n">write</span><span class="p">(</span><span class="n">hal</span><span class="o">::</span><span class="n">scale</span><span class="p">{</span><span class="w"> </span><span class="mi">445</span><span class="p">,</span><span class="w"> </span><span class="mi">1000</span><span class="w"> </span><span class="p">});</span><span class="w">  </span><span class="c1">// 2.225 V</span>
+<span class="n">dac</span><span class="p">.</span><span class="n">write</span><span class="p">(</span><span class="n">hal</span><span class="o">::</span><span class="n">upercent16</span><span class="p">(</span><span class="mi">65'535</span><span class="p">));</span><span class="w">  </span><span class="c1">// 5 V, already scaled</span>
+</pre></div>
+</div>
+<p>A DAC with fewer than 16 bits sets its output register to the most significant bits of <code class="docutils literal notranslate"><span class="pre">p_level.value()</span></code>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>p_percentage</strong> – - value from 0 (0x0000) to 65535 (0xFFFF) representing the proportion of the output voltage from the Vss to Vcc. </p>
+<dd class="field-odd"><p><strong>p_level</strong> – - 0% to 100% of the range from Vss to Vcc; see <code class="docutils literal notranslate"><a class="reference internal" href="units.html#classhal_1_1upercent"><span class="std std-ref"><span class="pre">hal::upercent</span></span></a></code></p>
 </dd>
 </dl>
 </dd></dl>
@@ -912,7 +909,7 @@
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal5dac16E"><code class="docutils literal notranslate"><span class="pre">hal::dac16</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal5dac165writeE3u16"><code class="docutils literal notranslate"><span class="pre">write()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal5dac165writeE10upercent16"><code class="docutils literal notranslate"><span class="pre">write()</span></code></a></li>
 </ul>
 </li>
 </ul>
