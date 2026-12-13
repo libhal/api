@@ -15,7 +15,7 @@ them. Readings use the integer units from libhal 5, such as
    * - Rotation
      - :doc:`AS5600 <as5600>`
    * - Motion
-     - :doc:`MPU-6050 <mpu6050>`
+     - :doc:`MPU-6050 <mpu6050>`, :doc:`ICM-20948 <icm20948>`
 
 .. toctree::
    :hidden:
@@ -25,3 +25,4 @@ them. Readings use the integer units from libhal 5, such as
    tmp102
    as5600
    mpu6050
+   icm20948
