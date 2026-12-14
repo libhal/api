@@ -758,6 +758,36 @@
 </dd></dl>
 
 <dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4I0EN3hal12lambda_dac16E">
+<span id="_CPPv3I0EN3hal12lambda_dac16E"></span><span id="_CPPv2I0EN3hal12lambda_dac16E"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Write</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="classhal_1_1lambda__dac16"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">lambda_dac16</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">dac16</span></span><a class="headerlink" href="#_CPPv4I0EN3hal12lambda_dac16E" title="Link to this definition">#</a><br /></dt>
+<dd><p>A <code class="docutils literal notranslate"><span class="pre">hal::dac16</span></code> whose <code class="docutils literal notranslate"><a class="reference internal" href="i2c.html#group__I2CUtils_1gaad63a6851fb070a084ecf589c9df85ca"><span class="std std-ref"><span class="pre">write()</span></span></a></code> calls a callable. </p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">hal</span><span class="o">::</span><span class="n">lambda_dac16</span><span class="w"> </span><span class="nf">dac</span><span class="p">([](</span><span class="n">hal</span><span class="o">::</span><span class="n">upercent16</span><span class="w"> </span><span class="n">p_level</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="c1">// A 12-bit DAC keeps the top 12 bits</span>
+<span class="w">  </span><span class="n">vendor_dac_write</span><span class="p">(</span><span class="k">static_cast</span><span class="o">&lt;</span><span class="n">hal</span><span class="o">::</span><span class="n">u16</span><span class="o">&gt;</span><span class="p">(</span><span class="n">p_level</span><span class="p">.</span><span class="n">value</span><span class="p">()</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="mi">4U</span><span class="p">));</span>
+<span class="p">});</span>
+</pre></div>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Template Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>Write</strong> – - callable as <code class="docutils literal notranslate"><span class="pre">void(hal::upercent16)</span></code>; gets the level </p>
+</dd>
+</dl>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal12lambda_dac1612lambda_dac16E5Write">
+<span id="_CPPv3N3hal12lambda_dac1612lambda_dac16E5Write"></span><span id="_CPPv2N3hal12lambda_dac1612lambda_dac16E5Write"></span><span id="hal::lambda_dac16::lambda_dac16__WriteCE"></span><span class="target" id="classhal_1_1lambda__dac16_1af3e61ce368b14acc994c3b1506938dd4"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">explicit</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">lambda_dac16</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4I0EN3hal12lambda_dac16E" title="hal::lambda_dac16::Write"><span class="n"><span class="pre">Write</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_write</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal12lambda_dac1612lambda_dac16E5Write" title="Link to this definition">#</a><br /></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_write</strong> – - called by every <code class="docutils literal notranslate"><a class="reference internal" href="i2c.html#group__I2CUtils_1gaad63a6851fb070a084ecf589c9df85ca"><span class="std std-ref"><span class="pre">write()</span></span></a></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
 <dt class="sig sig-object cpp" id="_CPPv4I0EN3hal10lambda_i2cE">
 <span id="_CPPv3I0EN3hal10lambda_i2cE"></span><span id="_CPPv2I0EN3hal10lambda_i2cE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Transaction</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="classhal_1_1lambda__i2c"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">lambda_i2c</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">i2c</span></span><a class="headerlink" href="#_CPPv4I0EN3hal10lambda_i2cE" title="Link to this definition">#</a><br /></dt>
 <dd><p>A <code class="docutils literal notranslate"><span class="pre">hal::i2c</span></code> whose <code class="docutils literal notranslate"><span class="pre">transaction()</span></code> calls a callable. </p>
@@ -1084,6 +1114,327 @@
 </div>
 </dd></dl>
 
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4I00EN3hal17input_pin_lambdasE">
+<span id="_CPPv3I00EN3hal17input_pin_lambdasE"></span><span id="_CPPv2I00EN3hal17input_pin_lambdasE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Configure</span></span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Level</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="structhal_1_1input__pin__lambdas"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">input_pin_lambdas</span></span></span><a class="headerlink" href="#_CPPv4I00EN3hal17input_pin_lambdasE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The callables a <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1lambda__input__pin"><span class="std std-ref"><span class="pre">hal::lambda_input_pin</span></span></a></code> calls. </p>
+<p>Give it as a named aggregate, so the template arguments can be deduced: <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1lambda__input__pin"><span class="std std-ref"><span class="pre">hal::lambda_input_pin</span></span></a> <span class="pre">pin(</span><a class="reference internal" href="#structhal_1_1input__pin__lambdas"><span class="std std-ref"><span class="pre">hal::input_pin_lambdas</span></span></a><span class="pre">{</span> <span class="pre">...</span> <span class="pre">})</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Template Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>Configure</strong> – - callable as <code class="docutils literal notranslate"><span class="pre">void(hal::pin_settings</span> <span class="pre">const&amp;)</span></code></p></li>
+<li><p><strong>Level</strong> – - callable as <code class="docutils literal notranslate"><span class="pre">bool()</span></code></p></li>
+</ul>
+</dd>
+</dl>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal17input_pin_lambdas9configureE">
+<span id="_CPPv3N3hal17input_pin_lambdas9configureE"></span><span id="_CPPv2N3hal17input_pin_lambdas9configureE"></span><span id="hal::input_pin_lambdas::configure__Configure"></span><span class="target" id="structhal_1_1input__pin__lambdas_1ad2e22554a50a45603e9062c4188dd453"></span><a class="reference internal" href="#_CPPv4I00EN3hal17input_pin_lambdasE" title="hal::input_pin_lambdas::Configure"><span class="n"><span class="pre">Configure</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">configure</span></span></span><a class="headerlink" href="#_CPPv4N3hal17input_pin_lambdas9configureE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Called by <code class="docutils literal notranslate"><a class="reference internal" href="#structhal_1_1input__pin__lambdas_1ad2e22554a50a45603e9062c4188dd453"><span class="std std-ref"><span class="pre">configure()</span></span></a></code>. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal17input_pin_lambdas5levelE">
+<span id="_CPPv3N3hal17input_pin_lambdas5levelE"></span><span id="_CPPv2N3hal17input_pin_lambdas5levelE"></span><span id="hal::input_pin_lambdas::level__Level"></span><span class="target" id="structhal_1_1input__pin__lambdas_1a5e343dc377070dabcd340e01733eed47"></span><a class="reference internal" href="#_CPPv4I00EN3hal17input_pin_lambdasE" title="hal::input_pin_lambdas::Level"><span class="n"><span class="pre">Level</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">level</span></span></span><a class="headerlink" href="#_CPPv4N3hal17input_pin_lambdas5levelE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Called by <code class="docutils literal notranslate"><a class="reference internal" href="#structhal_1_1input__pin__lambdas_1a5e343dc377070dabcd340e01733eed47"><span class="std std-ref"><span class="pre">level()</span></span></a></code>; returns true when the pin is high. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4I00EN3hal16lambda_input_pinE">
+<span id="_CPPv3I00EN3hal16lambda_input_pinE"></span><span id="_CPPv2I00EN3hal16lambda_input_pinE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Configure</span></span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Level</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="classhal_1_1lambda__input__pin"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">lambda_input_pin</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">input_pin</span></span><a class="headerlink" href="#_CPPv4I00EN3hal16lambda_input_pinE" title="Link to this definition">#</a><br /></dt>
+<dd><p>A <code class="docutils literal notranslate"><span class="pre">hal::input_pin</span></code> whose functions call callables. </p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">hal</span><span class="o">::</span><span class="n">lambda_input_pin</span><span class="w"> </span><span class="nf">button</span><span class="p">(</span><span class="n">hal</span><span class="o">::</span><span class="n">input_pin_lambdas</span><span class="p">{</span>
+<span class="w">  </span><span class="p">.</span><span class="n">configure</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[](</span><span class="n">hal</span><span class="o">::</span><span class="n">pin_settings</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="p">)</span><span class="w"> </span><span class="p">{},</span>
+<span class="w">  </span><span class="p">.</span><span class="n">level</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[]</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">vendor_gpio_read</span><span class="p">(</span><span class="mi">4</span><span class="p">);</span><span class="w"> </span><span class="p">},</span>
+<span class="p">});</span>
+</pre></div>
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal16lambda_input_pin16lambda_input_pinE17input_pin_lambdasI9Configure5LevelE">
+<span id="_CPPv3N3hal16lambda_input_pin16lambda_input_pinE17input_pin_lambdasI9Configure5LevelE"></span><span id="_CPPv2N3hal16lambda_input_pin16lambda_input_pinE17input_pin_lambdasI9Configure5LevelE"></span><span id="hal::lambda_input_pin::lambda_input_pin__input_pin_lambdas:Configure.Level:CE"></span><span class="target" id="classhal_1_1lambda__input__pin_1a109191aa3e4554ca72dfbd6925fa6598"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">explicit</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">lambda_input_pin</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4I00EN3hal17input_pin_lambdasE" title="hal::input_pin_lambdas"><span class="n"><span class="pre">input_pin_lambdas</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I00EN3hal16lambda_input_pinE" title="hal::lambda_input_pin::Configure"><span class="n"><span class="pre">Configure</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I00EN3hal16lambda_input_pinE" title="hal::lambda_input_pin::Level"><span class="n"><span class="pre">Level</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_lambdas</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal16lambda_input_pin16lambda_input_pinE17input_pin_lambdasI9Configure5LevelE" title="Link to this definition">#</a><br /></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_lambdas</strong> – - the callables to call </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4I000EN3hal18output_pin_lambdasE">
+<span id="_CPPv3I000EN3hal18output_pin_lambdasE"></span><span id="_CPPv2I000EN3hal18output_pin_lambdasE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Configure</span></span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Level</span></span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ReadLevel</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="structhal_1_1output__pin__lambdas"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">output_pin_lambdas</span></span></span><a class="headerlink" href="#_CPPv4I000EN3hal18output_pin_lambdasE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The callables a <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1lambda__output__pin"><span class="std std-ref"><span class="pre">hal::lambda_output_pin</span></span></a></code> calls. </p>
+<p><code class="docutils literal notranslate"><a class="reference internal" href="#structhal_1_1output__pin__lambdas_1a3b50489cbc17218f0125b2ac37799629"><span class="std std-ref"><span class="pre">level()</span></span></a></code> and <code class="docutils literal notranslate"><a class="reference internal" href="#structhal_1_1output__pin__lambdas_1a3b50489cbc17218f0125b2ac37799629"><span class="std std-ref"><span class="pre">level(bool)</span></span></a></code> share a name, so the getter’s field is <code class="docutils literal notranslate"><a class="reference internal" href="#structhal_1_1output__pin__lambdas_1a3a39c5d70a97190c557cac109da9dbc8"><span class="std std-ref"><span class="pre">read_level</span></span></a></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Template Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>Configure</strong> – - callable as <code class="docutils literal notranslate"><span class="pre">void(hal::pin_settings</span> <span class="pre">const&amp;)</span></code></p></li>
+<li><p><strong>Level</strong> – - callable as <code class="docutils literal notranslate"><span class="pre">void(bool)</span></code></p></li>
+<li><p><strong>ReadLevel</strong> – - callable as <code class="docutils literal notranslate"><span class="pre">bool()</span></code></p></li>
+</ul>
+</dd>
+</dl>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal18output_pin_lambdas9configureE">
+<span id="_CPPv3N3hal18output_pin_lambdas9configureE"></span><span id="_CPPv2N3hal18output_pin_lambdas9configureE"></span><span id="hal::output_pin_lambdas::configure__Configure"></span><span class="target" id="structhal_1_1output__pin__lambdas_1aa247ba16fa0af69a7d553d0d48fc4095"></span><a class="reference internal" href="#_CPPv4I000EN3hal18output_pin_lambdasE" title="hal::output_pin_lambdas::Configure"><span class="n"><span class="pre">Configure</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">configure</span></span></span><a class="headerlink" href="#_CPPv4N3hal18output_pin_lambdas9configureE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Called by <code class="docutils literal notranslate"><a class="reference internal" href="#structhal_1_1output__pin__lambdas_1aa247ba16fa0af69a7d553d0d48fc4095"><span class="std std-ref"><span class="pre">configure()</span></span></a></code>. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal18output_pin_lambdas5levelE">
+<span id="_CPPv3N3hal18output_pin_lambdas5levelE"></span><span id="_CPPv2N3hal18output_pin_lambdas5levelE"></span><span id="hal::output_pin_lambdas::level__Level"></span><span class="target" id="structhal_1_1output__pin__lambdas_1a3b50489cbc17218f0125b2ac37799629"></span><a class="reference internal" href="#_CPPv4I000EN3hal18output_pin_lambdasE" title="hal::output_pin_lambdas::Level"><span class="n"><span class="pre">Level</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">level</span></span></span><a class="headerlink" href="#_CPPv4N3hal18output_pin_lambdas5levelE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Called by <code class="docutils literal notranslate"><a class="reference internal" href="#structhal_1_1output__pin__lambdas_1a3b50489cbc17218f0125b2ac37799629"><span class="std std-ref"><span class="pre">level(bool)</span></span></a></code>; true sets the pin high. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal18output_pin_lambdas10read_levelE">
+<span id="_CPPv3N3hal18output_pin_lambdas10read_levelE"></span><span id="_CPPv2N3hal18output_pin_lambdas10read_levelE"></span><span id="hal::output_pin_lambdas::read_level__ReadLevel"></span><span class="target" id="structhal_1_1output__pin__lambdas_1a3a39c5d70a97190c557cac109da9dbc8"></span><a class="reference internal" href="#_CPPv4I000EN3hal18output_pin_lambdasE" title="hal::output_pin_lambdas::ReadLevel"><span class="n"><span class="pre">ReadLevel</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">read_level</span></span></span><a class="headerlink" href="#_CPPv4N3hal18output_pin_lambdas10read_levelE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Called by <code class="docutils literal notranslate"><a class="reference internal" href="#structhal_1_1output__pin__lambdas_1a3b50489cbc17218f0125b2ac37799629"><span class="std std-ref"><span class="pre">level()</span></span></a></code>; returns true when the pin is high. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4I000EN3hal17lambda_output_pinE">
+<span id="_CPPv3I000EN3hal17lambda_output_pinE"></span><span id="_CPPv2I000EN3hal17lambda_output_pinE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Configure</span></span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Level</span></span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ReadLevel</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="classhal_1_1lambda__output__pin"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">lambda_output_pin</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">output_pin</span></span><a class="headerlink" href="#_CPPv4I000EN3hal17lambda_output_pinE" title="Link to this definition">#</a><br /></dt>
+<dd><p>A <code class="docutils literal notranslate"><span class="pre">hal::output_pin</span></code> whose functions call callables. </p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">hal</span><span class="o">::</span><span class="n">lambda_output_pin</span><span class="w"> </span><span class="nf">led</span><span class="p">(</span><span class="n">hal</span><span class="o">::</span><span class="n">output_pin_lambdas</span><span class="p">{</span>
+<span class="w">  </span><span class="p">.</span><span class="n">configure</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[](</span><span class="n">hal</span><span class="o">::</span><span class="n">pin_settings</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="p">)</span><span class="w"> </span><span class="p">{},</span>
+<span class="w">  </span><span class="p">.</span><span class="n">level</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[](</span><span class="kt">bool</span><span class="w"> </span><span class="n">p_high</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">vendor_gpio_write</span><span class="p">(</span><span class="mi">13</span><span class="p">,</span><span class="w"> </span><span class="n">p_high</span><span class="p">);</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="p">.</span><span class="n">read_level</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[]</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">vendor_gpio_read</span><span class="p">(</span><span class="mi">13</span><span class="p">);</span><span class="w"> </span><span class="p">},</span>
+<span class="p">});</span>
+</pre></div>
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal17lambda_output_pin17lambda_output_pinE18output_pin_lambdasI9Configure5Level9ReadLevelE">
+<span id="_CPPv3N3hal17lambda_output_pin17lambda_output_pinE18output_pin_lambdasI9Configure5Level9ReadLevelE"></span><span id="_CPPv2N3hal17lambda_output_pin17lambda_output_pinE18output_pin_lambdasI9Configure5Level9ReadLevelE"></span><span id="hal::lambda_output_pin::lambda_output_pin__output_pin_lambdas:Configure.Level.ReadLevel:CE"></span><span class="target" id="classhal_1_1lambda__output__pin_1adc3f9bf73eebf1ec46004a4920c7ca4f"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">explicit</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">lambda_output_pin</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4I000EN3hal18output_pin_lambdasE" title="hal::output_pin_lambdas"><span class="n"><span class="pre">output_pin_lambdas</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I000EN3hal17lambda_output_pinE" title="hal::lambda_output_pin::Configure"><span class="n"><span class="pre">Configure</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I000EN3hal17lambda_output_pinE" title="hal::lambda_output_pin::Level"><span class="n"><span class="pre">Level</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I000EN3hal17lambda_output_pinE" title="hal::lambda_output_pin::ReadLevel"><span class="n"><span class="pre">ReadLevel</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_lambdas</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal17lambda_output_pin17lambda_output_pinE18output_pin_lambdasI9Configure5Level9ReadLevelE" title="Link to this definition">#</a><br /></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_lambdas</strong> – - the callables to call </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4I00EN3hal20steady_clock_lambdasE">
+<span id="_CPPv3I00EN3hal20steady_clock_lambdasE"></span><span id="_CPPv2I00EN3hal20steady_clock_lambdasE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Frequency</span></span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Uptime</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="structhal_1_1steady__clock__lambdas"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">steady_clock_lambdas</span></span></span><a class="headerlink" href="#_CPPv4I00EN3hal20steady_clock_lambdasE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The callables a <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1lambda__steady__clock"><span class="std std-ref"><span class="pre">hal::lambda_steady_clock</span></span></a></code> calls. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Template Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>Frequency</strong> – - callable as <code class="docutils literal notranslate"><span class="pre">hal::hertz()</span></code></p></li>
+<li><p><strong>Uptime</strong> – - callable as <code class="docutils literal notranslate"><span class="pre">hal::u64()</span></code></p></li>
+</ul>
+</dd>
+</dl>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal20steady_clock_lambdas9frequencyE">
+<span id="_CPPv3N3hal20steady_clock_lambdas9frequencyE"></span><span id="_CPPv2N3hal20steady_clock_lambdas9frequencyE"></span><span id="hal::steady_clock_lambdas::frequency__Frequency"></span><span class="target" id="structhal_1_1steady__clock__lambdas_1acab58d3769aeb0d9a58ea5c5b30dbb2e"></span><a class="reference internal" href="#_CPPv4I00EN3hal20steady_clock_lambdasE" title="hal::steady_clock_lambdas::Frequency"><span class="n"><span class="pre">Frequency</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">frequency</span></span></span><a class="headerlink" href="#_CPPv4N3hal20steady_clock_lambdas9frequencyE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Called by <code class="docutils literal notranslate"><a class="reference internal" href="#structhal_1_1steady__clock__lambdas_1acab58d3769aeb0d9a58ea5c5b30dbb2e"><span class="std std-ref"><span class="pre">frequency()</span></span></a></code>; must return a positive frequency. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal20steady_clock_lambdas6uptimeE">
+<span id="_CPPv3N3hal20steady_clock_lambdas6uptimeE"></span><span id="_CPPv2N3hal20steady_clock_lambdas6uptimeE"></span><span id="hal::steady_clock_lambdas::uptime__Uptime"></span><span class="target" id="structhal_1_1steady__clock__lambdas_1a41dbf9e2cee0348578b8c096775fbf7e"></span><a class="reference internal" href="#_CPPv4I00EN3hal20steady_clock_lambdasE" title="hal::steady_clock_lambdas::Uptime"><span class="n"><span class="pre">Uptime</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">uptime</span></span></span><a class="headerlink" href="#_CPPv4N3hal20steady_clock_lambdas6uptimeE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Called by <code class="docutils literal notranslate"><a class="reference internal" href="#structhal_1_1steady__clock__lambdas_1a41dbf9e2cee0348578b8c096775fbf7e"><span class="std std-ref"><span class="pre">uptime()</span></span></a></code>; must never decrease. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4I00EN3hal19lambda_steady_clockE">
+<span id="_CPPv3I00EN3hal19lambda_steady_clockE"></span><span id="_CPPv2I00EN3hal19lambda_steady_clockE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Frequency</span></span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Uptime</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="classhal_1_1lambda__steady__clock"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">lambda_steady_clock</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">steady_clock</span></span><a class="headerlink" href="#_CPPv4I00EN3hal19lambda_steady_clockE" title="Link to this definition">#</a><br /></dt>
+<dd><p>A <code class="docutils literal notranslate"><span class="pre">hal::steady_clock</span></code> whose functions call callables. </p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">hal</span><span class="o">::</span><span class="n">lambda_steady_clock</span><span class="w"> </span><span class="n">clock</span><span class="p">(</span><span class="n">hal</span><span class="o">::</span><span class="n">steady_clock_lambdas</span><span class="p">{</span>
+<span class="w">  </span><span class="p">.</span><span class="n">frequency</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[]</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">hal</span><span class="o">::</span><span class="n">hertz</span><span class="p">{</span><span class="w"> </span><span class="mi">1'000'000</span><span class="p">,</span><span class="w"> </span><span class="n">hal</span><span class="o">::</span><span class="n">hertz</span><span class="o">::</span><span class="n">unit</span><span class="w"> </span><span class="p">};</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="p">.</span><span class="n">uptime</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[]</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">vendor_microseconds_since_boot</span><span class="p">();</span><span class="w"> </span><span class="p">},</span>
+<span class="p">});</span>
+</pre></div>
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal19lambda_steady_clock19lambda_steady_clockE20steady_clock_lambdasI9Frequency6UptimeE">
+<span id="_CPPv3N3hal19lambda_steady_clock19lambda_steady_clockE20steady_clock_lambdasI9Frequency6UptimeE"></span><span id="_CPPv2N3hal19lambda_steady_clock19lambda_steady_clockE20steady_clock_lambdasI9Frequency6UptimeE"></span><span id="hal::lambda_steady_clock::lambda_steady_clock__steady_clock_lambdas:Frequency.Uptime:CE"></span><span class="target" id="classhal_1_1lambda__steady__clock_1a195aefba859d5533ad002858ac28fbff"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">explicit</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">lambda_steady_clock</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4I00EN3hal20steady_clock_lambdasE" title="hal::steady_clock_lambdas"><span class="n"><span class="pre">steady_clock_lambdas</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I00EN3hal19lambda_steady_clockE" title="hal::lambda_steady_clock::Frequency"><span class="n"><span class="pre">Frequency</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I00EN3hal19lambda_steady_clockE" title="hal::lambda_steady_clock::Uptime"><span class="n"><span class="pre">Uptime</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_lambdas</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal19lambda_steady_clock19lambda_steady_clockE20steady_clock_lambdasI9Frequency6UptimeE" title="Link to this definition">#</a><br /></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_lambdas</strong> – - the callables to call </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4I0000EN3hal22velocity_motor_lambdasE">
+<span id="_CPPv3I0000EN3hal22velocity_motor_lambdasE"></span><span id="_CPPv2I0000EN3hal22velocity_motor_lambdasE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Enable</span></span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Velocity</span></span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Status</span></span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">VelocityRange</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="structhal_1_1velocity__motor__lambdas"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">velocity_motor_lambdas</span></span></span><a class="headerlink" href="#_CPPv4I0000EN3hal22velocity_motor_lambdasE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The callables a <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1lambda__velocity__motor"><span class="std std-ref"><span class="pre">hal::lambda_velocity_motor</span></span></a></code> calls. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Template Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>Enable</strong> – - callable as <code class="docutils literal notranslate"><span class="pre">void(bool)</span></code></p></li>
+<li><p><strong>Velocity</strong> – - callable as <code class="docutils literal notranslate"><span class="pre">void(hal::microdegrees_per_second)</span></code></p></li>
+<li><p><strong>Status</strong> – - callable as <code class="docutils literal notranslate"><span class="pre">hal::velocity_motor::status_t()</span></code></p></li>
+<li><p><strong>VelocityRange</strong> – - callable as <code class="docutils literal notranslate"><span class="pre">hal::velocity_motor::range_t()</span></code></p></li>
+</ul>
+</dd>
+</dl>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal22velocity_motor_lambdas6enableE">
+<span id="_CPPv3N3hal22velocity_motor_lambdas6enableE"></span><span id="_CPPv2N3hal22velocity_motor_lambdas6enableE"></span><span id="hal::velocity_motor_lambdas::enable__Enable"></span><span class="target" id="structhal_1_1velocity__motor__lambdas_1a00737f3fc9796235dfd8c7583720271f"></span><a class="reference internal" href="#_CPPv4I0000EN3hal22velocity_motor_lambdasE" title="hal::velocity_motor_lambdas::Enable"><span class="n"><span class="pre">Enable</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">enable</span></span></span><a class="headerlink" href="#_CPPv4N3hal22velocity_motor_lambdas6enableE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Called by <code class="docutils literal notranslate"><a class="reference internal" href="#structhal_1_1velocity__motor__lambdas_1a00737f3fc9796235dfd8c7583720271f"><span class="std std-ref"><span class="pre">enable()</span></span></a></code>. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal22velocity_motor_lambdas8velocityE">
+<span id="_CPPv3N3hal22velocity_motor_lambdas8velocityE"></span><span id="_CPPv2N3hal22velocity_motor_lambdas8velocityE"></span><span id="hal::velocity_motor_lambdas::velocity__Velocity"></span><span class="target" id="structhal_1_1velocity__motor__lambdas_1ae3870339e769ae5c4473b150a155fa7a"></span><a class="reference internal" href="#_CPPv4I0000EN3hal22velocity_motor_lambdasE" title="hal::velocity_motor_lambdas::Velocity"><span class="n"><span class="pre">Velocity</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">velocity</span></span></span><a class="headerlink" href="#_CPPv4N3hal22velocity_motor_lambdas8velocityE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Called by <code class="docutils literal notranslate"><a class="reference internal" href="#structhal_1_1velocity__motor__lambdas_1ae3870339e769ae5c4473b150a155fa7a"><span class="std std-ref"><span class="pre">velocity()</span></span></a></code>, with the velocity already saturated. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal22velocity_motor_lambdas6statusE">
+<span id="_CPPv3N3hal22velocity_motor_lambdas6statusE"></span><span id="_CPPv2N3hal22velocity_motor_lambdas6statusE"></span><span id="hal::velocity_motor_lambdas::status__Status"></span><span class="target" id="structhal_1_1velocity__motor__lambdas_1ac73a49752bc5abf597444f3f445f66b6"></span><a class="reference internal" href="#_CPPv4I0000EN3hal22velocity_motor_lambdasE" title="hal::velocity_motor_lambdas::Status"><span class="n"><span class="pre">Status</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">status</span></span></span><a class="headerlink" href="#_CPPv4N3hal22velocity_motor_lambdas6statusE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Called by <code class="docutils literal notranslate"><a class="reference internal" href="#structhal_1_1velocity__motor__lambdas_1ac73a49752bc5abf597444f3f445f66b6"><span class="std std-ref"><span class="pre">status()</span></span></a></code>. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal22velocity_motor_lambdas14velocity_rangeE">
+<span id="_CPPv3N3hal22velocity_motor_lambdas14velocity_rangeE"></span><span id="_CPPv2N3hal22velocity_motor_lambdas14velocity_rangeE"></span><span id="hal::velocity_motor_lambdas::velocity_range__VelocityRange"></span><span class="target" id="structhal_1_1velocity__motor__lambdas_1ab0ab7a855b4a71479064d5c7d469d308"></span><a class="reference internal" href="#_CPPv4I0000EN3hal22velocity_motor_lambdasE" title="hal::velocity_motor_lambdas::VelocityRange"><span class="n"><span class="pre">VelocityRange</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">velocity_range</span></span></span><a class="headerlink" href="#_CPPv4N3hal22velocity_motor_lambdas14velocity_rangeE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Called by <code class="docutils literal notranslate"><a class="reference internal" href="#structhal_1_1velocity__motor__lambdas_1ab0ab7a855b4a71479064d5c7d469d308"><span class="std std-ref"><span class="pre">velocity_range()</span></span></a></code>, and by <code class="docutils literal notranslate"><a class="reference internal" href="#structhal_1_1velocity__motor__lambdas_1ae3870339e769ae5c4473b150a155fa7a"><span class="std std-ref"><span class="pre">velocity()</span></span></a></code> to saturate. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4I0000EN3hal21lambda_velocity_motorE">
+<span id="_CPPv3I0000EN3hal21lambda_velocity_motorE"></span><span id="_CPPv2I0000EN3hal21lambda_velocity_motorE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Enable</span></span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Velocity</span></span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Status</span></span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">VelocityRange</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="classhal_1_1lambda__velocity__motor"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">lambda_velocity_motor</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">velocity_motor</span></span><a class="headerlink" href="#_CPPv4I0000EN3hal21lambda_velocity_motorE" title="Link to this definition">#</a><br /></dt>
+<dd><p>A <code class="docutils literal notranslate"><span class="pre">hal::velocity_motor</span></code> whose functions call callables. </p>
+<p><code class="docutils literal notranslate"><span class="pre">velocity()</span></code> saturates at <code class="docutils literal notranslate"><span class="pre">velocity_range().max</span></code> before it calls the <code class="docutils literal notranslate"><span class="pre">velocity</span></code> callable, so the callable never sees a velocity out of range.</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">hal</span><span class="o">::</span><span class="n">lambda_velocity_motor</span><span class="w"> </span><span class="nf">wheel</span><span class="p">(</span><span class="n">hal</span><span class="o">::</span><span class="n">velocity_motor_lambdas</span><span class="p">{</span>
+<span class="w">  </span><span class="p">.</span><span class="n">enable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[](</span><span class="kt">bool</span><span class="w"> </span><span class="n">p_state</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">vendor_motor_enable</span><span class="p">(</span><span class="n">p_state</span><span class="p">);</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="p">.</span><span class="n">velocity</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="p">[](</span><span class="n">hal</span><span class="o">::</span><span class="n">microdegrees_per_second</span><span class="w"> </span><span class="n">p_velocity</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="n">vendor_motor_set_rpm</span><span class="p">(</span><span class="n">hal</span><span class="o">::</span><span class="n">to_rpm</span><span class="p">(</span><span class="n">p_velocity</span><span class="p">));</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">  </span><span class="p">.</span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[]</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">hal</span><span class="o">::</span><span class="n">velocity_motor</span><span class="o">::</span><span class="n">status_t</span><span class="p">{</span><span class="w"> </span><span class="n">read_velocity</span><span class="p">()</span><span class="w"> </span><span class="p">};</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="p">.</span><span class="n">velocity_range</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="p">[]</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">hal</span><span class="o">::</span><span class="n">velocity_motor</span><span class="o">::</span><span class="n">range_t</span><span class="p">{</span><span class="w"> </span><span class="n">max_velocity</span><span class="w"> </span><span class="p">};</span><span class="w"> </span><span class="p">},</span>
+<span class="p">});</span>
+</pre></div>
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal21lambda_velocity_motor21lambda_velocity_motorE22velocity_motor_lambdasI6Enable8Velocity6Status13VelocityRangeE">
+<span id="_CPPv3N3hal21lambda_velocity_motor21lambda_velocity_motorE22velocity_motor_lambdasI6Enable8Velocity6Status13VelocityRangeE"></span><span id="_CPPv2N3hal21lambda_velocity_motor21lambda_velocity_motorE22velocity_motor_lambdasI6Enable8Velocity6Status13VelocityRangeE"></span><span id="hal::lambda_velocity_motor::lambda_velocity_motor__velocity_motor_lambdas:Enable.Velocity.Status.VelocityRange:CE"></span><span class="target" id="classhal_1_1lambda__velocity__motor_1a6d75f85ee223814b75f05a4451876783"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">explicit</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">lambda_velocity_motor</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4I0000EN3hal22velocity_motor_lambdasE" title="hal::velocity_motor_lambdas"><span class="n"><span class="pre">velocity_motor_lambdas</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I0000EN3hal21lambda_velocity_motorE" title="hal::lambda_velocity_motor::Enable"><span class="n"><span class="pre">Enable</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I0000EN3hal21lambda_velocity_motorE" title="hal::lambda_velocity_motor::Velocity"><span class="n"><span class="pre">Velocity</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I0000EN3hal21lambda_velocity_motorE" title="hal::lambda_velocity_motor::Status"><span class="n"><span class="pre">Status</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I0000EN3hal21lambda_velocity_motorE" title="hal::lambda_velocity_motor::VelocityRange"><span class="n"><span class="pre">VelocityRange</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_lambdas</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal21lambda_velocity_motor21lambda_velocity_motorE22velocity_motor_lambdasI6Enable8Velocity6Status13VelocityRangeE" title="Link to this definition">#</a><br /></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_lambdas</strong> – - the callables to call </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4I000EN3hal13pwm16_lambdasE">
+<span id="_CPPv3I000EN3hal13pwm16_lambdasE"></span><span id="_CPPv2I000EN3hal13pwm16_lambdasE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Frequency</span></span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ReadFrequency</span></span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">DutyCycle</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="structhal_1_1pwm16__lambdas"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pwm16_lambdas</span></span></span><a class="headerlink" href="#_CPPv4I000EN3hal13pwm16_lambdasE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The channel count and callables a <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1lambda__pwm16"><span class="std std-ref"><span class="pre">hal::lambda_pwm16</span></span></a></code> calls. </p>
+<p>The channel count never changes, so it’s a value, not a callable. <code class="docutils literal notranslate"><a class="reference internal" href="#structhal_1_1pwm16__lambdas_1a590970d95e8fd376bc71b8ef4713ee95"><span class="std std-ref"><span class="pre">frequency()</span></span></a></code> and <code class="docutils literal notranslate"><a class="reference internal" href="#structhal_1_1pwm16__lambdas_1a590970d95e8fd376bc71b8ef4713ee95"><span class="std std-ref"><span class="pre">frequency(hertz)</span></span></a></code> share a name, so the getter’s field is <code class="docutils literal notranslate"><a class="reference internal" href="#structhal_1_1pwm16__lambdas_1a9f15cdff7e77aa86c1096fe8105d4c7b"><span class="std std-ref"><span class="pre">read_frequency</span></span></a></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Template Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>Frequency</strong> – - callable as <code class="docutils literal notranslate"><span class="pre">void(hal::hertz)</span></code></p></li>
+<li><p><strong>ReadFrequency</strong> – - callable as <code class="docutils literal notranslate"><span class="pre">hal::hertz()</span></code></p></li>
+<li><p><strong>DutyCycle</strong> – - callable as <code class="docutils literal notranslate"><span class="pre">void(hal::u8,</span> <span class="pre">hal::upercent16)</span></code></p></li>
+</ul>
+</dd>
+</dl>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal13pwm16_lambdas13channel_countE">
+<span id="_CPPv3N3hal13pwm16_lambdas13channel_countE"></span><span id="_CPPv2N3hal13pwm16_lambdas13channel_countE"></span><span id="hal::pwm16_lambdas::channel_count__hal::u8"></span><span class="target" id="structhal_1_1pwm16__lambdas_1a183efa9885757f372519ccfdd13ba017"></span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">u8</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">channel_count</span></span></span><a class="headerlink" href="#_CPPv4N3hal13pwm16_lambdas13channel_countE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The number of channels. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal13pwm16_lambdas9frequencyE">
+<span id="_CPPv3N3hal13pwm16_lambdas9frequencyE"></span><span id="_CPPv2N3hal13pwm16_lambdas9frequencyE"></span><span id="hal::pwm16_lambdas::frequency__Frequency"></span><span class="target" id="structhal_1_1pwm16__lambdas_1a590970d95e8fd376bc71b8ef4713ee95"></span><a class="reference internal" href="#_CPPv4I000EN3hal13pwm16_lambdasE" title="hal::pwm16_lambdas::Frequency"><span class="n"><span class="pre">Frequency</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">frequency</span></span></span><a class="headerlink" href="#_CPPv4N3hal13pwm16_lambdas9frequencyE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Called by <code class="docutils literal notranslate"><a class="reference internal" href="#structhal_1_1pwm16__lambdas_1a590970d95e8fd376bc71b8ef4713ee95"><span class="std std-ref"><span class="pre">frequency(hertz)</span></span></a></code>. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal13pwm16_lambdas14read_frequencyE">
+<span id="_CPPv3N3hal13pwm16_lambdas14read_frequencyE"></span><span id="_CPPv2N3hal13pwm16_lambdas14read_frequencyE"></span><span id="hal::pwm16_lambdas::read_frequency__ReadFrequency"></span><span class="target" id="structhal_1_1pwm16__lambdas_1a9f15cdff7e77aa86c1096fe8105d4c7b"></span><a class="reference internal" href="#_CPPv4I000EN3hal13pwm16_lambdasE" title="hal::pwm16_lambdas::ReadFrequency"><span class="n"><span class="pre">ReadFrequency</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">read_frequency</span></span></span><a class="headerlink" href="#_CPPv4N3hal13pwm16_lambdas14read_frequencyE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Called by <code class="docutils literal notranslate"><a class="reference internal" href="#structhal_1_1pwm16__lambdas_1a590970d95e8fd376bc71b8ef4713ee95"><span class="std std-ref"><span class="pre">frequency()</span></span></a></code>; returns the frequency the hardware makes. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal13pwm16_lambdas10duty_cycleE">
+<span id="_CPPv3N3hal13pwm16_lambdas10duty_cycleE"></span><span id="_CPPv2N3hal13pwm16_lambdas10duty_cycleE"></span><span id="hal::pwm16_lambdas::duty_cycle__DutyCycle"></span><span class="target" id="structhal_1_1pwm16__lambdas_1ab7d30af130520cf134044c472e678f62"></span><a class="reference internal" href="#_CPPv4I000EN3hal13pwm16_lambdasE" title="hal::pwm16_lambdas::DutyCycle"><span class="n"><span class="pre">DutyCycle</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">duty_cycle</span></span></span><a class="headerlink" href="#_CPPv4N3hal13pwm16_lambdas10duty_cycleE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Called with a channel number, always less than <code class="docutils literal notranslate"><a class="reference internal" href="#structhal_1_1pwm16__lambdas_1a183efa9885757f372519ccfdd13ba017"><span class="std std-ref"><span class="pre">channel_count</span></span></a></code>, and a duty cycle </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4I000EN3hal12lambda_pwm16E">
+<span id="_CPPv3I000EN3hal12lambda_pwm16E"></span><span id="_CPPv2I000EN3hal12lambda_pwm16E"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Frequency</span></span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ReadFrequency</span></span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">DutyCycle</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="classhal_1_1lambda__pwm16"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">lambda_pwm16</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">pwm16</span></span><a class="headerlink" href="#_CPPv4I000EN3hal12lambda_pwm16E" title="Link to this definition">#</a><br /></dt>
+<dd><p>A <code class="docutils literal notranslate"><span class="pre">hal::pwm16</span></code> whose functions call callables. </p>
+<p>Setting several channels at once calls <code class="docutils literal notranslate"><span class="pre">duty_cycle</span></code> once per channel.</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">hal</span><span class="o">::</span><span class="n">lambda_pwm16</span><span class="w"> </span><span class="nf">pwm</span><span class="p">(</span><span class="n">hal</span><span class="o">::</span><span class="n">pwm16_lambdas</span><span class="p">{</span>
+<span class="w">  </span><span class="p">.</span><span class="n">channel_count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span>
+<span class="w">  </span><span class="p">.</span><span class="n">frequency</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[](</span><span class="n">hal</span><span class="o">::</span><span class="n">hertz</span><span class="w"> </span><span class="n">p_frequency</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="n">vendor_pwm_frequency</span><span class="p">(</span><span class="n">p_frequency</span><span class="p">);</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="p">.</span><span class="n">read_frequency</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[]</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span>
+<span class="n">vendor_pwm_read_frequency</span><span class="p">();</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="p">.</span><span class="n">duty_cycle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[](</span><span class="n">hal</span><span class="o">::</span><span class="n">u8</span><span class="w"> </span><span class="n">p_channel</span><span class="p">,</span>
+<span class="n">hal</span><span class="o">::</span><span class="n">upercent16</span><span class="w"> </span><span class="n">p_duty_cycle</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">vendor_pwm_duty</span><span class="p">(</span><span class="n">p_channel</span><span class="p">,</span>
+<span class="n">p_duty_cycle</span><span class="p">.</span><span class="n">value</span><span class="p">());</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="p">});</span>
+</pre></div>
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal12lambda_pwm1612lambda_pwm16E13pwm16_lambdasI9Frequency13ReadFrequency9DutyCycleE">
+<span id="_CPPv3N3hal12lambda_pwm1612lambda_pwm16E13pwm16_lambdasI9Frequency13ReadFrequency9DutyCycleE"></span><span id="_CPPv2N3hal12lambda_pwm1612lambda_pwm16E13pwm16_lambdasI9Frequency13ReadFrequency9DutyCycleE"></span><span id="hal::lambda_pwm16::lambda_pwm16__pwm16_lambdas:Frequency.ReadFrequency.DutyCycle:CE"></span><span class="target" id="classhal_1_1lambda__pwm16_1a4f2b2262f5bb0967a8cc6c2d55ca93e7"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">explicit</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">lambda_pwm16</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4I000EN3hal13pwm16_lambdasE" title="hal::pwm16_lambdas"><span class="n"><span class="pre">pwm16_lambdas</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I000EN3hal12lambda_pwm16E" title="hal::lambda_pwm16::Frequency"><span class="n"><span class="pre">Frequency</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I000EN3hal12lambda_pwm16E" title="hal::lambda_pwm16::ReadFrequency"><span class="n"><span class="pre">ReadFrequency</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I000EN3hal12lambda_pwm16E" title="hal::lambda_pwm16::DutyCycle"><span class="n"><span class="pre">DutyCycle</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_lambdas</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal12lambda_pwm1612lambda_pwm16E13pwm16_lambdasI9Frequency13ReadFrequency9DutyCycleE" title="Link to this definition">#</a><br /></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_lambdas</strong> – - the channel count and callables </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+</dd></dl>
+
 </section>
 
 
@@ -1142,6 +1493,10 @@
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal12lambda_adc243maxE"><code class="docutils literal notranslate"><span class="pre">max</span></code></a></li>
 </ul>
 </li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I0EN3hal12lambda_dac16E"><code class="docutils literal notranslate"><span class="pre">hal::lambda_dac16</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal12lambda_dac1612lambda_dac16E5Write"><code class="docutils literal notranslate"><span class="pre">lambda_dac16()</span></code></a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I0EN3hal10lambda_i2cE"><code class="docutils literal notranslate"><span class="pre">hal::lambda_i2c</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal10lambda_i2c10lambda_i2cE11Transaction"><code class="docutils literal notranslate"><span class="pre">lambda_i2c()</span></code></a></li>
 </ul>
@@ -1184,6 +1539,56 @@
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I0EN3hal22lambda_rotation_sensorE"><code class="docutils literal notranslate"><span class="pre">hal::lambda_rotation_sensor</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal22lambda_rotation_sensor22lambda_rotation_sensorE4ReadN3hal14rotation_scaleE"><code class="docutils literal notranslate"><span class="pre">lambda_rotation_sensor()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I00EN3hal17input_pin_lambdasE"><code class="docutils literal notranslate"><span class="pre">hal::input_pin_lambdas</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal17input_pin_lambdas9configureE"><code class="docutils literal notranslate"><span class="pre">configure</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal17input_pin_lambdas5levelE"><code class="docutils literal notranslate"><span class="pre">level</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I00EN3hal16lambda_input_pinE"><code class="docutils literal notranslate"><span class="pre">hal::lambda_input_pin</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal16lambda_input_pin16lambda_input_pinE17input_pin_lambdasI9Configure5LevelE"><code class="docutils literal notranslate"><span class="pre">lambda_input_pin()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I000EN3hal18output_pin_lambdasE"><code class="docutils literal notranslate"><span class="pre">hal::output_pin_lambdas</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal18output_pin_lambdas9configureE"><code class="docutils literal notranslate"><span class="pre">configure</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal18output_pin_lambdas5levelE"><code class="docutils literal notranslate"><span class="pre">level</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal18output_pin_lambdas10read_levelE"><code class="docutils literal notranslate"><span class="pre">read_level</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I000EN3hal17lambda_output_pinE"><code class="docutils literal notranslate"><span class="pre">hal::lambda_output_pin</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal17lambda_output_pin17lambda_output_pinE18output_pin_lambdasI9Configure5Level9ReadLevelE"><code class="docutils literal notranslate"><span class="pre">lambda_output_pin()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I00EN3hal20steady_clock_lambdasE"><code class="docutils literal notranslate"><span class="pre">hal::steady_clock_lambdas</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal20steady_clock_lambdas9frequencyE"><code class="docutils literal notranslate"><span class="pre">frequency</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal20steady_clock_lambdas6uptimeE"><code class="docutils literal notranslate"><span class="pre">uptime</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I00EN3hal19lambda_steady_clockE"><code class="docutils literal notranslate"><span class="pre">hal::lambda_steady_clock</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal19lambda_steady_clock19lambda_steady_clockE20steady_clock_lambdasI9Frequency6UptimeE"><code class="docutils literal notranslate"><span class="pre">lambda_steady_clock()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I0000EN3hal22velocity_motor_lambdasE"><code class="docutils literal notranslate"><span class="pre">hal::velocity_motor_lambdas</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal22velocity_motor_lambdas6enableE"><code class="docutils literal notranslate"><span class="pre">enable</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal22velocity_motor_lambdas8velocityE"><code class="docutils literal notranslate"><span class="pre">velocity</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal22velocity_motor_lambdas6statusE"><code class="docutils literal notranslate"><span class="pre">status</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal22velocity_motor_lambdas14velocity_rangeE"><code class="docutils literal notranslate"><span class="pre">velocity_range</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I0000EN3hal21lambda_velocity_motorE"><code class="docutils literal notranslate"><span class="pre">hal::lambda_velocity_motor</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal21lambda_velocity_motor21lambda_velocity_motorE22velocity_motor_lambdasI6Enable8Velocity6Status13VelocityRangeE"><code class="docutils literal notranslate"><span class="pre">lambda_velocity_motor()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I000EN3hal13pwm16_lambdasE"><code class="docutils literal notranslate"><span class="pre">hal::pwm16_lambdas</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal13pwm16_lambdas13channel_countE"><code class="docutils literal notranslate"><span class="pre">channel_count</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal13pwm16_lambdas9frequencyE"><code class="docutils literal notranslate"><span class="pre">frequency</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal13pwm16_lambdas14read_frequencyE"><code class="docutils literal notranslate"><span class="pre">read_frequency</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal13pwm16_lambdas10duty_cycleE"><code class="docutils literal notranslate"><span class="pre">duty_cycle</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I000EN3hal12lambda_pwm16E"><code class="docutils literal notranslate"><span class="pre">hal::lambda_pwm16</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal12lambda_pwm1612lambda_pwm16E13pwm16_lambdasI9Frequency13ReadFrequency9DutyCycleE"><code class="docutils literal notranslate"><span class="pre">lambda_pwm16()</span></code></a></li>
 </ul>
 </li>
 </ul>
