@@ -1,0 +1,119 @@
+API changes
+===========
+
+The newest commits that changed the public API, newest first.
+
+v1 Add API docs for the USB modules (#12)
+-----------------------------------------
+
+Commit `a12295b <https://github.com/libhal/libhal-usb/commit/a12295b98da5e140a2b9db077f63a192b9fa1e0d>`__, 2026-12-15
+
+Removed
+^^^^^^^
+
+- struct ``hal::usb::inplace_interface_storage``
+
+
+Port to the synchronous libhal 5 and libhal-util 6 alphas (#6)
+--------------------------------------------------------------
+
+Commit `bb6a964 <https://github.com/libhal/libhal-usb/commit/bb6a964a1dc33e1cade62f2647339c71eb0a0c60>`__, 2026-12-04
+
+Added
+^^^^^
+
+- function :cpp:any:`hal::usb::enumerator::poll`
+- variable :cpp:any:`hal::usb::info::control_write_time_limit`
+- struct :cpp:any:`hal::usb::inplace_interface_storage`
+
+Changed
+^^^^^^^
+
+- function :cpp:any:`hal::usb::enumerator::enumerator`
+
+  .. code-block:: diff
+
+     - enumerator(hal::ptr<control_endpoint> const& p_ctrl_ep, info p_info, std::span<hal::ptr<interface>> p_interfaces)
+     + enumerator(enumerator const&) = delete
+     + enumerator(hal::ref<control_endpoint> p_ctrl_ep, info const& p_info, std::span<hal::ref<interface>> p_interfaces)
+
+- function ``hal::usb::enumerator::operator=``
+
+  .. code-block:: diff
+
+     + enumerator& operator=(enumerator const&) = delete
+
+- class :cpp:any:`hal::usb::inplace_enumerator`
+
+  .. code-block:: diff
+
+     - template<typename... Interfaces> inplace_enumerator(hal::ptr<control_endpoint> const&, info, Interfaces&& ...)
+     + template<typename... Interfaces> inplace_enumerator(hal::ref<control_endpoint>, info const&, Interfaces& ...)
+
+- function :cpp:any:`hal::usb::inplace_enumerator::inplace_enumerator`
+
+  .. code-block:: diff
+
+     - inplace_enumerator(inplace_enumerator&&) noexcept
+     - template<typename... Interfaces> inplace_enumerator(hal::ptr<control_endpoint> const& p_ctrl_ep, info p_info, Interfaces&&... p_interfaces)
+     + inplace_enumerator(inplace_enumerator&&) = delete
+     + template<std::derived_from<interface>... Interfaces> inplace_enumerator(hal::ref<control_endpoint> p_ctrl_ep, info const& p_info, Interfaces&... p_interfaces)
+
+- function ``hal::usb::inplace_enumerator::operator=``
+
+  .. code-block:: diff
+
+     - inplace_enumerator& operator=(inplace_enumerator&&) noexcept
+     + inplace_enumerator& operator=(inplace_enumerator&&) = delete
+
+- function :cpp:any:`hal::usb::read`
+
+  .. code-block:: diff
+
+     - async::future<hal::usize> read(async::context& p_context, control_endpoint& p_endpoint, mem::scatter_span<hal::byte> p_data_in)
+     - async::future<hal::usize> read(async::context& p_context, control_endpoint& p_endpoint, std::span<hal::byte> p_data_in)
+     - async::future<hal::usize> read(async::context& p_context, out_endpoint& p_endpoint, mem::scatter_span<hal::byte> p_data_in)
+     - async::future<hal::usize> read(async::context& p_context, out_endpoint& p_endpoint, std::span<hal::byte> p_data_in)
+     + hal::usize read(control_endpoint& p_endpoint, mem::scatter_span<hal::byte> p_data_in)
+     + hal::usize read(control_endpoint& p_endpoint, std::span<hal::byte> p_data_in)
+     + hal::usize read(out_endpoint& p_endpoint, mem::scatter_span<hal::byte> p_data_in)
+     + hal::usize read(out_endpoint& p_endpoint, std::span<hal::byte> p_data_in)
+
+- function :cpp:any:`hal::usb::write`
+
+  .. code-block:: diff
+
+     - async::future<void> write(async::context& p_context, control_endpoint& p_endpoint, mem::scatter_span<hal::byte const> p_data_out)
+     - async::future<void> write(async::context& p_context, control_endpoint& p_endpoint, std::span<hal::byte const> p_data_out)
+     - async::future<void> write(async::context& p_context, in_endpoint& p_endpoint, mem::scatter_span<hal::byte const> p_data_out)
+     - async::future<void> write(async::context& p_context, in_endpoint& p_endpoint, mem::spanable auto... p_data_out)
+     - async::future<void> write(async::context& p_context, in_endpoint& p_endpoint, std::span<hal::byte const> p_data_out)
+     + void write(control_endpoint& p_endpoint, mem::scatter_span<hal::byte const> p_data_out, time_duration p_time_limit)
+     + void write(control_endpoint& p_endpoint, std::span<hal::byte const> p_data_out, time_duration p_time_limit)
+     + void write(in_endpoint& p_endpoint, mem::scatter_span<hal::byte const> p_data_out, time_duration p_time_limit)
+     + void write(in_endpoint& p_endpoint, std::span<hal::byte const> p_data_out, time_duration p_time_limit)
+     + void write(in_endpoint& p_endpoint, time_duration p_time_limit, mem::spanable auto... p_data_out)
+
+- function :cpp:any:`hal::usb::write_and_flush`
+
+  .. code-block:: diff
+
+     - async::future<void> write_and_flush(async::context& p_context, control_endpoint& p_endpoint, mem::scatter_span<hal::byte const> p_data_out)
+     - async::future<void> write_and_flush(async::context& p_context, control_endpoint& p_endpoint, std::span<hal::byte const> p_data_out)
+     - async::future<void> write_and_flush(async::context& p_context, in_endpoint& p_endpoint, mem::scatter_span<hal::byte const> p_data_out)
+     - async::future<void> write_and_flush(async::context& p_context, in_endpoint& p_endpoint, mem::spanable auto... p_data_out)
+     - async::future<void> write_and_flush(async::context& p_context, in_endpoint& p_endpoint, std::span<hal::byte const> p_data_out)
+     + void write_and_flush(control_endpoint& p_endpoint, mem::scatter_span<hal::byte const> p_data_out, time_duration p_time_limit)
+     + void write_and_flush(control_endpoint& p_endpoint, std::span<hal::byte const> p_data_out, time_duration p_time_limit)
+     + void write_and_flush(in_endpoint& p_endpoint, mem::scatter_span<hal::byte const> p_data_out, time_duration p_time_limit)
+     + void write_and_flush(in_endpoint& p_endpoint, std::span<hal::byte const> p_data_out, time_duration p_time_limit)
+     + void write_and_flush(in_endpoint& p_endpoint, time_duration p_time_limit, mem::spanable auto... p_data_out)
+
+Removed
+^^^^^^^
+
+- class ``hal::usb::configuration``
+- class ``hal::usb::device``
+- function ``hal::usb::enumerator::run``
+- function ``hal::usb::enumerator::~enumerator``
+
