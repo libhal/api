@@ -26,25 +26,25 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
-<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/extra.css?v=2ded0ca0" />
     <link rel="stylesheet" type="text/css" href="../_static/extra.css?v=2ded0ca0" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
-<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
     <script src="../_static/documentation_options.js?v=5929fcd5"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'cortex_m/interrupt';</script>
     <script>
-        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://libhal.github.io/api/libhal-picosdk/switcher.json';
         DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'main';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
@@ -660,10 +660,10 @@
 <p>If the input vector table has the same address as the previous vector table, then this function does nothing.</p>
 <p>This function does the following:</p>
 <p><ul class="simple">
-<li><p>Sets the default for hard_fault to <code class="docutils literal notranslate"><span class="pre">hard_fault_handler</span></code></p></li>
-<li><p>Sets the default for memory_management_fault to <code class="docutils literal notranslate"><span class="pre">memory_management_fault_handler</span></code></p></li>
-<li><p>Sets the default for bus_fault to <code class="docutils literal notranslate"><span class="pre">bus_fault_handler</span></code></p></li>
-<li><p>Sets the default for usage_fault to <code class="docutils literal notranslate"><span class="pre">usage_fault_handler</span></code></p></li>
+<li><p>Sets the default for hard_fault to <code class="docutils literal notranslate"><a class="reference internal" href="#namespacehal_1_1cortex__m_1a52ce461addc2d72f97195152ef1efb0d"><span class="std std-ref"><span class="pre">hard_fault_handler</span></span></a></code></p></li>
+<li><p>Sets the default for memory_management_fault to <code class="docutils literal notranslate"><a class="reference internal" href="#namespacehal_1_1cortex__m_1adda854cad837f3f450fa6b0504023332"><span class="std std-ref"><span class="pre">memory_management_fault_handler</span></span></a></code></p></li>
+<li><p>Sets the default for bus_fault to <code class="docutils literal notranslate"><a class="reference internal" href="#namespacehal_1_1cortex__m_1a1c4284198e934a1408c1aa49bb4e0f58"><span class="std std-ref"><span class="pre">bus_fault_handler</span></span></a></code></p></li>
+<li><p>Sets the default for usage_fault to <code class="docutils literal notranslate"><a class="reference internal" href="#namespacehal_1_1cortex__m_1a62fcaf66ff8f0676880d30534a612978"><span class="std std-ref"><span class="pre">usage_fault_handler</span></span></a></code></p></li>
 <li><p>Sets the default for everything else to <code class="docutils literal notranslate"><span class="pre">nop</span></code></p></li>
 <li><p>Assign a global vector_table span to the the passed vector table.</p></li>
 <li><p>Relocates the system’s interrupt vector table away from the hard coded vector table in ROM/Flash memory to the table passed in.</p></li>
@@ -681,7 +681,7 @@
 <dt class="sig sig-object cpp" id="_CPPv4N3hal8cortex_m34interrupt_vector_table_initializedEv">
 <span id="_CPPv3N3hal8cortex_m34interrupt_vector_table_initializedEv"></span><span id="_CPPv2N3hal8cortex_m34interrupt_vector_table_initializedEv"></span><span id="hal::cortex_m::interrupt_vector_table_initialized"></span><span class="target" id="namespacehal_1_1cortex__m_1a2065921c9bbe6bf069575e8c04f5e16a"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">cortex_m</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">interrupt_vector_table_initialized</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal8cortex_m34interrupt_vector_table_initializedEv" title="Link to this definition">#</a><br /></dt>
 <dd><p>Returns true if the interrupt vector table has been initialized. </p>
-<p>This API should NOT be called by platform peripheral drivers. Those drivers should call <code class="docutils literal notranslate"><span class="pre">initialize_interrupts&lt;irq::max&gt;()</span></code>. That API will do the check for you and will either return early if interrupts are already enabled. There is no reason to call this API directly then call <code class="docutils literal notranslate"><span class="pre">initialize_interrupts&lt;irq::max&gt;()</span></code>. That is unecessary cycles.</p>
+<p>This API should NOT be called by platform peripheral drivers. Those drivers should call <code class="docutils literal notranslate"><a class="reference internal" href="#namespacehal_1_1cortex__m_1ac12e4c65e36f652b420ef1f1008198ca"><span class="std std-ref"><span class="pre">initialize_interrupts</span></span></a><span class="pre">&lt;irq::max&gt;()</span></code>. That API will do the check for you and will either return early if interrupts are already enabled. There is no reason to call this API directly then call <code class="docutils literal notranslate"><a class="reference internal" href="#namespacehal_1_1cortex__m_1ac12e4c65e36f652b420ef1f1008198ca"><span class="std std-ref"><span class="pre">initialize_interrupts</span></span></a><span class="pre">&lt;irq::max&gt;()</span></code>. That is unecessary cycles.</p>
 <p>This API should be used by cortex m drivers like systick, which cannot know the size of the interrupt vector table as it is different for each microcontroller.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
@@ -895,8 +895,8 @@
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
-<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -919,7 +919,7 @@
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
 </p></div>
       
     </div>
