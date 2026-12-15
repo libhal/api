@@ -10,7 +10,7 @@ versions.
 ├── LICENSE
 ├── README.md
 ├── libhal
-│   ├── 4.10.0
+│   ├── 4.23
 │   ├── main
 │   └── switcher.json
 ├── <package>
@@ -18,14 +18,16 @@ versions.
 │   ├── <version 2>
 │   └── switcher.json
 └── libhal-util
-    ├── 5.4.3
+    ├── 5.9
     ├── main
     └── switcher.json
 ```
 
 Each directory corresponds to package or repo in the organization. The
-subdirectories are named for each version (or branch) that API docs are made
-for. Contained within are the static HTML, JS, and CSS files generated from
+subdirectories are named for each release (or branch) that API docs are made
+for. A release's directory is named by its major and minor version, such as
+`4.23`, and holds the docs of its newest patch. Prereleases keep their full
+version, such as `5.0.0-alpha.36`. Contained within are the static HTML, JS, and CSS files generated from
 Doxygen and Sphinx. The `switcher.json` file is used to provide a mapping from
 "version" to a URL which will appear on a drop down in the rendered
 documentation. The URL for the switcher MUST be absolute and is hard coded at
