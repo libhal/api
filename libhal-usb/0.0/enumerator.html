@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>enumerator &#8212; libhal-usb  documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="_static/extra.css?v=e42c4877" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'enumerator';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://libhal.github.io/api/libhal-usb/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.0.4';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="_static/favicon.ico"/>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="endpoints" href="endpoints.html" />
+    <link rel="prev" title="API changes" href="api_changes.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/logo.png" class="logo__image only-light" alt="libhal-usb  documentation - Home"/>
+    <img src="_static/logo.png" class="logo__image only-dark pst-js-only" alt="libhal-usb  documentation - Home"/>
+  
+  
+</a></div>
+    
+      <div class="navbar-item">
+<nav class="navbar-nav">
+  <p
+    class="sidebar-header-items__title"
+    role="heading"
+    aria-level="2"
+    aria-label="Site Navigation"
+  ></p>
+  <ul class="bd-navbar-elements navbar-nav">
+    <li class="nav-item">
+      <a class="nav-link nav-external" href="https://libhal.github.io/api/">
+        All API docs
+      </a>
+    </li>
+    <li class="nav-item dropdown">
+      <button
+        class="btn dropdown-toggle nav-item"
+        type="button"
+        data-bs-toggle="dropdown"
+        aria-expanded="false"
+        aria-controls="pst-nav-more-links"
+      >
+        Guides
+      </button>
+      <ul id="pst-nav-more-links" class="dropdown-menu">
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/"
+          >
+            🏡 Introduction
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/getting_started/"
+          >
+            🚀 Getting Started
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/user_guide/fundamentals/"
+          >
+            📖 User Guide
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/contributor_guide/philosophy/"
+          >
+            📚 Contributor Guides
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/project_information/status/"
+          >
+            📊 Project Information
+          </a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</nav></div>
+    
+      <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="api_changes.html">
+    API changes
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
+    enumerator
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="endpoints.html">
+    endpoints
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="descriptors.html">
+    descriptors
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="constants.html">
+    constants
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+    <div class="navbar-persistent--mobile">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="api_changes.html">
+    API changes
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
+    enumerator
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="endpoints.html">
+    endpoints
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="descriptors.html">
+    descriptors
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="constants.html">
+    constants
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"></div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">enumerator</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="enumerator">
+<h1>enumerator<a class="headerlink" href="#enumerator" title="Link to this heading">#</a></h1>
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb10enumeratorE">
+<span id="_CPPv3N3hal3usb10enumeratorE"></span><span id="_CPPv2N3hal3usb10enumeratorE"></span><span id="hal::usb::enumerator"></span><span class="target" id="classhal_1_1usb_1_1enumerator"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">enumerator</span></span></span><a class="headerlink" href="#_CPPv4N3hal3usb10enumeratorE" title="Link to this definition">#</a><br /></dt>
+<dd><p>USB Device Enumerator for handling USB protocol and descriptor management. </p>
+<p>This class manages the full USB enumeration process, including device identification, descriptor handling, and interface management. It acts as the bridge between the hardware USB controller and the device’s functional interfaces, processing USB bus events and setup packets, generating device responses, and delegating interface-specific work to registered interfaces.</p>
+<p>The enumerator is responsible for:</p>
+<p><ul class="simple">
+<li><p>Processing USB bus events (reset, setup packets, suspend/resume)</p></li>
+<li><p>Managing device enumeration state</p></li>
+<li><p>Generating and sending device and configuration descriptors</p></li>
+<li><p>Handling standard USB requests (GET_DESCRIPTOR, SET_ADDRESS, etc.)</p></li>
+<li><p>Routing interface-specific requests to registered interfaces</p></li>
+<li><p>Forwarding host events to interfaces for state management</p></li>
+</ul>
+</p>
+<p>This enumerator is one implementation option for managing USB device enumeration. Applications are free to implement their own enumerator if this one does not meet their needs.</p>
+<p>The enumerator borrows the control endpoint and the interfaces, so they must outlive it. Once objects are given to the enumerator, their virtual APIs must not be called from outside the enumerator. The enumerator is solely responsible for driving these APIs; external calls can violate critical invariants about device state and enumeration progress.</p>
+<p>Usage:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="c1">// usb1 is a hal::usb::control_endpoint, serial a hal::usb::interface</span>
+<span class="n">std</span><span class="o">::</span><span class="n">array</span><span class="o">&lt;</span><span class="n">hal</span><span class="o">::</span><span class="n">ref</span><span class="o">&lt;</span><span class="n">hal</span><span class="o">::</span><span class="n">usb</span><span class="o">::</span><span class="n">interface</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="o">&gt;</span><span class="w"> </span><span class="n">interfaces</span><span class="p">{</span><span class="w"> </span><span class="n">serial</span><span class="w"> </span><span class="p">};</span>
+<span class="n">hal</span><span class="o">::</span><span class="n">usb</span><span class="o">::</span><span class="n">enumerator</span><span class="w"> </span><span class="n">enumerator</span><span class="p">(</span><span class="n">usb1</span><span class="p">,</span>
+<span class="w">                                </span><span class="p">{</span><span class="w"> </span><span class="p">.</span><span class="n">manufacturer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sa">u</span><span class="s">"libhal"</span><span class="p">,</span>
+<span class="w">                                  </span><span class="p">.</span><span class="n">product</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sa">u</span><span class="s">"Serial demo"</span><span class="p">,</span>
+<span class="w">                                  </span><span class="p">.</span><span class="n">serial_number</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sa">u</span><span class="s">"0001"</span><span class="p">,</span>
+<span class="w">                                  </span><span class="p">.</span><span class="n">vendor_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x1209</span><span class="p">,</span>
+<span class="w">                                  </span><span class="p">.</span><span class="n">product_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x0001</span><span class="w"> </span><span class="p">},</span>
+<span class="w">                                </span><span class="n">interfaces</span><span class="p">);</span>
+<span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="nb">true</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="n">enumerator</span><span class="p">.</span><span class="n">poll</span><span class="p">();</span>
+<span class="c1">// ... the rest of the application's loop</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Subclassed by <a class="reference internal" href="#classhal_1_1usb_1_1inplace__enumerator"><span class="std std-ref">hal::usb::inplace_enumerator&lt; InterfaceCount &gt;</span></a></p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb10enumerator10enumeratorEN3hal3refI16control_endpointEERK4infoNSt4spanIN3hal3refI9interfaceEEEE">
+<span id="_CPPv3N3hal3usb10enumerator10enumeratorEN3hal3refI16control_endpointEERK4infoNSt4spanIN3hal3refI9interfaceEEEE"></span><span id="_CPPv2N3hal3usb10enumerator10enumeratorEN3hal3refI16control_endpointEERK4infoNSt4spanIN3hal3refI9interfaceEEEE"></span><span id="hal::usb::enumerator::enumerator__hal::ref:control_endpoint:.infoCR.std::span:hal::ref:interface::"></span><span class="target" id="classhal_1_1usb_1_1enumerator_1a8dc0bc3e676c18a64a4c8868a4596287"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">enumerator</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">ref</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">control_endpoint</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_ctrl_ep</span></span>, <a class="reference internal" href="#_CPPv4N3hal3usb4infoE" title="hal::usb::info"><span class="n"><span class="pre">info</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_info</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">span</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">ref</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">interface</span></span><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_interfaces</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal3usb10enumerator10enumeratorEN3hal3refI16control_endpointEERK4infoNSt4spanIN3hal3refI9interfaceEEEE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Construct a new USB device enumerator. </p>
+<p>Initializes the enumerator with the provided control endpoint, device information, and interface list.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>p_ctrl_ep</strong> – The device’s control endpoint. Must outlive this enumerator. </p></li>
+<li><p><strong>p_info</strong> – Configuration information for the USB device. </p></li>
+<li><p><strong>p_interfaces</strong> – The device’s interfaces. The array behind this span and every interface in it must outlive this enumerator. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">hal</span><span class="p">::</span><a class="reference external" href="https://libhal.github.io/api/libhal/main/subscription.html#_CPPv4N3hal17subscription_busyE" title="(in libhal)"><span class="n">subscription_busy</span></a></span></span> – - if something else already receives the control endpoint’s bus events </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK3hal3usb10enumerator13is_enumeratedEv">
+<span id="_CPPv3NK3hal3usb10enumerator13is_enumeratedEv"></span><span id="_CPPv2NK3hal3usb10enumerator13is_enumeratedEv"></span><span id="hal::usb::enumerator::is_enumeratedC"></span><span class="target" id="classhal_1_1usb_1_1enumerator_1aa79657ae6f0fbb0febc43dea6b931a8d"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">is_enumerated</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK3hal3usb10enumerator13is_enumeratedEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Check whether the device has completed USB enumeration. </p>
+<p>Returns whether the host has successfully completed the enumeration process by sending a SET_CONFIGURATION request. Prior to enumeration, the device can only respond to standard requests like GET_DESCRIPTOR and SET_ADDRESS. After enumeration, the device’s interfaces become active and can process interface-specific requests.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>true if the device has been enumerated; false otherwise </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb10enumerator4pollEv">
+<span id="_CPPv3N3hal3usb10enumerator4pollEv"></span><span id="_CPPv2N3hal3usb10enumerator4pollEv"></span><span id="hal::usb::enumerator::poll"></span><span class="target" id="classhal_1_1usb_1_1enumerator_1a9ceac1291a5ee87479817381e5b2fa20"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">poll</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal3usb10enumerator4pollEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Process the USB bus events reported since the last call. </p>
+<p>The control endpoint reports bus events from its interrupt. The enumerator queues them and handles them here, in the calling context: reset events reconnect the device, setup packets are dispatched to the request handler, and suspend/resume/sleep events are forwarded to registered interfaces. The first call connects the device to the host.</p>
+<p>Call this regularly, either from the application’s main loop or from a task dedicated to USB. Handling a setup packet performs blocking control transfers, so a call can block for the duration of one control transfer. Returns once every queued event has been handled.</p>
+<p>Up to 7 events can be queued between calls. If more arrive, the newest are dropped and the loss is counted as a protocol error. The host retries control transfers that go unanswered, so a dropped setup packet recovers on its own.</p>
+<p>A retry counter tracks protocol errors; if the counter reaches the configured maximum, an <code class="docutils literal notranslate"><span class="pre">io_error</span></code> is thrown as a safety mechanism to prevent infinite error loops.</p>
+<p>Must not be called from an interrupt service routine.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Throws<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">hal</span><span class="p">::</span><a class="reference external" href="https://libhal.github.io/api/libhal/main/error.html#_CPPv4N3hal8io_errorE" title="(in libhal)"><span class="n">io_error</span></a></span></span> – if the retry counter reaches the configured maximum. </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4I_5usizeEN3hal3usb18inplace_enumeratorE">
+<span id="_CPPv3I_5usizeEN3hal3usb18inplace_enumeratorE"></span><span id="_CPPv2I_5usizeEN3hal3usb18inplace_enumeratorE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">usize</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">InterfaceCount</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="classhal_1_1usb_1_1inplace__enumerator"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">inplace_enumerator</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">private</span></span><span class="w"> </span><span class="n"><span class="pre">inplace_interface_storage</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I_5usizeEN3hal3usb18inplace_enumeratorE" title="hal::usb::inplace_enumerator::InterfaceCount"><span class="n"><span class="pre">InterfaceCount</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">usb</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4N3hal3usb10enumeratorE" title="hal::usb::enumerator"><span class="n"><span class="pre">enumerator</span></span></a><a class="headerlink" href="#_CPPv4I_5usizeEN3hal3usb18inplace_enumeratorE" title="Link to this definition">#</a><br /></dt>
+<dd><p>USB Device Enumerator with in-place interface storage. </p>
+<p>This template class extends the base enumerator to provide storage for a fixed number of interfaces directly within the enumerator object. This eliminates the need to separately allocate and manage interface objects, making it ideal for embedded systems with static or fixed configurations.</p>
+<p>The template parameter specifies the exact number of interfaces at compile time, ensuring efficient memory usage with no dynamic allocation. The enumerator stores a reference to each interface in an internal array, so the interfaces must outlive it.</p>
+<p>
+Usage:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="c1">// usb_cdc and usb_hid implement hal::usb::interface</span>
+<span class="n">hal</span><span class="o">::</span><span class="n">usb</span><span class="o">::</span><span class="n">inplace_enumerator</span><span class="w"> </span><span class="nf">enumerator</span><span class="p">(</span><span class="n">usb1</span><span class="p">,</span><span class="w"> </span><span class="n">device_info</span><span class="p">,</span><span class="w"> </span><span class="n">usb_cdc</span><span class="p">,</span><span class="w"> </span><span class="n">usb_hid</span><span class="p">);</span>
+</pre></div>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Template Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>InterfaceCount</strong> – The number of interfaces this enumerator will manage.</p>
+</dd>
+</dl>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4I_DpNSt12derived_fromI9interfaceEEEN3hal3usb18inplace_enumerator18inplace_enumeratorEN3hal3refI16control_endpointEERK4infoDpR10Interfaces">
+<span id="_CPPv3I_DpNSt12derived_fromI9interfaceEEEN3hal3usb18inplace_enumerator18inplace_enumeratorEN3hal3refI16control_endpointEERK4infoDpR10Interfaces"></span><span id="_CPPv2I_DpNSt12derived_fromI9interfaceEEEN3hal3usb18inplace_enumerator18inplace_enumeratorEN3hal3refI16control_endpointEERK4infoDpR10Interfaces"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">derived_from</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">interface</span></span><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">...</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Interfaces</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="classhal_1_1usb_1_1inplace__enumerator_1a50780ea0015e516d874591c616ee4498"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">inplace_enumerator</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">ref</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">control_endpoint</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_ctrl_ep</span></span>, <a class="reference internal" href="#_CPPv4N3hal3usb4infoE" title="hal::usb::info"><span class="n"><span class="pre">info</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_info</span></span>, <a class="reference internal" href="#_CPPv4I_DpNSt12derived_fromI9interfaceEEEN3hal3usb18inplace_enumerator18inplace_enumeratorEN3hal3refI16control_endpointEERK4infoDpR10Interfaces" title="hal::usb::inplace_enumerator::inplace_enumerator::Interfaces"><span class="n"><span class="pre">Interfaces</span></span></a><span class="p"><span class="pre">&amp;</span></span><span class="p"><span class="pre">...</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_interfaces</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4I_DpNSt12derived_fromI9interfaceEEEN3hal3usb18inplace_enumerator18inplace_enumeratorEN3hal3refI16control_endpointEERK4infoDpR10Interfaces" title="Link to this definition">#</a><br /></dt>
+<dd><p>Construct an inplace enumerator with interfaces. </p>
+<p>Initializes the enumerator with a control endpoint, device configuration, and a variable number of interfaces. A reference to each interface is stored in the enumerator’s internal array.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Template Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>Interfaces</strong> – Interface types, all derived from hal::usb::interface </p>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>p_ctrl_ep</strong> – The device’s control endpoint. Must outlive this enumerator. </p></li>
+<li><p><strong>p_info</strong> – Configuration information for the USB device </p></li>
+<li><p><strong>p_interfaces</strong> – The interfaces to manage. Each must outlive this enumerator. </p></li>
+</ul>
+</dd>
+<dt class="field-odd">Throws<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">hal</span><span class="p">::</span><a class="reference external" href="https://libhal.github.io/api/libhal/main/subscription.html#_CPPv4N3hal17subscription_busyE" title="(in libhal)"><span class="n">subscription_busy</span></a></span></span> – - if something else already receives the control endpoint’s bus events </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb4infoE">
+<span id="_CPPv3N3hal3usb4infoE"></span><span id="_CPPv2N3hal3usb4infoE"></span><span id="hal::usb::info"></span><span class="target" id="structhal_1_1usb_1_1info"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">info</span></span></span><a class="headerlink" href="#_CPPv4N3hal3usb4infoE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Configuration information for a USB device. </p>
+<p>This structure contains both required and optional fields for describing the USB device to the host during enumeration. Required fields must be provided at enumerator construction. Optional fields have sensible defaults suitable for most USB 2.0 devices.</p>
+<p>All string fields (manufacturer, product, serial_number) must be UTF-16 encoded as they are sent directly to the host in string descriptors. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb4info12manufacturerE">
+<span id="_CPPv3N3hal3usb4info12manufacturerE"></span><span id="_CPPv2N3hal3usb4info12manufacturerE"></span><span id="hal::usb::info::manufacturer__std::u16string_view"></span><span class="target" id="structhal_1_1usb_1_1info_1ae97303db41f2c8fc145de461623c6486"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">u16string_view</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">manufacturer</span></span></span><a class="headerlink" href="#_CPPv4N3hal3usb4info12manufacturerE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Manufacturing name for this USB device. </p>
+<p>This UTF-16 string is sent as string descriptor index 1 during enumeration. It identifies the manufacturer to the host and must not be empty. Typically a company name like “Acme Corporation”. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb4info7productE">
+<span id="_CPPv3N3hal3usb4info7productE"></span><span id="_CPPv2N3hal3usb4info7productE"></span><span id="hal::usb::info::product__std::u16string_view"></span><span class="target" id="structhal_1_1usb_1_1info_1a5db4a1ca9e75f4e487746ff911f12f19"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">u16string_view</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">product</span></span></span><a class="headerlink" href="#_CPPv4N3hal3usb4info7productE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Product name for this USB device. </p>
+<p>This UTF-16 string is sent as string descriptor index 2 during enumeration. It identifies the product to the host and must not be empty. Typically a descriptive product name like “USB Serial Adapter”. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb4info13serial_numberE">
+<span id="_CPPv3N3hal3usb4info13serial_numberE"></span><span id="_CPPv2N3hal3usb4info13serial_numberE"></span><span id="hal::usb::info::serial_number__std::u16string_view"></span><span class="target" id="structhal_1_1usb_1_1info_1a118fac63350153e120525e20d850e699"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">u16string_view</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">serial_number</span></span></span><a class="headerlink" href="#_CPPv4N3hal3usb4info13serial_numberE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Serial number of this USB device. </p>
+<p>This UTF-16 string is sent as string descriptor index 3 during enumeration. It uniquely identifies individual units of the same product to the host and must not be empty. Typically a numeric or alphanumeric code assigned during manufacturing. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb4info9vendor_idE">
+<span id="_CPPv3N3hal3usb4info9vendor_idE"></span><span id="_CPPv2N3hal3usb4info9vendor_idE"></span><span id="hal::usb::info::vendor_id__u16"></span><span class="target" id="structhal_1_1usb_1_1info_1ad9fa8c15a42eec6d5552ac78e4b2d773"></span><span class="n"><span class="pre">u16</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">vendor_id</span></span></span><a class="headerlink" href="#_CPPv4N3hal3usb4info9vendor_idE" title="Link to this definition">#</a><br /></dt>
+<dd><p>16-bit USB Vendor ID </p>
+<p>The official Vendor ID assigned by the USB Implementers Forum (USB-IF). This identifies the manufacturer and must be a valid, registered ID obtained from the USB-IF. Common IDs for development/prototyping may require explicit permission from the USB-IF. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb4info10product_idE">
+<span id="_CPPv3N3hal3usb4info10product_idE"></span><span id="_CPPv2N3hal3usb4info10product_idE"></span><span id="hal::usb::info::product_id__u16"></span><span class="target" id="structhal_1_1usb_1_1info_1a94532827b9a71938575b675a4b875f83"></span><span class="n"><span class="pre">u16</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">product_id</span></span></span><a class="headerlink" href="#_CPPv4N3hal3usb4info10product_idE" title="Link to this definition">#</a><br /></dt>
+<dd><p>16-bit USB Product ID </p>
+<p>The Product ID assigned by the manufacturer. Combined with vendor_id, this uniquely identifies this product and its revision. The manufacturer is responsible for assigning unique IDs within their vendor space. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb4info11usb_versionE">
+<span id="_CPPv3N3hal3usb4info11usb_versionE"></span><span id="_CPPv2N3hal3usb4info11usb_versionE"></span><span id="hal::usb::info::usb_version__u16"></span><span class="target" id="structhal_1_1usb_1_1info_1a7594c44abfac74c12ed98f8e3f0c09cc"></span><span class="n"><span class="pre">u16</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">usb_version</span></span></span><a class="headerlink" href="#_CPPv4N3hal3usb4info11usb_versionE" title="Link to this definition">#</a><br /></dt>
+<dd><p>USB specification version in binary-coded decimal format. </p>
+<p>Indicates which USB specification version this device complies with. Format is 0xJJMN where JJ is the major version and MN is the minor version.</p>
+<p>Common values:<ul class="simple">
+<li><p>0x0200 (USB 2.0) — Default, suitable for most devices</p></li>
+<li><p>0x0201 (USB 2.0 with enhancements) — Required for WebUSB and Binary Object Store (BOS) descriptor support</p></li>
+<li><p>0x0300 (USB 3.0) — For SuperSpeed devices</p></li>
+<li><p>0x0310 (USB 3.1) — For SuperSpeed+ devices</p></li>
+</ul>
+</p>
+<p>Default: 0x0200 </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb4info12max_power_mAE">
+<span id="_CPPv3N3hal3usb4info12max_power_mAE"></span><span id="_CPPv2N3hal3usb4info12max_power_mAE"></span><span id="hal::usb::info::max_power_mA__u16"></span><span class="target" id="structhal_1_1usb_1_1info_1af9a92ed9ab9c5a0323333661a015d715"></span><span class="n"><span class="pre">u16</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">max_power_mA</span></span></span><a class="headerlink" href="#_CPPv4N3hal3usb4info12max_power_mAE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Maximum bus current drawn by this device in milliamps. </p>
+<p>The maximum current the device draws from the USB bus, specified in mA. The enumerator converts this to 2mA units when writing the configuration descriptor, so this value is internally divided by 2 before transmission.</p>
+<p>The host uses this value to prevent overloading the USB power supply and ensure sufficient current is available for the device. Most devices draw between 50–500mA depending on their functionality.</p>
+<p>Bus-powered devices must not request more than 500mA. Self-powered devices may request less to indicate minimal bus draw.</p>
+<p>Default: 250mA </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb4info7lang_idE">
+<span id="_CPPv3N3hal3usb4info7lang_idE"></span><span id="_CPPv2N3hal3usb4info7lang_idE"></span><span id="hal::usb::info::lang_id__u16"></span><span class="target" id="structhal_1_1usb_1_1info_1a09df170eb4358957f1f2e826d7881ccc"></span><span class="n"><span class="pre">u16</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">lang_id</span></span></span><a class="headerlink" href="#_CPPv4N3hal3usb4info7lang_idE" title="Link to this definition">#</a><br /></dt>
+<dd><p>LANGID (Unicode Language ID) for string descriptors. </p>
+<p>Specifies the primary language used in string descriptors. This value is sent in the language ID string descriptor and allows the host to select string descriptors in the appropriate language.</p>
+<p>Common values:<ul class="simple">
+<li><p>0x0409 (English - United States) — Default, widely supported</p></li>
+<li><p>0x0809 (English - United Kingdom)</p></li>
+<li><p>0x040C (French - France)</p></li>
+<li><p>0x0407 (German - Germany)</p></li>
+</ul>
+</p>
+<p>Default: 0x0409 </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb4info14device_versionE">
+<span id="_CPPv3N3hal3usb4info14device_versionE"></span><span id="_CPPv2N3hal3usb4info14device_versionE"></span><span id="hal::usb::info::device_version__u16"></span><span class="target" id="structhal_1_1usb_1_1info_1a4b9037da88b7bc4c5b251b6e02eab8d7"></span><span class="n"><span class="pre">u16</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">device_version</span></span></span><a class="headerlink" href="#_CPPv4N3hal3usb4info14device_versionE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Device firmware/hardware version in binary-coded decimal format. </p>
+<p>A version number presented to the host to identify the device’s firmware and/or hardware revision. Format is 0xJJMN where JJ is the major version and MN is the minor version.</p>
+<p>This allows the host to track which firmware/hardware revisions are deployed and may be used by drivers to determine compatibility or apply version-specific workarounds.</p>
+<p>Default: 0x0100 (version 1.0) </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb4info9retry_maxE">
+<span id="_CPPv3N3hal3usb4info9retry_maxE"></span><span id="_CPPv2N3hal3usb4info9retry_maxE"></span><span id="hal::usb::info::retry_max__u8"></span><span class="target" id="structhal_1_1usb_1_1info_1aef9e3fb12118905787817c73a94f4612"></span><span class="n"><span class="pre">u8</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">retry_max</span></span></span><a class="headerlink" href="#_CPPv4N3hal3usb4info9retry_maxE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Maximum number of control endpoint retries on protocol errors. </p>
+<p>When the enumerator encounters certain USB protocol errors (such as receiving a malformed setup packet), it stalls the control endpoint and increments an internal retry counter. If the counter reaches this limit, an <code class="docutils literal notranslate"><span class="pre">io_error</span></code> exception is thrown.</p>
+<p>This provides a safety mechanism to prevent infinite retry loops on hardware or communication issues.</p>
+<p>Default: 3 </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb4info12self_poweredE">
+<span id="_CPPv3N3hal3usb4info12self_poweredE"></span><span id="_CPPv2N3hal3usb4info12self_poweredE"></span><span id="hal::usb::info::self_powered__b"></span><span class="target" id="structhal_1_1usb_1_1info_1a470fc90983bfab5943479a246e44c1ca"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">self_powered</span></span></span><a class="headerlink" href="#_CPPv4N3hal3usb4info12self_poweredE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Whether this device is self-powered or bus-powered. </p>
+<p>Set to true if the device draws some or all of its power from an external source (not the USB bus). Set to false if the device draws all of its power from the USB bus.</p>
+<p>This value is reported in the device status and configuration descriptors. The host uses this information to manage power delivery and display appropriate UI indications to the user.</p>
+<p>Default: false (bus-powered) </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb4info13remote_wakeupE">
+<span id="_CPPv3N3hal3usb4info13remote_wakeupE"></span><span id="_CPPv2N3hal3usb4info13remote_wakeupE"></span><span id="hal::usb::info::remote_wakeup__b"></span><span class="target" id="structhal_1_1usb_1_1info_1afb6d57cfd22f998bad90de29ed997b28"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">remote_wakeup</span></span></span><a class="headerlink" href="#_CPPv4N3hal3usb4info13remote_wakeupE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Whether this device supports remote wakeup. </p>
+<p>Set to true if the device hardware is capable of signaling the host to wake from suspend state. The host may grant permission for remote wakeup via the SET_FEATURE(DEVICE_REMOTE_WAKEUP) request during enumeration.</p>
+<p>Even if set to true, the host must grant permission before the device can initiate wakeup. When remote wakeup is enabled by the host, writing to an IN endpoint while the bus is suspended will automatically assert resume signaling before completing the transfer.</p>
+<p>Default: false </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb4info24control_write_time_limitE">
+<span id="_CPPv3N3hal3usb4info24control_write_time_limitE"></span><span id="_CPPv2N3hal3usb4info24control_write_time_limitE"></span><span id="hal::usb::info::control_write_time_limit__time_duration"></span><span class="target" id="structhal_1_1usb_1_1info_1af16da8c58024cf18cd37388a2b5c31ca"></span><span class="n"><span class="pre">time_duration</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">control_write_time_limit</span></span></span><a class="headerlink" href="#_CPPv4N3hal3usb4info24control_write_time_limitE" title="Link to this definition">#</a><br /></dt>
+<dd><p>How long a control endpoint write may wait for the host to take each packet. </p>
+<p>The host asks for a control transfer’s data right after it sends the request, so a write only waits this long if the host has stopped asking. Then <code class="docutils literal notranslate"><span class="pre">poll()</span></code> throws <code class="docutils literal notranslate"><span class="pre">hal::timed_out</span></code>.</p>
+<p>Default: 50 ms </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="api_changes.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">API changes</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="endpoints.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">endpoints</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb10enumeratorE"><code class="docutils literal notranslate"><span class="pre">hal::usb::enumerator</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb10enumerator10enumeratorEN3hal3refI16control_endpointEERK4infoNSt4spanIN3hal3refI9interfaceEEEE"><code class="docutils literal notranslate"><span class="pre">enumerator()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hal3usb10enumerator13is_enumeratedEv"><code class="docutils literal notranslate"><span class="pre">is_enumerated()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb10enumerator4pollEv"><code class="docutils literal notranslate"><span class="pre">poll()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I_5usizeEN3hal3usb18inplace_enumeratorE"><code class="docutils literal notranslate"><span class="pre">hal::usb::inplace_enumerator</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I_DpNSt12derived_fromI9interfaceEEEN3hal3usb18inplace_enumerator18inplace_enumeratorEN3hal3refI16control_endpointEERK4infoDpR10Interfaces"><code class="docutils literal notranslate"><span class="pre">inplace_enumerator()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb4infoE"><code class="docutils literal notranslate"><span class="pre">hal::usb::info</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb4info12manufacturerE"><code class="docutils literal notranslate"><span class="pre">manufacturer</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb4info7productE"><code class="docutils literal notranslate"><span class="pre">product</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb4info13serial_numberE"><code class="docutils literal notranslate"><span class="pre">serial_number</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb4info9vendor_idE"><code class="docutils literal notranslate"><span class="pre">vendor_id</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb4info10product_idE"><code class="docutils literal notranslate"><span class="pre">product_id</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb4info11usb_versionE"><code class="docutils literal notranslate"><span class="pre">usb_version</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb4info12max_power_mAE"><code class="docutils literal notranslate"><span class="pre">max_power_mA</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb4info7lang_idE"><code class="docutils literal notranslate"><span class="pre">lang_id</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb4info14device_versionE"><code class="docutils literal notranslate"><span class="pre">device_version</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb4info9retry_maxE"><code class="docutils literal notranslate"><span class="pre">retry_max</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb4info12self_poweredE"><code class="docutils literal notranslate"><span class="pre">self_powered</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb4info13remote_wakeupE"><code class="docutils literal notranslate"><span class="pre">remote_wakeup</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb4info24control_write_time_limitE"><code class="docutils literal notranslate"><span class="pre">control_write_time_limit</span></code></a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="_sources/enumerator.md.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>
