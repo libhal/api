@@ -474,7 +474,7 @@
 <h1>Cortex M: systick_timer<a class="headerlink" href="#cortex-m-systick-timer" title="Link to this heading">#</a></h1>
 <dl class="cpp class">
 <dt class="sig sig-object cpp" id="_CPPv4N3hal8cortex_m13systick_timerE">
-<span id="_CPPv3N3hal8cortex_m13systick_timerE"></span><span id="_CPPv2N3hal8cortex_m13systick_timerE"></span><span id="hal::cortex_m::systick_timer"></span><span class="target" id="classhal_1_1cortex__m_1_1systick__timer"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">systick_timer</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">timed_interrupt</span></span><a class="headerlink" href="#_CPPv4N3hal8cortex_m13systick_timerE" title="Link to this definition">#</a><br /></dt>
+<span id="_CPPv3N3hal8cortex_m13systick_timerE"></span><span id="_CPPv2N3hal8cortex_m13systick_timerE"></span><span id="hal::cortex_m::systick_timer"></span><span class="target" id="classhal_1_1cortex__m_1_1systick__timer"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">systick_timer</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference external" href="https://libhal.github.io/api/libhal/main/interrupts.html#_CPPv4N3hal15timed_interruptE" title="(in libhal)"><span class="n"><span class="pre">timed_interrupt</span></span></a><a class="headerlink" href="#_CPPv4N3hal8cortex_m13systick_timerE" title="Link to this definition">#</a><br /></dt>
 <dd><p>SysTick driver for the ARM Cortex Mx series chips. </p>
 <p>Available in all ARM Cortex M series processors. Provides a generic and simple timer for every platform using these processor.</p>
 <p>The 24-bit counter reloads itself each time it reaches 0, so a periodic timer keeps its period exactly, without software restarting the counter. A delay longer than the counter runs as several equal counts. Each count rounds up, so such a delay runs less than one cycle per count longer than asked: a minute at 72 MHz runs 258 counts and 246 cycles long. </p>
@@ -515,7 +515,7 @@
 </ul>
 </dd>
 <dt class="field-even">Throws<span class="colon">:</span></dt>
-<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">hal</span><span class="p">::</span><span class="n">operation_not_permitted</span></span></span> – - thrown when the precondition to initialize the interrupt vector table before constructing this object. </p>
+<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">hal</span><span class="p">::</span><a class="reference external" href="https://libhal.github.io/api/libhal/main/error.html#_CPPv4N3hal23operation_not_permittedE" title="(in libhal)"><span class="n">operation_not_permitted</span></a></span></span> – - thrown when the precondition to initialize the interrupt vector table before constructing this object. </p>
 </dd>
 </dl>
 </dd></dl>
