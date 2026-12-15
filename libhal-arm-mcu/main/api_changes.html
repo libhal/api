@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>API changes &#8212; libhal-arm-mcu  documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="_static/extra.css?v=e42c4877" />
+    <link rel="stylesheet" type="text/css" href="_static/extra.css?v=e42c4877" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'api_changes';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://libhal.github.io/api/libhal-arm-mcu/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'main';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="_static/favicon.ico"/>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Cortex M APIs" href="cortex_m/index.html" />
+    <link rel="prev" title="libhal-arm-mcu v2 API documentation" href="index.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/logo.png" class="logo__image only-light" alt="libhal-arm-mcu  documentation - Home"/>
+    <img src="_static/logo.png" class="logo__image only-dark pst-js-only" alt="libhal-arm-mcu  documentation - Home"/>
+  
+  
+</a></div>
+    
+      <div class="navbar-item">
+<nav class="navbar-nav">
+  <p
+    class="sidebar-header-items__title"
+    role="heading"
+    aria-level="2"
+    aria-label="Site Navigation"
+  ></p>
+  <ul class="bd-navbar-elements navbar-nav">
+    <li class="nav-item">
+      <a class="nav-link nav-external" href="https://libhal.github.io/api/">
+        All API docs
+      </a>
+    </li>
+    <li class="nav-item dropdown">
+      <button
+        class="btn dropdown-toggle nav-item"
+        type="button"
+        data-bs-toggle="dropdown"
+        aria-expanded="false"
+        aria-controls="pst-nav-more-links"
+      >
+        Guides
+      </button>
+      <ul id="pst-nav-more-links" class="dropdown-menu">
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/"
+          >
+            🏡 Introduction
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/getting_started/"
+          >
+            🚀 Getting Started
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/user_guide/fundamentals/"
+          >
+            📖 User Guide
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/contributor_guide/philosophy/"
+          >
+            📚 Contributor Guides
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/project_information/status/"
+          >
+            📊 Project Information
+          </a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</nav></div>
+    
+      <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
+    API changes
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="cortex_m/index.html">
+    Cortex M
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="stm32_generic/index.html">
+    STM32 Generic
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="stm32f1/index.html">
+    STM32F1
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+    <div class="navbar-persistent--mobile">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
+    API changes
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="cortex_m/index.html">
+    Cortex M
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="stm32_generic/index.html">
+    STM32 Generic
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="stm32f1/index.html">
+    STM32F1
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"></div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">API changes</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="api-changes">
+<h1>API changes<a class="headerlink" href="#api-changes" title="Link to this heading">#</a></h1>
+<p>The newest commits that changed the public API, newest first.</p>
+<section id="port-the-stm32f1-usb-driver-to-v2-297">
+<h2>Port the STM32F1 USB driver to v2 (#297)<a class="headerlink" href="#port-the-stm32f1-usb-driver-to-v2-297" title="Link to this heading">#</a></h2>
+<p>Commit <a class="reference external" href="https://github.com/libhal/libhal-arm-mcu/commit/ace81a9ae9fbf1ee07552eee916ab7c6801befa3">ace81a9</a>, 2026-12-06</p>
+<section id="added">
+<h3>Added<a class="headerlink" href="#added" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>typedef <a class="reference internal" href="stm32f1/usb.html#_CPPv4N3hal7stm32f13usb14bulk_endpointsE" title="hal::stm32f1::usb::bulk_endpoints"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::stm32f1::usb::bulk_endpoints</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="stm32f1/usb.html#_CPPv4I00EN3hal7stm32f13usb9endpointsE" title="hal::stm32f1::usb::endpoints"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::stm32f1::usb::endpoints</span></code></a></p></li>
+<li><p>typedef <a class="reference internal" href="stm32f1/usb.html#_CPPv4N3hal7stm32f13usb19interrupt_endpointsE" title="hal::stm32f1::usb::interrupt_endpoints"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::stm32f1::usb::interrupt_endpoints</span></code></a></p></li>
+<li><p>enum <a class="reference internal" href="stm32f1/usb.html#_CPPv4N3hal7stm32f13usb11packet_sizeE" title="hal::stm32f1::usb::packet_size"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::stm32f1::usb::packet_size</span></code></a></p></li>
+</ul>
+</section>
+<section id="changed">
+<h3>Changed<a class="headerlink" href="#changed" title="Link to this heading">#</a></h3>
+<ul>
+<li><p>class <a class="reference internal" href="stm32f1/usb.html#_CPPv4N3hal7stm32f13usbE" title="hal::stm32f1::usb"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::stm32f1::usb</span></code></a></p>
+<div class="highlight-diff notranslate"><div class="highlight"><pre><span></span><span class="gd">- class usb : public hal::pimpl&lt;usb&gt;, public mem::enable_strong_from_this&lt;usb&gt;</span>
+<span class="gi">+ class usb final : public hal::usb::control_endpoint</span>
+</pre></div>
+</div>
+</li>
+<li><p>function <a class="reference internal" href="stm32f1/usb.html#_CPPv4N3hal7stm32f13usb3usbEv" title="hal::stm32f1::usb::usb"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::stm32f1::usb::usb()</span></code></a></p>
+<div class="highlight-diff notranslate"><div class="highlight"><pre><span></span><span class="gi">+ usb()</span>
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="removed">
+<h3>Removed<a class="headerlink" href="#removed" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>function <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::usb::acquire_bulk_endpoint</span></code></p></li>
+<li><p>function <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::usb::acquire_control_endpoint</span></code></p></li>
+<li><p>function <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::usb::acquire_interrupt_endpoint</span></code></p></li>
+<li><p>function <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::usb::create</span></code></p></li>
+<li><p>struct <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::usb_bulk_endpoint_pair</span></code></p></li>
+<li><p>struct <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::usb_interrupt_endpoint_pair</span></code></p></li>
+</ul>
+</section>
+</section>
+<section id="v2-add-interrupt-priority-accessors-301">
+<h2>v2 Add interrupt priority accessors (#301)<a class="headerlink" href="#v2-add-interrupt-priority-accessors-301" title="Link to this heading">#</a></h2>
+<p>Commit <a class="reference external" href="https://github.com/libhal/libhal-arm-mcu/commit/b9535d284e4ef8e2103d6b8d05d9eeab27313d3c">b9535d2</a>, 2026-12-06</p>
+<section id="id1">
+<h3>Added<a class="headerlink" href="#id1" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>function <a class="reference internal" href="cortex_m/interrupt.html#_CPPv4N3hal8cortex_m18interrupt_priorityE5irq_t27interrupt_priority_settings" title="hal::cortex_m::interrupt_priority"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::cortex_m::interrupt_priority()</span></code></a></p></li>
+<li><p>struct <a class="reference internal" href="cortex_m/interrupt.html#_CPPv4N3hal8cortex_m27interrupt_priority_settingsE" title="hal::cortex_m::interrupt_priority_settings"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::cortex_m::interrupt_priority_settings</span></code></a></p></li>
+</ul>
+</section>
+</section>
+<section id="v2-construct-usart-and-adc-resources-directly-302">
+<h2>v2 Construct USART and ADC resources directly (#302)<a class="headerlink" href="#v2-construct-usart-and-adc-resources-directly-302" title="Link to this heading">#</a></h2>
+<p>Commit <a class="reference external" href="https://github.com/libhal/libhal-arm-mcu/commit/01ec9e6b451faa424f289455517f988d4b8d3062">01ec9e6</a>, 2026-12-06</p>
+<section id="id2">
+<h3>Changed<a class="headerlink" href="#id2" title="Link to this heading">#</a></h3>
+<ul>
+<li><p>function <a class="reference internal" href="stm32f1/adc.html#_CPPv4N3hal7stm32f13adc7channel7channelEN3hal3refI3adcEE8adc_pins" title="hal::stm32f1::adc::channel::channel"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::stm32f1::adc::channel::channel()</span></code></a></p>
+<div class="highlight-diff notranslate"><div class="highlight"><pre><span></span><span class="gi">+ channel(hal::ref&lt;adc&gt; p_manager, adc_pins p_pin)</span>
+</pre></div>
+</div>
+</li>
+<li><p>class <a class="reference internal" href="stm32f1/usart.html#_CPPv4N3hal7stm32f15usartE" title="hal::stm32f1::usart"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::stm32f1::usart</span></code></a></p>
+<div class="highlight-diff notranslate"><div class="highlight"><pre><span></span><span class="gd">- class usart</span>
+<span class="gi">+ class usart final : public hal::serial</span>
+</pre></div>
+</div>
+</li>
+<li><p>function <a class="reference internal" href="stm32f1/usart.html#_CPPv4N3hal7stm32f15usart5usartE10peripheralNSt4spanIN3hal4byteEEERKN3hal6serial8settingsE" title="hal::stm32f1::usart::usart"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::stm32f1::usart::usart()</span></code></a></p>
+<div class="highlight-diff notranslate"><div class="highlight"><pre><span></span><span class="gd">- explicit usart(peripheral p_id)</span>
+<span class="gi">+ usart(peripheral p_id, std::span&lt;hal::byte&gt; p_buffer, hal::serial::settings const&amp; p_settings = {})</span>
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="id3">
+<h3>Removed<a class="headerlink" href="#id3" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>function <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::adc::acquire_channel</span></code></p></li>
+<li><p>function <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::usart::acquire_serial</span></code></p></li>
+<li><p>class <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::usart::serial</span></code></p></li>
+</ul>
+</section>
+</section>
+<section id="fix-api-docs-validation-and-skip-builds-for-non-source-changes-296">
+<h2>Fix API docs validation and skip builds for non-source changes (#296)<a class="headerlink" href="#fix-api-docs-validation-and-skip-builds-for-non-source-changes-296" title="Link to this heading">#</a></h2>
+<p>Commit <a class="reference external" href="https://github.com/libhal/libhal-arm-mcu/commit/25c004bef28e0207f6683a0905007005c040c819">25c004b</a>, 2026-12-03</p>
+<section id="id4">
+<h3>Changed<a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
+<ul>
+<li><p>function <a class="reference internal" href="cortex_m/interrupt.html#_CPPv4N3hal8cortex_m21initialize_interruptsENSt4spanI17interrupt_pointerEE" title="hal::cortex_m::initialize_interrupts"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::cortex_m::initialize_interrupts()</span></code></a></p>
+<div class="highlight-diff notranslate"><div class="highlight"><pre><span></span><span class="gd">- template&lt;irq_t max_possible_irq&gt; void initialize_interrupts()</span>
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+</section>
+<section id="v2-publish-a-separate-api-reference-for-module-releases-295">
+<h2>v2 Publish a separate API reference for module releases (#295)<a class="headerlink" href="#v2-publish-a-separate-api-reference-for-module-releases-295" title="Link to this heading">#</a></h2>
+<p>Commit <a class="reference external" href="https://github.com/libhal/libhal-arm-mcu/commit/a57d0a0c84257e8aaec622b2d8aa3064fe188425">a57d0a0</a>, 2026-12-03</p>
+<section id="id5">
+<h3>Changed<a class="headerlink" href="#id5" title="Link to this heading">#</a></h3>
+<ul>
+<li><p>function <a class="reference internal" href="cortex_m/interrupt.html#_CPPv4N3hal8cortex_m21initialize_interruptsENSt4spanI17interrupt_pointerEE" title="hal::cortex_m::initialize_interrupts"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::cortex_m::initialize_interrupts()</span></code></a></p>
+<div class="highlight-diff notranslate"><div class="highlight"><pre><span></span><span class="gd">- template&lt;irq_enum auto max_possible_irq&gt; void initialize_interrupts()</span>
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="id6">
+<h3>Removed<a class="headerlink" href="#id6" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::cortex_m::exception_number</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::cortex_m::interrupts_masked</span></code></p></li>
+<li><p>function <code class="docutils literal notranslate"><span class="pre">hal::cortex_m::is_valid_irq_request</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::cortex_m::nvic</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::cortex_m::nvic_address</span></code></p></li>
+<li><p>function <code class="docutils literal notranslate"><span class="pre">hal::cortex_m::nvic_disable_irq</span></code></p></li>
+<li><p>function <code class="docutils literal notranslate"><span class="pre">hal::cortex_m::nvic_enable_irq</span></code></p></li>
+<li><p>struct <code class="docutils literal notranslate"><span class="pre">hal::cortex_m::nvic_register_t</span></code></p></li>
+<li><p>function <code class="docutils literal notranslate"><span class="pre">hal::cortex_m::read_ipsr</span></code></p></li>
+<li><p>function <code class="docutils literal notranslate"><span class="pre">hal::cortex_m::read_primask</span></code></p></li>
+<li><p>function <code class="docutils literal notranslate"><span class="pre">hal::cortex_m::register_bit</span></code></p></li>
+<li><p>function <code class="docutils literal notranslate"><span class="pre">hal::cortex_m::register_index</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::cortex_m::scb</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::cortex_m::scb_address</span></code></p></li>
+<li><p>struct <code class="docutils literal notranslate"><span class="pre">hal::cortex_m::scb_registers_t</span></code></p></li>
+<li><p>function <code class="docutils literal notranslate"><span class="pre">hal::cortex_m::sleep_until</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::cortex_m::sys_tick</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::cortex_m::systick_address</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::cortex_m::systick_control_register::clock_source</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::cortex_m::systick_control_register::count_flag</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::cortex_m::systick_control_register::enable_counter</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::cortex_m::systick_control_register::enable_interrupt</span></code></p></li>
+<li><p>struct <code class="docutils literal notranslate"><span class="pre">hal::cortex_m::systick_register_t</span></code></p></li>
+<li><p>function <code class="docutils literal notranslate"><span class="pre">hal::cortex_m::systick_start</span></code></p></li>
+<li><p>function <code class="docutils literal notranslate"><span class="pre">hal::cortex_m::systick_stop</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::cortex_m::vector_table</span></code></p></li>
+<li><p>function <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::busy</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::control_reg::control_settings1</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::control_reg::control_settings3</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::control_reg::dma_receiver_enable</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::control_reg::receive_enable</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::control_reg::transmitter_enable</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::control_reg::usart_enable</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::control_register1::baud_rate_control</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::control_register1::bidirectional_mode_enable</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::control_register1::bidirectional_output_enable</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::control_register1::clock_phase</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::control_register1::clock_polarity</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::control_register1::crc_enable</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::control_register1::crc_transfer_next</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::control_register1::data_frame_format</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::control_register1::enable</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::control_register1::internal_slave_select</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::control_register1::lsb_first</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::control_register1::master_selection</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::control_register1::rx_only</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::control_register1::software_slave_management</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::control_register2::error_interrupt_enable</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::control_register2::frame_format</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::control_register2::rx_buffer_empty_interrupt_enable</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::control_register2::rx_dma_enable</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::control_register2::slave_select_output_enable</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::control_register2::tx_buffer_empty_interrupt_enable</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::control_register2::tx_dma_enable</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::i2c_ccr::ccr</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::i2c_ccr::fast_mode_duty</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::i2c_ccr::i2c_mode_sel</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::i2c_cr1::ack_enable</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::i2c_cr1::arp_enable</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::i2c_cr1::clock_stretch_disable</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::i2c_cr1::general_call_enable</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::i2c_cr1::pec</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::i2c_cr1::pec_enable</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::i2c_cr1::peripheral_enable</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::i2c_cr1::pos</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::i2c_cr1::smbus_alert</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::i2c_cr1::smbus_mode</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::i2c_cr1::smbus_type</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::i2c_cr1::software_reset</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::i2c_cr1::start</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::i2c_cr1::stop</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::i2c_cr2::apb_frequency</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::i2c_cr2::buffer_intr_en</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::i2c_cr2::dma_en</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::i2c_cr2::error_intr_en</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::i2c_cr2::event_intr_en</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::i2c_cr2::last_dma</span></code></p></li>
+<li><p>struct <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::i2c_reg_t</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::i2c_sr1::ack_failure</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::i2c_sr1::addr</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::i2c_sr1::addr10</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::i2c_sr1::arbitration_lost</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::i2c_sr1::bus_error</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::i2c_sr1::byte_transfer_finished</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::i2c_sr1::over_under_run</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::i2c_sr1::pec_error</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::i2c_sr1::rx_not_empty</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::i2c_sr1::smb_alert</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::i2c_sr1::start</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::i2c_sr1::stop_detection</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::i2c_sr1::timeout_error</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::i2c_sr1::tx_empty</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::i2c_sr2::bus_busy</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::i2c_sr2::general_call_addr</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::i2c_sr2::master</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::i2c_sr2::transmitter_receiver</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::i2c_trise::rise_time</span></code></p></li>
+<li><p>function <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::rx_not_empty</span></code></p></li>
+<li><p>function <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::select_baud_rate_control</span></code></p></li>
+<li><p>struct <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::spi_reg_t</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::status_reg::transit_empty</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::status_register::busy_flag</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::status_register::rx_buffer_not_empty</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::status_register::tx_buffer_empty</span></code></p></li>
+<li><p>struct <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::timer_bits</span></code></p></li>
+<li><p>struct <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::timer_reg</span></code></p></li>
+<li><p>function <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::tx_empty</span></code></p></li>
+<li><p>struct <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::usart_t</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::all_timer_pins</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::alternative_function_io</span></code></p></li>
+<li><p>struct <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::alternative_function_io_t</span></code></p></li>
+<li><p>function <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::apply_timer_remap</span></code></p></li>
+<li><p>function <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::claim_index</span></code></p></li>
+<li><p>function <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::claim_or_throw</span></code></p></li>
+<li><p>function <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::claim_timer</span></code></p></li>
+<li><p>function <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::claim_timer_pair</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::claimed_peripherals</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::claimed_pins</span></code></p></li>
+<li><p>struct <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::claimed_timer_pair</span></code></p></li>
+<li><p>struct <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::clock_configuration</span></code></p></li>
+<li><p>struct <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::clock_control</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::cnf0</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::cnf1</span></code></p></li>
+<li><p>function <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::common_remaps</span></code></p></li>
+<li><p>function <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::config_mask</span></code></p></li>
+<li><p>function <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::config_register</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::dma::channel_priority</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::dma::circular_mode</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::dma::data_transfer_direction</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::dma::dma1</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::dma::dma1_addr</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::dma::dma2</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::dma::dma2_addr</span></code></p></li>
+<li><p>struct <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::dma::dma_channel_t</span></code></p></li>
+<li><p>struct <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::dma::dma_t</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::dma::enable</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::dma::half_transfer_interrupt_enable</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::dma::memory_increment_enable</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::dma::memory_size</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::dma::memory_to_memory</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::dma::peripheral_increment_enable</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::dma::peripheral_size</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::dma::transfer_complete_interrupt_enable</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::dma::transfer_error_interrupt_enable</span></code></p></li>
+<li><p>function <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::first_remap</span></code></p></li>
+<li><p>function <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::get_enable_register_info</span></code></p></li>
+<li><p>function <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::get_reset_register_info</span></code></p></li>
+<li><p>function <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::gpio_reg</span></code></p></li>
+<li><p>struct <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::gpio_t</span></code></p></li>
+<li><p>function <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::has_duplicate_pins</span></code></p></li>
+<li><p>function <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::missing_pin_message</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::mode</span></code></p></li>
+<li><p>function <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::pin_exists</span></code></p></li>
+<li><p>function <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::pin_index</span></code></p></li>
+<li><p>function <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::pin_name</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::rcc</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::rcc_address</span></code></p></li>
+<li><p>struct <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::rcc_register_info</span></code></p></li>
+<li><p>function <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::release_timer</span></code></p></li>
+<li><p>struct <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::reset_and_clock_control_t</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::reset_pin_config</span></code></p></li>
+<li><p>function <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::route_timer_compare_interrupt</span></code></p></li>
+<li><p>function <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::route_timer_interrupt</span></code></p></li>
+<li><p>struct <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::rtc_register</span></code></p></li>
+<li><p>function <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::safely_power_on</span></code></p></li>
+<li><p>function <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::same_timer</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::swj_config</span></code></p></li>
+<li><p>function <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::throw_if_claimed</span></code></p></li>
+<li><p>function <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::timer_address</span></code></p></li>
+<li><p>function <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::timer_compare_interrupt</span></code></p></li>
+<li><p>typedef <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::timer_handler</span></code></p></li>
+<li><p>function <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::timer_name</span></code></p></li>
+<li><p>function <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::timer_pins_message</span></code></p></li>
+<li><p>struct <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::timer_route</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::timer_routes</span></code></p></li>
+<li><p>function <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::timers_message</span></code></p></li>
+<li><p>function <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::write_remap</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::written_swj_config</span></code></p></li>
+</ul>
+</section>
+</section>
+<section id="v2-fix-three-stm32f1-pin-configuration-bugs-291">
+<h2>v2 Fix three STM32F1 pin configuration bugs (#291)<a class="headerlink" href="#v2-fix-three-stm32f1-pin-configuration-bugs-291" title="Link to this heading">#</a></h2>
+<p>Commit <a class="reference external" href="https://github.com/libhal/libhal-arm-mcu/commit/881cd238899c27bbb2f9d461a5e17176e1fcde4a">881cd23</a>, 2026-12-01</p>
+<section id="id7">
+<h3>Removed<a class="headerlink" href="#id7" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>function <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::odr_mask</span></code></p></li>
+<li><p>function <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::odr_register</span></code></p></li>
+</ul>
+</section>
+</section>
+<section id="v2-count-timer-wraps-with-hal-basic-lap-counter-288">
+<h2>v2 Count timer wraps with hal::basic_lap_counter (#288)<a class="headerlink" href="#v2-count-timer-wraps-with-hal-basic-lap-counter-288" title="Link to this heading">#</a></h2>
+<p>Commit <a class="reference external" href="https://github.com/libhal/libhal-arm-mcu/commit/86e941932dc3efc93ba557fb9dd5a2dab7347928">86e9419</a>, 2026-11-29</p>
+<section id="id8">
+<h3>Removed<a class="headerlink" href="#id8" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>struct <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::counter_reading</span></code></p></li>
+<li><p>function <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::counter_ticks</span></code></p></li>
+<li><p>enum <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::pending_wrap</span></code></p></li>
+</ul>
+</section>
+</section>
+<section id="v2-compute-stm32-pwm-periods-and-compare-values-in-32-bits-285">
+<h2>v2 Compute STM32 PWM periods and compare values in 32 bits (#285)<a class="headerlink" href="#v2-compute-stm32-pwm-periods-and-compare-values-in-32-bits-285" title="Link to this heading">#</a></h2>
+<p>Commit <a class="reference external" href="https://github.com/libhal/libhal-arm-mcu/commit/801e7957f0c43d1bbc22602714ed73d23a28eee2">801e795</a>, 2026-11-29</p>
+<section id="id9">
+<h3>Changed<a class="headerlink" href="#id9" title="Link to this heading">#</a></h3>
+<ul>
+<li><p>variable <a class="reference internal" href="stm32_generic/pwm.html#_CPPv4N3hal13stm32_generic8pwm_rate8clock_hzE" title="hal::stm32_generic::pwm_rate::clock_hz"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::stm32_generic::pwm_rate::clock_hz</span></code></a></p>
+<div class="highlight-diff notranslate"><div class="highlight"><pre><span></span><span class="gd">- u64 clock_hz</span>
+<span class="gi">+ u32 clock_hz</span>
+</pre></div>
+</div>
+</li>
+<li><p>variable <a class="reference internal" href="stm32_generic/pwm.html#_CPPv4N3hal13stm32_generic8pwm_rate12frequency_hzE" title="hal::stm32_generic::pwm_rate::frequency_hz"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::stm32_generic::pwm_rate::frequency_hz</span></code></a></p>
+<div class="highlight-diff notranslate"><div class="highlight"><pre><span></span><span class="gd">- u64 frequency_hz</span>
+<span class="gi">+ u32 frequency_hz</span>
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+</section>
+<section id="v2-lint-v2-with-pre-commit-in-ci-284">
+<h2>v2 Lint v2 with pre-commit in CI (#284)<a class="headerlink" href="#v2-lint-v2-with-pre-commit-in-ci-284" title="Link to this heading">#</a></h2>
+<p>Commit <a class="reference external" href="https://github.com/libhal/libhal-arm-mcu/commit/63c5e134fdc02bcff1401a94052f1513cbffb017">63c5e13</a>, 2026-11-29</p>
+<section id="id10">
+<h3>Added<a class="headerlink" href="#id10" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>variable <code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::stm32_generic::i2c_sr1::byte_transfer_finished</span></code></p></li>
+<li><p>variable <code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::stm32_generic::i2c_sr2::transmitter_receiver</span></code></p></li>
+<li><p>variable <code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::stm32f1::clock_configuration::usb_prescaler</span></code></p></li>
+<li><p>variable <a class="reference internal" href="stm32f1/pin.html#_CPPv4N3hal7stm32f110pin_remap210tim1_remapE" title="hal::stm32f1::pin_remap2::tim1_remap"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::stm32f1::pin_remap2::tim1_remap</span></code></a></p></li>
+<li><p>variable <a class="reference internal" href="stm32f1/pin.html#_CPPv4N3hal7stm32f110pin_remap210tim2_remapE" title="hal::stm32f1::pin_remap2::tim2_remap"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::stm32f1::pin_remap2::tim2_remap</span></code></a></p></li>
+<li><p>variable <a class="reference internal" href="stm32f1/pin.html#_CPPv4N3hal7stm32f110pin_remap210tim3_remapE" title="hal::stm32f1::pin_remap2::tim3_remap"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::stm32f1::pin_remap2::tim3_remap</span></code></a></p></li>
+<li><p>variable <a class="reference internal" href="stm32f1/pin.html#_CPPv4N3hal7stm32f110pin_remap210tim4_remapE" title="hal::stm32f1::pin_remap2::tim4_remap"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::stm32f1::pin_remap2::tim4_remap</span></code></a></p></li>
+<li><p>variable <a class="reference internal" href="stm32f1/pin.html#_CPPv4N3hal7stm32f19pin_remap10tim1_remapE" title="hal::stm32f1::pin_remap::tim1_remap"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::stm32f1::pin_remap::tim1_remap</span></code></a></p></li>
+<li><p>variable <a class="reference internal" href="stm32f1/pin.html#_CPPv4N3hal7stm32f19pin_remap10tim2_remapE" title="hal::stm32f1::pin_remap::tim2_remap"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::stm32f1::pin_remap::tim2_remap</span></code></a></p></li>
+<li><p>variable <a class="reference internal" href="stm32f1/pin.html#_CPPv4N3hal7stm32f19pin_remap10tim3_remapE" title="hal::stm32f1::pin_remap::tim3_remap"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::stm32f1::pin_remap::tim3_remap</span></code></a></p></li>
+<li><p>variable <a class="reference internal" href="stm32f1/pin.html#_CPPv4N3hal7stm32f19pin_remap10tim4_remapE" title="hal::stm32f1::pin_remap::tim4_remap"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::stm32f1::pin_remap::tim4_remap</span></code></a></p></li>
+</ul>
+</section>
+<section id="id11">
+<h3>Removed<a class="headerlink" href="#id11" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::i2c_sr1::byte_transfered_finish</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::i2c_sr2::trans_reciever</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::clock_configuration::usb_prescalar</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::pin_remap2::tim1_rempap</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::pin_remap2::tim2_rempap</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::pin_remap2::tim3_rempap</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::pin_remap2::tim4_rempap</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::pin_remap::tim1_rempap</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::pin_remap::tim2_rempap</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::pin_remap::tim3_rempap</span></code></p></li>
+<li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::pin_remap::tim4_rempap</span></code></p></li>
+</ul>
+</section>
+</section>
+<section id="v2-port-the-stm32f1-timer-pwm-277">
+<h2>v2 Port the STM32F1 timer PWM (#277)<a class="headerlink" href="#v2-port-the-stm32f1-timer-pwm-277" title="Link to this heading">#</a></h2>
+<p>Commit <a class="reference external" href="https://github.com/libhal/libhal-arm-mcu/commit/d7c09e5c0488c1137428ddd93b1b8337ee511013">d7c09e5</a>, 2026-11-29</p>
+<section id="id12">
+<h3>Added<a class="headerlink" href="#id12" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>function <a class="reference internal" href="stm32_generic/pwm.html#_CPPv4N3hal13stm32_generic3pwm12hold_updatesEv" title="hal::stm32_generic::pwm::hold_updates"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::stm32_generic::pwm::hold_updates()</span></code></a></p></li>
+<li><p>function <a class="reference internal" href="stm32_generic/pwm.html#_CPPv4NK3hal13stm32_generic3pwm11read_periodEv" title="hal::stm32_generic::pwm::read_period"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::stm32_generic::pwm::read_period()</span></code></a></p></li>
+<li><p>function <a class="reference internal" href="stm32_generic/pwm.html#_CPPv4N3hal13stm32_generic3pwm14resume_updatesEv" title="hal::stm32_generic::pwm::resume_updates"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::stm32_generic::pwm::resume_updates()</span></code></a></p></li>
+<li><p>variable <code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::stm32_generic::timer_bits::control::update_disable</span></code></p></li>
+<li><p>class <a class="reference internal" href="stm32f1/pwm.html#_CPPv4I_Dp9timer_pinEN3hal7stm32f13pwmE" title="hal::stm32f1::pwm"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::stm32f1::pwm</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="stm32f1/pwm.html#_CPPv4N3hal7stm32f18pwm_baseE" title="hal::stm32f1::pwm_base"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::stm32f1::pwm_base</span></code></a></p></li>
+<li><p>struct <a class="reference internal" href="stm32f1/pwm.html#_CPPv4N3hal7stm32f112pwm_settingsE" title="hal::stm32f1::pwm_settings"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::stm32f1::pwm_settings</span></code></a></p></li>
+</ul>
+</section>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="index.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">libhal-arm-mcu v2 API documentation</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="cortex_m/index.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Cortex M APIs</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#port-the-stm32f1-usb-driver-to-v2-297">Port the STM32F1 USB driver to v2 (#297)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#added">Added</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#changed">Changed</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#removed">Removed</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v2-add-interrupt-priority-accessors-301">v2 Add interrupt priority accessors (#301)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Added</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v2-construct-usart-and-adc-resources-directly-302">v2 Construct USART and ADC resources directly (#302)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Changed</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">Removed</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fix-api-docs-validation-and-skip-builds-for-non-source-changes-296">Fix API docs validation and skip builds for non-source changes (#296)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">Changed</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v2-publish-a-separate-api-reference-for-module-releases-295">v2 Publish a separate API reference for module releases (#295)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">Changed</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">Removed</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v2-fix-three-stm32f1-pin-configuration-bugs-291">v2 Fix three STM32F1 pin configuration bugs (#291)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">Removed</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v2-count-timer-wraps-with-hal-basic-lap-counter-288">v2 Count timer wraps with hal::basic_lap_counter (#288)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">Removed</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v2-compute-stm32-pwm-periods-and-compare-values-in-32-bits-285">v2 Compute STM32 PWM periods and compare values in 32 bits (#285)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">Changed</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v2-lint-v2-with-pre-commit-in-ci-284">v2 Lint v2 with pre-commit in CI (#284)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">Added</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">Removed</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v2-port-the-stm32f1-timer-pwm-277">v2 Port the STM32F1 timer PWM (#277)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id12">Added</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="_sources/api_changes.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>
