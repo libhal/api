@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>busy scope &#8212; libhal-util  documentation</title>
+    <title>interrupts &#8212; libhal-util  documentation</title>
   
   
   
@@ -41,11 +41,11 @@
     <script src="_static/documentation_options.js?v=5929fcd5"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
-    <script>DOCUMENTATION_OPTIONS.pagename = 'busy_scope';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'interrupts';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://libhal.github.io/api/libhal-util/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.0.0-alpha.24';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.0.0-alpha.25';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             false;
         </script>
@@ -53,8 +53,8 @@
     <link rel="icon" href="_static/favicon.ico"/>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="Comparisons" href="comparison.html" />
-    <link rel="prev" title="bit ranges" href="bit_ranges.html" />
+    <link rel="next" title="lambda adapters" href="lambda.html" />
+    <link rel="prev" title="inert drivers" href="inert.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
@@ -261,8 +261,8 @@
 </li>
 
 
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="interrupts.html">
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
     interrupts
   </a>
 </li>
@@ -324,8 +324,8 @@
 </li>
 
 
-<li class=" current active">
-  <a class="nav-link dropdown-item nav-internal" href="#" aria-current="page">
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="busy_scope.html">
     busy scope
   </a>
 </li>
@@ -501,8 +501,8 @@
 </li>
 
 
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="interrupts.html">
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
     interrupts
   </a>
 </li>
@@ -557,8 +557,8 @@
 </li>
 
 
-<li class="nav-item current active">
-  <a class="nav-link nav-internal" href="#" aria-current="page">
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="busy_scope.html">
     busy scope
   </a>
 </li>
@@ -674,7 +674,7 @@
         <i class="fa-solid fa-house"></i>
       </a>
     </li>
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">busy scope</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">interrupts</span></li>
   </ul>
 </nav>
 </div>
@@ -691,40 +691,95 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="busy-scope">
-<h1>busy scope<a class="headerlink" href="#busy-scope" title="Link to this heading">#</a></h1>
+  <section id="interrupts">
+<h1>interrupts<a class="headerlink" href="#interrupts" title="Link to this heading">#</a></h1>
 <dl class="cpp class">
-<dt class="sig sig-object cpp" id="_CPPv4N3hal10busy_scopeE">
-<span id="_CPPv3N3hal10busy_scopeE"></span><span id="_CPPv2N3hal10busy_scopeE"></span><span id="hal::busy_scope"></span><span class="target" id="classhal_1_1busy__scope"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">busy_scope</span></span></span><a class="headerlink" href="#_CPPv4N3hal10busy_scopeE" title="Link to this definition">#</a><br /></dt>
-<dd><p>Marks a driver busy for its lifetime, so that an overlapping call throws instead of interfering. </p>
-<p>Construct one at the start of an operation that must not overlap with another on the same driver, such as a transaction started from an interrupt while another context’s transaction is running. The destructor clears the mark, even if the operation throws. To make callers wait instead, use a lock.</p>
-<p>Only use it on platforms with atomic support, where <code class="docutils literal notranslate"><span class="pre">std::atomic_flag</span></code> compiles to atomic instructions. On a core without them, such as a Cortex-M0+, <code class="docutils literal notranslate"><span class="pre">test_and_set()</span></code> becomes a library call that the toolchain may not provide, and linking fails. So platform libraries, which know their target, can use it, and device libraries, which must build for every target, can’t. </p>
+<dt class="sig sig-object cpp" id="_CPPv4I_NSt6size_tEEN3hal35edge_triggered_interrupt_dispatcherE">
+<span id="_CPPv3I_NSt6size_tEEN3hal35edge_triggered_interrupt_dispatcherE"></span><span id="_CPPv2I_NSt6size_tEEN3hal35edge_triggered_interrupt_dispatcherE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">SlotCount</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="classhal_1_1edge__triggered__interrupt__dispatcher"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">edge_triggered_interrupt_dispatcher</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">private</span></span><span class="w"> </span><span class="n"><span class="pre">edge_triggered_callback</span></span><a class="headerlink" href="#_CPPv4I_NSt6size_tEEN3hal35edge_triggered_interrupt_dispatcherE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Shares one edge triggered interrupt among several subscribers. </p>
+<p><code class="docutils literal notranslate"><span class="pre">hal::edge_triggered_interrupt</span></code> accepts one subscriber at a time. The dispatcher subscribes once to a real pin and provides <code class="docutils literal notranslate"><span class="pre">SlotCount</span></code> slots. Each slot is a <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1edge__triggered__interrupt__slot"><span class="std std-ref"><span class="pre">hal::edge_triggered_interrupt_slot</span></span></a></code>, a <code class="docutils literal notranslate"><span class="pre">hal::edge_triggered_interrupt</span></code> with its own subscriber and its own trigger setting.</p>
+<p>The dispatcher configures the real pin to trigger on both edges. When an edge occurs, it calls, in slot order, each slot’s subscriber whose trigger setting matches the new pin state. That happens in interrupt context, and costs O(SlotCount) per edge.</p>
+<p>Neither the dispatcher nor its slots may outlive the pin, and the slots may not outlive the dispatcher.</p>
+<p>Usage:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">hal</span><span class="o">::</span><span class="n">edge_triggered_interrupt_dispatcher</span><span class="o">&lt;</span><span class="mi">2</span><span class="o">&gt;</span><span class="w"> </span><span class="n">dispatcher</span><span class="p">(</span><span class="n">pin</span><span class="p">);</span>
+<span class="n">button_counter</span><span class="w"> </span><span class="nf">counter</span><span class="p">(</span><span class="n">dispatcher</span><span class="p">[</span><span class="mi">0</span><span class="p">]);</span>
+<span class="n">wake_up_handler</span><span class="w"> </span><span class="nf">wake_up</span><span class="p">(</span><span class="n">dispatcher</span><span class="p">[</span><span class="mi">1</span><span class="p">]);</span>
+</pre></div>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Template Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>SlotCount</strong> – - number of slots </p>
+</dd>
+</dl>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
 <dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N3hal10busy_scope10busy_scopeERNSt11atomic_flagEPKv">
-<span id="_CPPv3N3hal10busy_scope10busy_scopeERNSt11atomic_flagEPKv"></span><span id="_CPPv2N3hal10busy_scope10busy_scopeERNSt11atomic_flagEPKv"></span><span id="hal::busy_scope::busy_scope__std::atomic_flagR.voidCP"></span><span class="target" id="classhal_1_1busy__scope_1a7e0b7f3f510346729e070c787a8e2ee9"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">busy_scope</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">atomic_flag</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_busy</span></span>, <span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">p_instance</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal10busy_scope10busy_scopeERNSt11atomic_flagEPKv" title="Link to this definition">#</a><br /></dt>
-<dd><p>Mark the driver busy. </p>
+<dt class="sig sig-object cpp" id="_CPPv4N3hal35edge_triggered_interrupt_dispatcher35edge_triggered_interrupt_dispatcherER24edge_triggered_interrupt">
+<span id="_CPPv3N3hal35edge_triggered_interrupt_dispatcher35edge_triggered_interrupt_dispatcherER24edge_triggered_interrupt"></span><span id="_CPPv2N3hal35edge_triggered_interrupt_dispatcher35edge_triggered_interrupt_dispatcherER24edge_triggered_interrupt"></span><span id="hal::edge_triggered_interrupt_dispatcher::edge_triggered_interrupt_dispatcher__edge_triggered_interruptR"></span><span class="target" id="classhal_1_1edge__triggered__interrupt__dispatcher_1a4f8c50fec08e5dd9b3cc60b76196579f"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">explicit</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">edge_triggered_interrupt_dispatcher</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">edge_triggered_interrupt</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_pin</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal35edge_triggered_interrupt_dispatcher35edge_triggered_interrupt_dispatcherER24edge_triggered_interrupt" title="Link to this definition">#</a><br /></dt>
+<dd><p>Subscribe to a pin and provide its slots. </p>
+<p>Configures the pin to trigger on both edges.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Never construct the dispatcher from an interrupt service routine. It subscribes to the pin, which throws <code class="docutils literal notranslate"><span class="pre">hal::subscription_busy</span></code> if the pin already has a subscriber.</p>
+</div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>p_busy</strong> – - the driver’s busy flag </p></li>
-<li><p><strong>p_instance</strong> – - the driver, reported by the exception </p></li>
-</ul>
+<dd class="field-odd"><p><strong>p_pin</strong> – - the pin to share </p>
 </dd>
 <dt class="field-even">Throws<span class="colon">:</span></dt>
-<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">hal</span><span class="p">::</span><span class="n">device_or_resource_busy</span></span></span> – - if <code class="docutils literal notranslate"><span class="pre">p_busy</span></code> is already set: another operation on the driver is in progress </p>
+<dd class="field-even"><ul class="simple">
+<li><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">hal</span><span class="p">::</span><span class="n">subscription_busy</span></span></span> – - if the pin already has a subscriber </p></li>
+<li><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">hal</span><span class="p">::</span><span class="n">operation_not_supported</span></span></span> – - if the pin cannot trigger on both edges </p></li>
+</ul>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N3hal10busy_scopeD0Ev">
-<span id="_CPPv3N3hal10busy_scopeD0Ev"></span><span id="_CPPv2N3hal10busy_scopeD0Ev"></span><span id="hal::busy_scope::~busy_scope"></span><span class="target" id="classhal_1_1busy__scope_1a85e5951d8c9f6f2ddd64ce170439663b"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">~busy_scope</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal10busy_scopeD0Ev" title="Link to this definition">#</a><br /></dt>
-<dd><p>Clear the driver’s busy flag. </p>
+<dt class="sig sig-object cpp" id="_CPPv4NR3hal35edge_triggered_interrupt_dispatcherixENSt6size_tE">
+<span id="_CPPv3NR3hal35edge_triggered_interrupt_dispatcherixENSt6size_tE"></span><span id="_CPPv2NR3hal35edge_triggered_interrupt_dispatcherixENSt6size_tE"></span><span id="hal::edge_triggered_interrupt_dispatcher::subscript-operator__std::sR"></span><span class="target" id="classhal_1_1edge__triggered__interrupt__dispatcher_1a3164f1e4c34621893affe49580eec630"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal29edge_triggered_interrupt_slotE" title="hal::edge_triggered_interrupt_slot"><span class="n"><span class="pre">edge_triggered_interrupt_slot</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">[]</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_index</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><a class="headerlink" href="#_CPPv4NR3hal35edge_triggered_interrupt_dispatcherixENSt6size_tE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Access a slot. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_index</strong> – - index of the slot </p>
+</dd>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">hal</span><span class="p">::</span><span class="n">out_of_range</span></span></span> – - if p_index is not less than SlotCount </p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#classhal_1_1edge__triggered__interrupt__slot"><span class="std std-ref">edge_triggered_interrupt_slot</span></a>&amp; - the slot, which must not outlive the dispatcher </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NO3hal35edge_triggered_interrupt_dispatcherixENSt6size_tE">
+<span id="_CPPv3NO3hal35edge_triggered_interrupt_dispatcherixENSt6size_tE"></span><span id="_CPPv2NO3hal35edge_triggered_interrupt_dispatcherixENSt6size_tE"></span><span id="hal::edge_triggered_interrupt_dispatcher::subscript-operator__std::sO"></span><span class="target" id="classhal_1_1edge__triggered__interrupt__dispatcher_1ad5c9fcd838d4b5605abf873658aa3faa"></span><a class="reference internal" href="#_CPPv4N3hal29edge_triggered_interrupt_slotE" title="hal::edge_triggered_interrupt_slot"><span class="n"><span class="pre">edge_triggered_interrupt_slot</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">[]</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_index</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="p"><span class="pre">&amp;&amp;</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">delete</span></span><a class="headerlink" href="#_CPPv4NO3hal35edge_triggered_interrupt_dispatcherixENSt6size_tE" title="Link to this definition">#</a><br /></dt>
+<dd><p>A slot of a temporary dispatcher would dangle immediately. </p>
 </dd></dl>
 
 </div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-functions">Public Static Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal35edge_triggered_interrupt_dispatcher4sizeEv">
+<span id="_CPPv3N3hal35edge_triggered_interrupt_dispatcher4sizeEv"></span><span id="_CPPv2N3hal35edge_triggered_interrupt_dispatcher4sizeEv"></span><span id="hal::edge_triggered_interrupt_dispatcher::sizeCE"></span><span class="target" id="classhal_1_1edge__triggered__interrupt__dispatcher_1a05b0a9483369796cd1700f365e5a226e"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">size</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hal35edge_triggered_interrupt_dispatcher4sizeEv" title="Link to this definition">#</a><br /></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>std::size_t - number of slots </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal29edge_triggered_interrupt_slotE">
+<span id="_CPPv3N3hal29edge_triggered_interrupt_slotE"></span><span id="_CPPv2N3hal29edge_triggered_interrupt_slotE"></span><span id="hal::edge_triggered_interrupt_slot"></span><span class="target" id="classhal_1_1edge__triggered__interrupt__slot"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">edge_triggered_interrupt_slot</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">edge_triggered_interrupt</span></span><a class="headerlink" href="#_CPPv4N3hal29edge_triggered_interrupt_slotE" title="Link to this definition">#</a><br /></dt>
+<dd><p>One subscriber’s view of a pin shared by <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1edge__triggered__interrupt__dispatcher"><span class="std std-ref"><span class="pre">hal::edge_triggered_interrupt_dispatcher</span></span></a></code>. </p>
+<p>Only a dispatcher can create slots; get them from its <code class="docutils literal notranslate"><span class="pre">operator[]</span></code>. Every dispatcher, whatever its slot count, uses this one type.</p>
+<p>A slot starts with the trigger setting <code class="docutils literal notranslate"><span class="pre">edge_trigger::rising</span></code>. Configuring a slot changes only which edges reach its subscriber, not the real pin. </p>
 </dd></dl>
 
 </section>
@@ -740,20 +795,20 @@
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="bit_ranges.html"
+       href="inert.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">bit ranges</p>
+        <p class="prev-next-title">inert drivers</p>
       </div>
     </a>
     <a class="right-next"
-       href="comparison.html"
+       href="lambda.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Comparisons</p>
+        <p class="prev-next-title">lambda adapters</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -776,18 +831,21 @@
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal10busy_scopeE"><code class="docutils literal notranslate"><span class="pre">hal::busy_scope</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal10busy_scope10busy_scopeERNSt11atomic_flagEPKv"><code class="docutils literal notranslate"><span class="pre">busy_scope()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal10busy_scopeD0Ev"><code class="docutils literal notranslate"><span class="pre">~busy_scope()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I_NSt6size_tEEN3hal35edge_triggered_interrupt_dispatcherE"><code class="docutils literal notranslate"><span class="pre">hal::edge_triggered_interrupt_dispatcher</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal35edge_triggered_interrupt_dispatcher35edge_triggered_interrupt_dispatcherER24edge_triggered_interrupt"><code class="docutils literal notranslate"><span class="pre">edge_triggered_interrupt_dispatcher()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NR3hal35edge_triggered_interrupt_dispatcherixENSt6size_tE"><code class="docutils literal notranslate"><span class="pre">operator[]()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NO3hal35edge_triggered_interrupt_dispatcherixENSt6size_tE"><code class="docutils literal notranslate"><span class="pre">operator[]()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal35edge_triggered_interrupt_dispatcher4sizeEv"><code class="docutils literal notranslate"><span class="pre">size()</span></code></a></li>
 </ul>
 </li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal29edge_triggered_interrupt_slotE"><code class="docutils literal notranslate"><span class="pre">hal::edge_triggered_interrupt_slot</span></code></a></li>
 </ul>
   </nav></div>
 
   <div class="sidebar-secondary-item">
 
   <div class="tocsection sourcelink">
-    <a href="_sources/busy_scope.md.txt">
+    <a href="_sources/interrupts.md.txt">
       <i class="fa-solid fa-file-lines"></i> Show Source
     </a>
   </div>
