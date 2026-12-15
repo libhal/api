@@ -1,0 +1,75 @@
+# Copyright 2026 Khalil Estell and the libhal contributors
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+name: Merge docs
+
+# Merges the docs pull requests that library deploys open, then updates the
+# index and publishes the site. Merging in batches keeps the history short: a
+# library that deploys many times in a day adds one or two commits.
+
+on:
+  schedule:
+    # Publish by about 6 am and 4 pm. GitHub often delays jobs that are scheduled
+    # on the hour.
+    - cron: "47 5,15 * * *"
+      timezone: "America/Los_Angeles"
+  # Merge now, from the Actions tab
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+concurrency:
+  group: "merge_docs"
+
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          # The pull requests' branches too, to see which files they change
+          fetch-depth: 0
+
+      - name: Merge docs pull requests
+        id: merge
+        run: python3 .github/scripts/merge_docs_prs.py
+
+      # GitHub doesn't start other workflows for merges made with this job's
+      # token, so do the work of generate_index.yml and static.yml here. These
+      # steps also run when only some of the merges failed.
+      - name: Update the index
+        if: ${{ !cancelled() && steps.merge.outputs.merged == 'true' }}
+        run: |
+          git pull --ff-only
+          python3 .github/scripts/generate_index.py .
+          if [ -n "$(git status --porcelain)" ]; then
+            .github/scripts/commit_and_pr.sh
+            # GitHub can refuse a merge for a few seconds after another one
+            for attempt in 1 2 3 4 5; do
+              if gh pr merge generate-index --squash; then exit 0; fi
+              sleep 5
+            done
+            exit 1
+          fi
+
+      - name: Publish the site
+        if: ${{ !cancelled() && steps.merge.outputs.merged == 'true' }}
+        run: gh workflow run static.yml

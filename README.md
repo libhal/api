@@ -154,3 +154,8 @@ And you are done! The next time you push to main, make a release, OR manually
 run the `api.yml` workflow, your API docs will be generated, a new branch,
 commit, and PR will be made to `organization/api` that you can later decide to
 pull into the repo or decline.
+
+In this repo, the `merge_docs.yml` workflow merges those PRs at about 6 am
+and 4 pm Pacific time. To publish sooner, merge the PR yourself or run the workflow from the Actions tab.
+To decline one, close it before then. PRs for `async_context` and `strong_ptr`
+are only merged by hand.
