@@ -20,7 +20,10 @@ name: Merge docs
 
 on:
   schedule:
-    - cron: "23 11,23 * * *"
+    # Publish by about 6 am and 4 pm. GitHub often delays jobs that are scheduled
+    # on the hour.
+    - cron: "47 5,15 * * *"
+      timezone: "America/Los_Angeles"
   # Merge now, from the Actions tab
   workflow_dispatch:
 
