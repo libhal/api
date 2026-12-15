@@ -241,6 +241,13 @@
   <ul class="bd-navbar-elements navbar-nav">
     
 <li class="nav-item ">
+  <a class="nav-link nav-internal" href="api_changes.html">
+    API changes
+  </a>
+</li>
+
+
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="analog.html">
     analog
   </a>
@@ -267,13 +274,6 @@
   </a>
 </li>
 
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="interrupts.html">
-    interrupts
-  </a>
-</li>
-
             <li class="nav-item dropdown">
                 <button class="btn dropdown-toggle nav-item" type="button"
                 data-bs-toggle="dropdown" aria-expanded="false"
@@ -282,6 +282,13 @@
                 </button>
                 <ul id="pst-nav-more-links" class="dropdown-menu">
                     
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="interrupts.html">
+    interrupts
+  </a>
+</li>
+
+
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="memory_copier.html">
     memory copier
@@ -515,6 +522,13 @@
 <nav>
   <ul class="bd-navbar-elements navbar-nav">
     
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="api_changes.html">
+    API changes
+  </a>
+</li>
+
+
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="analog.html">
     analog
@@ -768,12 +782,12 @@
 <span id="_CPPv3N3hal11basic_servoE"></span><span id="_CPPv2N3hal11basic_servoE"></span><span id="hal::basic_servo"></span><span class="target" id="classhal_1_1basic__servo"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">basic_servo</span></span></span><a class="headerlink" href="#_CPPv4N3hal11basic_servoE" title="Link to this definition">#</a><br /></dt>
 <dd><p>Interface for the most basic of servos, devices that can be instructed to move to a specific location and hold their position. </p>
 <p>This interface represents simple positional servos without feedback capabilities. Basic servos are typically controlled via PWM signals with position determined by pulse width.</p>
-<p>Positions are whole microdegrees in an <a class="reference internal" href="units.html#namespacehal_1a151d495998bf8da3a998d133343aca28"><span class="std std-ref">i64</span></a> (<code class="docutils literal notranslate"><span class="pre">hal::microdegrees</span></code>), velocities whole microdegrees per second (<code class="docutils literal notranslate"><span class="pre">hal::microdegrees_per_second</span></code>) and torques whole micronewton meters (<code class="docutils literal notranslate"><span class="pre">hal::micronewton_meters</span></code>). Whole numbers of a larger unit convert exactly, without a cast:</p>
+<p>Positions are whole microdegrees in an <a class="reference internal" href="units.html#namespacehal_1a151d495998bf8da3a998d133343aca28"><span class="std std-ref">i64</span></a> (<code class="docutils literal notranslate"><a class="reference internal" href="units.html#namespacehal_1a776fe0e32b19428c19f8e28aea9ad47c"><span class="std std-ref"><span class="pre">hal::microdegrees</span></span></a></code>), velocities whole microdegrees per second (<code class="docutils literal notranslate"><a class="reference internal" href="units.html#namespacehal_1a59d8d81646cd5ddee8d6d2bf29aa4c53"><span class="std std-ref"><span class="pre">hal::microdegrees_per_second</span></span></a></code>) and torques whole micronewton meters (<code class="docutils literal notranslate"><a class="reference internal" href="units.html#namespacehal_1a4a3d778f6f23a3231a56a13cb6685363"><span class="std std-ref"><span class="pre">hal::micronewton_meters</span></span></a></code>). Whole numbers of a larger unit convert exactly, without a cast:</p>
 <div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">servo</span><span class="p">.</span><span class="n">position</span><span class="p">(</span><span class="mi">90</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">deg</span><span class="p">);</span><span class="w">                         </span><span class="c1">// 90,000,000 µ°</span>
 <span class="n">velocity_servo</span><span class="p">.</span><span class="n">configure</span><span class="p">({</span><span class="w"> </span><span class="p">.</span><span class="n">velocity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">120</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">rev</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">min</span><span class="w"> </span><span class="p">});</span>
 </pre></div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">hal::to_degrees()</span></code>, <code class="docutils literal notranslate"><span class="pre">hal::to_rpm()</span></code> and <code class="docutils literal notranslate"><span class="pre">hal::to_newton_meters()</span></code> convert them back for display. </p>
+<p><code class="docutils literal notranslate"><a class="reference internal" href="units.html#namespacehal_1aac663b9c76e542033a869b2a52d7283a"><span class="std std-ref"><span class="pre">hal::to_degrees()</span></span></a></code>, <code class="docutils literal notranslate"><a class="reference internal" href="units.html#namespacehal_1af0ff9f80c1fa3e353c78b0c655edddb8"><span class="std std-ref"><span class="pre">hal::to_rpm()</span></span></a></code> and <code class="docutils literal notranslate"><a class="reference internal" href="units.html#namespacehal_1a4402abe7e98db9e26715833454359bdf"><span class="std std-ref"><span class="pre">hal::to_newton_meters()</span></span></a></code> convert them back for display. </p>
 <p>Subclassed by <a class="reference internal" href="#classhal_1_1feedback__servo"><span class="std std-ref">hal::feedback_servo</span></a></p>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
@@ -792,7 +806,7 @@
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hal11basic_servo8positionE12microdegrees">
-<span id="_CPPv3N3hal11basic_servo8positionE12microdegrees"></span><span id="_CPPv2N3hal11basic_servo8positionE12microdegrees"></span><span id="hal::basic_servo::position__microdegrees"></span><span class="target" id="classhal_1_1basic__servo_1ab60c06497f30e98fa0c1fe0a7772be17"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">position</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">microdegrees</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_target_position</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal11basic_servo8positionE12microdegrees" title="Link to this definition">#</a><br /></dt>
+<span id="_CPPv3N3hal11basic_servo8positionE12microdegrees"></span><span id="_CPPv2N3hal11basic_servo8positionE12microdegrees"></span><span id="hal::basic_servo::position__microdegrees"></span><span class="target" id="classhal_1_1basic__servo_1ab60c06497f30e98fa0c1fe0a7772be17"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">position</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="units.html#_CPPv4N3hal12microdegreesE" title="hal::microdegrees"><span class="n"><span class="pre">microdegrees</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_target_position</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal11basic_servo8positionE12microdegrees" title="Link to this definition">#</a><br /></dt>
 <dd><p>Set the target position for the servo. </p>
 <p>Moves the servo to the specified position and holds it there. Position must be within the range returned by <a class="reference internal" href="#classhal_1_1basic__servo_1a92c13e1d1833fc6954a8e9fdf8f447d3"><span class="std std-ref">position_range()</span></a>.</p>
 <dl class="field-list simple">
@@ -822,13 +836,13 @@
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N3hal11basic_servo16position_range_t3minE">
-<span id="_CPPv3N3hal11basic_servo16position_range_t3minE"></span><span id="_CPPv2N3hal11basic_servo16position_range_t3minE"></span><span id="hal::basic_servo::position_range_t::min__microdegrees"></span><span class="target" id="structhal_1_1basic__servo_1_1position__range__t_1a21ff9c5fdc4b5d114d5f32d52bcb2c53"></span><span class="n"><span class="pre">microdegrees</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">min</span></span></span><a class="headerlink" href="#_CPPv4N3hal11basic_servo16position_range_t3minE" title="Link to this definition">#</a><br /></dt>
+<span id="_CPPv3N3hal11basic_servo16position_range_t3minE"></span><span id="_CPPv2N3hal11basic_servo16position_range_t3minE"></span><span id="hal::basic_servo::position_range_t::min__microdegrees"></span><span class="target" id="structhal_1_1basic__servo_1_1position__range__t_1a21ff9c5fdc4b5d114d5f32d52bcb2c53"></span><a class="reference internal" href="units.html#_CPPv4N3hal12microdegreesE" title="hal::microdegrees"><span class="n"><span class="pre">microdegrees</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">min</span></span></span><a class="headerlink" href="#_CPPv4N3hal11basic_servo16position_range_t3minE" title="Link to this definition">#</a><br /></dt>
 <dd><p>Minimum position. </p>
 </dd></dl>
 
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N3hal11basic_servo16position_range_t3maxE">
-<span id="_CPPv3N3hal11basic_servo16position_range_t3maxE"></span><span id="_CPPv2N3hal11basic_servo16position_range_t3maxE"></span><span id="hal::basic_servo::position_range_t::max__microdegrees"></span><span class="target" id="structhal_1_1basic__servo_1_1position__range__t_1a70f45807e5e4c5b21f98bed8bfec1a66"></span><span class="n"><span class="pre">microdegrees</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">max</span></span></span><a class="headerlink" href="#_CPPv4N3hal11basic_servo16position_range_t3maxE" title="Link to this definition">#</a><br /></dt>
+<span id="_CPPv3N3hal11basic_servo16position_range_t3maxE"></span><span id="_CPPv2N3hal11basic_servo16position_range_t3maxE"></span><span id="hal::basic_servo::position_range_t::max__microdegrees"></span><span class="target" id="structhal_1_1basic__servo_1_1position__range__t_1a70f45807e5e4c5b21f98bed8bfec1a66"></span><a class="reference internal" href="units.html#_CPPv4N3hal12microdegreesE" title="hal::microdegrees"><span class="n"><span class="pre">microdegrees</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">max</span></span></span><a class="headerlink" href="#_CPPv4N3hal11basic_servo16position_range_t3maxE" title="Link to this definition">#</a><br /></dt>
 <dd><p>Maximum position. </p>
 </dd></dl>
 
@@ -847,7 +861,7 @@
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hal14feedback_servo8positionEv">
-<span id="_CPPv3N3hal14feedback_servo8positionEv"></span><span id="_CPPv2N3hal14feedback_servo8positionEv"></span><span id="hal::feedback_servo::position"></span><span class="target" id="classhal_1_1feedback__servo_1aebcd904217cfd1bd4a01768d331296c6"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="n"><span class="pre">microdegrees</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">position</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal14feedback_servo8positionEv" title="Link to this definition">#</a><br /></dt>
+<span id="_CPPv3N3hal14feedback_servo8positionEv"></span><span id="_CPPv2N3hal14feedback_servo8positionEv"></span><span id="hal::feedback_servo::position"></span><span class="target" id="classhal_1_1feedback__servo_1aebcd904217cfd1bd4a01768d331296c6"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="units.html#_CPPv4N3hal12microdegreesE" title="hal::microdegrees"><span class="n"><span class="pre">microdegrees</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">position</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal14feedback_servo8positionEv" title="Link to this definition">#</a><br /></dt>
 <dd><p>Get the current position of the servo. </p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
@@ -869,7 +883,7 @@
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hal14feedback_servo8positionE12microdegrees">
-<span id="_CPPv3N3hal14feedback_servo8positionE12microdegrees"></span><span id="_CPPv2N3hal14feedback_servo8positionE12microdegrees"></span><span id="hal::feedback_servo::position__microdegrees"></span><span class="target" id="classhal_1_1feedback__servo_1ab60c06497f30e98fa0c1fe0a7772be17"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">position</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">microdegrees</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_target_position</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal14feedback_servo8positionE12microdegrees" title="Link to this definition">#</a><br /></dt>
+<span id="_CPPv3N3hal14feedback_servo8positionE12microdegrees"></span><span id="_CPPv2N3hal14feedback_servo8positionE12microdegrees"></span><span id="hal::feedback_servo::position__microdegrees"></span><span class="target" id="classhal_1_1feedback__servo_1ab60c06497f30e98fa0c1fe0a7772be17"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">position</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="units.html#_CPPv4N3hal12microdegreesE" title="hal::microdegrees"><span class="n"><span class="pre">microdegrees</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_target_position</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal14feedback_servo8positionE12microdegrees" title="Link to this definition">#</a><br /></dt>
 <dd><p>Command a target position. Without this declaration, the <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1feedback__servo_1aebcd904217cfd1bd4a01768d331296c6"><span class="std std-ref"><span class="pre">position()</span></span></a></code> below would hide it. </p>
 </dd></dl>
 
@@ -926,7 +940,7 @@
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N3hal12torque_servo8settings6torqueE">
-<span id="_CPPv3N3hal12torque_servo8settings6torqueE"></span><span id="_CPPv2N3hal12torque_servo8settings6torqueE"></span><span id="hal::torque_servo::settings::torque__micronewton_meters"></span><span class="target" id="structhal_1_1torque__servo_1_1settings_1aa5988c00c6503f5a91a72d7355360149"></span><span class="n"><span class="pre">micronewton_meters</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">torque</span></span></span><a class="headerlink" href="#_CPPv4N3hal12torque_servo8settings6torqueE" title="Link to this definition">#</a><br /></dt>
+<span id="_CPPv3N3hal12torque_servo8settings6torqueE"></span><span id="_CPPv2N3hal12torque_servo8settings6torqueE"></span><span id="hal::torque_servo::settings::torque__micronewton_meters"></span><span class="target" id="structhal_1_1torque__servo_1_1settings_1aa5988c00c6503f5a91a72d7355360149"></span><a class="reference internal" href="units.html#_CPPv4N3hal18micronewton_metersE" title="hal::micronewton_meters"><span class="n"><span class="pre">micronewton_meters</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">torque</span></span></span><a class="headerlink" href="#_CPPv4N3hal12torque_servo8settings6torqueE" title="Link to this definition">#</a><br /></dt>
 <dd><p>Target torque. </p>
 </dd></dl>
 
@@ -941,7 +955,7 @@
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N3hal12torque_servo8status_t6torqueE">
-<span id="_CPPv3N3hal12torque_servo8status_t6torqueE"></span><span id="_CPPv2N3hal12torque_servo8status_t6torqueE"></span><span id="hal::torque_servo::status_t::torque__micronewton_meters"></span><span class="target" id="structhal_1_1torque__servo_1_1status__t_1a16f9292755fd5d54052b74465ce3388e"></span><span class="n"><span class="pre">micronewton_meters</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">torque</span></span></span><a class="headerlink" href="#_CPPv4N3hal12torque_servo8status_t6torqueE" title="Link to this definition">#</a><br /></dt>
+<span id="_CPPv3N3hal12torque_servo8status_t6torqueE"></span><span id="_CPPv2N3hal12torque_servo8status_t6torqueE"></span><span id="hal::torque_servo::status_t::torque__micronewton_meters"></span><span class="target" id="structhal_1_1torque__servo_1_1status__t_1a16f9292755fd5d54052b74465ce3388e"></span><a class="reference internal" href="units.html#_CPPv4N3hal18micronewton_metersE" title="hal::micronewton_meters"><span class="n"><span class="pre">micronewton_meters</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">torque</span></span></span><a class="headerlink" href="#_CPPv4N3hal12torque_servo8status_t6torqueE" title="Link to this definition">#</a><br /></dt>
 <dd><p>Current torque. </p>
 </dd></dl>
 
@@ -956,7 +970,7 @@
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N3hal12torque_servo7range_t3maxE">
-<span id="_CPPv3N3hal12torque_servo7range_t3maxE"></span><span id="_CPPv2N3hal12torque_servo7range_t3maxE"></span><span id="hal::torque_servo::range_t::max__micronewton_meters"></span><span class="target" id="structhal_1_1torque__servo_1_1range__t_1a5a9127f65e2aa8935caed15b7c12d575"></span><span class="n"><span class="pre">micronewton_meters</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">max</span></span></span><a class="headerlink" href="#_CPPv4N3hal12torque_servo7range_t3maxE" title="Link to this definition">#</a><br /></dt>
+<span id="_CPPv3N3hal12torque_servo7range_t3maxE"></span><span id="_CPPv2N3hal12torque_servo7range_t3maxE"></span><span id="hal::torque_servo::range_t::max__micronewton_meters"></span><span class="target" id="structhal_1_1torque__servo_1_1range__t_1a5a9127f65e2aa8935caed15b7c12d575"></span><a class="reference internal" href="units.html#_CPPv4N3hal18micronewton_metersE" title="hal::micronewton_meters"><span class="n"><span class="pre">micronewton_meters</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">max</span></span></span><a class="headerlink" href="#_CPPv4N3hal12torque_servo7range_t3maxE" title="Link to this definition">#</a><br /></dt>
 <dd><p>Maximum torque; larger ones saturate. </p>
 </dd></dl>
 
@@ -1016,7 +1030,7 @@
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N3hal14velocity_servo8settings8velocityE">
-<span id="_CPPv3N3hal14velocity_servo8settings8velocityE"></span><span id="_CPPv2N3hal14velocity_servo8settings8velocityE"></span><span id="hal::velocity_servo::settings::velocity__microdegrees_per_second"></span><span class="target" id="structhal_1_1velocity__servo_1_1settings_1a201a8c2f7dc75f691ea2a3f7287256f1"></span><span class="n"><span class="pre">microdegrees_per_second</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">velocity</span></span></span><a class="headerlink" href="#_CPPv4N3hal14velocity_servo8settings8velocityE" title="Link to this definition">#</a><br /></dt>
+<span id="_CPPv3N3hal14velocity_servo8settings8velocityE"></span><span id="_CPPv2N3hal14velocity_servo8settings8velocityE"></span><span id="hal::velocity_servo::settings::velocity__microdegrees_per_second"></span><span class="target" id="structhal_1_1velocity__servo_1_1settings_1a201a8c2f7dc75f691ea2a3f7287256f1"></span><a class="reference internal" href="units.html#_CPPv4N3hal23microdegrees_per_secondE" title="hal::microdegrees_per_second"><span class="n"><span class="pre">microdegrees_per_second</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">velocity</span></span></span><a class="headerlink" href="#_CPPv4N3hal14velocity_servo8settings8velocityE" title="Link to this definition">#</a><br /></dt>
 <dd><p>Target velocity. </p>
 </dd></dl>
 
@@ -1031,7 +1045,7 @@
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N3hal14velocity_servo8status_t8velocityE">
-<span id="_CPPv3N3hal14velocity_servo8status_t8velocityE"></span><span id="_CPPv2N3hal14velocity_servo8status_t8velocityE"></span><span id="hal::velocity_servo::status_t::velocity__microdegrees_per_second"></span><span class="target" id="structhal_1_1velocity__servo_1_1status__t_1aa99a371ca5ae4f6661b06daad07c41bd"></span><span class="n"><span class="pre">microdegrees_per_second</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">velocity</span></span></span><a class="headerlink" href="#_CPPv4N3hal14velocity_servo8status_t8velocityE" title="Link to this definition">#</a><br /></dt>
+<span id="_CPPv3N3hal14velocity_servo8status_t8velocityE"></span><span id="_CPPv2N3hal14velocity_servo8status_t8velocityE"></span><span id="hal::velocity_servo::status_t::velocity__microdegrees_per_second"></span><span class="target" id="structhal_1_1velocity__servo_1_1status__t_1aa99a371ca5ae4f6661b06daad07c41bd"></span><a class="reference internal" href="units.html#_CPPv4N3hal23microdegrees_per_secondE" title="hal::microdegrees_per_second"><span class="n"><span class="pre">microdegrees_per_second</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">velocity</span></span></span><a class="headerlink" href="#_CPPv4N3hal14velocity_servo8status_t8velocityE" title="Link to this definition">#</a><br /></dt>
 <dd><p>Current velocity. </p>
 </dd></dl>
 
@@ -1046,7 +1060,7 @@
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N3hal14velocity_servo7range_t3maxE">
-<span id="_CPPv3N3hal14velocity_servo7range_t3maxE"></span><span id="_CPPv2N3hal14velocity_servo7range_t3maxE"></span><span id="hal::velocity_servo::range_t::max__microdegrees_per_second"></span><span class="target" id="structhal_1_1velocity__servo_1_1range__t_1a486b6e0b6fbbb6496041ff7128a5b858"></span><span class="n"><span class="pre">microdegrees_per_second</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">max</span></span></span><a class="headerlink" href="#_CPPv4N3hal14velocity_servo7range_t3maxE" title="Link to this definition">#</a><br /></dt>
+<span id="_CPPv3N3hal14velocity_servo7range_t3maxE"></span><span id="_CPPv2N3hal14velocity_servo7range_t3maxE"></span><span id="hal::velocity_servo::range_t::max__microdegrees_per_second"></span><span class="target" id="structhal_1_1velocity__servo_1_1range__t_1a486b6e0b6fbbb6496041ff7128a5b858"></span><a class="reference internal" href="units.html#_CPPv4N3hal23microdegrees_per_secondE" title="hal::microdegrees_per_second"><span class="n"><span class="pre">microdegrees_per_second</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">max</span></span></span><a class="headerlink" href="#_CPPv4N3hal14velocity_servo7range_t3maxE" title="Link to this definition">#</a><br /></dt>
 <dd><p>Maximum velocity; larger ones saturate. </p>
 </dd></dl>
 
@@ -1077,7 +1091,7 @@
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hal12veltor_servo8velocityE23microdegrees_per_second">
-<span id="_CPPv3N3hal12veltor_servo8velocityE23microdegrees_per_second"></span><span id="_CPPv2N3hal12veltor_servo8velocityE23microdegrees_per_second"></span><span id="hal::veltor_servo::velocity__microdegrees_per_second"></span><span class="target" id="classhal_1_1veltor__servo_1a9d188473bc0cc1ae651ed982c71862ef"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">velocity</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">microdegrees_per_second</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_target_velocity</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal12veltor_servo8velocityE23microdegrees_per_second" title="Link to this definition">#</a><br /></dt>
+<span id="_CPPv3N3hal12veltor_servo8velocityE23microdegrees_per_second"></span><span id="_CPPv2N3hal12veltor_servo8velocityE23microdegrees_per_second"></span><span id="hal::veltor_servo::velocity__microdegrees_per_second"></span><span class="target" id="classhal_1_1veltor__servo_1a9d188473bc0cc1ae651ed982c71862ef"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">velocity</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="units.html#_CPPv4N3hal23microdegrees_per_secondE" title="hal::microdegrees_per_second"><span class="n"><span class="pre">microdegrees_per_second</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_target_velocity</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal12veltor_servo8velocityE23microdegrees_per_second" title="Link to this definition">#</a><br /></dt>
 <dd><p>Set the target velocity. </p>
 <p>Directly sets just the velocity parameter while maintaining other settings. A velocity beyond its maximum in <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1veltor__servo_1ac07b5da03262bcd4a63b7d5957ea644a"><span class="std std-ref"><span class="pre">range()</span></span></a></code> saturates at it.</p>
 <dl class="field-list simple">
@@ -1139,13 +1153,13 @@
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N3hal12veltor_servo8settings6torqueE">
-<span id="_CPPv3N3hal12veltor_servo8settings6torqueE"></span><span id="_CPPv2N3hal12veltor_servo8settings6torqueE"></span><span id="hal::veltor_servo::settings::torque__micronewton_meters"></span><span class="target" id="structhal_1_1veltor__servo_1_1settings_1a697d8313c6442493b8cf38eb8f0857fd"></span><span class="n"><span class="pre">micronewton_meters</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">torque</span></span></span><a class="headerlink" href="#_CPPv4N3hal12veltor_servo8settings6torqueE" title="Link to this definition">#</a><br /></dt>
+<span id="_CPPv3N3hal12veltor_servo8settings6torqueE"></span><span id="_CPPv2N3hal12veltor_servo8settings6torqueE"></span><span id="hal::veltor_servo::settings::torque__micronewton_meters"></span><span class="target" id="structhal_1_1veltor__servo_1_1settings_1a697d8313c6442493b8cf38eb8f0857fd"></span><a class="reference internal" href="units.html#_CPPv4N3hal18micronewton_metersE" title="hal::micronewton_meters"><span class="n"><span class="pre">micronewton_meters</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">torque</span></span></span><a class="headerlink" href="#_CPPv4N3hal12veltor_servo8settings6torqueE" title="Link to this definition">#</a><br /></dt>
 <dd><p>Target torque. </p>
 </dd></dl>
 
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N3hal12veltor_servo8settings8velocityE">
-<span id="_CPPv3N3hal12veltor_servo8settings8velocityE"></span><span id="_CPPv2N3hal12veltor_servo8settings8velocityE"></span><span id="hal::veltor_servo::settings::velocity__microdegrees_per_second"></span><span class="target" id="structhal_1_1veltor__servo_1_1settings_1a55a9130ec7b672ab85c4b48cd3e5a906"></span><span class="n"><span class="pre">microdegrees_per_second</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">velocity</span></span></span><a class="headerlink" href="#_CPPv4N3hal12veltor_servo8settings8velocityE" title="Link to this definition">#</a><br /></dt>
+<span id="_CPPv3N3hal12veltor_servo8settings8velocityE"></span><span id="_CPPv2N3hal12veltor_servo8settings8velocityE"></span><span id="hal::veltor_servo::settings::velocity__microdegrees_per_second"></span><span class="target" id="structhal_1_1veltor__servo_1_1settings_1a55a9130ec7b672ab85c4b48cd3e5a906"></span><a class="reference internal" href="units.html#_CPPv4N3hal23microdegrees_per_secondE" title="hal::microdegrees_per_second"><span class="n"><span class="pre">microdegrees_per_second</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">velocity</span></span></span><a class="headerlink" href="#_CPPv4N3hal12veltor_servo8settings8velocityE" title="Link to this definition">#</a><br /></dt>
 <dd><p>Target velocity. </p>
 </dd></dl>
 
@@ -1160,13 +1174,13 @@
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N3hal12veltor_servo8status_t6torqueE">
-<span id="_CPPv3N3hal12veltor_servo8status_t6torqueE"></span><span id="_CPPv2N3hal12veltor_servo8status_t6torqueE"></span><span id="hal::veltor_servo::status_t::torque__micronewton_meters"></span><span class="target" id="structhal_1_1veltor__servo_1_1status__t_1a89437998cb7ea31d627f373433bb7e41"></span><span class="n"><span class="pre">micronewton_meters</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">torque</span></span></span><a class="headerlink" href="#_CPPv4N3hal12veltor_servo8status_t6torqueE" title="Link to this definition">#</a><br /></dt>
+<span id="_CPPv3N3hal12veltor_servo8status_t6torqueE"></span><span id="_CPPv2N3hal12veltor_servo8status_t6torqueE"></span><span id="hal::veltor_servo::status_t::torque__micronewton_meters"></span><span class="target" id="structhal_1_1veltor__servo_1_1status__t_1a89437998cb7ea31d627f373433bb7e41"></span><a class="reference internal" href="units.html#_CPPv4N3hal18micronewton_metersE" title="hal::micronewton_meters"><span class="n"><span class="pre">micronewton_meters</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">torque</span></span></span><a class="headerlink" href="#_CPPv4N3hal12veltor_servo8status_t6torqueE" title="Link to this definition">#</a><br /></dt>
 <dd><p>Current torque. </p>
 </dd></dl>
 
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N3hal12veltor_servo8status_t8velocityE">
-<span id="_CPPv3N3hal12veltor_servo8status_t8velocityE"></span><span id="_CPPv2N3hal12veltor_servo8status_t8velocityE"></span><span id="hal::veltor_servo::status_t::velocity__microdegrees_per_second"></span><span class="target" id="structhal_1_1veltor__servo_1_1status__t_1a071c7b507d2a8ffbc14b5c27dcab75bb"></span><span class="n"><span class="pre">microdegrees_per_second</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">velocity</span></span></span><a class="headerlink" href="#_CPPv4N3hal12veltor_servo8status_t8velocityE" title="Link to this definition">#</a><br /></dt>
+<span id="_CPPv3N3hal12veltor_servo8status_t8velocityE"></span><span id="_CPPv2N3hal12veltor_servo8status_t8velocityE"></span><span id="hal::veltor_servo::status_t::velocity__microdegrees_per_second"></span><span class="target" id="structhal_1_1veltor__servo_1_1status__t_1a071c7b507d2a8ffbc14b5c27dcab75bb"></span><a class="reference internal" href="units.html#_CPPv4N3hal23microdegrees_per_secondE" title="hal::microdegrees_per_second"><span class="n"><span class="pre">microdegrees_per_second</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">velocity</span></span></span><a class="headerlink" href="#_CPPv4N3hal12veltor_servo8status_t8velocityE" title="Link to this definition">#</a><br /></dt>
 <dd><p>Current velocity. </p>
 </dd></dl>
 

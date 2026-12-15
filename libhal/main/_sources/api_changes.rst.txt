@@ -1,0 +1,480 @@
+API changes
+===========
+
+The newest commits that changed the public API, newest first.
+
+v5: Make dac16::write() take a hal::upercent16 (#298)
+-----------------------------------------------------
+
+Commit `533f64b <https://github.com/libhal/libhal/commit/533f64b976603a47933e0ffdf70add0f513a4cea>`__, 2026-12-13
+
+Changed
+^^^^^^^
+
+- function :cpp:any:`hal::dac16::driver_write`
+
+  .. code-block:: diff
+
+     - virtual void driver_write(u16 p_percentage) = 0
+     + virtual void driver_write(upercent16 p_level) = 0
+
+- function :cpp:any:`hal::dac16::write`
+
+  .. code-block:: diff
+
+     - void write(u16 p_percentage)
+     + void write(upercent16 p_level)
+
+
+v5: Add velocity\_motor interface (#294)
+----------------------------------------
+
+Commit `e1a4633 <https://github.com/libhal/libhal/commit/e1a4633d5dda87794a2fc9e015007a6189dc8c04>`__, 2026-12-13
+
+Added
+^^^^^
+
+- class :cpp:any:`hal::velocity_motor`
+
+
+v5: Integer temperature readings in nanokelvin (#293)
+-----------------------------------------------------
+
+Commit `527d633 <https://github.com/libhal/libhal/commit/527d633a3117e5d09e9b785f1f98c28f679b5d93>`__, 2026-12-10
+
+Added
+^^^^^
+
+- typedef :cpp:any:`hal::nanokelvin`
+- function :cpp:any:`hal::to_celsius`
+- function :cpp:any:`hal::to_kelvin`
+- function :cpp:any:`hal::to_millikelvin`
+
+Changed
+^^^^^^^
+
+- function :cpp:any:`hal::temperature_sensor::driver_read`
+
+  .. code-block:: diff
+
+     - virtual kelvin driver_read() = 0
+     + virtual nanokelvin driver_read() = 0
+
+- function :cpp:any:`hal::temperature_sensor::read`
+
+  .. code-block:: diff
+
+     - kelvin read()
+     + nanokelvin read()
+
+
+v5: Integer servo positions, velocities and torques (#291)
+----------------------------------------------------------
+
+Commit `83be12e <https://github.com/libhal/libhal/commit/83be12e80442049c22ae4949265cf4c28ed5a9e4>`__, 2026-12-10
+
+Added
+^^^^^
+
+- typedef :cpp:any:`hal::microdegrees`
+- typedef :cpp:any:`hal::micronewton_meters`
+- function :cpp:any:`hal::to_degrees`
+- function :cpp:any:`hal::to_millinewton_meters`
+- function :cpp:any:`hal::to_newton_meters`
+
+Changed
+^^^^^^^
+
+- function :cpp:any:`hal::basic_servo::driver_position`
+
+  .. code-block:: diff
+
+     - virtual void driver_position(revolutions p_target_position) = 0
+     + virtual void driver_position(microdegrees p_target_position) = 0
+
+- function :cpp:any:`hal::basic_servo::position`
+
+  .. code-block:: diff
+
+     - void position(revolutions p_target_position)
+     + void position(microdegrees p_target_position)
+
+- variable :cpp:any:`hal::basic_servo::position_range_t::max`
+
+  .. code-block:: diff
+
+     - revolutions max
+     + microdegrees max
+
+- variable :cpp:any:`hal::basic_servo::position_range_t::min`
+
+  .. code-block:: diff
+
+     - revolutions min
+     + microdegrees min
+
+- function :cpp:any:`hal::feedback_servo::driver_position`
+
+  .. code-block:: diff
+
+     - virtual revolutions driver_position() = 0
+     - virtual void driver_position(revolutions p_target_position) = 0
+     + virtual microdegrees driver_position() = 0
+     + virtual void driver_position(microdegrees p_target_position) = 0
+
+- function :cpp:any:`hal::feedback_servo::position`
+
+  .. code-block:: diff
+
+     - revolutions position()
+     - void position(revolutions p_target_position)
+     + microdegrees position()
+     + void position(microdegrees p_target_position)
+
+- variable :cpp:any:`hal::torque_servo::range_t::max`
+
+  .. code-block:: diff
+
+     - newton_meter max
+     + micronewton_meters max
+
+- variable :cpp:any:`hal::torque_servo::settings::torque`
+
+  .. code-block:: diff
+
+     - newton_meter torque
+     + micronewton_meters torque
+
+- variable :cpp:any:`hal::torque_servo::status_t::torque`
+
+  .. code-block:: diff
+
+     - newton_meter torque
+     + micronewton_meters torque
+
+- variable :cpp:any:`hal::velocity_servo::range_t::max`
+
+  .. code-block:: diff
+
+     - rpm max
+     + microdegrees_per_second max
+
+- variable :cpp:any:`hal::velocity_servo::settings::velocity`
+
+  .. code-block:: diff
+
+     - rpm velocity
+     + microdegrees_per_second velocity
+
+- variable :cpp:any:`hal::velocity_servo::status_t::velocity`
+
+  .. code-block:: diff
+
+     - rpm velocity
+     + microdegrees_per_second velocity
+
+- function :cpp:any:`hal::veltor_servo::driver_velocity`
+
+  .. code-block:: diff
+
+     - virtual void driver_velocity(rpm p_target_velocity) = 0
+     + virtual void driver_velocity(microdegrees_per_second p_target_velocity) = 0
+
+- variable :cpp:any:`hal::veltor_servo::settings::torque`
+
+  .. code-block:: diff
+
+     - newton_meter torque
+     + micronewton_meters torque
+
+- variable :cpp:any:`hal::veltor_servo::settings::velocity`
+
+  .. code-block:: diff
+
+     - rpm velocity
+     + microdegrees_per_second velocity
+
+- variable :cpp:any:`hal::veltor_servo::status_t::torque`
+
+  .. code-block:: diff
+
+     - newton_meter torque
+     + micronewton_meters torque
+
+- variable :cpp:any:`hal::veltor_servo::status_t::velocity`
+
+  .. code-block:: diff
+
+     - rpm velocity
+     + microdegrees_per_second velocity
+
+- function :cpp:any:`hal::veltor_servo::velocity`
+
+  .. code-block:: diff
+
+     - void velocity(rpm p_target_velocity)
+     + void velocity(microdegrees_per_second p_target_velocity)
+
+
+v5: Integer sensor readings in micro units (#290)
+-------------------------------------------------
+
+Commit `251c0ce <https://github.com/libhal/libhal/commit/251c0ce530c8dc92c21afa53f3df65737460c6f7>`__, 2026-12-09
+
+Added
+^^^^^
+
+- typedef :cpp:any:`hal::micro_gravity`
+- typedef :cpp:any:`hal::microamperes`
+- typedef :cpp:any:`hal::microdegrees_per_second`
+- typedef :cpp:any:`hal::micrometers`
+- typedef :cpp:any:`hal::microvolts`
+- typedef :cpp:any:`hal::nanoteslas`
+- concept :cpp:any:`hal::sensor_conversion_rep`
+- struct :cpp:any:`hal::standard_gravity`
+- function :cpp:any:`hal::to_amperes`
+- function :cpp:any:`hal::to_degrees_per_second`
+- function :cpp:any:`hal::to_gravity`
+- function :cpp:any:`hal::to_meters`
+- function :cpp:any:`hal::to_meters_per_second_squared`
+- function :cpp:any:`hal::to_microteslas`
+- function :cpp:any:`hal::to_milli_gravity`
+- function :cpp:any:`hal::to_milliamperes`
+- function :cpp:any:`hal::to_millimeters`
+- function :cpp:any:`hal::to_millivolts`
+- function :cpp:any:`hal::to_rpm`
+- function :cpp:any:`hal::to_volts`
+
+Changed
+^^^^^^^
+
+- variable :cpp:any:`hal::accelerometer::read_t::x`
+
+  .. code-block:: diff
+
+     - acceleration x
+     + micro_gravity x
+
+- variable :cpp:any:`hal::accelerometer::read_t::y`
+
+  .. code-block:: diff
+
+     - acceleration y
+     + micro_gravity y
+
+- variable :cpp:any:`hal::accelerometer::read_t::z`
+
+  .. code-block:: diff
+
+     - acceleration z
+     + micro_gravity z
+
+- function :cpp:any:`hal::angular_velocity_sensor::driver_read`
+
+  .. code-block:: diff
+
+     - virtual angular_velocity driver_read() = 0
+     + virtual microdegrees_per_second driver_read() = 0
+
+- function :cpp:any:`hal::angular_velocity_sensor::read`
+
+  .. code-block:: diff
+
+     - angular_velocity read()
+     + microdegrees_per_second read()
+
+- function :cpp:any:`hal::current_sensor::driver_read`
+
+  .. code-block:: diff
+
+     - virtual amperes driver_read() = 0
+     + virtual microamperes driver_read() = 0
+
+- function :cpp:any:`hal::current_sensor::read`
+
+  .. code-block:: diff
+
+     - amperes read()
+     + microamperes read()
+
+- function :cpp:any:`hal::distance_sensor::driver_read`
+
+  .. code-block:: diff
+
+     - virtual meters driver_read() = 0
+     + virtual micrometers driver_read() = 0
+
+- function :cpp:any:`hal::distance_sensor::read`
+
+  .. code-block:: diff
+
+     - meters read()
+     + micrometers read()
+
+- variable :cpp:any:`hal::gyroscope::read_t::x`
+
+  .. code-block:: diff
+
+     - angular_velocity x
+     + microdegrees_per_second x
+
+- variable :cpp:any:`hal::gyroscope::read_t::y`
+
+  .. code-block:: diff
+
+     - angular_velocity y
+     + microdegrees_per_second y
+
+- variable :cpp:any:`hal::gyroscope::read_t::z`
+
+  .. code-block:: diff
+
+     - angular_velocity z
+     + microdegrees_per_second z
+
+- variable :cpp:any:`hal::magnetometer::read_t::x`
+
+  .. code-block:: diff
+
+     - teslas x
+     + nanoteslas x
+
+- variable :cpp:any:`hal::magnetometer::read_t::y`
+
+  .. code-block:: diff
+
+     - teslas y
+     + nanoteslas y
+
+- variable :cpp:any:`hal::magnetometer::read_t::z`
+
+  .. code-block:: diff
+
+     - teslas z
+     + nanoteslas z
+
+- function :cpp:any:`hal::volt_sensor::driver_read`
+
+  .. code-block:: diff
+
+     - virtual volts driver_read() = 0
+     + virtual microvolts driver_read() = 0
+
+- function :cpp:any:`hal::volt_sensor::read`
+
+  .. code-block:: diff
+
+     - volts read()
+     + microvolts read()
+
+
+v5: Add static\_ref::member() (#289)
+------------------------------------
+
+Commit `6beb909 <https://github.com/libhal/libhal/commit/6beb9091b19f1573ca93f3cf8971979b08cbebdc>`__, 2026-12-06
+
+Added
+^^^^^
+
+- function :cpp:any:`hal::static_ref::member`
+
+
+v5: Give USB endpoint writes a time limit (#286)
+------------------------------------------------
+
+Commit `759875d <https://github.com/libhal/libhal/commit/759875da6d7b48b430f1b65a8ea2e9db4cf08b80>`__, 2026-12-04
+
+Changed
+^^^^^^^
+
+- function :cpp:any:`hal::usb::control_endpoint::driver_write`
+
+  .. code-block:: diff
+
+     - virtual void driver_write(mem::scatter_span<byte const> p_data) = 0
+     + virtual void driver_write(mem::scatter_span<byte const> p_data, time_duration p_time_limit) = 0
+
+- function :cpp:any:`hal::usb::control_endpoint::write`
+
+  .. code-block:: diff
+
+     - void write(mem::scatter_span<byte const> p_data)
+     + void write(mem::scatter_span<byte const> p_data, time_duration p_time_limit)
+
+- function :cpp:any:`hal::usb::in_endpoint::driver_write`
+
+  .. code-block:: diff
+
+     - virtual void driver_write(mem::scatter_span<byte const> p_data) = 0
+     + virtual void driver_write(mem::scatter_span<byte const> p_data, time_duration p_time_limit) = 0
+
+- function :cpp:any:`hal::usb::in_endpoint::write`
+
+  .. code-block:: diff
+
+     - void write(mem::scatter_span<byte const> p_data)
+     + void write(mem::scatter_span<byte const> p_data, time_duration p_time_limit)
+
+
+v5 Add versioned module API documentation (#285)
+------------------------------------------------
+
+Commit `97c5d82 <https://github.com/libhal/libhal/commit/97c5d82b80b4676d906d3b4785b5cd8424a75af9>`__, 2026-12-04
+
+Removed
+^^^^^^^
+
+- struct ``hal::from_factory_t``
+- variable ``hal::matches_signature``
+- variable ``hal::matches_signature<Callable, Result(Args...) noexcept>``
+- variable ``hal::matches_signature<Callable, Result(Args...)>``
+- class ``hal::owner_block``
+- class ``hal::owner_control``
+- class ``hal::spi_bus_storage``
+- class ``hal::spi_bus_storage<raw_spi_bus>``
+
+
+v5: Rename driver\_read\_frequency() to driver\_frequency() (#282)
+------------------------------------------------------------------
+
+Commit `a05f2e4 <https://github.com/libhal/libhal/commit/a05f2e4612dfc7df00d14b67b592051789f929b4>`__, 2026-11-30
+
+Changed
+^^^^^^^
+
+- function :cpp:any:`hal::pwm16::driver_frequency`
+
+  .. code-block:: diff
+
+     + virtual hertz driver_frequency() = 0
+
+Removed
+^^^^^^^
+
+- function ``hal::pwm16::driver_read_frequency``
+
+
+v5: Stop feedback\_servo hiding position(revolutions) (#283)
+------------------------------------------------------------
+
+Commit `d8c8b29 <https://github.com/libhal/libhal/commit/d8c8b294f86993e6010857b3357cdcecb74db648>`__, 2026-11-30
+
+Added
+^^^^^
+
+- function :cpp:any:`hal::feedback_servo::driver_position`
+
+Changed
+^^^^^^^
+
+- function :cpp:any:`hal::feedback_servo::position`
+
+  .. code-block:: diff
+
+     + void position(revolutions p_target_position)
+
+Removed
+^^^^^^^
+
+- function ``hal::feedback_servo::driver_get_position``
+
