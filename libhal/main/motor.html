@@ -241,6 +241,13 @@
   <ul class="bd-navbar-elements navbar-nav">
     
 <li class="nav-item ">
+  <a class="nav-link nav-internal" href="api_changes.html">
+    API changes
+  </a>
+</li>
+
+
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="analog.html">
     analog
   </a>
@@ -267,13 +274,6 @@
   </a>
 </li>
 
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="interrupts.html">
-    interrupts
-  </a>
-</li>
-
             <li class="nav-item dropdown">
                 <button class="btn dropdown-toggle nav-item" type="button"
                 data-bs-toggle="dropdown" aria-expanded="false"
@@ -282,6 +282,13 @@
                 </button>
                 <ul id="pst-nav-more-links" class="dropdown-menu">
                     
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="interrupts.html">
+    interrupts
+  </a>
+</li>
+
+
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="memory_copier.html">
     memory copier
@@ -515,6 +522,13 @@
 <nav>
   <ul class="bd-navbar-elements navbar-nav">
     
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="api_changes.html">
+    API changes
+  </a>
+</li>
+
+
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="analog.html">
     analog
@@ -804,6 +818,100 @@
 </div>
 </dd></dl>
 
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal14velocity_motorE">
+<span id="_CPPv3N3hal14velocity_motorE"></span><span id="_CPPv2N3hal14velocity_motorE"></span><span id="hal::velocity_motor"></span><span class="target" id="classhal_1_1velocity__motor"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">velocity_motor</span></span></span><a class="headerlink" href="#_CPPv4N3hal14velocity_motorE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Interface for motors with closed-loop velocity control. </p>
+<p>The motor measures its own velocity and holds the commanded velocity as the load changes. Unlike <code class="docutils literal notranslate"><a class="reference internal" href="servo.html#classhal_1_1velocity__servo"><span class="std std-ref"><span class="pre">hal::velocity_servo</span></span></a></code>, it has no target position: it keeps turning until told otherwise.</p>
+<p>Velocities are whole microdegrees per second (<code class="docutils literal notranslate"><a class="reference internal" href="units.html#namespacehal_1a59d8d81646cd5ddee8d6d2bf29aa4c53"><span class="std std-ref"><span class="pre">hal::microdegrees_per_second</span></span></a></code>). Whole numbers of a larger unit convert exactly, without a cast:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">motor</span><span class="p">.</span><span class="n">velocity</span><span class="p">(</span><span class="mi">120</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">rev</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">min</span><span class="p">);</span><span class="w">    </span><span class="c1">// 720,000,000 µ°/s</span>
+<span class="n">motor</span><span class="p">.</span><span class="n">velocity</span><span class="p">(</span><span class="mi">-90</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">deg</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">s</span><span class="p">);</span><span class="w">      </span><span class="c1">// 90 °/s the other way</span>
+<span class="k">auto</span><span class="w"> </span><span class="n">rpm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hal</span><span class="o">::</span><span class="n">to_rpm</span><span class="p">(</span><span class="n">motor</span><span class="p">.</span><span class="n">status</span><span class="p">().</span><span class="n">velocity</span><span class="p">);</span>
+</pre></div>
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal14velocity_motor6enableEb">
+<span id="_CPPv3N3hal14velocity_motor6enableEb"></span><span id="_CPPv2N3hal14velocity_motor6enableEb"></span><span id="hal::velocity_motor::enable__b"></span><span class="target" id="classhal_1_1velocity__motor_1a9c5c16621b1d10ad8e02a6739e458179"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">enable</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_state</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal14velocity_motor6enableEb" title="Link to this definition">#</a><br /></dt>
+<dd><p>Enable or disable the motor. </p>
+<p>When disabled, the motor stops applying power and coasts. It may enter a low-power braking mode, but does not control its velocity.</p>
+<p>Calling this is not required to control the motor. A motor must be usable directly after construction, so calling <code class="docutils literal notranslate"><span class="pre">enable(true)</span></code> after construction does nothing. <code class="docutils literal notranslate"><span class="pre">enable(true)</span></code> is only needed to re-enable a motor after <code class="docutils literal notranslate"><span class="pre">enable(false)</span></code> was called.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_state</strong> – - true to enable, false to disable </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal14velocity_motor8velocityE23microdegrees_per_second">
+<span id="_CPPv3N3hal14velocity_motor8velocityE23microdegrees_per_second"></span><span id="_CPPv2N3hal14velocity_motor8velocityE23microdegrees_per_second"></span><span id="hal::velocity_motor::velocity__microdegrees_per_second"></span><span class="target" id="classhal_1_1velocity__motor_1a661fd6e33328f8a066afd46a734c9050"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">velocity</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="units.html#_CPPv4N3hal23microdegrees_per_secondE" title="hal::microdegrees_per_second"><span class="n"><span class="pre">microdegrees_per_second</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_velocity</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal14velocity_motor8velocityE23microdegrees_per_second" title="Link to this definition">#</a><br /></dt>
+<dd><p>Turn the motor at a velocity. </p>
+<p>The sign sets the direction. Which way a positive velocity turns depends on how the motor is mounted, so the interface doesn’t define it.</p>
+<p>A velocity beyond <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1velocity__motor_1acbe38fa4f28b28184b0d4861486d91f3"><span class="std std-ref"><span class="pre">velocity_range()</span></span></a><span class="pre">.max</span></code>, in either direction, saturates at it. When motors must keep a ratio, such as the two sides of a differential drive, scale all of their velocities to fit the range before calling this. If only one motor saturates, the ratio changes, and the robot turns differently than asked.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_velocity</strong> – - Target velocity </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal14velocity_motor6statusEv">
+<span id="_CPPv3N3hal14velocity_motor6statusEv"></span><span id="_CPPv2N3hal14velocity_motor6statusEv"></span><span id="hal::velocity_motor::status"></span><span class="target" id="classhal_1_1velocity__motor_1af2264a2e08ac4101bc16b45050dc8b85"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal14velocity_motor8status_tE" title="hal::velocity_motor::status_t"><span class="n"><span class="pre">status_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">status</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal14velocity_motor6statusEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Get the motor’s measured state. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#structhal_1_1velocity__motor_1_1status__t"><span class="std std-ref">status_t</span></a> - the measured velocity </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal14velocity_motor14velocity_rangeEv">
+<span id="_CPPv3N3hal14velocity_motor14velocity_rangeEv"></span><span id="_CPPv2N3hal14velocity_motor14velocity_rangeEv"></span><span id="hal::velocity_motor::velocity_range"></span><span class="target" id="classhal_1_1velocity__motor_1acbe38fa4f28b28184b0d4861486d91f3"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal14velocity_motor7range_tE" title="hal::velocity_motor::range_t"><span class="n"><span class="pre">range_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">velocity_range</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal14velocity_motor14velocity_rangeEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Get the velocity limits of the motor. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#structhal_1_1velocity__motor_1_1range__t"><span class="std std-ref">range_t</span></a> - the largest velocity, in either direction. Larger commands saturate at it. </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal14velocity_motor8status_tE">
+<span id="_CPPv3N3hal14velocity_motor8status_tE"></span><span id="_CPPv2N3hal14velocity_motor8status_tE"></span><span id="hal::velocity_motor::status_t"></span><span class="target" id="structhal_1_1velocity__motor_1_1status__t"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">status_t</span></span></span><a class="headerlink" href="#_CPPv4N3hal14velocity_motor8status_tE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The motor’s measured state. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal14velocity_motor8status_t8velocityE">
+<span id="_CPPv3N3hal14velocity_motor8status_t8velocityE"></span><span id="_CPPv2N3hal14velocity_motor8status_t8velocityE"></span><span id="hal::velocity_motor::status_t::velocity__microdegrees_per_second"></span><span class="target" id="structhal_1_1velocity__motor_1_1status__t_1aa0f650f5b94e6caa7df6531aaf2fe5e9"></span><a class="reference internal" href="units.html#_CPPv4N3hal23microdegrees_per_secondE" title="hal::microdegrees_per_second"><span class="n"><span class="pre">microdegrees_per_second</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">velocity</span></span></span><a class="headerlink" href="#_CPPv4N3hal14velocity_motor8status_t8velocityE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Current velocity. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal14velocity_motor7range_tE">
+<span id="_CPPv3N3hal14velocity_motor7range_tE"></span><span id="_CPPv2N3hal14velocity_motor7range_tE"></span><span id="hal::velocity_motor::range_t"></span><span class="target" id="structhal_1_1velocity__motor_1_1range__t"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">range_t</span></span></span><a class="headerlink" href="#_CPPv4N3hal14velocity_motor7range_tE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The velocity limits of the motor. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal14velocity_motor7range_t3maxE">
+<span id="_CPPv3N3hal14velocity_motor7range_t3maxE"></span><span id="_CPPv2N3hal14velocity_motor7range_t3maxE"></span><span id="hal::velocity_motor::range_t::max__microdegrees_per_second"></span><span class="target" id="structhal_1_1velocity__motor_1_1range__t_1ac8ea0cf23290d394465fc7215f91d88d"></span><a class="reference internal" href="units.html#_CPPv4N3hal23microdegrees_per_secondE" title="hal::microdegrees_per_second"><span class="n"><span class="pre">microdegrees_per_second</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">max</span></span></span><a class="headerlink" href="#_CPPv4N3hal14velocity_motor7range_t3maxE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Maximum velocity in either direction. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+</dd></dl>
+
 </section>
 
 
@@ -855,6 +963,21 @@
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal5motorE"><code class="docutils literal notranslate"><span class="pre">hal::motor</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal5motor5powerE10spercent16"><code class="docutils literal notranslate"><span class="pre">power()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal14velocity_motorE"><code class="docutils literal notranslate"><span class="pre">hal::velocity_motor</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal14velocity_motor6enableEb"><code class="docutils literal notranslate"><span class="pre">enable()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal14velocity_motor8velocityE23microdegrees_per_second"><code class="docutils literal notranslate"><span class="pre">velocity()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal14velocity_motor6statusEv"><code class="docutils literal notranslate"><span class="pre">status()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal14velocity_motor14velocity_rangeEv"><code class="docutils literal notranslate"><span class="pre">velocity_range()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal14velocity_motor8status_tE"><code class="docutils literal notranslate"><span class="pre">hal::velocity_motor::status_t</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal14velocity_motor8status_t8velocityE"><code class="docutils literal notranslate"><span class="pre">velocity</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal14velocity_motor7range_tE"><code class="docutils literal notranslate"><span class="pre">hal::velocity_motor::range_t</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal14velocity_motor7range_t3maxE"><code class="docutils literal notranslate"><span class="pre">max</span></code></a></li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>
