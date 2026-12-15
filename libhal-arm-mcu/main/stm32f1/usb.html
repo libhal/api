@@ -241,6 +241,13 @@
   <ul class="bd-navbar-elements navbar-nav">
     
 <li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api_changes.html">
+    API changes
+  </a>
+</li>
+
+
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="../cortex_m/index.html">
     Cortex M
   </a>
@@ -358,6 +365,13 @@
 <nav>
   <ul class="bd-navbar-elements navbar-nav">
     
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api_changes.html">
+    API changes
+  </a>
+</li>
+
+
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../cortex_m/index.html">
     Cortex M
@@ -489,8 +503,7 @@
 <p>Packets live in the peripheral’s 512 bytes of packet memory. The table that points into it takes 64 bytes and the control endpoint 128 (64 each way), which leaves 320 bytes for the pairs. A pair takes twice its packet size.</p>
 <p>A write fills the endpoint’s packet memory and sends a packet each time it fills up. Writing nothing (<code class="docutils literal notranslate"><span class="pre">write({},</span> <span class="pre">time_limit)</span></code>) sends what is left, or a zero length packet if nothing is.</p>
 <p>On the STM32F103, USB and CAN1 share their packet memory and can’t run at the same time, so the driver also claims CAN1.</p>
-<p>
-The D+ pull-up resistor that tells the host a device is present is not part of this peripheral. Boards either fit one or drive one from a GPIO.</p>
+<p>The D+ pull-up resistor that tells the host a device is present is not part of this peripheral. Boards either fit one or drive one from a GPIO.</p>
 <p>Usage, a CDC serial port with libhal-usb’s enumerator:</p>
 <div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">static</span><span class="w"> </span><span class="n">hal</span><span class="o">::</span><span class="n">stm32f1</span><span class="o">::</span><span class="n">usb</span><span class="w"> </span><span class="n">usb1</span><span class="p">;</span>
 <span class="k">static</span><span class="w"> </span><span class="n">hal</span><span class="o">::</span><span class="n">stm32f1</span><span class="o">::</span><span class="n">usb</span><span class="o">::</span><span class="n">bulk_endpoints</span><span class="w"> </span><span class="nf">data</span><span class="p">(</span><span class="n">usb1</span><span class="p">);</span>
@@ -503,10 +516,6 @@ The D+ pull-up resistor that tells the host a device is present is not part of t
 <span class="w">  </span><span class="n">enumerator</span><span class="p">.</span><span class="n">poll</span><span class="p">();</span>
 <span class="p">}</span>
 </pre></div>
-</div>
-<div class="admonition warning">
-<p class="admonition-title">Warning</p>
-<p>Ported from v1 but not yet tested on hardware.</p>
 </div>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-types">Public Types</p>

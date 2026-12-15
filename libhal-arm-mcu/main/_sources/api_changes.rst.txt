@@ -1,0 +1,405 @@
+API changes
+===========
+
+The newest commits that changed the public API, newest first.
+
+Port the STM32F1 USB driver to v2 (#297)
+----------------------------------------
+
+Commit `ace81a9 <https://github.com/libhal/libhal-arm-mcu/commit/ace81a9ae9fbf1ee07552eee916ab7c6801befa3>`__, 2026-12-06
+
+Added
+^^^^^
+
+- typedef :cpp:any:`hal::stm32f1::usb::bulk_endpoints`
+- class :cpp:any:`hal::stm32f1::usb::endpoints`
+- typedef :cpp:any:`hal::stm32f1::usb::interrupt_endpoints`
+- enum :cpp:any:`hal::stm32f1::usb::packet_size`
+
+Changed
+^^^^^^^
+
+- class :cpp:any:`hal::stm32f1::usb`
+
+  .. code-block:: diff
+
+     - class usb : public hal::pimpl<usb>, public mem::enable_strong_from_this<usb>
+     + class usb final : public hal::usb::control_endpoint
+
+- function :cpp:any:`hal::stm32f1::usb::usb`
+
+  .. code-block:: diff
+
+     + usb()
+
+Removed
+^^^^^^^
+
+- function ``hal::stm32f1::usb::acquire_bulk_endpoint``
+- function ``hal::stm32f1::usb::acquire_control_endpoint``
+- function ``hal::stm32f1::usb::acquire_interrupt_endpoint``
+- function ``hal::stm32f1::usb::create``
+- struct ``hal::stm32f1::usb_bulk_endpoint_pair``
+- struct ``hal::stm32f1::usb_interrupt_endpoint_pair``
+
+
+v2 Add interrupt priority accessors (#301)
+------------------------------------------
+
+Commit `b9535d2 <https://github.com/libhal/libhal-arm-mcu/commit/b9535d284e4ef8e2103d6b8d05d9eeab27313d3c>`__, 2026-12-06
+
+Added
+^^^^^
+
+- function :cpp:any:`hal::cortex_m::interrupt_priority`
+- struct :cpp:any:`hal::cortex_m::interrupt_priority_settings`
+
+
+v2 Construct USART and ADC resources directly (#302)
+----------------------------------------------------
+
+Commit `01ec9e6 <https://github.com/libhal/libhal-arm-mcu/commit/01ec9e6b451faa424f289455517f988d4b8d3062>`__, 2026-12-06
+
+Changed
+^^^^^^^
+
+- function :cpp:any:`hal::stm32f1::adc::channel::channel`
+
+  .. code-block:: diff
+
+     + channel(hal::ref<adc> p_manager, adc_pins p_pin)
+
+- class :cpp:any:`hal::stm32f1::usart`
+
+  .. code-block:: diff
+
+     - class usart
+     + class usart final : public hal::serial
+
+- function :cpp:any:`hal::stm32f1::usart::usart`
+
+  .. code-block:: diff
+
+     - explicit usart(peripheral p_id)
+     + usart(peripheral p_id, std::span<hal::byte> p_buffer, hal::serial::settings const& p_settings = {})
+
+Removed
+^^^^^^^
+
+- function ``hal::stm32f1::adc::acquire_channel``
+- function ``hal::stm32f1::usart::acquire_serial``
+- class ``hal::stm32f1::usart::serial``
+
+
+Fix API docs validation and skip builds for non-source changes (#296)
+---------------------------------------------------------------------
+
+Commit `25c004b <https://github.com/libhal/libhal-arm-mcu/commit/25c004bef28e0207f6683a0905007005c040c819>`__, 2026-12-03
+
+Changed
+^^^^^^^
+
+- function :cpp:any:`hal::cortex_m::initialize_interrupts`
+
+  .. code-block:: diff
+
+     - template<irq_t max_possible_irq> void initialize_interrupts()
+
+
+v2 Publish a separate API reference for module releases (#295)
+--------------------------------------------------------------
+
+Commit `a57d0a0 <https://github.com/libhal/libhal-arm-mcu/commit/a57d0a0c84257e8aaec622b2d8aa3064fe188425>`__, 2026-12-03
+
+Changed
+^^^^^^^
+
+- function :cpp:any:`hal::cortex_m::initialize_interrupts`
+
+  .. code-block:: diff
+
+     - template<irq_enum auto max_possible_irq> void initialize_interrupts()
+
+Removed
+^^^^^^^
+
+- variable ``hal::cortex_m::exception_number``
+- variable ``hal::cortex_m::interrupts_masked``
+- function ``hal::cortex_m::is_valid_irq_request``
+- variable ``hal::cortex_m::nvic``
+- variable ``hal::cortex_m::nvic_address``
+- function ``hal::cortex_m::nvic_disable_irq``
+- function ``hal::cortex_m::nvic_enable_irq``
+- struct ``hal::cortex_m::nvic_register_t``
+- function ``hal::cortex_m::read_ipsr``
+- function ``hal::cortex_m::read_primask``
+- function ``hal::cortex_m::register_bit``
+- function ``hal::cortex_m::register_index``
+- variable ``hal::cortex_m::scb``
+- variable ``hal::cortex_m::scb_address``
+- struct ``hal::cortex_m::scb_registers_t``
+- function ``hal::cortex_m::sleep_until``
+- variable ``hal::cortex_m::sys_tick``
+- variable ``hal::cortex_m::systick_address``
+- variable ``hal::cortex_m::systick_control_register::clock_source``
+- variable ``hal::cortex_m::systick_control_register::count_flag``
+- variable ``hal::cortex_m::systick_control_register::enable_counter``
+- variable ``hal::cortex_m::systick_control_register::enable_interrupt``
+- struct ``hal::cortex_m::systick_register_t``
+- function ``hal::cortex_m::systick_start``
+- function ``hal::cortex_m::systick_stop``
+- variable ``hal::cortex_m::vector_table``
+- function ``hal::stm32_generic::busy``
+- variable ``hal::stm32_generic::control_reg::control_settings1``
+- variable ``hal::stm32_generic::control_reg::control_settings3``
+- variable ``hal::stm32_generic::control_reg::dma_receiver_enable``
+- variable ``hal::stm32_generic::control_reg::receive_enable``
+- variable ``hal::stm32_generic::control_reg::transmitter_enable``
+- variable ``hal::stm32_generic::control_reg::usart_enable``
+- variable ``hal::stm32_generic::control_register1::baud_rate_control``
+- variable ``hal::stm32_generic::control_register1::bidirectional_mode_enable``
+- variable ``hal::stm32_generic::control_register1::bidirectional_output_enable``
+- variable ``hal::stm32_generic::control_register1::clock_phase``
+- variable ``hal::stm32_generic::control_register1::clock_polarity``
+- variable ``hal::stm32_generic::control_register1::crc_enable``
+- variable ``hal::stm32_generic::control_register1::crc_transfer_next``
+- variable ``hal::stm32_generic::control_register1::data_frame_format``
+- variable ``hal::stm32_generic::control_register1::enable``
+- variable ``hal::stm32_generic::control_register1::internal_slave_select``
+- variable ``hal::stm32_generic::control_register1::lsb_first``
+- variable ``hal::stm32_generic::control_register1::master_selection``
+- variable ``hal::stm32_generic::control_register1::rx_only``
+- variable ``hal::stm32_generic::control_register1::software_slave_management``
+- variable ``hal::stm32_generic::control_register2::error_interrupt_enable``
+- variable ``hal::stm32_generic::control_register2::frame_format``
+- variable ``hal::stm32_generic::control_register2::rx_buffer_empty_interrupt_enable``
+- variable ``hal::stm32_generic::control_register2::rx_dma_enable``
+- variable ``hal::stm32_generic::control_register2::slave_select_output_enable``
+- variable ``hal::stm32_generic::control_register2::tx_buffer_empty_interrupt_enable``
+- variable ``hal::stm32_generic::control_register2::tx_dma_enable``
+- variable ``hal::stm32_generic::i2c_ccr::ccr``
+- variable ``hal::stm32_generic::i2c_ccr::fast_mode_duty``
+- variable ``hal::stm32_generic::i2c_ccr::i2c_mode_sel``
+- variable ``hal::stm32_generic::i2c_cr1::ack_enable``
+- variable ``hal::stm32_generic::i2c_cr1::arp_enable``
+- variable ``hal::stm32_generic::i2c_cr1::clock_stretch_disable``
+- variable ``hal::stm32_generic::i2c_cr1::general_call_enable``
+- variable ``hal::stm32_generic::i2c_cr1::pec``
+- variable ``hal::stm32_generic::i2c_cr1::pec_enable``
+- variable ``hal::stm32_generic::i2c_cr1::peripheral_enable``
+- variable ``hal::stm32_generic::i2c_cr1::pos``
+- variable ``hal::stm32_generic::i2c_cr1::smbus_alert``
+- variable ``hal::stm32_generic::i2c_cr1::smbus_mode``
+- variable ``hal::stm32_generic::i2c_cr1::smbus_type``
+- variable ``hal::stm32_generic::i2c_cr1::software_reset``
+- variable ``hal::stm32_generic::i2c_cr1::start``
+- variable ``hal::stm32_generic::i2c_cr1::stop``
+- variable ``hal::stm32_generic::i2c_cr2::apb_frequency``
+- variable ``hal::stm32_generic::i2c_cr2::buffer_intr_en``
+- variable ``hal::stm32_generic::i2c_cr2::dma_en``
+- variable ``hal::stm32_generic::i2c_cr2::error_intr_en``
+- variable ``hal::stm32_generic::i2c_cr2::event_intr_en``
+- variable ``hal::stm32_generic::i2c_cr2::last_dma``
+- struct ``hal::stm32_generic::i2c_reg_t``
+- variable ``hal::stm32_generic::i2c_sr1::ack_failure``
+- variable ``hal::stm32_generic::i2c_sr1::addr``
+- variable ``hal::stm32_generic::i2c_sr1::addr10``
+- variable ``hal::stm32_generic::i2c_sr1::arbitration_lost``
+- variable ``hal::stm32_generic::i2c_sr1::bus_error``
+- variable ``hal::stm32_generic::i2c_sr1::byte_transfer_finished``
+- variable ``hal::stm32_generic::i2c_sr1::over_under_run``
+- variable ``hal::stm32_generic::i2c_sr1::pec_error``
+- variable ``hal::stm32_generic::i2c_sr1::rx_not_empty``
+- variable ``hal::stm32_generic::i2c_sr1::smb_alert``
+- variable ``hal::stm32_generic::i2c_sr1::start``
+- variable ``hal::stm32_generic::i2c_sr1::stop_detection``
+- variable ``hal::stm32_generic::i2c_sr1::timeout_error``
+- variable ``hal::stm32_generic::i2c_sr1::tx_empty``
+- variable ``hal::stm32_generic::i2c_sr2::bus_busy``
+- variable ``hal::stm32_generic::i2c_sr2::general_call_addr``
+- variable ``hal::stm32_generic::i2c_sr2::master``
+- variable ``hal::stm32_generic::i2c_sr2::transmitter_receiver``
+- variable ``hal::stm32_generic::i2c_trise::rise_time``
+- function ``hal::stm32_generic::rx_not_empty``
+- function ``hal::stm32_generic::select_baud_rate_control``
+- struct ``hal::stm32_generic::spi_reg_t``
+- variable ``hal::stm32_generic::status_reg::transit_empty``
+- variable ``hal::stm32_generic::status_register::busy_flag``
+- variable ``hal::stm32_generic::status_register::rx_buffer_not_empty``
+- variable ``hal::stm32_generic::status_register::tx_buffer_empty``
+- struct ``hal::stm32_generic::timer_bits``
+- struct ``hal::stm32_generic::timer_reg``
+- function ``hal::stm32_generic::tx_empty``
+- struct ``hal::stm32_generic::usart_t``
+- variable ``hal::stm32f1::all_timer_pins``
+- variable ``hal::stm32f1::alternative_function_io``
+- struct ``hal::stm32f1::alternative_function_io_t``
+- function ``hal::stm32f1::apply_timer_remap``
+- function ``hal::stm32f1::claim_index``
+- function ``hal::stm32f1::claim_or_throw``
+- function ``hal::stm32f1::claim_timer``
+- function ``hal::stm32f1::claim_timer_pair``
+- variable ``hal::stm32f1::claimed_peripherals``
+- variable ``hal::stm32f1::claimed_pins``
+- struct ``hal::stm32f1::claimed_timer_pair``
+- struct ``hal::stm32f1::clock_configuration``
+- struct ``hal::stm32f1::clock_control``
+- variable ``hal::stm32f1::cnf0``
+- variable ``hal::stm32f1::cnf1``
+- function ``hal::stm32f1::common_remaps``
+- function ``hal::stm32f1::config_mask``
+- function ``hal::stm32f1::config_register``
+- variable ``hal::stm32f1::dma::channel_priority``
+- variable ``hal::stm32f1::dma::circular_mode``
+- variable ``hal::stm32f1::dma::data_transfer_direction``
+- variable ``hal::stm32f1::dma::dma1``
+- variable ``hal::stm32f1::dma::dma1_addr``
+- variable ``hal::stm32f1::dma::dma2``
+- variable ``hal::stm32f1::dma::dma2_addr``
+- struct ``hal::stm32f1::dma::dma_channel_t``
+- struct ``hal::stm32f1::dma::dma_t``
+- variable ``hal::stm32f1::dma::enable``
+- variable ``hal::stm32f1::dma::half_transfer_interrupt_enable``
+- variable ``hal::stm32f1::dma::memory_increment_enable``
+- variable ``hal::stm32f1::dma::memory_size``
+- variable ``hal::stm32f1::dma::memory_to_memory``
+- variable ``hal::stm32f1::dma::peripheral_increment_enable``
+- variable ``hal::stm32f1::dma::peripheral_size``
+- variable ``hal::stm32f1::dma::transfer_complete_interrupt_enable``
+- variable ``hal::stm32f1::dma::transfer_error_interrupt_enable``
+- function ``hal::stm32f1::first_remap``
+- function ``hal::stm32f1::get_enable_register_info``
+- function ``hal::stm32f1::get_reset_register_info``
+- function ``hal::stm32f1::gpio_reg``
+- struct ``hal::stm32f1::gpio_t``
+- function ``hal::stm32f1::has_duplicate_pins``
+- function ``hal::stm32f1::missing_pin_message``
+- variable ``hal::stm32f1::mode``
+- function ``hal::stm32f1::pin_exists``
+- function ``hal::stm32f1::pin_index``
+- function ``hal::stm32f1::pin_name``
+- variable ``hal::stm32f1::rcc``
+- variable ``hal::stm32f1::rcc_address``
+- struct ``hal::stm32f1::rcc_register_info``
+- function ``hal::stm32f1::release_timer``
+- struct ``hal::stm32f1::reset_and_clock_control_t``
+- variable ``hal::stm32f1::reset_pin_config``
+- function ``hal::stm32f1::route_timer_compare_interrupt``
+- function ``hal::stm32f1::route_timer_interrupt``
+- struct ``hal::stm32f1::rtc_register``
+- function ``hal::stm32f1::safely_power_on``
+- function ``hal::stm32f1::same_timer``
+- variable ``hal::stm32f1::swj_config``
+- function ``hal::stm32f1::throw_if_claimed``
+- function ``hal::stm32f1::timer_address``
+- function ``hal::stm32f1::timer_compare_interrupt``
+- typedef ``hal::stm32f1::timer_handler``
+- function ``hal::stm32f1::timer_name``
+- function ``hal::stm32f1::timer_pins_message``
+- struct ``hal::stm32f1::timer_route``
+- variable ``hal::stm32f1::timer_routes``
+- function ``hal::stm32f1::timers_message``
+- function ``hal::stm32f1::write_remap``
+- variable ``hal::stm32f1::written_swj_config``
+
+
+v2 Fix three STM32F1 pin configuration bugs (#291)
+--------------------------------------------------
+
+Commit `881cd23 <https://github.com/libhal/libhal-arm-mcu/commit/881cd238899c27bbb2f9d461a5e17176e1fcde4a>`__, 2026-12-01
+
+Removed
+^^^^^^^
+
+- function ``hal::stm32f1::odr_mask``
+- function ``hal::stm32f1::odr_register``
+
+
+v2 Count timer wraps with hal::basic\_lap\_counter (#288)
+---------------------------------------------------------
+
+Commit `86e9419 <https://github.com/libhal/libhal-arm-mcu/commit/86e941932dc3efc93ba557fb9dd5a2dab7347928>`__, 2026-11-29
+
+Removed
+^^^^^^^
+
+- struct ``hal::stm32_generic::counter_reading``
+- function ``hal::stm32_generic::counter_ticks``
+- enum ``hal::stm32_generic::pending_wrap``
+
+
+v2 Compute STM32 PWM periods and compare values in 32 bits (#285)
+-----------------------------------------------------------------
+
+Commit `801e795 <https://github.com/libhal/libhal-arm-mcu/commit/801e7957f0c43d1bbc22602714ed73d23a28eee2>`__, 2026-11-29
+
+Changed
+^^^^^^^
+
+- variable :cpp:any:`hal::stm32_generic::pwm_rate::clock_hz`
+
+  .. code-block:: diff
+
+     - u64 clock_hz
+     + u32 clock_hz
+
+- variable :cpp:any:`hal::stm32_generic::pwm_rate::frequency_hz`
+
+  .. code-block:: diff
+
+     - u64 frequency_hz
+     + u32 frequency_hz
+
+
+v2 Lint v2 with pre-commit in CI (#284)
+---------------------------------------
+
+Commit `63c5e13 <https://github.com/libhal/libhal-arm-mcu/commit/63c5e134fdc02bcff1401a94052f1513cbffb017>`__, 2026-11-29
+
+Added
+^^^^^
+
+- variable :cpp:any:`hal::stm32_generic::i2c_sr1::byte_transfer_finished`
+- variable :cpp:any:`hal::stm32_generic::i2c_sr2::transmitter_receiver`
+- variable :cpp:any:`hal::stm32f1::clock_configuration::usb_prescaler`
+- variable :cpp:any:`hal::stm32f1::pin_remap2::tim1_remap`
+- variable :cpp:any:`hal::stm32f1::pin_remap2::tim2_remap`
+- variable :cpp:any:`hal::stm32f1::pin_remap2::tim3_remap`
+- variable :cpp:any:`hal::stm32f1::pin_remap2::tim4_remap`
+- variable :cpp:any:`hal::stm32f1::pin_remap::tim1_remap`
+- variable :cpp:any:`hal::stm32f1::pin_remap::tim2_remap`
+- variable :cpp:any:`hal::stm32f1::pin_remap::tim3_remap`
+- variable :cpp:any:`hal::stm32f1::pin_remap::tim4_remap`
+
+Removed
+^^^^^^^
+
+- variable ``hal::stm32_generic::i2c_sr1::byte_transfered_finish``
+- variable ``hal::stm32_generic::i2c_sr2::trans_reciever``
+- variable ``hal::stm32f1::clock_configuration::usb_prescalar``
+- variable ``hal::stm32f1::pin_remap2::tim1_rempap``
+- variable ``hal::stm32f1::pin_remap2::tim2_rempap``
+- variable ``hal::stm32f1::pin_remap2::tim3_rempap``
+- variable ``hal::stm32f1::pin_remap2::tim4_rempap``
+- variable ``hal::stm32f1::pin_remap::tim1_rempap``
+- variable ``hal::stm32f1::pin_remap::tim2_rempap``
+- variable ``hal::stm32f1::pin_remap::tim3_rempap``
+- variable ``hal::stm32f1::pin_remap::tim4_rempap``
+
+
+v2 Port the STM32F1 timer PWM (#277)
+------------------------------------
+
+Commit `d7c09e5 <https://github.com/libhal/libhal-arm-mcu/commit/d7c09e5c0488c1137428ddd93b1b8337ee511013>`__, 2026-11-29
+
+Added
+^^^^^
+
+- function :cpp:any:`hal::stm32_generic::pwm::hold_updates`
+- function :cpp:any:`hal::stm32_generic::pwm::read_period`
+- function :cpp:any:`hal::stm32_generic::pwm::resume_updates`
+- variable :cpp:any:`hal::stm32_generic::timer_bits::control::update_disable`
+- class :cpp:any:`hal::stm32f1::pwm`
+- class :cpp:any:`hal::stm32f1::pwm_base`
+- struct :cpp:any:`hal::stm32f1::pwm_settings`
+
