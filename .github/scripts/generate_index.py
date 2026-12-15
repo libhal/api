@@ -67,15 +67,23 @@ def discover_libraries(repo_dir: Path) -> list[dict]:
         if not version_dirs:
             continue
 
+        # A folder such as 4.23 holds the newest patch of that release. Its
+        # switcher.json entry has that patch's full version, such as 4.23.2.
+        switcher_by_folder = {}
+        for switcher_entry in switcher_versions:
+            folder = switcher_entry["url"].rstrip("/").split("/")[-1]
+            switcher_by_folder[folder] = switcher_entry
+
         # Build version list with URLs
         versions = []
-        for v in version_dirs:
-            match = next(
-                (sv for sv in switcher_versions if sv["version"] == v),
-                None,
-            )
-            url = match["url"] if match else f"{entry.name}/{v}"
-            versions.append({"version": v, "url": url})
+        for folder in version_dirs:
+            if folder in switcher_by_folder:
+                full_version = switcher_by_folder[folder]["version"]
+                url = switcher_by_folder[folder]["url"]
+            else:
+                full_version = folder
+                url = f"{entry.name}/{folder}"
+            versions.append({"version": full_version, "url": url})
 
         # Latest is the last entry (highest semver or last branch)
         latest_url = versions[-1]["url"]
