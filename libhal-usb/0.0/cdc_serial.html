@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>cdc_serial &#8212; libhal-usb  documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="_static/extra.css?v=e42c4877" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'cdc_serial';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://libhal.github.io/api/libhal-usb/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.0.6';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="_static/favicon.ico"/>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="endpoints" href="endpoints.html" />
+    <link rel="prev" title="enumerator" href="enumerator.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/logo.png" class="logo__image only-light" alt="libhal-usb  documentation - Home"/>
+    <img src="_static/logo.png" class="logo__image only-dark pst-js-only" alt="libhal-usb  documentation - Home"/>
+  
+  
+</a></div>
+    
+      <div class="navbar-item">
+<nav class="navbar-nav">
+  <p
+    class="sidebar-header-items__title"
+    role="heading"
+    aria-level="2"
+    aria-label="Site Navigation"
+  ></p>
+  <ul class="bd-navbar-elements navbar-nav">
+    <li class="nav-item">
+      <a class="nav-link nav-external" href="https://libhal.github.io/api/">
+        All API docs
+      </a>
+    </li>
+    <li class="nav-item dropdown">
+      <button
+        class="btn dropdown-toggle nav-item"
+        type="button"
+        data-bs-toggle="dropdown"
+        aria-expanded="false"
+        aria-controls="pst-nav-more-links"
+      >
+        Guides
+      </button>
+      <ul id="pst-nav-more-links" class="dropdown-menu">
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/"
+          >
+            🏡 Introduction
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/getting_started/"
+          >
+            🚀 Getting Started
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/user_guide/fundamentals/"
+          >
+            📖 User Guide
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/contributor_guide/philosophy/"
+          >
+            📚 Contributor Guides
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/project_information/status/"
+          >
+            📊 Project Information
+          </a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</nav></div>
+    
+      <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="api_changes.html">
+    API changes
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="enumerator.html">
+    enumerator
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
+    cdc_serial
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="endpoints.html">
+    endpoints
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="descriptors.html">
+    descriptors
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="constants.html">
+    constants
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+    <div class="navbar-persistent--mobile">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="api_changes.html">
+    API changes
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="enumerator.html">
+    enumerator
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
+    cdc_serial
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="endpoints.html">
+    endpoints
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="descriptors.html">
+    descriptors
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="constants.html">
+    constants
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"></div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">cdc_serial</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="cdc-serial">
+<h1>cdc_serial<a class="headerlink" href="#cdc-serial" title="Link to this heading">#</a></h1>
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb10cdc_serialE">
+<span id="_CPPv3N3hal3usb10cdc_serialE"></span><span id="_CPPv2N3hal3usb10cdc_serialE"></span><span id="hal::usb::cdc_serial"></span><span class="target" id="classhal_1_1usb_1_1cdc__serial"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">cdc_serial</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">usb</span></span><span class="p"><span class="pre">::</span></span><a class="reference external" href="https://libhal.github.io/api/libhal/main/usb.html#_CPPv4N3hal3usb9interfaceE" title="(in libhal)"><span class="n"><span class="pre">interface</span></span></a><a class="headerlink" href="#_CPPv4N3hal3usb10cdc_serialE" title="Link to this definition">#</a><br /></dt>
+<dd><p>A serial port over USB. </p>
+<p>The host sees a USB CDC-ACM device and gives it a serial port, such as <code class="docutils literal notranslate"><span class="pre">/dev/ttyACM0</span></code> on Linux, <code class="docutils literal notranslate"><span class="pre">/dev/cu.usbmodem*</span></code> on macOS or a COM port on Windows, without installing a driver.</p>
+<p>This class is the USB side. Give it to an enumerator and call the enumerator’s <code class="docutils literal notranslate"><span class="pre">poll()</span></code> regularly. The host’s requests are only answered there. To send and receive data, construct a <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1usb_1_1cdc__serial_1_1port"><span class="std std-ref"><span class="pre">cdc_serial::port</span></span></a></code> from it, which is a <code class="docutils literal notranslate"><span class="pre">hal::serial</span></code>, so <code class="docutils literal notranslate"><span class="pre">hal::print()</span></code> and drivers that take a serial port work with it.</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="c1">// clock, control, bulk_out, bulk_in and interrupt_in come from the MCU's</span>
+<span class="c1">// library</span>
+<span class="n">std</span><span class="o">::</span><span class="n">array</span><span class="o">&lt;</span><span class="n">hal</span><span class="o">::</span><span class="kt">byte</span><span class="p">,</span><span class="w"> </span><span class="mi">256</span><span class="o">&gt;</span><span class="w"> </span><span class="n">receive_buffer</span><span class="p">{};</span>
+<span class="n">hal</span><span class="o">::</span><span class="n">usb</span><span class="o">::</span><span class="n">cdc_serial</span><span class="w"> </span><span class="nf">cdc</span><span class="p">(</span>
+<span class="w">  </span><span class="n">clock</span><span class="p">,</span><span class="w"> </span><span class="n">bulk_out</span><span class="p">,</span><span class="w"> </span><span class="n">bulk_in</span><span class="p">,</span><span class="w"> </span><span class="n">interrupt_in</span><span class="p">,</span><span class="w"> </span><span class="n">receive_buffer</span><span class="p">);</span>
+<span class="n">hal</span><span class="o">::</span><span class="n">usb</span><span class="o">::</span><span class="n">cdc_serial</span><span class="o">::</span><span class="n">port</span><span class="w"> </span><span class="nf">port</span><span class="p">(</span><span class="n">cdc</span><span class="p">);</span>
+<span class="n">hal</span><span class="o">::</span><span class="n">usb</span><span class="o">::</span><span class="n">inplace_enumerator</span><span class="w"> </span><span class="n">enumerator</span><span class="p">(</span><span class="n">control</span><span class="p">,</span>
+<span class="w">                                        </span><span class="p">{</span><span class="w"> </span><span class="p">.</span><span class="n">manufacturer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sa">u</span><span class="s">"libhal"</span><span class="p">,</span>
+<span class="w">                                          </span><span class="p">.</span><span class="n">product</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sa">u</span><span class="s">"Serial demo"</span><span class="p">,</span>
+<span class="w">                                          </span><span class="p">.</span><span class="n">serial_number</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sa">u</span><span class="s">"0001"</span><span class="p">,</span>
+<span class="w">                                          </span><span class="p">.</span><span class="n">vendor_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x1209</span><span class="p">,</span>
+<span class="w">                                          </span><span class="p">.</span><span class="n">product_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x0001</span><span class="w"> </span><span class="p">},</span>
+<span class="w">                                        </span><span class="n">cdc</span><span class="p">);</span>
+
+<span class="k">auto</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">buffer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">port</span><span class="p">.</span><span class="n">receive_buffer</span><span class="p">();</span>
+<span class="k">auto</span><span class="w"> </span><span class="n">read</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">port</span><span class="p">.</span><span class="n">receive_count</span><span class="p">();</span>
+<span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="nb">true</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">enumerator</span><span class="p">.</span><span class="n">poll</span><span class="p">();</span>
+
+<span class="k">auto</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">port</span><span class="p">.</span><span class="n">receive_count</span><span class="p">();</span>
+<span class="k">for</span><span class="w"> </span><span class="p">(;</span><span class="w"> </span><span class="n">read</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">count</span><span class="p">;</span><span class="w"> </span><span class="n">read</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">hal</span><span class="o">::</span><span class="n">print</span><span class="o">&lt;</span><span class="mi">32</span><span class="o">&gt;</span><span class="p">(</span><span class="n">port</span><span class="p">,</span><span class="w"> </span><span class="s">"received 0x%02X</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">buffer</span><span class="p">[</span><span class="n">read</span><span class="p">]);</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Call the port’s <code class="docutils literal notranslate"><span class="pre">write()</span></code> and <code class="docutils literal notranslate"><span class="pre">receive_count()</span></code> and the enumerator’s <code class="docutils literal notranslate"><span class="pre">poll()</span></code> from the same context, or guard them with a lock.</p>
+<p>The specifications are at <a class="reference external" href="https://www.usb.org/document-library/class-definitions-communication-devices-12">https://www.usb.org/document-library/class-definitions-communication-devices-12</a></p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb10cdc_serial10cdc_serialEN3hal3refI12steady_clockEEN3hal3refI17bulk_out_endpointEEN3hal3refI16bulk_in_endpointEEN3hal3refI21interrupt_in_endpointEENSt4spanI4byteEE">
+<span id="_CPPv3N3hal3usb10cdc_serial10cdc_serialEN3hal3refI12steady_clockEEN3hal3refI17bulk_out_endpointEEN3hal3refI16bulk_in_endpointEEN3hal3refI21interrupt_in_endpointEENSt4spanI4byteEE"></span><span id="_CPPv2N3hal3usb10cdc_serial10cdc_serialEN3hal3refI12steady_clockEEN3hal3refI17bulk_out_endpointEEN3hal3refI16bulk_in_endpointEEN3hal3refI21interrupt_in_endpointEENSt4spanI4byteEE"></span><span id="hal::usb::cdc_serial::cdc_serial__hal::ref:steady_clock:.hal::ref:bulk_out_endpoint:.hal::ref:bulk_in_endpoint:.hal::ref:interrupt_in_endpoint:.std::span:byte:"></span><span class="target" id="classhal_1_1usb_1_1cdc__serial_1a22b184619620deca61924d954a874fda"></span><span class="sig-name descname"><span class="n"><span class="pre">cdc_serial</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">ref</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">steady_clock</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_clock</span></span>, <span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">ref</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">bulk_out_endpoint</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_data_out</span></span>, <span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">ref</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">bulk_in_endpoint</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_data_in</span></span>, <span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">ref</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">interrupt_in_endpoint</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_status_in</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">span</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">byte</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_receive_buffer</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal3usb10cdc_serial10cdc_serialEN3hal3refI12steady_clockEEN3hal3refI17bulk_out_endpointEEN3hal3refI16bulk_in_endpointEEN3hal3refI21interrupt_in_endpointEENSt4spanI4byteEE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Construct the USB side of a serial port from its endpoints. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>p_clock</strong> – - measures how long to wait for the host. Must outlive this object. </p></li>
+<li><p><strong>p_data_out</strong> – - receives the host’s data. Must outlive this object. </p></li>
+<li><p><strong>p_data_in</strong> – - sends data to the host. Must outlive this object. </p></li>
+<li><p><strong>p_status_in</strong> – - the CDC specification’s notification endpoint, which hosts expect a serial port to have. Nothing is sent through it. Must outlive this object. </p></li>
+<li><p><strong>p_receive_buffer</strong> – - holds the data received from the host. Must outlive this object. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Pre<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">p_receive_buffer</span></code> is not empty. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK3hal3usb10cdc_serial11line_codingEv">
+<span id="_CPPv3NK3hal3usb10cdc_serial11line_codingEv"></span><span id="_CPPv2NK3hal3usb10cdc_serial11line_codingEv"></span><span id="hal::usb::cdc_serial::line_codingC"></span><span class="target" id="classhal_1_1usb_1_1cdc__serial_1a5641c2ff915258a47adacb427c3f3e34"></span><a class="reference internal" href="#_CPPv4N3hal3usb15cdc_line_codingE" title="hal::usb::cdc_line_coding"><span class="n"><span class="pre">cdc_line_coding</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">line_coding</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK3hal3usb10cdc_serial11line_codingEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>The serial line settings the host last asked for. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#structhal_1_1usb_1_1cdc__line__coding"><span class="std std-ref">cdc_line_coding</span></a> - the host’s settings, or 115200 baud, 1 stop bit, no parity and 8 data bits if it hasn’t sent any </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK3hal3usb10cdc_serial13control_linesEv">
+<span id="_CPPv3NK3hal3usb10cdc_serial13control_linesEv"></span><span id="_CPPv2NK3hal3usb10cdc_serial13control_linesEv"></span><span id="hal::usb::cdc_serial::control_linesC"></span><span class="target" id="classhal_1_1usb_1_1cdc__serial_1a0300e608d61bb02b7c66a1b015f155d8"></span><a class="reference internal" href="#_CPPv4N3hal3usb17cdc_control_linesE" title="hal::usb::cdc_control_lines"><span class="n"><span class="pre">cdc_control_lines</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">control_lines</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK3hal3usb10cdc_serial13control_linesEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>The control lines the host last set. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#structhal_1_1usb_1_1cdc__control__lines"><span class="std std-ref">cdc_control_lines</span></a> - the state of DTR and RTS. Both are off until the host sets them and after a USB reset. </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb10cdc_serial4portE">
+<span id="_CPPv3N3hal3usb10cdc_serial4portE"></span><span id="_CPPv2N3hal3usb10cdc_serial4portE"></span><span id="hal::usb::cdc_serial::port"></span><span class="target" id="classhal_1_1usb_1_1cdc__serial_1_1port"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">port</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference external" href="https://libhal.github.io/api/libhal/main/serial.html#_CPPv4N3hal6serialE" title="(in libhal)"><span class="n"><span class="pre">serial</span></span></a><a class="headerlink" href="#_CPPv4N3hal3usb10cdc_serial4portE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The <code class="docutils literal notranslate"><span class="pre">hal::serial</span></code> that sends and receives a <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1usb_1_1cdc__serial"><span class="std std-ref"><span class="pre">cdc_serial</span></span></a></code>’s data. </p>
+<p>Constructed from a <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1usb_1_1cdc__serial"><span class="std std-ref"><span class="pre">cdc_serial</span></span></a></code>, which must outlive it. The received data and its count are kept there, so every port constructed from the same <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1usb_1_1cdc__serial"><span class="std std-ref"><span class="pre">cdc_serial</span></span></a></code> sees the same data.</p>
+<p><strong>Receiving:</strong> <code class="docutils literal notranslate"><span class="pre">receive_count()</span></code> copies what the host has sent into the receive buffer. A single call never adds more bytes than the buffer holds. While the application doesn’t call it, the host waits with the rest of its data. No data is lost if the application reads every new byte before it calls <code class="docutils literal notranslate"><span class="pre">receive_count()</span></code> again.</p>
+<p><strong>Sending:</strong> <code class="docutils literal notranslate"><span class="pre">write()</span></code> waits at most 10 ms for the host to take each packet. If the host doesn’t, because no program has the port open for example, the rest of the data is dropped. Later writes are dropped too, for 100 ms or until the host sends data or a request, so that a device that nobody listens to isn’t slowed down by each write. Data written before the host has configured the device, or while the bus is suspended and the device may not wake the host, is dropped right away.</p>
+<p><strong>Settings:</strong> USB has no baud rate, so <code class="docutils literal notranslate"><span class="pre">configure()</span></code> does nothing. <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1usb_1_1cdc__serial_1a5641c2ff915258a47adacb427c3f3e34"><span class="std std-ref"><span class="pre">cdc_serial::line_coding()</span></span></a></code> returns the settings the host asked for, which a USB to UART bridge can apply to its UART. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb10cdc_serial4port4portEN3hal3refI10cdc_serialEE">
+<span id="_CPPv3N3hal3usb10cdc_serial4port4portEN3hal3refI10cdc_serialEE"></span><span id="_CPPv2N3hal3usb10cdc_serial4port4portEN3hal3refI10cdc_serialEE"></span><span id="hal::usb::cdc_serial::port::port__hal::ref:cdc_serial:"></span><span class="target" id="classhal_1_1usb_1_1cdc__serial_1_1port_1ab07820c9a6f2a689aa7615f1bca98bf1"></span><span class="k"><span class="pre">explicit</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">port</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">ref</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N3hal3usb10cdc_serialE" title="hal::usb::cdc_serial"><span class="n"><span class="pre">cdc_serial</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_cdc</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal3usb10cdc_serial4port4portEN3hal3refI10cdc_serialEE" title="Link to this definition">#</a><br /></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_cdc</strong> – - the USB side of the serial port </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb15cdc_line_codingE">
+<span id="_CPPv3N3hal3usb15cdc_line_codingE"></span><span id="_CPPv2N3hal3usb15cdc_line_codingE"></span><span id="hal::usb::cdc_line_coding"></span><span class="target" id="structhal_1_1usb_1_1cdc__line__coding"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">cdc_line_coding</span></span></span><a class="headerlink" href="#_CPPv4N3hal3usb15cdc_line_codingE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The serial line settings a host asked a CDC serial port to use. </p>
+<p>Holds the seven bytes of the host’s <code class="docutils literal notranslate"><span class="pre">SET_LINE_CODING</span></code> request. See section 6.3.11 of the USB CDC PSTN Subclass specification, revision 1.2. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-types">Public Types</p>
+<dl class="cpp enum-class">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb15cdc_line_coding14stop_bits_typeE">
+<span id="_CPPv3N3hal3usb15cdc_line_coding14stop_bits_typeE"></span><span id="_CPPv2N3hal3usb15cdc_line_coding14stop_bits_typeE"></span><span class="target" id="structhal_1_1usb_1_1cdc__line__coding_1a52f95657d239e9fbeea936644b97a311"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">stop_bits_type</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">u8</span></span><a class="headerlink" href="#_CPPv4N3hal3usb15cdc_line_coding14stop_bits_typeE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Number of stop bits for each frame. </p>
+<p><em>Values:</em></p>
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb15cdc_line_coding14stop_bits_type3oneE">
+<span id="_CPPv3N3hal3usb15cdc_line_coding14stop_bits_type3oneE"></span><span id="_CPPv2N3hal3usb15cdc_line_coding14stop_bits_type3oneE"></span><span class="target" id="structhal_1_1usb_1_1cdc__line__coding_1a52f95657d239e9fbeea936644b97a311af97c5d29941bfb1b2fdab0874906ab82"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">one</span></span></span><a class="headerlink" href="#_CPPv4N3hal3usb15cdc_line_coding14stop_bits_type3oneE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb15cdc_line_coding14stop_bits_type14one_and_a_halfE">
+<span id="_CPPv3N3hal3usb15cdc_line_coding14stop_bits_type14one_and_a_halfE"></span><span id="_CPPv2N3hal3usb15cdc_line_coding14stop_bits_type14one_and_a_halfE"></span><span class="target" id="structhal_1_1usb_1_1cdc__line__coding_1a52f95657d239e9fbeea936644b97a311a46677a86784b5833e3e46b4cd44a31c0"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">one_and_a_half</span></span></span><a class="headerlink" href="#_CPPv4N3hal3usb15cdc_line_coding14stop_bits_type14one_and_a_halfE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb15cdc_line_coding14stop_bits_type3twoE">
+<span id="_CPPv3N3hal3usb15cdc_line_coding14stop_bits_type3twoE"></span><span id="_CPPv2N3hal3usb15cdc_line_coding14stop_bits_type3twoE"></span><span class="target" id="structhal_1_1usb_1_1cdc__line__coding_1a52f95657d239e9fbeea936644b97a311ab8a9f715dbb64fd5c56e7783c6820a61"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">two</span></span></span><a class="headerlink" href="#_CPPv4N3hal3usb15cdc_line_coding14stop_bits_type3twoE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="cpp enum-class">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb15cdc_line_coding11parity_typeE">
+<span id="_CPPv3N3hal3usb15cdc_line_coding11parity_typeE"></span><span id="_CPPv2N3hal3usb15cdc_line_coding11parity_typeE"></span><span class="target" id="structhal_1_1usb_1_1cdc__line__coding_1a94ab463048f3241958a140b9714c447b"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">parity_type</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">u8</span></span><a class="headerlink" href="#_CPPv4N3hal3usb15cdc_line_coding11parity_typeE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Parity bit for each frame. </p>
+<p><em>Values:</em></p>
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb15cdc_line_coding11parity_type4noneE">
+<span id="_CPPv3N3hal3usb15cdc_line_coding11parity_type4noneE"></span><span id="_CPPv2N3hal3usb15cdc_line_coding11parity_type4noneE"></span><span class="target" id="structhal_1_1usb_1_1cdc__line__coding_1a94ab463048f3241958a140b9714c447ba334c4a4c42fdb79d7ebc3e73b517e6f8"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">none</span></span></span><a class="headerlink" href="#_CPPv4N3hal3usb15cdc_line_coding11parity_type4noneE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb15cdc_line_coding11parity_type3oddE">
+<span id="_CPPv3N3hal3usb15cdc_line_coding11parity_type3oddE"></span><span id="_CPPv2N3hal3usb15cdc_line_coding11parity_type3oddE"></span><span class="target" id="structhal_1_1usb_1_1cdc__line__coding_1a94ab463048f3241958a140b9714c447baa2b6f2a6066ed8700d83335fc50a2b8e"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">odd</span></span></span><a class="headerlink" href="#_CPPv4N3hal3usb15cdc_line_coding11parity_type3oddE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb15cdc_line_coding11parity_type4evenE">
+<span id="_CPPv3N3hal3usb15cdc_line_coding11parity_type4evenE"></span><span id="_CPPv2N3hal3usb15cdc_line_coding11parity_type4evenE"></span><span class="target" id="structhal_1_1usb_1_1cdc__line__coding_1a94ab463048f3241958a140b9714c447bacc935c5faf4c8f7a0468d7552a9b8138"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">even</span></span></span><a class="headerlink" href="#_CPPv4N3hal3usb15cdc_line_coding11parity_type4evenE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb15cdc_line_coding11parity_type4markE">
+<span id="_CPPv3N3hal3usb15cdc_line_coding11parity_type4markE"></span><span id="_CPPv2N3hal3usb15cdc_line_coding11parity_type4markE"></span><span class="target" id="structhal_1_1usb_1_1cdc__line__coding_1a94ab463048f3241958a140b9714c447baea82410c7a9991816b5eeeebe195e20a"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">mark</span></span></span><a class="headerlink" href="#_CPPv4N3hal3usb15cdc_line_coding11parity_type4markE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The parity bit is always 1. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb15cdc_line_coding11parity_type5spaceE">
+<span id="_CPPv3N3hal3usb15cdc_line_coding11parity_type5spaceE"></span><span id="_CPPv2N3hal3usb15cdc_line_coding11parity_type5spaceE"></span><span class="target" id="structhal_1_1usb_1_1cdc__line__coding_1a94ab463048f3241958a140b9714c447baff2364a0be3d20e46cc69efb36afe9a5"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">space</span></span></span><a class="headerlink" href="#_CPPv4N3hal3usb15cdc_line_coding11parity_type5spaceE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The parity bit is always 0. </p>
+</dd></dl>
+
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK3hal3usb15cdc_line_coding9baud_rateEv">
+<span id="_CPPv3NK3hal3usb15cdc_line_coding9baud_rateEv"></span><span id="_CPPv2NK3hal3usb15cdc_line_coding9baud_rateEv"></span><span id="hal::usb::cdc_line_coding::baud_rateCCE"></span><span class="target" id="structhal_1_1usb_1_1cdc__line__coding_1a742e72c9703946e914f24cb5581f4f0a"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="n"><span class="pre">u32</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">baud_rate</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK3hal3usb15cdc_line_coding9baud_rateEv" title="Link to this definition">#</a><br /></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>the baud rate, in bits per second </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK3hal3usb15cdc_line_coding9stop_bitsEv">
+<span id="_CPPv3NK3hal3usb15cdc_line_coding9stop_bitsEv"></span><span id="_CPPv2NK3hal3usb15cdc_line_coding9stop_bitsEv"></span><span id="hal::usb::cdc_line_coding::stop_bitsCCE"></span><span class="target" id="structhal_1_1usb_1_1cdc__line__coding_1aeaf1f5f952e4e335d0cb908a54c5f4fa"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal3usb15cdc_line_coding14stop_bits_typeE" title="hal::usb::cdc_line_coding::stop_bits_type"><span class="n"><span class="pre">stop_bits_type</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">stop_bits</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK3hal3usb15cdc_line_coding9stop_bitsEv" title="Link to this definition">#</a><br /></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>the number of stop bits </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK3hal3usb15cdc_line_coding6parityEv">
+<span id="_CPPv3NK3hal3usb15cdc_line_coding6parityEv"></span><span id="_CPPv2NK3hal3usb15cdc_line_coding6parityEv"></span><span id="hal::usb::cdc_line_coding::parityCCE"></span><span class="target" id="structhal_1_1usb_1_1cdc__line__coding_1a1031526edba174db79c4897daf73b794"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal3usb15cdc_line_coding11parity_typeE" title="hal::usb::cdc_line_coding::parity_type"><span class="n"><span class="pre">parity_type</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">parity</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK3hal3usb15cdc_line_coding6parityEv" title="Link to this definition">#</a><br /></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>the parity setting </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK3hal3usb15cdc_line_coding9data_bitsEv">
+<span id="_CPPv3NK3hal3usb15cdc_line_coding9data_bitsEv"></span><span id="_CPPv2NK3hal3usb15cdc_line_coding9data_bitsEv"></span><span id="hal::usb::cdc_line_coding::data_bitsCCE"></span><span class="target" id="structhal_1_1usb_1_1cdc__line__coding_1a9b7c48d53bf291770393948c45f6c13f"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="n"><span class="pre">u8</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">data_bits</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK3hal3usb15cdc_line_coding9data_bitsEv" title="Link to this definition">#</a><br /></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>the number of data bits: 5, 6, 7, 8 or 16 </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK3hal3usb15cdc_line_codingeqERK15cdc_line_coding">
+<span id="_CPPv3NK3hal3usb15cdc_line_codingeqERK15cdc_line_coding"></span><span id="_CPPv2NK3hal3usb15cdc_line_codingeqERK15cdc_line_coding"></span><span id="hal::usb::cdc_line_coding::eq-operator__cdc_line_codingCRCCE"></span><span class="target" id="structhal_1_1usb_1_1cdc__line__coding_1a8a03258f9ab41b19a6002906b939a4d1"></span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">==</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hal3usb15cdc_line_codingE" title="hal::usb::cdc_line_coding"><span class="n"><span class="pre">cdc_line_coding</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="p"><span class="pre">&amp;</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">default</span></span><a class="headerlink" href="#_CPPv4NK3hal3usb15cdc_line_codingeqERK15cdc_line_coding" title="Link to this definition">#</a><br /></dt>
+<dd><p>Compare values for equality. </p>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb15cdc_line_coding3rawE">
+<span id="_CPPv3N3hal3usb15cdc_line_coding3rawE"></span><span id="_CPPv2N3hal3usb15cdc_line_coding3rawE"></span><span id="hal::usb::cdc_line_coding::raw__std::array:byte.7:"></span><span class="target" id="structhal_1_1usb_1_1cdc__line__coding_1a48472ebec9fb0a833bf5ffa06e17c339"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">array</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">byte</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">7</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">raw</span></span></span><a class="headerlink" href="#_CPPv4N3hal3usb15cdc_line_coding3rawE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The bytes as the host sends them. Starts as 115200 baud, 1 stop bit, no parity and 8 data bits. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb17cdc_control_linesE">
+<span id="_CPPv3N3hal3usb17cdc_control_linesE"></span><span id="_CPPv2N3hal3usb17cdc_control_linesE"></span><span id="hal::usb::cdc_control_lines"></span><span class="target" id="structhal_1_1usb_1_1cdc__control__lines"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">cdc_control_lines</span></span></span><a class="headerlink" href="#_CPPv4N3hal3usb17cdc_control_linesE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The control lines a host drives on a CDC serial port. </p>
+<p>Holds the value of the host’s <code class="docutils literal notranslate"><span class="pre">SET_CONTROL_LINE_STATE</span></code> request. See section 6.3.12 of the USB CDC PSTN Subclass specification, revision 1.2. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK3hal3usb17cdc_control_lines3dtrEv">
+<span id="_CPPv3NK3hal3usb17cdc_control_lines3dtrEv"></span><span id="_CPPv2NK3hal3usb17cdc_control_lines3dtrEv"></span><span id="hal::usb::cdc_control_lines::dtrCCE"></span><span class="target" id="structhal_1_1usb_1_1cdc__control__lines_1af3ea266a6a1cfa4ebbfa6dc0963e2210"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dtr</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK3hal3usb17cdc_control_lines3dtrEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Data terminal ready. </p>
+<p>Most hosts set this when a program opens the port and clear it when the program closes it. Some programs never set it.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>true - if the host asserts the line </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK3hal3usb17cdc_control_lines3rtsEv">
+<span id="_CPPv3NK3hal3usb17cdc_control_lines3rtsEv"></span><span id="_CPPv2NK3hal3usb17cdc_control_lines3rtsEv"></span><span id="hal::usb::cdc_control_lines::rtsCCE"></span><span class="target" id="structhal_1_1usb_1_1cdc__control__lines_1ae735dc8e4592dd07c5b34053ec790049"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">rts</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK3hal3usb17cdc_control_lines3rtsEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Request to send. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>true - if the host asserts the line </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK3hal3usb17cdc_control_lineseqERK17cdc_control_lines">
+<span id="_CPPv3NK3hal3usb17cdc_control_lineseqERK17cdc_control_lines"></span><span id="_CPPv2NK3hal3usb17cdc_control_lineseqERK17cdc_control_lines"></span><span id="hal::usb::cdc_control_lines::eq-operator__cdc_control_linesCRCCE"></span><span class="target" id="structhal_1_1usb_1_1cdc__control__lines_1a5e955d4756bfd81e6d8c0ef9406e6093"></span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">==</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hal3usb17cdc_control_linesE" title="hal::usb::cdc_control_lines"><span class="n"><span class="pre">cdc_control_lines</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="p"><span class="pre">&amp;</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">default</span></span><a class="headerlink" href="#_CPPv4NK3hal3usb17cdc_control_lineseqERK17cdc_control_lines" title="Link to this definition">#</a><br /></dt>
+<dd><p>Compare values for equality. </p>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb17cdc_control_lines3rawE">
+<span id="_CPPv3N3hal3usb17cdc_control_lines3rawE"></span><span id="_CPPv2N3hal3usb17cdc_control_lines3rawE"></span><span id="hal::usb::cdc_control_lines::raw__u16"></span><span class="target" id="structhal_1_1usb_1_1cdc__control__lines_1aa39c07bcd26f6d9fa897736aaf61812d"></span><span class="n"><span class="pre">u16</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">raw</span></span></span><a class="headerlink" href="#_CPPv4N3hal3usb17cdc_control_lines3rawE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The request’s value, as the host sends it. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="enumerator.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">enumerator</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="endpoints.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">endpoints</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb10cdc_serialE"><code class="docutils literal notranslate"><span class="pre">hal::usb::cdc_serial</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb10cdc_serial10cdc_serialEN3hal3refI12steady_clockEEN3hal3refI17bulk_out_endpointEEN3hal3refI16bulk_in_endpointEEN3hal3refI21interrupt_in_endpointEENSt4spanI4byteEE"><code class="docutils literal notranslate"><span class="pre">cdc_serial()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hal3usb10cdc_serial11line_codingEv"><code class="docutils literal notranslate"><span class="pre">line_coding()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hal3usb10cdc_serial13control_linesEv"><code class="docutils literal notranslate"><span class="pre">control_lines()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb10cdc_serial4portE"><code class="docutils literal notranslate"><span class="pre">hal::usb::cdc_serial::port</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb10cdc_serial4port4portEN3hal3refI10cdc_serialEE"><code class="docutils literal notranslate"><span class="pre">port()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb15cdc_line_codingE"><code class="docutils literal notranslate"><span class="pre">hal::usb::cdc_line_coding</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb15cdc_line_coding14stop_bits_typeE"><code class="docutils literal notranslate"><span class="pre">stop_bits_type</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb15cdc_line_coding14stop_bits_type3oneE"><code class="docutils literal notranslate"><span class="pre">one</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb15cdc_line_coding14stop_bits_type14one_and_a_halfE"><code class="docutils literal notranslate"><span class="pre">one_and_a_half</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb15cdc_line_coding14stop_bits_type3twoE"><code class="docutils literal notranslate"><span class="pre">two</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb15cdc_line_coding11parity_typeE"><code class="docutils literal notranslate"><span class="pre">parity_type</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb15cdc_line_coding11parity_type4noneE"><code class="docutils literal notranslate"><span class="pre">none</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb15cdc_line_coding11parity_type3oddE"><code class="docutils literal notranslate"><span class="pre">odd</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb15cdc_line_coding11parity_type4evenE"><code class="docutils literal notranslate"><span class="pre">even</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb15cdc_line_coding11parity_type4markE"><code class="docutils literal notranslate"><span class="pre">mark</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb15cdc_line_coding11parity_type5spaceE"><code class="docutils literal notranslate"><span class="pre">space</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hal3usb15cdc_line_coding9baud_rateEv"><code class="docutils literal notranslate"><span class="pre">baud_rate()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hal3usb15cdc_line_coding9stop_bitsEv"><code class="docutils literal notranslate"><span class="pre">stop_bits()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hal3usb15cdc_line_coding6parityEv"><code class="docutils literal notranslate"><span class="pre">parity()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hal3usb15cdc_line_coding9data_bitsEv"><code class="docutils literal notranslate"><span class="pre">data_bits()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hal3usb15cdc_line_codingeqERK15cdc_line_coding"><code class="docutils literal notranslate"><span class="pre">operator==()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb15cdc_line_coding3rawE"><code class="docutils literal notranslate"><span class="pre">raw</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb17cdc_control_linesE"><code class="docutils literal notranslate"><span class="pre">hal::usb::cdc_control_lines</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hal3usb17cdc_control_lines3dtrEv"><code class="docutils literal notranslate"><span class="pre">dtr()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hal3usb17cdc_control_lines3rtsEv"><code class="docutils literal notranslate"><span class="pre">rts()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hal3usb17cdc_control_lineseqERK17cdc_control_lines"><code class="docutils literal notranslate"><span class="pre">operator==()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb17cdc_control_lines3rawE"><code class="docutils literal notranslate"><span class="pre">raw</span></code></a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="_sources/cdc_serial.md.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>
