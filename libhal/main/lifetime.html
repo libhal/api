@@ -856,7 +856,7 @@ registering an exit-time destructor on bare-metal targets.</p>
 <span class="p">{</span>
 <span class="c1">// The factory's return type gives the held type.</span>
 <span class="k">static</span><span class="w"> </span><span class="n">hal</span><span class="o">::</span><span class="n">no_destroy</span><span class="w"> </span><span class="nf">channel</span><span class="p">(</span>
-<span class="w">    </span><span class="p">[]</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">spi_manager</span><span class="p">().</span><span class="n">acquire_channel</span><span class="p">(</span><span class="n">flash_select</span><span class="p">());</span><span class="w"> </span><span class="p">});</span>
+<span class="w">    </span><span class="p">[]</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">hal</span><span class="o">::</span><span class="n">spi_bus_channel</span><span class="p">(</span><span class="n">spi_manager</span><span class="p">(),</span><span class="w"> </span><span class="n">flash_select</span><span class="p">());</span><span class="w"> </span><span class="p">});</span>
 <span class="k">return</span><span class="w"> </span><span class="n">channel</span><span class="p">;</span>
 <span class="p">}</span>
 </pre></div>

@@ -3,6 +3,23 @@ API changes
 
 The newest commits that changed the public API, newest first.
 
+v5 Construct SPI channels from the bus manager (#305)
+-----------------------------------------------------
+
+Commit `1e49615 <https://github.com/libhal/libhal/commit/1e49615e105345fb61e34debd3302c6ca80f4253>`__, 2026-12-17
+
+Added
+^^^^^
+
+- class :cpp:any:`hal::spi_bus_channel`
+
+Removed
+^^^^^^^
+
+- function ``hal::spi_bus_manager_base::acquire_channel``
+- class ``hal::spi_bus_manager_base::channel``
+
+
 v5: Make dac16::write() take a hal::upercent16 (#298)
 -----------------------------------------------------
 
@@ -452,29 +469,4 @@ Removed
 ^^^^^^^
 
 - function ``hal::pwm16::driver_read_frequency``
-
-
-v5: Stop feedback\_servo hiding position(revolutions) (#283)
-------------------------------------------------------------
-
-Commit `d8c8b29 <https://github.com/libhal/libhal/commit/d8c8b294f86993e6010857b3357cdcecb74db648>`__, 2026-11-30
-
-Added
-^^^^^
-
-- function :cpp:any:`hal::feedback_servo::driver_position`
-
-Changed
-^^^^^^^
-
-- function :cpp:any:`hal::feedback_servo::position`
-
-  .. code-block:: diff
-
-     + void position(revolutions p_target_position)
-
-Removed
-^^^^^^^
-
-- function ``hal::feedback_servo::driver_get_position``
 
