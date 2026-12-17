@@ -1,0 +1,178 @@
+API changes
+===========
+
+The newest commits that changed the public API, newest first.
+
+v6 Add lambda adapters for multi-function interfaces (#169)
+-----------------------------------------------------------
+
+Commit `99cebb4 <https://github.com/libhal/libhal-util/commit/99cebb4ac949c534cb2773abcf69c48534bf3e32>`__, 2026-12-13
+
+Added
+^^^^^
+
+- struct :cpp:any:`hal::input_pin_lambdas`
+- class :cpp:any:`hal::lambda_dac16`
+- class :cpp:any:`hal::lambda_input_pin`
+- class :cpp:any:`hal::lambda_output_pin`
+- class :cpp:any:`hal::lambda_pwm16`
+- class :cpp:any:`hal::lambda_steady_clock`
+- class :cpp:any:`hal::lambda_velocity_motor`
+- struct :cpp:any:`hal::output_pin_lambdas`
+- struct :cpp:any:`hal::pwm16_lambdas`
+- struct :cpp:any:`hal::steady_clock_lambdas`
+- struct :cpp:any:`hal::velocity_motor_lambdas`
+
+
+v6 Remove noexcept where no contract needs it (#168)
+----------------------------------------------------
+
+Commit `a466f8e <https://github.com/libhal/libhal-util/commit/a466f8e6d4f141639a59504140ea867395904c63>`__, 2026-12-13
+
+Changed
+^^^^^^^
+
+- function :cpp:any:`hal::range::range`
+
+  .. code-block:: diff
+
+     - constexpr constexpr range(T p_first, T p_last) noexcept
+     + constexpr constexpr range(T p_first, T p_last)
+
+
+v6 Add lambda adapters for single-function interfaces (#167)
+------------------------------------------------------------
+
+Commit `dcf6594 <https://github.com/libhal/libhal-util/commit/dcf6594fa2aeebd4e632322edcdcaa2d23dd883f>`__, 2026-12-13
+
+Added
+^^^^^
+
+- class :cpp:any:`hal::lambda_accelerometer`
+- class :cpp:any:`hal::lambda_adc16`
+- class :cpp:any:`hal::lambda_adc24`
+- class :cpp:any:`hal::lambda_angular_velocity_sensor`
+- class :cpp:any:`hal::lambda_current_sensor`
+- class :cpp:any:`hal::lambda_distance_sensor`
+- class :cpp:any:`hal::lambda_gyroscope`
+- class :cpp:any:`hal::lambda_i2c`
+- class :cpp:any:`hal::lambda_magnetometer`
+- class :cpp:any:`hal::lambda_motor`
+- class :cpp:any:`hal::lambda_rotation_sensor`
+- class :cpp:any:`hal::lambda_temperature_sensor`
+- class :cpp:any:`hal::lambda_volt_sensor`
+
+
+v6 Add inert\_adc16 and inert\_adc24 (#165)
+-------------------------------------------
+
+Commit `516c1c9 <https://github.com/libhal/libhal-util/commit/516c1c99615472d9149deef93a5788025264d5a4>`__, 2026-12-13
+
+Added
+^^^^^
+
+- class :cpp:any:`hal::inert_adc16`
+- class :cpp:any:`hal::inert_adc24`
+
+
+v6: Add hal::bit\_bang\_spi (#149)
+----------------------------------
+
+Commit `dfb2cdc <https://github.com/libhal/libhal-util/commit/dfb2cdc1a56bcad96e3bb96d3fd0607e0e9a3b7f>`__, 2026-12-12
+
+Added
+^^^^^
+
+- class :cpp:any:`hal::bit_bang_spi`
+
+
+v6: Add hal::bit\_bang\_i2c (#148)
+----------------------------------
+
+Commit `39a398b <https://github.com/libhal/libhal-util/commit/39a398b8f84eb9af7a39b86811225ef6a0f109ca>`__, 2026-12-12
+
+Added
+^^^^^
+
+- class :cpp:any:`hal::bit_bang_i2c`
+
+
+v6 Publish module APIs separately from stable docs (#144)
+---------------------------------------------------------
+
+Commit `7aef365 <https://github.com/libhal/libhal-util/commit/7aef365ddd8a5c0cb889d179d4eea2ee19ac0470>`__, 2026-12-04
+
+Removed
+^^^^^^^
+
+- function ``hal::bit_limits::max``
+- function ``hal::bit_limits::min``
+- function ``hal::generate_field_of_ones``
+- class ``hal::thread_safe_i2c_storage``
+- class ``hal::thread_safe_i2c_storage<hal::i2c>``
+
+
+v6: Add hal::basic\_lap\_counter for 64-bit totals (#141)
+---------------------------------------------------------
+
+Commit `2847083 <https://github.com/libhal/libhal-util/commit/284708373461766cc367e820be042dc0d769d227>`__, 2026-11-29
+
+Added
+^^^^^
+
+- class :cpp:any:`hal::basic_lap_counter`
+
+Removed
+^^^^^^^
+
+- class ``hal::lap_counter``
+
+
+v6: Replace hal::map() with a template hal::rescale() (#143)
+------------------------------------------------------------
+
+Commit `13f3fd2 <https://github.com/libhal/libhal-util/commit/13f3fd29dd60723b54aab9e3f534cb879057dcf7>`__, 2026-11-29
+
+Added
+^^^^^
+
+- struct :cpp:any:`hal::range`
+- typedef :cpp:any:`hal::rescale_t`
+
+
+v6: Use import std (#139)
+-------------------------
+
+Commit `c4d34f5 <https://github.com/libhal/libhal-util/commit/c4d34f57e1a6b4f7082214779833da8b847ffc05>`__, 2026-11-26
+
+Changed
+^^^^^^^
+
+- struct :cpp:any:`hal::bit_limits`
+
+  .. code-block:: diff
+
+     - template<size_t BitWidth, std::integral int_t> struct bit_limits
+     + template<std::size_t BitWidth, std::integral int_t> struct bit_limits
+
+- struct :cpp:any:`hal::byte_mask`
+
+  .. code-block:: diff
+
+     - template<size_t ByteIndex1, size_t ByteIndex2 = ByteIndex1> struct byte_mask
+     + template<std::size_t ByteIndex1, std::size_t ByteIndex2 = ByteIndex1> struct byte_mask
+
+- function :cpp:any:`hal::generate_field_of_ones`
+
+  .. code-block:: diff
+
+     - template<size_t BitWidth, std::integral T> T generate_field_of_ones()
+     + template<std::size_t BitWidth, std::integral T> T generate_field_of_ones()
+
+- class :cpp:any:`hal::overflow_counter`
+
+  .. code-block:: diff
+
+     - template<size_t count_bit_width = 32> class overflow_counter
+     + template<std::size_t count_bit_width = 32> class overflow_counter
+

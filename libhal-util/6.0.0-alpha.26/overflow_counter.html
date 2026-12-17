@@ -45,7 +45,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://libhal.github.io/api/libhal-util/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.0.0-alpha.25';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.0.0-alpha.26';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             false;
         </script>
@@ -241,6 +241,13 @@
   <ul class="bd-navbar-elements navbar-nav">
     
 <li class="nav-item ">
+  <a class="nav-link nav-internal" href="api_changes.html">
+    API changes
+  </a>
+</li>
+
+
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="can.html">
     can
   </a>
@@ -267,13 +274,6 @@
   </a>
 </li>
 
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="lambda.html">
-    lambda adapters
-  </a>
-</li>
-
             <li class="nav-item dropdown">
                 <button class="btn dropdown-toggle nav-item" type="button"
                 data-bs-toggle="dropdown" aria-expanded="false"
@@ -282,6 +282,13 @@
                 </button>
                 <ul id="pst-nav-more-links" class="dropdown-menu">
                     
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="lambda.html">
+    lambda adapters
+  </a>
+</li>
+
+
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="serial.html">
     serial
@@ -480,6 +487,13 @@
 <nav>
   <ul class="bd-navbar-elements navbar-nav">
     
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="api_changes.html">
+    API changes
+  </a>
+</li>
+
+
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="can.html">
     can
@@ -764,7 +778,7 @@ The interrupt must run at least once per lap: a lap that finishes while the flag
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4I_NSt17unsigned_integralEENK3hal17basic_lap_counter5totalE5Count4LapsRRN3hal8callableIFbvEEERRN3hal8callableIFN3hal3u32EvEEE">
-<span id="_CPPv3I_NSt17unsigned_integralEENK3hal17basic_lap_counter5totalE4LapsRRN3hal8callableIFbvEEERRN3hal8callableIFN3hal3u32EvEEE"></span><span id="_CPPv2I_NSt17unsigned_integralEENK3hal17basic_lap_counter5totalE4LapsRRN3hal8callableIFbvEEERRN3hal8callableIFN3hal3u32EvEEE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">unsigned_integral</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Count</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I_NSt17unsigned_integralEEN3hal17basic_lap_counterE" title="hal::basic_lap_counter::Laps"><span class="n"><span class="pre">Laps</span></span></a><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="classhal_1_1basic__lap__counter_1a9dee7c5fd3292fbc875ef3488cb43d46"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I_NSt17unsigned_integralEENK3hal17basic_lap_counter5totalE5Count4LapsRRN3hal8callableIFbvEEERRN3hal8callableIFN3hal3u32EvEEE" title="hal::basic_lap_counter::total::Count"><span class="n"><span class="pre">Count</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">total</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4I_NSt17unsigned_integralEEN3hal17basic_lap_counterE" title="hal::basic_lap_counter::Laps"><span class="n"><span class="pre">Laps</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_lap_length</span></span>, <span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">callable</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">bool</span></span><span class="p"><span class="pre">(</span></span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="k"><span class="pre">auto</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_lap_finished</span></span>, <span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">callable</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">u32</span></span><span class="p"><span class="pre">(</span></span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="k"><span class="pre">auto</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_position_in_lap</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4I_NSt17unsigned_integralEENK3hal17basic_lap_counter5totalE5Count4LapsRRN3hal8callableIFbvEEERRN3hal8callableIFN3hal3u32EvEEE" title="Link to this definition">#</a><br /></dt>
+<span id="_CPPv3I_NSt17unsigned_integralEENK3hal17basic_lap_counter5totalE4LapsRRN3hal8callableIFbvEEERRN3hal8callableIFN3hal3u32EvEEE"></span><span id="_CPPv2I_NSt17unsigned_integralEENK3hal17basic_lap_counter5totalE4LapsRRN3hal8callableIFbvEEERRN3hal8callableIFN3hal3u32EvEEE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">unsigned_integral</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Count</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I_NSt17unsigned_integralEEN3hal17basic_lap_counterE" title="hal::basic_lap_counter::Laps"><span class="n"><span class="pre">Laps</span></span></a><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="classhal_1_1basic__lap__counter_1a9dee7c5fd3292fbc875ef3488cb43d46"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I_NSt17unsigned_integralEENK3hal17basic_lap_counter5totalE5Count4LapsRRN3hal8callableIFbvEEERRN3hal8callableIFN3hal3u32EvEEE" title="hal::basic_lap_counter::total::Count"><span class="n"><span class="pre">Count</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">total</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4I_NSt17unsigned_integralEEN3hal17basic_lap_counterE" title="hal::basic_lap_counter::Laps"><span class="n"><span class="pre">Laps</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_lap_length</span></span>, <span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">callable</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">bool</span></span><span class="p"><span class="pre">(</span></span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="k"><span class="pre">auto</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_lap_finished</span></span>, <span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">callable</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference external" href="https://libhal.github.io/api/libhal/main/units.html#_CPPv4N3hal3u32E" title="(in libhal)"><span class="n"><span class="pre">u32</span></span></a><span class="p"><span class="pre">(</span></span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="k"><span class="pre">auto</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_position_in_lap</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4I_NSt17unsigned_integralEENK3hal17basic_lap_counter5totalE5Count4LapsRRN3hal8callableIFbvEEERRN3hal8callableIFN3hal3u32EvEEE" title="Link to this definition">#</a><br /></dt>
 <dd><p>Read the total count since <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1basic__lap__counter_1ad24d01f0cf7f992a86eb16070cab0a8c"><span class="std std-ref"><span class="pre">reset()</span></span></a></code>. </p>
 <p>The result is a total the count actually had at some moment during the call, so results never go backwards. The position may move between reads. One read is the lap count, the flag, the position, the flag again and the lap count again:</p>
 <p><ul class="simple">
@@ -810,7 +824,7 @@ The interrupt must run at least once per lap: a lap that finishes while the flag
 
 <dl class="cpp type">
 <dt class="sig sig-object cpp" id="_CPPv411lap_counter">
-<span id="_CPPv311lap_counter"></span><span id="_CPPv211lap_counter"></span><span class="target" id="group__OverflowCounter_1ga618dcf2597a55350f41e5fa39f64f3d3"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">lap_counter</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">basic_lap_counter</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">u32</span></span><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv411lap_counter" title="Link to this definition">#</a><br /></dt>
+<span id="_CPPv311lap_counter"></span><span id="_CPPv211lap_counter"></span><span class="target" id="group__OverflowCounter_1ga618dcf2597a55350f41e5fa39f64f3d3"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">lap_counter</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">basic_lap_counter</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference external" href="https://libhal.github.io/api/libhal/main/units.html#_CPPv4N3hal3u32E" title="(in libhal)"><span class="n"><span class="pre">u32</span></span></a><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv411lap_counter" title="Link to this definition">#</a><br /></dt>
 <dd><p>A <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1basic__lap__counter"><span class="std std-ref"><span class="pre">hal::basic_lap_counter</span></span></a></code> with a 32-bit lap count, for 32-bit totals. </p>
 </dd></dl>
 
