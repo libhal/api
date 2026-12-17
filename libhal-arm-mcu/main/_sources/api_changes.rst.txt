@@ -3,6 +3,34 @@ API changes
 
 The newest commits that changed the public API, newest first.
 
+v2 Build every CAN interface from the CAN driver (#314)
+-------------------------------------------------------
+
+Commit `a5adecf <https://github.com/libhal/libhal-arm-mcu/commit/a5adecf16949da95cc38e7a1d23b4a845bb36837>`__, 2026-12-16
+
+Added
+^^^^^
+
+- class :cpp:any:`hal::stm32f1::can::transceiver`
+
+Changed
+^^^^^^^
+
+- class :cpp:any:`hal::stm32f1::can`
+
+  .. code-block:: diff
+
+     - class can final : public hal::can_transceiver
+     + class can final
+
+- function :cpp:any:`hal::stm32f1::can::can`
+
+  .. code-block:: diff
+
+     - can(hal::ref<hal::basic_lock> p_lock, std::span<hal::can_message> p_buffer, can_settings const& p_settings = {})
+     + explicit can(hal::ref<hal::basic_lock> p_lock, can_settings const& p_settings = {})
+
+
 Port the STM32F1 USB driver to v2 (#297)
 ----------------------------------------
 
@@ -385,21 +413,4 @@ Removed
 - variable ``hal::stm32f1::pin_remap::tim2_rempap``
 - variable ``hal::stm32f1::pin_remap::tim3_rempap``
 - variable ``hal::stm32f1::pin_remap::tim4_rempap``
-
-
-v2 Port the STM32F1 timer PWM (#277)
-------------------------------------
-
-Commit `d7c09e5 <https://github.com/libhal/libhal-arm-mcu/commit/d7c09e5c0488c1137428ddd93b1b8337ee511013>`__, 2026-11-29
-
-Added
-^^^^^
-
-- function :cpp:any:`hal::stm32_generic::pwm::hold_updates`
-- function :cpp:any:`hal::stm32_generic::pwm::read_period`
-- function :cpp:any:`hal::stm32_generic::pwm::resume_updates`
-- variable :cpp:any:`hal::stm32_generic::timer_bits::control::update_disable`
-- class :cpp:any:`hal::stm32f1::pwm`
-- class :cpp:any:`hal::stm32f1::pwm_base`
-- struct :cpp:any:`hal::stm32f1::pwm_settings`
 
