@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>API changes &#8212; libhal  documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="_static/extra.css?v=e42c4877" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'api_changes';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://libhal.github.io/api/libhal/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '5.0.0-alpha.39';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="_static/favicon.ico"/>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="analog" href="analog.html" />
+    <link rel="prev" title="libhal v5 API documentation" href="index.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/logo.png" class="logo__image only-light" alt="libhal  documentation - Home"/>
+    <img src="_static/logo.png" class="logo__image only-dark pst-js-only" alt="libhal  documentation - Home"/>
+  
+  
+</a></div>
+    
+      <div class="navbar-item">
+<nav class="navbar-nav">
+  <p
+    class="sidebar-header-items__title"
+    role="heading"
+    aria-level="2"
+    aria-label="Site Navigation"
+  ></p>
+  <ul class="bd-navbar-elements navbar-nav">
+    <li class="nav-item">
+      <a class="nav-link nav-external" href="https://libhal.github.io/api/">
+        All API docs
+      </a>
+    </li>
+    <li class="nav-item dropdown">
+      <button
+        class="btn dropdown-toggle nav-item"
+        type="button"
+        data-bs-toggle="dropdown"
+        aria-expanded="false"
+        aria-controls="pst-nav-more-links"
+      >
+        Guides
+      </button>
+      <ul id="pst-nav-more-links" class="dropdown-menu">
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/"
+          >
+            🏡 Introduction
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/getting_started/"
+          >
+            🚀 Getting Started
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/user_guide/fundamentals/"
+          >
+            📖 User Guide
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/contributor_guide/philosophy/"
+          >
+            📚 Contributor Guides
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/project_information/status/"
+          >
+            📊 Project Information
+          </a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</nav></div>
+    
+      <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
+    API changes
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="analog.html">
+    analog
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="can.html">
+    can
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="gpio.html">
+    gpio
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="i2c.html">
+    i2c
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="interrupts.html">
+    interrupts
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="memory_copier.html">
+    memory copier
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="motor.html">
+    motor
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="pwm.html">
+    pwm
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="sensors.html">
+    sensors
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="serial.html">
+    serial
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="servo.html">
+    servo
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="spi.html">
+    spi
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="steady_clock.html">
+    steady clock
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="usb.html">
+    usb
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="lifetime.html">
+    lifetime
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="lock.html">
+    lock
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="memory.html">
+    memory
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="subscription.html">
+    subscription
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="waiter.html">
+    waiter
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="hal.html">
+    hal
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="containers.html">
+    containers
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="error.html">
+    error
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="functional.html">
+    functional
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="units.html">
+    units
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+    <div class="navbar-persistent--mobile">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
+    API changes
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="analog.html">
+    analog
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="can.html">
+    can
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="gpio.html">
+    gpio
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="i2c.html">
+    i2c
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="interrupts.html">
+    interrupts
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="memory_copier.html">
+    memory copier
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="motor.html">
+    motor
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="pwm.html">
+    pwm
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="sensors.html">
+    sensors
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="serial.html">
+    serial
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="servo.html">
+    servo
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="spi.html">
+    spi
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="steady_clock.html">
+    steady clock
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="usb.html">
+    usb
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="lifetime.html">
+    lifetime
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="lock.html">
+    lock
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="memory.html">
+    memory
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="subscription.html">
+    subscription
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="waiter.html">
+    waiter
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="hal.html">
+    hal
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="containers.html">
+    containers
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="error.html">
+    error
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="functional.html">
+    functional
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="units.html">
+    units
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"></div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">API changes</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="api-changes">
+<h1>API changes<a class="headerlink" href="#api-changes" title="Link to this heading">#</a></h1>
+<p>This version starts a new API, so this page lists the whole API.
+Members are in the docs of each class.</p>
+<section id="api">
+<h2>API<a class="headerlink" href="#api" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>typedef <a class="reference internal" href="units.html#_CPPv4N3hal12accelerationE" title="hal::acceleration"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::acceleration</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="sensors.html#_CPPv4N3hal13accelerometerE" title="hal::accelerometer"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::accelerometer</span></code></a></p></li>
+<li><p>variable <a class="reference internal" href="waiter.html#_CPPv4N3hal22active_waiter_providerE" title="hal::active_waiter_provider"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::active_waiter_provider</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="analog.html#_CPPv4N3hal5adc16E" title="hal::adc16"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::adc16</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="analog.html#_CPPv4N3hal5adc24E" title="hal::adc24"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::adc24</span></code></a></p></li>
+<li><p>typedef <a class="reference internal" href="memory.html#_CPPv4N3hal9allocatorE" title="hal::allocator"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::allocator</span></code></a></p></li>
+<li><p>typedef <a class="reference internal" href="units.html#_CPPv4N3hal7amperesE" title="hal::amperes"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::amperes</span></code></a></p></li>
+<li><p>typedef <a class="reference internal" href="units.html#_CPPv4N3hal16angular_velocityE" title="hal::angular_velocity"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::angular_velocity</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="sensors.html#_CPPv4N3hal23angular_velocity_sensorE" title="hal::angular_velocity_sensor"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::angular_velocity_sensor</span></code></a></p></li>
+<li><p>struct <a class="reference internal" href="error.html#_CPPv4N3hal22argument_out_of_domainE" title="hal::argument_out_of_domain"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::argument_out_of_domain</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="lock.html#_CPPv4N3hal10basic_lockE" title="hal::basic_lock"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::basic_lock</span></code></a></p></li>
+<li><p>concept <a class="reference internal" href="lock.html#_CPPv4I0EN3hal14basic_lockableE" title="hal::basic_lockable"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::basic_lockable</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="servo.html#_CPPv4N3hal11basic_servoE" title="hal::basic_servo"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::basic_servo</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="waiter.html#_CPPv4N3hal15blocking_waiterE" title="hal::blocking_waiter"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::blocking_waiter</span></code></a></p></li>
+<li><p>struct <a class="reference internal" href="error.html#_CPPv4N3hal11broken_pipeE" title="hal::broken_pipe"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::broken_pipe</span></code></a></p></li>
+<li><p>function <a class="reference internal" href="waiter.html#_CPPv4N3hal30busy_wait_without_yielding_forER12steady_clock13time_duration" title="hal::busy_wait_without_yielding_for"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::busy_wait_without_yielding_for()</span></code></a></p></li>
+<li><p>typedef <a class="reference internal" href="units.html#_CPPv4N3hal4byteE" title="hal::byte"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::byte</span></code></a></p></li>
+<li><p>concept <a class="reference internal" href="functional.html#_CPPv4I00EN3hal8callableE" title="hal::callable"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::callable</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="can.html#_CPPv4N3hal15can_bus_managerE" title="hal::can_bus_manager"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::can_bus_manager</span></code></a></p></li>
+<li><p>struct <a class="reference internal" href="can.html#_CPPv4N3hal20can_bus_off_callbackE" title="hal::can_bus_off_callback"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::can_bus_off_callback</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="can.html#_CPPv4I0EN3hal10can_filterE" title="hal::can_filter"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::can_filter</span></code></a></p></li>
+<li><p>typedef <a class="reference internal" href="can.html#_CPPv4N3hal17can_id_ext_filterE" title="hal::can_id_ext_filter"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::can_id_ext_filter</span></code></a></p></li>
+<li><p>typedef <a class="reference internal" href="can.html#_CPPv4N3hal13can_id_filterE" title="hal::can_id_filter"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::can_id_filter</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="can.html#_CPPv4N3hal13can_interruptE" title="hal::can_interrupt"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::can_interrupt</span></code></a></p></li>
+<li><p>struct <a class="reference internal" href="can.html#_CPPv4N3hal8can_maskE" title="hal::can_mask"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::can_mask</span></code></a></p></li>
+<li><p>struct <a class="reference internal" href="can.html#_CPPv4N3hal12can_mask_extE" title="hal::can_mask_ext"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::can_mask_ext</span></code></a></p></li>
+<li><p>typedef <a class="reference internal" href="can.html#_CPPv4N3hal19can_mask_ext_filterE" title="hal::can_mask_ext_filter"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::can_mask_ext_filter</span></code></a></p></li>
+<li><p>typedef <a class="reference internal" href="can.html#_CPPv4N3hal15can_mask_filterE" title="hal::can_mask_filter"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::can_mask_filter</span></code></a></p></li>
+<li><p>struct <a class="reference internal" href="can.html#_CPPv4N3hal11can_messageE" title="hal::can_message"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::can_message</span></code></a></p></li>
+<li><p>enum <a class="reference internal" href="can.html#_CPPv4N3hal22can_message_acceptanceE" title="hal::can_message_acceptance"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::can_message_acceptance</span></code></a></p></li>
+<li><p>variable <a class="reference internal" href="can.html#_CPPv4N3hal16can_message_sizeE" title="hal::can_message_size"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::can_message_size</span></code></a></p></li>
+<li><p>struct <a class="reference internal" href="can.html#_CPPv4N3hal9can_rangeE" title="hal::can_range"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::can_range</span></code></a></p></li>
+<li><p>struct <a class="reference internal" href="can.html#_CPPv4N3hal13can_range_extE" title="hal::can_range_ext"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::can_range_ext</span></code></a></p></li>
+<li><p>typedef <a class="reference internal" href="can.html#_CPPv4N3hal20can_range_ext_filterE" title="hal::can_range_ext_filter"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::can_range_ext_filter</span></code></a></p></li>
+<li><p>typedef <a class="reference internal" href="can.html#_CPPv4N3hal16can_range_filterE" title="hal::can_range_filter"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::can_range_filter</span></code></a></p></li>
+<li><p>struct <a class="reference internal" href="can.html#_CPPv4N3hal20can_receive_callbackE" title="hal::can_receive_callback"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::can_receive_callback</span></code></a></p></li>
+<li><p>struct <a class="reference internal" href="can.html#_CPPv4N3hal18can_receive_filterE" title="hal::can_receive_filter"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::can_receive_filter</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="can.html#_CPPv4N3hal15can_transceiverE" title="hal::can_transceiver"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::can_transceiver</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="containers.html#_CPPv4I0EN3hal13circular_spanE" title="hal::circular_span"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::circular_span</span></code></a></p></li>
+<li><p>typedef <a class="reference internal" href="units.html#_CPPv4N3hal12common_rep_tE" title="hal::common_rep_t"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::common_rep_t</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="sensors.html#_CPPv4N3hal14current_sensorE" title="hal::current_sensor"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::current_sensor</span></code></a></p></li>
+<li><p>function <a class="reference internal" href="waiter.html#_CPPv4N3hal14current_waiterEv" title="hal::current_waiter"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::current_waiter()</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="analog.html#_CPPv4N3hal5dac16E" title="hal::dac16"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::dac16</span></code></a></p></li>
+<li><p>struct <a class="reference internal" href="error.html#_CPPv4N3hal23device_or_resource_busyE" title="hal::device_or_resource_busy"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::device_or_resource_busy</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="sensors.html#_CPPv4N3hal15distance_sensorE" title="hal::distance_sensor"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::distance_sensor</span></code></a></p></li>
+<li><p>enum <a class="reference internal" href="interrupts.html#_CPPv4N3hal12edge_triggerE" title="hal::edge_trigger"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::edge_trigger</span></code></a></p></li>
+<li><p>struct <a class="reference internal" href="interrupts.html#_CPPv4N3hal23edge_triggered_callbackE" title="hal::edge_triggered_callback"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::edge_triggered_callback</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="interrupts.html#_CPPv4N3hal24edge_triggered_interruptE" title="hal::edge_triggered_interrupt"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::edge_triggered_interrupt</span></code></a></p></li>
+<li><p>variable <a class="reference internal" href="error.html#_CPPv4I_DpDaEN3hal5error14invalid_optionE" title="hal::error::invalid_option"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::error::invalid_option</span></code></a></p></li>
+<li><p>struct <a class="reference internal" href="error.html#_CPPv4I_DpDaEN3hal5error16invalid_option_tE" title="hal::error::invalid_option_t"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::error::invalid_option_t</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="error.html#_CPPv4N3hal9exceptionE" title="hal::exception"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::exception</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="error.html#_CPPv4N3hal23exception_abi_origin_v0E" title="hal::exception_abi_origin_v0"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::exception_abi_origin_v0</span></code></a></p></li>
+<li><p>concept <a class="reference internal" href="lifetime.html#_CPPv4I00EN3hal10factory_ofE" title="hal::factory_of"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::factory_of</span></code></a></p></li>
+<li><p>typedef <a class="reference internal" href="lifetime.html#_CPPv4I00EN3hal15factory_owner_tE" title="hal::factory_owner_t"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::factory_owner_t</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="servo.html#_CPPv4N3hal14feedback_servoE" title="hal::feedback_servo"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::feedback_servo</span></code></a></p></li>
+<li><p>function <a class="reference internal" href="waiter.html#_CPPv4N3hal19get_waiter_providerEv" title="hal::get_waiter_provider"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::get_waiter_provider()</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="sensors.html#_CPPv4N3hal9gyroscopeE" title="hal::gyroscope"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::gyroscope</span></code></a></p></li>
+<li><p>function <a class="reference internal" href="error.html#_CPPv4N3hal4haltEv" title="hal::halt"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::halt()</span></code></a></p></li>
+<li><p>typedef <a class="reference internal" href="units.html#_CPPv4N3hal5hertzE" title="hal::hertz"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::hertz</span></code></a></p></li>
+<li><p>typedef <a class="reference internal" href="units.html#_CPPv4N3hal3i16E" title="hal::i16"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::i16</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="i2c.html#_CPPv4N3hal3i2cE" title="hal::i2c"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::i2c</span></code></a></p></li>
+<li><p>struct <a class="reference internal" href="i2c.html#_CPPv4N3hal12i2c_settingsE" title="hal::i2c_settings"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::i2c_settings</span></code></a></p></li>
+<li><p>typedef <a class="reference internal" href="units.html#_CPPv4N3hal3i32E" title="hal::i32"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::i32</span></code></a></p></li>
+<li><p>typedef <a class="reference internal" href="units.html#_CPPv4N3hal3i64E" title="hal::i64"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::i64</span></code></a></p></li>
+<li><p>typedef <a class="reference internal" href="units.html#_CPPv4N3hal2i8E" title="hal::i8"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::i8</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="gpio.html#_CPPv4N3hal9input_pinE" title="hal::input_pin"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::input_pin</span></code></a></p></li>
+<li><p>concept <a class="reference internal" href="functional.html#_CPPv4I00DpEN3hal19invocable_returningE" title="hal::invocable_returning"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::invocable_returning</span></code></a></p></li>
+<li><p>struct <a class="reference internal" href="error.html#_CPPv4N3hal8io_errorE" title="hal::io_error"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::io_error</span></code></a></p></li>
+<li><p>typedef <a class="reference internal" href="units.html#_CPPv4N3hal4iptrE" title="hal::iptr"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::iptr</span></code></a></p></li>
+<li><p>typedef <a class="reference internal" href="units.html#_CPPv4N3hal5isizeE" title="hal::isize"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::isize</span></code></a></p></li>
+<li><p>typedef <a class="reference internal" href="units.html#_CPPv4N3hal6kelvinE" title="hal::kelvin"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::kelvin</span></code></a></p></li>
+<li><p>concept <a class="reference internal" href="lock.html#_CPPv4I0EN3hal8lockableE" title="hal::lockable"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::lockable</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="sensors.html#_CPPv4N3hal12magnetometerE" title="hal::magnetometer"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::magnetometer</span></code></a></p></li>
+<li><p>function <a class="reference internal" href="lifetime.html#_CPPv4I0DpEN3hal10make_ownerE5ownerI1TENSt3pmr21polymorphic_allocatorIEEDpRR4Args" title="hal::make_owner"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::make_owner()</span></code></a></p></li>
+<li><p>function <a class="reference internal" href="lifetime.html#_CPPv4I00EN3hal15make_owner_fromE15factory_owner_tI1T1FENSt3pmr21polymorphic_allocatorIEE1F" title="hal::make_owner_from"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::make_owner_from()</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="memory_copier.html#_CPPv4N3hal13memory_copierE" title="hal::memory_copier"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::memory_copier</span></code></a></p></li>
+<li><p>struct <a class="reference internal" href="error.html#_CPPv4N3hal12message_sizeE" title="hal::message_size"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::message_size</span></code></a></p></li>
+<li><p>typedef <a class="reference internal" href="units.html#_CPPv4N3hal6metersE" title="hal::meters"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::meters</span></code></a></p></li>
+<li><p>typedef <a class="reference internal" href="units.html#_CPPv4N3hal13micro_gravityE" title="hal::micro_gravity"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::micro_gravity</span></code></a></p></li>
+<li><p>typedef <a class="reference internal" href="units.html#_CPPv4N3hal12microamperesE" title="hal::microamperes"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::microamperes</span></code></a></p></li>
+<li><p>typedef <a class="reference internal" href="units.html#_CPPv4N3hal12microdegreesE" title="hal::microdegrees"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::microdegrees</span></code></a></p></li>
+<li><p>typedef <a class="reference internal" href="units.html#_CPPv4N3hal23microdegrees_per_secondE" title="hal::microdegrees_per_second"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::microdegrees_per_second</span></code></a></p></li>
+<li><p>typedef <a class="reference internal" href="units.html#_CPPv4N3hal11micrometersE" title="hal::micrometers"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::micrometers</span></code></a></p></li>
+<li><p>typedef <a class="reference internal" href="units.html#_CPPv4N3hal18micronewton_metersE" title="hal::micronewton_meters"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::micronewton_meters</span></code></a></p></li>
+<li><p>typedef <a class="reference internal" href="units.html#_CPPv4N3hal10microvoltsE" title="hal::microvolts"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::microvolts</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="motor.html#_CPPv4N3hal5motorE" title="hal::motor"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::motor</span></code></a></p></li>
+<li><p>typedef <a class="reference internal" href="units.html#_CPPv4N3hal10nanokelvinE" title="hal::nanokelvin"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::nanokelvin</span></code></a></p></li>
+<li><p>typedef <a class="reference internal" href="units.html#_CPPv4N3hal10nanoteslasE" title="hal::nanoteslas"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::nanoteslas</span></code></a></p></li>
+<li><p>typedef <a class="reference internal" href="units.html#_CPPv4N3hal12newton_meterE" title="hal::newton_meter"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::newton_meter</span></code></a></p></li>
+<li><p>struct <a class="reference internal" href="lifetime.html#_CPPv4N3hal17no_bare_new_mixinE" title="hal::no_bare_new_mixin"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::no_bare_new_mixin</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="lifetime.html#_CPPv4I0EN3hal10no_destroyE" title="hal::no_destroy"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::no_destroy</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="lock.html#_CPPv4N3hal10no_op_lockE" title="hal::no_op_lock"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::no_op_lock</span></code></a></p></li>
+<li><p>struct <a class="reference internal" href="error.html#_CPPv4N3hal14no_such_deviceE" title="hal::no_such_device"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::no_such_device</span></code></a></p></li>
+<li><p>struct <a class="reference internal" href="error.html#_CPPv4N3hal13not_connectedE" title="hal::not_connected"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::not_connected</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="waiter.html#_CPPv4N3hal8notifierE" title="hal::notifier"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::notifier</span></code></a></p></li>
+<li><p>struct <a class="reference internal" href="error.html#_CPPv4N3hal23operation_not_permittedE" title="hal::operation_not_permitted"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::operation_not_permitted</span></code></a></p></li>
+<li><p>struct <a class="reference internal" href="error.html#_CPPv4N3hal23operation_not_supportedE" title="hal::operation_not_supported"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::operation_not_supported</span></code></a></p></li>
+<li><p>function <code class="docutils literal notranslate"><span class="pre">hal::operator&amp;</span></code></p></li>
+<li><p>function <code class="docutils literal notranslate"><span class="pre">hal::operator|</span></code></p></li>
+<li><p>struct <a class="reference internal" href="error.html#_CPPv4N3hal12out_of_rangeE" title="hal::out_of_range"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::out_of_range</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="gpio.html#_CPPv4N3hal10output_pinE" title="hal::output_pin"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::output_pin</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="lifetime.html#_CPPv4I0EN3hal5ownerE" title="hal::owner"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::owner</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="memory.html#_CPPv4I0EN3hal5pimplE" title="hal::pimpl"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::pimpl</span></code></a></p></li>
+<li><p>enum <a class="reference internal" href="units.html#_CPPv4N3hal12pin_resistorE" title="hal::pin_resistor"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::pin_resistor</span></code></a></p></li>
+<li><p>struct <a class="reference internal" href="gpio.html#_CPPv4N3hal12pin_settingsE" title="hal::pin_settings"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::pin_settings</span></code></a></p></li>
+<li><p>concept <a class="reference internal" href="lifetime.html#_CPPv4I00EN3hal22pointer_convertible_toE" title="hal::pointer_convertible_to"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::pointer_convertible_to</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="lock.html#_CPPv4N3hal13pollable_lockE" title="hal::pollable_lock"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::pollable_lock</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="pwm.html#_CPPv4N3hal5pwm16E" title="hal::pwm16"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::pwm16</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="pwm.html#_CPPv4N3hal13pwm16_channelE" title="hal::pwm16_channel"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::pwm16_channel</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="pwm.html#_CPPv4N3hal18pwm16_channel_viewE" title="hal::pwm16_channel_view"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::pwm16_channel_view</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="spi.html#_CPPv4N3hal11raw_spi_busE" title="hal::raw_spi_bus"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::raw_spi_bus</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="lifetime.html#_CPPv4I0EN3hal3refE" title="hal::ref"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::ref</span></code></a></p></li>
+<li><p>struct <a class="reference internal" href="error.html#_CPPv4N3hal30resource_unavailable_try_againE" title="hal::resource_unavailable_try_again"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::resource_unavailable_try_again</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="lifetime.html#_CPPv4I0EN3hal8reusableE" title="hal::reusable"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::reusable</span></code></a></p></li>
+<li><p>struct <a class="reference internal" href="lifetime.html#_CPPv4N3hal13reusable_busyE" title="hal::reusable_busy"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::reusable_busy</span></code></a></p></li>
+<li><p>typedef <a class="reference internal" href="units.html#_CPPv4N3hal11revolutionsE" title="hal::revolutions"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::revolutions</span></code></a></p></li>
+<li><p>struct <a class="reference internal" href="sensors.html#_CPPv4N3hal14rotation_scaleE" title="hal::rotation_scale"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::rotation_scale</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="sensors.html#_CPPv4N3hal15rotation_sensorE" title="hal::rotation_sensor"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::rotation_sensor</span></code></a></p></li>
+<li><p>typedef <a class="reference internal" href="units.html#_CPPv4N3hal3rpmE" title="hal::rpm"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::rpm</span></code></a></p></li>
+<li><p>struct <a class="reference internal" href="units.html#_CPPv4I0EN3hal5scaleE" title="hal::scale"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::scale</span></code></a></p></li>
+<li><p>concept <a class="reference internal" href="units.html#_CPPv4I0EN3hal21sensor_conversion_repE" title="hal::sensor_conversion_rep"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::sensor_conversion_rep</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="serial.html#_CPPv4N3hal6serialE" title="hal::serial"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::serial</span></code></a></p></li>
+<li><p>enum <a class="reference internal" href="serial.html#_CPPv4N3hal12serial_eventE" title="hal::serial_event"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::serial_event</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="serial.html#_CPPv4N3hal16serial_interruptE" title="hal::serial_interrupt"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::serial_interrupt</span></code></a></p></li>
+<li><p>struct <a class="reference internal" href="serial.html#_CPPv4N3hal23serial_receive_callbackE" title="hal::serial_receive_callback"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::serial_receive_callback</span></code></a></p></li>
+<li><p>function <a class="reference internal" href="waiter.html#_CPPv4N3hal19set_waiter_providerE15waiter_provider" title="hal::set_waiter_provider"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::set_waiter_provider()</span></code></a></p></li>
+<li><p>function <a class="reference internal" href="waiter.html#_CPPv4N3hal9sleep_forE13time_duration" title="hal::sleep_for"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::sleep_for()</span></code></a></p></li>
+<li><p>concept <a class="reference internal" href="containers.html#_CPPv4I00EN3hal18span_constructibleE" title="hal::span_constructible"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::span_constructible</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="units.html#_CPPv4I_NSt15signed_integralEEN3hal8spercentE" title="hal::spercent"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::spercent</span></code></a></p></li>
+<li><p>typedef <a class="reference internal" href="units.html#_CPPv4N3hal10spercent16E" title="hal::spercent16"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::spercent16</span></code></a></p></li>
+<li><p>typedef <a class="reference internal" href="units.html#_CPPv4N3hal10spercent32E" title="hal::spercent32"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::spercent32</span></code></a></p></li>
+<li><p>typedef <a class="reference internal" href="units.html#_CPPv4N3hal9spercent8E" title="hal::spercent8"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::spercent8</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="spi.html#_CPPv4N3hal15spi_bus_channelE" title="hal::spi_bus_channel"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::spi_bus_channel</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="spi.html#_CPPv4I0EN3hal15spi_bus_managerE" title="hal::spi_bus_manager"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::spi_bus_manager</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="spi.html#_CPPv4N3hal20spi_bus_manager_baseE" title="hal::spi_bus_manager_base"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::spi_bus_manager_base</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="spi.html#_CPPv4N3hal11spi_channelE" title="hal::spi_channel"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::spi_channel</span></code></a></p></li>
+<li><p>enum <a class="reference internal" href="spi.html#_CPPv4N3hal8spi_modeE" title="hal::spi_mode"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::spi_mode</span></code></a></p></li>
+<li><p>struct <a class="reference internal" href="spi.html#_CPPv4N3hal12spi_settingsE" title="hal::spi_settings"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::spi_settings</span></code></a></p></li>
+<li><p>struct <a class="reference internal" href="units.html#_CPPv4N3hal16standard_gravityE" title="hal::standard_gravity"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::standard_gravity</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="lifetime.html#_CPPv4I0EN3hal10static_refE" title="hal::static_ref"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::static_ref</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="steady_clock.html#_CPPv4N3hal12steady_clockE" title="hal::steady_clock"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::steady_clock</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="subscription.html#_CPPv4N3hal12subscriptionE" title="hal::subscription"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::subscription</span></code></a></p></li>
+<li><p>struct <a class="reference internal" href="subscription.html#_CPPv4N3hal17subscription_busyE" title="hal::subscription_busy"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::subscription_busy</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="sensors.html#_CPPv4N3hal18temperature_sensorE" title="hal::temperature_sensor"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::temperature_sensor</span></code></a></p></li>
+<li><p>typedef <a class="reference internal" href="units.html#_CPPv4N3hal6teslasE" title="hal::teslas"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::teslas</span></code></a></p></li>
+<li><p>function <a class="reference internal" href="pwm.html#_CPPv4N3hal26throw_channel_out_of_rangeEPKv" title="hal::throw_channel_out_of_range"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::throw_channel_out_of_range()</span></code></a></p></li>
+<li><p>typedef <a class="reference internal" href="units.html#_CPPv4N3hal13time_durationE" title="hal::time_duration"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::time_duration</span></code></a></p></li>
+<li><p>struct <a class="reference internal" href="interrupts.html#_CPPv4N3hal14timed_callbackE" title="hal::timed_callback"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::timed_callback</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="interrupts.html#_CPPv4N3hal15timed_interruptE" title="hal::timed_interrupt"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::timed_interrupt</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="lock.html#_CPPv4N3hal10timed_lockE" title="hal::timed_lock"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::timed_lock</span></code></a></p></li>
+<li><p>concept <a class="reference internal" href="lock.html#_CPPv4I0EN3hal14timed_lockableE" title="hal::timed_lockable"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::timed_lockable</span></code></a></p></li>
+<li><p>struct <a class="reference internal" href="error.html#_CPPv4N3hal9timed_outE" title="hal::timed_out"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::timed_out</span></code></a></p></li>
+<li><p>enum <a class="reference internal" href="interrupts.html#_CPPv4N3hal10timer_modeE" title="hal::timer_mode"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::timer_mode</span></code></a></p></li>
+<li><p>function <a class="reference internal" href="units.html#_CPPv4I_21sensor_conversion_repEN3hal10to_amperesE8quantityIN2si6ampereE3RepE12microamperes" title="hal::to_amperes"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::to_amperes()</span></code></a></p></li>
+<li><p>function <a class="reference internal" href="units.html#_CPPv4I_21sensor_conversion_repEN3hal10to_celsiusE14quantity_pointIN2si14degree_CelsiusEN2si9ice_pointE3RepE10nanokelvin" title="hal::to_celsius"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::to_celsius()</span></code></a></p></li>
+<li><p>function <a class="reference internal" href="units.html#_CPPv4I_21sensor_conversion_repEN3hal10to_degreesE8quantityIN7angular6degreeE3RepE12microdegrees" title="hal::to_degrees"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::to_degrees()</span></code></a></p></li>
+<li><p>function <a class="reference internal" href="units.html#_CPPv4I_21sensor_conversion_repEN3hal21to_degrees_per_secondE8quantityIXdvN7angular6degreeEN2si6secondEE3RepE23microdegrees_per_second" title="hal::to_degrees_per_second"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::to_degrees_per_second()</span></code></a></p></li>
+<li><p>function <a class="reference internal" href="units.html#_CPPv4I_21sensor_conversion_repEN3hal10to_gravityE8quantityI16standard_gravity3RepE13micro_gravity" title="hal::to_gravity"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::to_gravity()</span></code></a></p></li>
+<li><p>function <a class="reference internal" href="units.html#_CPPv4I_21sensor_conversion_repEN3hal9to_kelvinE8quantityIN2si6kelvinE3RepE10nanokelvin" title="hal::to_kelvin"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::to_kelvin()</span></code></a></p></li>
+<li><p>function <a class="reference internal" href="units.html#_CPPv4I_21sensor_conversion_repEN3hal9to_metersE8quantityIN2si5metreE3RepE11micrometers" title="hal::to_meters"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::to_meters()</span></code></a></p></li>
+<li><p>function <a class="reference internal" href="units.html#_CPPv4I_21sensor_conversion_repEN3hal28to_meters_per_second_squaredE8quantityIXdvN2si5metreEcl6squareN2si6secondEEE3RepE13micro_gravity" title="hal::to_meters_per_second_squared"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::to_meters_per_second_squared()</span></code></a></p></li>
+<li><p>function <a class="reference internal" href="units.html#_CPPv4I_21sensor_conversion_repEN3hal14to_microteslasE8quantityIN2si5microIN2si5teslaEEE3RepE10nanoteslas" title="hal::to_microteslas"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::to_microteslas()</span></code></a></p></li>
+<li><p>function <a class="reference internal" href="units.html#_CPPv4I_21sensor_conversion_repEN3hal16to_milli_gravityE8quantityIN2si5milliI16standard_gravityEE3RepE13micro_gravity" title="hal::to_milli_gravity"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::to_milli_gravity()</span></code></a></p></li>
+<li><p>function <a class="reference internal" href="units.html#_CPPv4I_21sensor_conversion_repEN3hal15to_milliamperesE8quantityIN2si5milliIN2si6ampereEEE3RepE12microamperes" title="hal::to_milliamperes"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::to_milliamperes()</span></code></a></p></li>
+<li><p>function <a class="reference internal" href="units.html#_CPPv4I_21sensor_conversion_repEN3hal14to_millikelvinE8quantityIN2si5milliIN2si6kelvinEEE3RepE10nanokelvin" title="hal::to_millikelvin"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::to_millikelvin()</span></code></a></p></li>
+<li><p>function <a class="reference internal" href="units.html#_CPPv4I_21sensor_conversion_repEN3hal14to_millimetersE8quantityIN2si5milliIN2si5metreEEE3RepE11micrometers" title="hal::to_millimeters"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::to_millimeters()</span></code></a></p></li>
+<li><p>function <a class="reference internal" href="units.html#_CPPv4I_21sensor_conversion_repEN3hal21to_millinewton_metersE8quantityIXmlN2si5milliIN2si6newtonEEEN2si5metreEE3RepE18micronewton_meters" title="hal::to_millinewton_meters"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::to_millinewton_meters()</span></code></a></p></li>
+<li><p>function <a class="reference internal" href="units.html#_CPPv4I_21sensor_conversion_repEN3hal13to_millivoltsE8quantityIN2si5milliIN2si4voltEEE3RepE10microvolts" title="hal::to_millivolts"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::to_millivolts()</span></code></a></p></li>
+<li><p>function <a class="reference internal" href="units.html#_CPPv4I_21sensor_conversion_repEN3hal16to_newton_metersE8quantityIXmlN2si6newtonEN2si5metreEE3RepE18micronewton_meters" title="hal::to_newton_meters"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::to_newton_meters()</span></code></a></p></li>
+<li><p>function <a class="reference internal" href="sensors.html#_CPPv4N3hal14to_revolutionsE3i6414rotation_scale" title="hal::to_revolutions"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::to_revolutions()</span></code></a></p></li>
+<li><p>function <a class="reference internal" href="units.html#_CPPv4I_21sensor_conversion_repEN3hal6to_rpmE8quantityIXdvN7angular10revolutionEN2si6minuteEE3RepE23microdegrees_per_second" title="hal::to_rpm"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::to_rpm()</span></code></a></p></li>
+<li><p>function <a class="reference internal" href="units.html#_CPPv4I_21sensor_conversion_repEN3hal8to_voltsE8quantityIN2si4voltE3RepE10microvolts" title="hal::to_volts"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::to_volts()</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="servo.html#_CPPv4N3hal12torque_servoE" title="hal::torque_servo"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::torque_servo</span></code></a></p></li>
+<li><p>typedef <a class="reference internal" href="units.html#_CPPv4N3hal3u16E" title="hal::u16"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::u16</span></code></a></p></li>
+<li><p>typedef <a class="reference internal" href="units.html#_CPPv4N3hal3u32E" title="hal::u32"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::u32</span></code></a></p></li>
+<li><p>typedef <a class="reference internal" href="units.html#_CPPv4N3hal3u64E" title="hal::u64"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::u64</span></code></a></p></li>
+<li><p>typedef <a class="reference internal" href="units.html#_CPPv4N3hal2u8E" title="hal::u8"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::u8</span></code></a></p></li>
+<li><p>struct <a class="reference internal" href="error.html#_CPPv4N3hal7unknownE" title="hal::unknown"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::unknown</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="units.html#_CPPv4I_NSt17unsigned_integralEEN3hal8upercentE" title="hal::upercent"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::upercent</span></code></a></p></li>
+<li><p>typedef <a class="reference internal" href="units.html#_CPPv4N3hal10upercent16E" title="hal::upercent16"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::upercent16</span></code></a></p></li>
+<li><p>typedef <a class="reference internal" href="units.html#_CPPv4N3hal10upercent32E" title="hal::upercent32"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::upercent32</span></code></a></p></li>
+<li><p>typedef <a class="reference internal" href="units.html#_CPPv4N3hal9upercent8E" title="hal::upercent8"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::upercent8</span></code></a></p></li>
+<li><p>typedef <a class="reference internal" href="units.html#_CPPv4N3hal4uptrE" title="hal::uptr"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::uptr</span></code></a></p></li>
+<li><p>struct <a class="reference internal" href="usb.html#_CPPv4N3hal3usb16bulk_in_endpointE" title="hal::usb::bulk_in_endpoint"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::usb::bulk_in_endpoint</span></code></a></p></li>
+<li><p>struct <a class="reference internal" href="usb.html#_CPPv4N3hal3usb17bulk_out_endpointE" title="hal::usb::bulk_out_endpoint"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::usb::bulk_out_endpoint</span></code></a></p></li>
+<li><p>enum <a class="reference internal" href="usb.html#_CPPv4N3hal3usb9bus_eventE" title="hal::usb::bus_event"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::usb::bus_event</span></code></a></p></li>
+<li><p>struct <a class="reference internal" href="usb.html#_CPPv4N3hal3usb18bus_event_callbackE" title="hal::usb::bus_event_callback"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::usb::bus_event_callback</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="usb.html#_CPPv4N3hal3usb16control_endpointE" title="hal::usb::control_endpoint"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::usb::control_endpoint</span></code></a></p></li>
+<li><p>function <a class="reference internal" href="usb.html#_CPPv4N3hal3usb26determine_standard_requestE12setup_packet" title="hal::usb::determine_standard_request"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::usb::determine_standard_request()</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="usb.html#_CPPv4N3hal3usb8endpointE" title="hal::usb::endpoint"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::usb::endpoint</span></code></a></p></li>
+<li><p>struct <a class="reference internal" href="usb.html#_CPPv4N3hal3usb13endpoint_infoE" title="hal::usb::endpoint_info"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::usb::endpoint_info</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="usb.html#_CPPv4N3hal3usb11endpoint_ioE" title="hal::usb::endpoint_io"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::usb::endpoint_io</span></code></a></p></li>
+<li><p>enum <a class="reference internal" href="usb.html#_CPPv4N3hal3usb10host_eventE" title="hal::usb::host_event"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::usb::host_event</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="usb.html#_CPPv4N3hal3usb11in_endpointE" title="hal::usb::in_endpoint"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::usb::in_endpoint</span></code></a></p></li>
+<li><p>concept <a class="reference internal" href="usb.html#_CPPv4I0EN3hal3usb16in_endpoint_typeE" title="hal::usb::in_endpoint_type"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::usb::in_endpoint_type</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="usb.html#_CPPv4N3hal3usb9interfaceE" title="hal::usb::interface"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::usb::interface</span></code></a></p></li>
+<li><p>struct <a class="reference internal" href="usb.html#_CPPv4N3hal3usb21interrupt_in_endpointE" title="hal::usb::interrupt_in_endpoint"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::usb::interrupt_in_endpoint</span></code></a></p></li>
+<li><p>struct <a class="reference internal" href="usb.html#_CPPv4N3hal3usb22interrupt_out_endpointE" title="hal::usb::interrupt_out_endpoint"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::usb::interrupt_out_endpoint</span></code></a></p></li>
+<li><p>struct <a class="reference internal" href="usb.html#_CPPv4N3hal3usb11lpm_supportE" title="hal::usb::lpm_support"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::usb::lpm_support</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="usb.html#_CPPv4N3hal3usb12out_endpointE" title="hal::usb::out_endpoint"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::usb::out_endpoint</span></code></a></p></li>
+<li><p>concept <a class="reference internal" href="usb.html#_CPPv4I0EN3hal3usb17out_endpoint_typeE" title="hal::usb::out_endpoint_type"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::usb::out_endpoint_type</span></code></a></p></li>
+<li><p>struct <a class="reference internal" href="usb.html#_CPPv4N3hal3usb16receive_callbackE" title="hal::usb::receive_callback"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::usb::receive_callback</span></code></a></p></li>
+<li><p>struct <a class="reference internal" href="usb.html#_CPPv4N3hal3usb12setup_packetE" title="hal::usb::setup_packet"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::usb::setup_packet</span></code></a></p></li>
+<li><p>enum <a class="reference internal" href="usb.html#_CPPv4N3hal3usb22standard_request_typesE" title="hal::usb::standard_request_types"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::usb::standard_request_types</span></code></a></p></li>
+<li><p>typedef <a class="reference internal" href="units.html#_CPPv4N3hal5usizeE" title="hal::usize"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::usize</span></code></a></p></li>
+<li><p>typedef <a class="reference internal" href="units.html#_CPPv4N3hal8velocityE" title="hal::velocity"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::velocity</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="motor.html#_CPPv4N3hal14velocity_motorE" title="hal::velocity_motor"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::velocity_motor</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="servo.html#_CPPv4N3hal14velocity_servoE" title="hal::velocity_servo"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::velocity_servo</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="servo.html#_CPPv4N3hal12veltor_servoE" title="hal::veltor_servo"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::veltor_servo</span></code></a></p></li>
+<li><p>variable <a class="reference internal" href="hal.html#_CPPv4N3hal7versionE" title="hal::version"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::version</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="sensors.html#_CPPv4N3hal11volt_sensorE" title="hal::volt_sensor"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::volt_sensor</span></code></a></p></li>
+<li><p>typedef <a class="reference internal" href="units.html#_CPPv4N3hal5voltsE" title="hal::volts"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::volts</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="waiter.html#_CPPv4N3hal6waiterE" title="hal::waiter"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::waiter</span></code></a></p></li>
+<li><p>typedef <a class="reference internal" href="waiter.html#_CPPv4N3hal15waiter_providerE" title="hal::waiter_provider"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::waiter_provider</span></code></a></p></li>
+</ul>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="index.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">libhal v5 API documentation</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="analog.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">analog</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#api">API</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="_sources/api_changes.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>
