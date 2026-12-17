@@ -475,11 +475,38 @@
   <section id="api-changes">
 <h1>API changes<a class="headerlink" href="#api-changes" title="Link to this heading">#</a></h1>
 <p>The newest commits that changed the public API, newest first.</p>
+<section id="v2-build-every-can-interface-from-the-can-driver-314">
+<h2>v2 Build every CAN interface from the CAN driver (#314)<a class="headerlink" href="#v2-build-every-can-interface-from-the-can-driver-314" title="Link to this heading">#</a></h2>
+<p>Commit <a class="reference external" href="https://github.com/libhal/libhal-arm-mcu/commit/a5adecf16949da95cc38e7a1d23b4a845bb36837">a5adecf</a>, 2026-12-16</p>
+<section id="added">
+<h3>Added<a class="headerlink" href="#added" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>class <a class="reference internal" href="stm32f1/can.html#_CPPv4N3hal7stm32f13can11transceiverE" title="hal::stm32f1::can::transceiver"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::stm32f1::can::transceiver</span></code></a></p></li>
+</ul>
+</section>
+<section id="changed">
+<h3>Changed<a class="headerlink" href="#changed" title="Link to this heading">#</a></h3>
+<ul>
+<li><p>class <a class="reference internal" href="stm32f1/can.html#_CPPv4N3hal7stm32f13canE" title="hal::stm32f1::can"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::stm32f1::can</span></code></a></p>
+<div class="highlight-diff notranslate"><div class="highlight"><pre><span></span><span class="gd">- class can final : public hal::can_transceiver</span>
+<span class="gi">+ class can final</span>
+</pre></div>
+</div>
+</li>
+<li><p>function <a class="reference internal" href="stm32f1/can.html#_CPPv4N3hal7stm32f13can3canEN3hal3refIN3hal10basic_lockEEERK12can_settings" title="hal::stm32f1::can::can"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::stm32f1::can::can()</span></code></a></p>
+<div class="highlight-diff notranslate"><div class="highlight"><pre><span></span><span class="gd">- can(hal::ref&lt;hal::basic_lock&gt; p_lock, std::span&lt;hal::can_message&gt; p_buffer, can_settings const&amp; p_settings = {})</span>
+<span class="gi">+ explicit can(hal::ref&lt;hal::basic_lock&gt; p_lock, can_settings const&amp; p_settings = {})</span>
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+</section>
 <section id="port-the-stm32f1-usb-driver-to-v2-297">
 <h2>Port the STM32F1 USB driver to v2 (#297)<a class="headerlink" href="#port-the-stm32f1-usb-driver-to-v2-297" title="Link to this heading">#</a></h2>
 <p>Commit <a class="reference external" href="https://github.com/libhal/libhal-arm-mcu/commit/ace81a9ae9fbf1ee07552eee916ab7c6801befa3">ace81a9</a>, 2026-12-06</p>
-<section id="added">
-<h3>Added<a class="headerlink" href="#added" title="Link to this heading">#</a></h3>
+<section id="id1">
+<h3>Added<a class="headerlink" href="#id1" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>typedef <a class="reference internal" href="stm32f1/usb.html#_CPPv4N3hal7stm32f13usb14bulk_endpointsE" title="hal::stm32f1::usb::bulk_endpoints"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::stm32f1::usb::bulk_endpoints</span></code></a></p></li>
 <li><p>class <a class="reference internal" href="stm32f1/usb.html#_CPPv4I00EN3hal7stm32f13usb9endpointsE" title="hal::stm32f1::usb::endpoints"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::stm32f1::usb::endpoints</span></code></a></p></li>
@@ -487,8 +514,8 @@
 <li><p>enum <a class="reference internal" href="stm32f1/usb.html#_CPPv4N3hal7stm32f13usb11packet_sizeE" title="hal::stm32f1::usb::packet_size"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::stm32f1::usb::packet_size</span></code></a></p></li>
 </ul>
 </section>
-<section id="changed">
-<h3>Changed<a class="headerlink" href="#changed" title="Link to this heading">#</a></h3>
+<section id="id2">
+<h3>Changed<a class="headerlink" href="#id2" title="Link to this heading">#</a></h3>
 <ul>
 <li><p>class <a class="reference internal" href="stm32f1/usb.html#_CPPv4N3hal7stm32f13usbE" title="hal::stm32f1::usb"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::stm32f1::usb</span></code></a></p>
 <div class="highlight-diff notranslate"><div class="highlight"><pre><span></span><span class="gd">- class usb : public hal::pimpl&lt;usb&gt;, public mem::enable_strong_from_this&lt;usb&gt;</span>
@@ -518,8 +545,8 @@
 <section id="v2-add-interrupt-priority-accessors-301">
 <h2>v2 Add interrupt priority accessors (#301)<a class="headerlink" href="#v2-add-interrupt-priority-accessors-301" title="Link to this heading">#</a></h2>
 <p>Commit <a class="reference external" href="https://github.com/libhal/libhal-arm-mcu/commit/b9535d284e4ef8e2103d6b8d05d9eeab27313d3c">b9535d2</a>, 2026-12-06</p>
-<section id="id1">
-<h3>Added<a class="headerlink" href="#id1" title="Link to this heading">#</a></h3>
+<section id="id3">
+<h3>Added<a class="headerlink" href="#id3" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>function <a class="reference internal" href="cortex_m/interrupt.html#_CPPv4N3hal8cortex_m18interrupt_priorityE5irq_t27interrupt_priority_settings" title="hal::cortex_m::interrupt_priority"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::cortex_m::interrupt_priority()</span></code></a></p></li>
 <li><p>struct <a class="reference internal" href="cortex_m/interrupt.html#_CPPv4N3hal8cortex_m27interrupt_priority_settingsE" title="hal::cortex_m::interrupt_priority_settings"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::cortex_m::interrupt_priority_settings</span></code></a></p></li>
@@ -529,8 +556,8 @@
 <section id="v2-construct-usart-and-adc-resources-directly-302">
 <h2>v2 Construct USART and ADC resources directly (#302)<a class="headerlink" href="#v2-construct-usart-and-adc-resources-directly-302" title="Link to this heading">#</a></h2>
 <p>Commit <a class="reference external" href="https://github.com/libhal/libhal-arm-mcu/commit/01ec9e6b451faa424f289455517f988d4b8d3062">01ec9e6</a>, 2026-12-06</p>
-<section id="id2">
-<h3>Changed<a class="headerlink" href="#id2" title="Link to this heading">#</a></h3>
+<section id="id4">
+<h3>Changed<a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
 <ul>
 <li><p>function <a class="reference internal" href="stm32f1/adc.html#_CPPv4N3hal7stm32f13adc7channel7channelEN3hal3refI3adcEE8adc_pins" title="hal::stm32f1::adc::channel::channel"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::stm32f1::adc::channel::channel()</span></code></a></p>
 <div class="highlight-diff notranslate"><div class="highlight"><pre><span></span><span class="gi">+ channel(hal::ref&lt;adc&gt; p_manager, adc_pins p_pin)</span>
@@ -551,8 +578,8 @@
 </li>
 </ul>
 </section>
-<section id="id3">
-<h3>Removed<a class="headerlink" href="#id3" title="Link to this heading">#</a></h3>
+<section id="id5">
+<h3>Removed<a class="headerlink" href="#id5" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>function <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::adc::acquire_channel</span></code></p></li>
 <li><p>function <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::usart::acquire_serial</span></code></p></li>
@@ -563,8 +590,8 @@
 <section id="fix-api-docs-validation-and-skip-builds-for-non-source-changes-296">
 <h2>Fix API docs validation and skip builds for non-source changes (#296)<a class="headerlink" href="#fix-api-docs-validation-and-skip-builds-for-non-source-changes-296" title="Link to this heading">#</a></h2>
 <p>Commit <a class="reference external" href="https://github.com/libhal/libhal-arm-mcu/commit/25c004bef28e0207f6683a0905007005c040c819">25c004b</a>, 2026-12-03</p>
-<section id="id4">
-<h3>Changed<a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
+<section id="id6">
+<h3>Changed<a class="headerlink" href="#id6" title="Link to this heading">#</a></h3>
 <ul>
 <li><p>function <a class="reference internal" href="cortex_m/interrupt.html#_CPPv4N3hal8cortex_m21initialize_interruptsENSt4spanI17interrupt_pointerEE" title="hal::cortex_m::initialize_interrupts"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::cortex_m::initialize_interrupts()</span></code></a></p>
 <div class="highlight-diff notranslate"><div class="highlight"><pre><span></span><span class="gd">- template&lt;irq_t max_possible_irq&gt; void initialize_interrupts()</span>
@@ -577,8 +604,8 @@
 <section id="v2-publish-a-separate-api-reference-for-module-releases-295">
 <h2>v2 Publish a separate API reference for module releases (#295)<a class="headerlink" href="#v2-publish-a-separate-api-reference-for-module-releases-295" title="Link to this heading">#</a></h2>
 <p>Commit <a class="reference external" href="https://github.com/libhal/libhal-arm-mcu/commit/a57d0a0c84257e8aaec622b2d8aa3064fe188425">a57d0a0</a>, 2026-12-03</p>
-<section id="id5">
-<h3>Changed<a class="headerlink" href="#id5" title="Link to this heading">#</a></h3>
+<section id="id7">
+<h3>Changed<a class="headerlink" href="#id7" title="Link to this heading">#</a></h3>
 <ul>
 <li><p>function <a class="reference internal" href="cortex_m/interrupt.html#_CPPv4N3hal8cortex_m21initialize_interruptsENSt4spanI17interrupt_pointerEE" title="hal::cortex_m::initialize_interrupts"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::cortex_m::initialize_interrupts()</span></code></a></p>
 <div class="highlight-diff notranslate"><div class="highlight"><pre><span></span><span class="gd">- template&lt;irq_enum auto max_possible_irq&gt; void initialize_interrupts()</span>
@@ -587,8 +614,8 @@
 </li>
 </ul>
 </section>
-<section id="id6">
-<h3>Removed<a class="headerlink" href="#id6" title="Link to this heading">#</a></h3>
+<section id="id8">
+<h3>Removed<a class="headerlink" href="#id8" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::cortex_m::exception_number</span></code></p></li>
 <li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::cortex_m::interrupts_masked</span></code></p></li>
@@ -774,8 +801,8 @@
 <section id="v2-fix-three-stm32f1-pin-configuration-bugs-291">
 <h2>v2 Fix three STM32F1 pin configuration bugs (#291)<a class="headerlink" href="#v2-fix-three-stm32f1-pin-configuration-bugs-291" title="Link to this heading">#</a></h2>
 <p>Commit <a class="reference external" href="https://github.com/libhal/libhal-arm-mcu/commit/881cd238899c27bbb2f9d461a5e17176e1fcde4a">881cd23</a>, 2026-12-01</p>
-<section id="id7">
-<h3>Removed<a class="headerlink" href="#id7" title="Link to this heading">#</a></h3>
+<section id="id9">
+<h3>Removed<a class="headerlink" href="#id9" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>function <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::odr_mask</span></code></p></li>
 <li><p>function <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::odr_register</span></code></p></li>
@@ -785,8 +812,8 @@
 <section id="v2-count-timer-wraps-with-hal-basic-lap-counter-288">
 <h2>v2 Count timer wraps with hal::basic_lap_counter (#288)<a class="headerlink" href="#v2-count-timer-wraps-with-hal-basic-lap-counter-288" title="Link to this heading">#</a></h2>
 <p>Commit <a class="reference external" href="https://github.com/libhal/libhal-arm-mcu/commit/86e941932dc3efc93ba557fb9dd5a2dab7347928">86e9419</a>, 2026-11-29</p>
-<section id="id8">
-<h3>Removed<a class="headerlink" href="#id8" title="Link to this heading">#</a></h3>
+<section id="id10">
+<h3>Removed<a class="headerlink" href="#id10" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>struct <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::counter_reading</span></code></p></li>
 <li><p>function <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::counter_ticks</span></code></p></li>
@@ -797,8 +824,8 @@
 <section id="v2-compute-stm32-pwm-periods-and-compare-values-in-32-bits-285">
 <h2>v2 Compute STM32 PWM periods and compare values in 32 bits (#285)<a class="headerlink" href="#v2-compute-stm32-pwm-periods-and-compare-values-in-32-bits-285" title="Link to this heading">#</a></h2>
 <p>Commit <a class="reference external" href="https://github.com/libhal/libhal-arm-mcu/commit/801e7957f0c43d1bbc22602714ed73d23a28eee2">801e795</a>, 2026-11-29</p>
-<section id="id9">
-<h3>Changed<a class="headerlink" href="#id9" title="Link to this heading">#</a></h3>
+<section id="id11">
+<h3>Changed<a class="headerlink" href="#id11" title="Link to this heading">#</a></h3>
 <ul>
 <li><p>variable <a class="reference internal" href="stm32_generic/pwm.html#_CPPv4N3hal13stm32_generic8pwm_rate8clock_hzE" title="hal::stm32_generic::pwm_rate::clock_hz"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::stm32_generic::pwm_rate::clock_hz</span></code></a></p>
 <div class="highlight-diff notranslate"><div class="highlight"><pre><span></span><span class="gd">- u64 clock_hz</span>
@@ -818,8 +845,8 @@
 <section id="v2-lint-v2-with-pre-commit-in-ci-284">
 <h2>v2 Lint v2 with pre-commit in CI (#284)<a class="headerlink" href="#v2-lint-v2-with-pre-commit-in-ci-284" title="Link to this heading">#</a></h2>
 <p>Commit <a class="reference external" href="https://github.com/libhal/libhal-arm-mcu/commit/63c5e134fdc02bcff1401a94052f1513cbffb017">63c5e13</a>, 2026-11-29</p>
-<section id="id10">
-<h3>Added<a class="headerlink" href="#id10" title="Link to this heading">#</a></h3>
+<section id="id12">
+<h3>Added<a class="headerlink" href="#id12" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>variable <code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::stm32_generic::i2c_sr1::byte_transfer_finished</span></code></p></li>
 <li><p>variable <code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::stm32_generic::i2c_sr2::transmitter_receiver</span></code></p></li>
@@ -834,8 +861,8 @@
 <li><p>variable <a class="reference internal" href="stm32f1/pin.html#_CPPv4N3hal7stm32f19pin_remap10tim4_remapE" title="hal::stm32f1::pin_remap::tim4_remap"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::stm32f1::pin_remap::tim4_remap</span></code></a></p></li>
 </ul>
 </section>
-<section id="id11">
-<h3>Removed<a class="headerlink" href="#id11" title="Link to this heading">#</a></h3>
+<section id="id13">
+<h3>Removed<a class="headerlink" href="#id13" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::i2c_sr1::byte_transfered_finish</span></code></p></li>
 <li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32_generic::i2c_sr2::trans_reciever</span></code></p></li>
@@ -848,22 +875,6 @@
 <li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::pin_remap::tim2_rempap</span></code></p></li>
 <li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::pin_remap::tim3_rempap</span></code></p></li>
 <li><p>variable <code class="docutils literal notranslate"><span class="pre">hal::stm32f1::pin_remap::tim4_rempap</span></code></p></li>
-</ul>
-</section>
-</section>
-<section id="v2-port-the-stm32f1-timer-pwm-277">
-<h2>v2 Port the STM32F1 timer PWM (#277)<a class="headerlink" href="#v2-port-the-stm32f1-timer-pwm-277" title="Link to this heading">#</a></h2>
-<p>Commit <a class="reference external" href="https://github.com/libhal/libhal-arm-mcu/commit/d7c09e5c0488c1137428ddd93b1b8337ee511013">d7c09e5</a>, 2026-11-29</p>
-<section id="id12">
-<h3>Added<a class="headerlink" href="#id12" title="Link to this heading">#</a></h3>
-<ul class="simple">
-<li><p>function <a class="reference internal" href="stm32_generic/pwm.html#_CPPv4N3hal13stm32_generic3pwm12hold_updatesEv" title="hal::stm32_generic::pwm::hold_updates"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::stm32_generic::pwm::hold_updates()</span></code></a></p></li>
-<li><p>function <a class="reference internal" href="stm32_generic/pwm.html#_CPPv4NK3hal13stm32_generic3pwm11read_periodEv" title="hal::stm32_generic::pwm::read_period"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::stm32_generic::pwm::read_period()</span></code></a></p></li>
-<li><p>function <a class="reference internal" href="stm32_generic/pwm.html#_CPPv4N3hal13stm32_generic3pwm14resume_updatesEv" title="hal::stm32_generic::pwm::resume_updates"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::stm32_generic::pwm::resume_updates()</span></code></a></p></li>
-<li><p>variable <code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::stm32_generic::timer_bits::control::update_disable</span></code></p></li>
-<li><p>class <a class="reference internal" href="stm32f1/pwm.html#_CPPv4I_Dp9timer_pinEN3hal7stm32f13pwmE" title="hal::stm32f1::pwm"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::stm32f1::pwm</span></code></a></p></li>
-<li><p>class <a class="reference internal" href="stm32f1/pwm.html#_CPPv4N3hal7stm32f18pwm_baseE" title="hal::stm32f1::pwm_base"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::stm32f1::pwm_base</span></code></a></p></li>
-<li><p>struct <a class="reference internal" href="stm32f1/pwm.html#_CPPv4N3hal7stm32f112pwm_settingsE" title="hal::stm32f1::pwm_settings"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::stm32f1::pwm_settings</span></code></a></p></li>
 </ul>
 </section>
 </section>
@@ -916,49 +927,50 @@
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#port-the-stm32f1-usb-driver-to-v2-297">Port the STM32F1 USB driver to v2 (#297)</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v2-build-every-can-interface-from-the-can-driver-314">v2 Build every CAN interface from the CAN driver (#314)</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#added">Added</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#changed">Changed</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#port-the-stm32f1-usb-driver-to-v2-297">Port the STM32F1 USB driver to v2 (#297)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Added</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Changed</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#removed">Removed</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v2-add-interrupt-priority-accessors-301">v2 Add interrupt priority accessors (#301)</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Added</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">Added</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v2-construct-usart-and-adc-resources-directly-302">v2 Construct USART and ADC resources directly (#302)</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Changed</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">Removed</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">Changed</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">Removed</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fix-api-docs-validation-and-skip-builds-for-non-source-changes-296">Fix API docs validation and skip builds for non-source changes (#296)</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">Changed</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">Changed</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v2-publish-a-separate-api-reference-for-module-releases-295">v2 Publish a separate API reference for module releases (#295)</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">Changed</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">Removed</a></li>
-</ul>
-</li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v2-fix-three-stm32f1-pin-configuration-bugs-291">v2 Fix three STM32F1 pin configuration bugs (#291)</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">Removed</a></li>
-</ul>
-</li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v2-count-timer-wraps-with-hal-basic-lap-counter-288">v2 Count timer wraps with hal::basic_lap_counter (#288)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">Changed</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">Removed</a></li>
 </ul>
 </li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v2-fix-three-stm32f1-pin-configuration-bugs-291">v2 Fix three STM32F1 pin configuration bugs (#291)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">Removed</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v2-count-timer-wraps-with-hal-basic-lap-counter-288">v2 Count timer wraps with hal::basic_lap_counter (#288)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">Removed</a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v2-compute-stm32-pwm-periods-and-compare-values-in-32-bits-285">v2 Compute STM32 PWM periods and compare values in 32 bits (#285)</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">Changed</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">Changed</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v2-lint-v2-with-pre-commit-in-ci-284">v2 Lint v2 with pre-commit in CI (#284)</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">Added</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">Removed</a></li>
-</ul>
-</li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v2-port-the-stm32f1-timer-pwm-277">v2 Port the STM32F1 timer PWM (#277)</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id12">Added</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id13">Removed</a></li>
 </ul>
 </li>
 </ul>
