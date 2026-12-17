@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>libhal-util v6 API documentation &#8212; libhal-util  documentation</title>
+    <title>busy scope &#8212; libhal-util  documentation</title>
   
   
   
@@ -41,11 +41,11 @@
     <script src="_static/documentation_options.js?v=5929fcd5"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
-    <script>DOCUMENTATION_OPTIONS.pagename = 'index';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'busy_scope';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://libhal.github.io/api/libhal-util/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.0.0-alpha.25';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.0.0-alpha.26';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             false;
         </script>
@@ -53,7 +53,8 @@
     <link rel="icon" href="_static/favicon.ico"/>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="can" href="can.html" />
+    <link rel="next" title="Comparisons" href="comparison.html" />
+    <link rel="prev" title="bit ranges" href="bit_ranges.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
@@ -118,7 +119,7 @@
     
   
 
-<a class="navbar-brand logo" href="#">
+<a class="navbar-brand logo" href="index.html">
   
   
   
@@ -240,6 +241,13 @@
   <ul class="bd-navbar-elements navbar-nav">
     
 <li class="nav-item ">
+  <a class="nav-link nav-internal" href="api_changes.html">
+    API changes
+  </a>
+</li>
+
+
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="can.html">
     can
   </a>
@@ -266,13 +274,6 @@
   </a>
 </li>
 
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="lambda.html">
-    lambda adapters
-  </a>
-</li>
-
             <li class="nav-item dropdown">
                 <button class="btn dropdown-toggle nav-item" type="button"
                 data-bs-toggle="dropdown" aria-expanded="false"
@@ -281,6 +282,13 @@
                 </button>
                 <ul id="pst-nav-more-links" class="dropdown-menu">
                     
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="lambda.html">
+    lambda adapters
+  </a>
+</li>
+
+
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="serial.html">
     serial
@@ -323,8 +331,8 @@
 </li>
 
 
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="busy_scope.html">
+<li class=" current active">
+  <a class="nav-link dropdown-item nav-internal" href="#" aria-current="page">
     busy scope
   </a>
 </li>
@@ -463,10 +471,8 @@
       
       
       
-        
-      
       <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
-      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
         
 
   
@@ -481,6 +487,13 @@
 <nav>
   <ul class="bd-navbar-elements navbar-nav">
     
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="api_changes.html">
+    API changes
+  </a>
+</li>
+
+
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="can.html">
     can
@@ -558,8 +571,8 @@
 </li>
 
 
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="busy_scope.html">
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
     busy scope
   </a>
 </li>
@@ -623,6 +636,23 @@
     
   </div>
   
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"></div>
+</nav></div>
+    </div>
+  
   
   <div class="sidebar-primary-items__end sidebar-primary__section">
       <div class="sidebar-primary-item">
@@ -643,7 +673,31 @@
           <div class="bd-content">
             <div class="bd-article-container">
               
-              <div class="bd-header-article d-print-none"></div>
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">busy scope</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
               
               
               
@@ -651,65 +705,42 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="libhal-util-v6-api-documentation">
-<h1>libhal-util v6 API documentation<a class="headerlink" href="#libhal-util-v6-api-documentation" title="Link to this heading">#</a></h1>
-<p>This reference covers the v6 module APIs. Import <code class="docutils literal notranslate"><span class="pre">hal.util</span></code> to use them.
-Inline version namespaces are shown with their public <code class="docutils literal notranslate"><span class="pre">hal::</span></code> spelling.</p>
-<section id="interface-utilities">
-<h2>Interface utilities<a class="headerlink" href="#interface-utilities" title="Link to this heading">#</a></h2>
-<div class="pst-scrollable-table-container"><table class="table">
-<colgroup>
-<col style="width: 30.0%" />
-<col style="width: 70.0%" />
-</colgroup>
-<tbody>
-<tr class="row-odd"><th class="stub"><p>Buses</p></th>
-<td><p><a class="reference internal" href="i2c.html"><span class="doc">I2C</span></a>, <a class="reference internal" href="spi.html"><span class="doc">SPI</span></a></p></td>
-</tr>
-<tr class="row-even"><th class="stub"><p>Messaging</p></th>
-<td><p><a class="reference internal" href="can.html"><span class="doc">CAN</span></a>, <a class="reference internal" href="serial.html"><span class="doc">Serial</span></a></p></td>
-</tr>
-<tr class="row-odd"><th class="stub"><p>Timing and events</p></th>
-<td><p><a class="reference internal" href="steady_clock.html"><span class="doc">Steady clock</span></a>, <a class="reference internal" href="interrupts.html"><span class="doc">Interrupts</span></a></p></td>
-</tr>
-<tr class="row-even"><th class="stub"><p>Drivers on the fly</p></th>
-<td><p><a class="reference internal" href="lambda.html"><span class="doc">Lambda adapters</span></a></p></td>
-</tr>
-<tr class="row-odd"><th class="stub"><p>Stand-ins</p></th>
-<td><p><a class="reference internal" href="inert.html"><span class="doc">Inert drivers</span></a></p></td>
-</tr>
-</tbody>
-</table>
+  <section id="busy-scope">
+<h1>busy scope<a class="headerlink" href="#busy-scope" title="Link to this heading">#</a></h1>
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal10busy_scopeE">
+<span id="_CPPv3N3hal10busy_scopeE"></span><span id="_CPPv2N3hal10busy_scopeE"></span><span id="hal::busy_scope"></span><span class="target" id="classhal_1_1busy__scope"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">busy_scope</span></span></span><a class="headerlink" href="#_CPPv4N3hal10busy_scopeE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Marks a driver busy for its lifetime, so that an overlapping call throws instead of interfering. </p>
+<p>Construct one at the start of an operation that must not overlap with another on the same driver, such as a transaction started from an interrupt while another context’s transaction is running. The destructor clears the mark, even if the operation throws. To make callers wait instead, use a lock.</p>
+<p>Only use it on platforms with atomic support, where <code class="docutils literal notranslate"><span class="pre">std::atomic_flag</span></code> compiles to atomic instructions. On a core without them, such as a Cortex-M0+, <code class="docutils literal notranslate"><span class="pre">test_and_set()</span></code> becomes a library call that the toolchain may not provide, and linking fails. So platform libraries, which know their target, can use it, and device libraries, which must build for every target, can’t. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal10busy_scope10busy_scopeERNSt11atomic_flagEPKv">
+<span id="_CPPv3N3hal10busy_scope10busy_scopeERNSt11atomic_flagEPKv"></span><span id="_CPPv2N3hal10busy_scope10busy_scopeERNSt11atomic_flagEPKv"></span><span id="hal::busy_scope::busy_scope__std::atomic_flagR.voidCP"></span><span class="target" id="classhal_1_1busy__scope_1a7e0b7f3f510346729e070c787a8e2ee9"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">busy_scope</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">atomic_flag</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_busy</span></span>, <span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">p_instance</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal10busy_scope10busy_scopeERNSt11atomic_flagEPKv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Mark the driver busy. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>p_busy</strong> – - the driver’s busy flag </p></li>
+<li><p><strong>p_instance</strong> – - the driver, reported by the exception </p></li>
+</ul>
+</dd>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">hal</span><span class="p">::</span><a class="reference external" href="https://libhal.github.io/api/libhal/main/error.html#_CPPv4N3hal23device_or_resource_busyE" title="(in libhal)"><span class="n">device_or_resource_busy</span></a></span></span> – - if <code class="docutils literal notranslate"><span class="pre">p_busy</span></code> is already set: another operation on the driver is in progress </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal10busy_scopeD0Ev">
+<span id="_CPPv3N3hal10busy_scopeD0Ev"></span><span id="_CPPv2N3hal10busy_scopeD0Ev"></span><span id="hal::busy_scope::~busy_scope"></span><span class="target" id="classhal_1_1busy__scope_1a85e5951d8c9f6f2ddd64ce170439663b"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">~busy_scope</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal10busy_scopeD0Ev" title="Link to this definition">#</a><br /></dt>
+<dd><p>Clear the driver’s busy flag. </p>
+</dd></dl>
+
 </div>
-</section>
-<section id="general-utilities">
-<h2>General utilities<a class="headerlink" href="#general-utilities" title="Link to this heading">#</a></h2>
-<div class="pst-scrollable-table-container"><table class="table">
-<colgroup>
-<col style="width: 30.0%" />
-<col style="width: 70.0%" />
-</colgroup>
-<tbody>
-<tr class="row-odd"><th class="stub"><p>Bits and fields</p></th>
-<td><p><a class="reference internal" href="bit.html"><span class="doc">Bit operations</span></a>, <a class="reference internal" href="bit_ranges.html"><span class="doc">Bit ranges</span></a></p></td>
-</tr>
-<tr class="row-even"><th class="stub"><p>Data conversion</p></th>
-<td><p><a class="reference internal" href="as_bytes.html"><span class="doc">Byte views</span></a>, <a class="reference internal" href="enum.html"><span class="doc">Enums</span></a>, <a class="reference internal" href="to_array.html"><span class="doc">Arrays</span></a></p></td>
-</tr>
-<tr class="row-odd"><th class="stub"><p>Math and quantities</p></th>
-<td><p><a class="reference internal" href="math.html"><span class="doc">Math</span></a>, <a class="reference internal" href="comparison.html"><span class="doc">Comparison</span></a>, <a class="reference internal" href="rescale.html"><span class="doc">Rescale</span></a>, <a class="reference internal" href="units.html"><span class="doc">Units</span></a></p></td>
-</tr>
-<tr class="row-even"><th class="stub"><p>State and counting</p></th>
-<td><p><a class="reference internal" href="busy_scope.html"><span class="doc">Busy scope</span></a>, <a class="reference internal" href="overflow_counter.html"><span class="doc">Overflow counter</span></a></p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<div class="toctree-wrapper compound">
-</div>
-<div class="toctree-wrapper compound">
-</div>
-</section>
+</dd></dl>
+
 </section>
 
 
@@ -722,12 +753,21 @@ Inline version namespaces are shown with their public <code class="docutils lite
                 <footer class="prev-next-footer d-print-none">
                   
 <div class="prev-next-area">
+    <a class="left-prev"
+       href="bit_ranges.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">bit ranges</p>
+      </div>
+    </a>
     <a class="right-next"
-       href="can.html"
+       href="comparison.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">can</p>
+        <p class="prev-next-title">Comparisons</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -750,8 +790,9 @@ Inline version namespaces are shown with their public <code class="docutils lite
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#interface-utilities">Interface utilities</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#general-utilities">General utilities</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal10busy_scopeE"><code class="docutils literal notranslate"><span class="pre">hal::busy_scope</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal10busy_scope10busy_scopeERNSt11atomic_flagEPKv"><code class="docutils literal notranslate"><span class="pre">busy_scope()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal10busy_scopeD0Ev"><code class="docutils literal notranslate"><span class="pre">~busy_scope()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -760,7 +801,7 @@ Inline version namespaces are shown with their public <code class="docutils lite
   <div class="sidebar-secondary-item">
 
   <div class="tocsection sourcelink">
-    <a href="_sources/index.rst.txt">
+    <a href="_sources/busy_scope.md.txt">
       <i class="fa-solid fa-file-lines"></i> Show Source
     </a>
   </div>

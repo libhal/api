@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Comparisons &#8212; libhal-util  documentation</title>
+    <title>to array &#8212; libhal-util  documentation</title>
   
   
   
@@ -41,11 +41,11 @@
     <script src="_static/documentation_options.js?v=5929fcd5"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
-    <script>DOCUMENTATION_OPTIONS.pagename = 'comparison';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'to_array';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://libhal.github.io/api/libhal-util/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.0.0-alpha.25';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.0.0-alpha.26';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             false;
         </script>
@@ -53,8 +53,8 @@
     <link rel="icon" href="_static/favicon.ico"/>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="enum" href="enum.html" />
-    <link rel="prev" title="busy scope" href="busy_scope.html" />
+    <link rel="next" title="Units" href="units.html" />
+    <link rel="prev" title="rescale" href="rescale.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
@@ -241,6 +241,13 @@
   <ul class="bd-navbar-elements navbar-nav">
     
 <li class="nav-item ">
+  <a class="nav-link nav-internal" href="api_changes.html">
+    API changes
+  </a>
+</li>
+
+
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="can.html">
     can
   </a>
@@ -267,13 +274,6 @@
   </a>
 </li>
 
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="lambda.html">
-    lambda adapters
-  </a>
-</li>
-
             <li class="nav-item dropdown">
                 <button class="btn dropdown-toggle nav-item" type="button"
                 data-bs-toggle="dropdown" aria-expanded="false"
@@ -282,6 +282,13 @@
                 </button>
                 <ul id="pst-nav-more-links" class="dropdown-menu">
                     
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="lambda.html">
+    lambda adapters
+  </a>
+</li>
+
+
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="serial.html">
     serial
@@ -331,8 +338,8 @@
 </li>
 
 
-<li class=" current active">
-  <a class="nav-link dropdown-item nav-internal" href="#" aria-current="page">
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="comparison.html">
     Comparisons
   </a>
 </li>
@@ -366,8 +373,8 @@
 </li>
 
 
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="to_array.html">
+<li class=" current active">
+  <a class="nav-link dropdown-item nav-internal" href="#" aria-current="page">
     to array
   </a>
 </li>
@@ -481,6 +488,13 @@
   <ul class="bd-navbar-elements navbar-nav">
     
 <li class="nav-item ">
+  <a class="nav-link nav-internal" href="api_changes.html">
+    API changes
+  </a>
+</li>
+
+
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="can.html">
     can
   </a>
@@ -564,8 +578,8 @@
 </li>
 
 
-<li class="nav-item current active">
-  <a class="nav-link nav-internal" href="#" aria-current="page">
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="comparison.html">
     Comparisons
   </a>
 </li>
@@ -599,8 +613,8 @@
 </li>
 
 
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="to_array.html">
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
     to array
   </a>
 </li>
@@ -674,7 +688,7 @@
         <i class="fa-solid fa-house"></i>
       </a>
     </li>
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Comparisons</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">to array</span></li>
   </ul>
 </nav>
 </div>
@@ -691,108 +705,22 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="comparisons">
-<h1>Comparisons<a class="headerlink" href="#comparisons" title="Link to this heading">#</a></h1>
+  <section id="to-array">
+<h1>to array<a class="headerlink" href="#to-array" title="Link to this heading">#</a></h1>
 <dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4I0_NSt6size_tEEeqbRKNSt5arrayI1T4sizeEERKNSt4spanI1TEE">
-<span id="_CPPv3I0_NSt6size_tEEeqRKNSt5arrayI1T4sizeEERKNSt4spanI1TEE"></span><span id="_CPPv2I0_NSt6size_tEEeqRKNSt5arrayI1T4sizeEERKNSt4spanI1TEE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">T</span></span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">size</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="group__Comparison_1ga98dfcfa7fa3d5b92388ad215bb6b33c1"></span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">==</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">array</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I0_NSt6size_tEEeqbRKNSt5arrayI1T4sizeEERKNSt4spanI1TEE" title="operator==::T"><span class="n"><span class="pre">T</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I0_NSt6size_tEEeqbRKNSt5arrayI1T4sizeEERKNSt4spanI1TEE" title="operator==::size"><span class="n"><span class="pre">size</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_array</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">span</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I0_NSt6size_tEEeqbRKNSt5arrayI1T4sizeEERKNSt4spanI1TEE" title="operator==::T"><span class="n"><span class="pre">T</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_span</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4I0_NSt6size_tEEeqbRKNSt5arrayI1T4sizeEERKNSt4spanI1TEE" title="Link to this definition">#</a><br /></dt>
-<dd><p>Provides <code class="docutils literal notranslate"><span class="pre">operator==</span></code> between arrays and spans. </p>
+<dt class="sig sig-object cpp" id="_CPPv4I_NSt6size_tEE8to_arrayNSt5arrayIcXpl1NL1EEEENSt11string_viewE">
+<span id="_CPPv3I_NSt6size_tEE8to_arrayNSt11string_viewE"></span><span id="_CPPv2I_NSt6size_tEE8to_arrayNSt11string_viewE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">N</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="group__ToArray_1ga53e348f3342f58f2e7718fd5d0856a86"></span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">array</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">char</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I_NSt6size_tEE8to_arrayNSt5arrayIcXpl1NL1EEEENSt11string_viewE" title="to_array::N"><span class="n"><span class="pre">N</span></span></a><span class="w"> </span><span class="o"><span class="pre">+</span></span><span class="w"> </span><span class="m"><span class="pre">1</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">to_array</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string_view</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_view</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4I_NSt6size_tEE8to_arrayNSt5arrayIcXpl1NL1EEEENSt11string_viewE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Convert a string_view into a std::array of N number of characters. </p>
+<p>Will always ensure that the array is null terminated</p>
 <dl class="field-list simple">
 <dt class="field-odd">Template Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>T</strong> – - element type of array &amp; span </p></li>
-<li><p><strong>size</strong> – - compile time size of the array </p></li>
-</ul>
+<dd class="field-odd"><p><strong>N</strong> – - Size of the array </p>
 </dd>
 <dt class="field-even">Parameters<span class="colon">:</span></dt>
-<dd class="field-even"><ul class="simple">
-<li><p><strong>p_array</strong> – - array object </p></li>
-<li><p><strong>p_span</strong> – - span object </p></li>
-</ul>
+<dd class="field-even"><p><strong>p_view</strong> – - string to be placed into a char array </p>
 </dd>
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>true - if the two are equal in length and contents </p>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>false - if the two are not equal to length or by contents </p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4I0_NSt6size_tEEeqbRKNSt4spanI1TEERKNSt5arrayI1T4sizeEE">
-<span id="_CPPv3I0_NSt6size_tEEeqRKNSt4spanI1TEERKNSt5arrayI1T4sizeEE"></span><span id="_CPPv2I0_NSt6size_tEEeqRKNSt4spanI1TEERKNSt5arrayI1T4sizeEE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">T</span></span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">size</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="group__Comparison_1gac9e59a17be444e3e3d35322328bd913f"></span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">==</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">span</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I0_NSt6size_tEEeqbRKNSt4spanI1TEERKNSt5arrayI1T4sizeEE" title="operator==::T"><span class="n"><span class="pre">T</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_span</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">array</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I0_NSt6size_tEEeqbRKNSt4spanI1TEERKNSt5arrayI1T4sizeEE" title="operator==::T"><span class="n"><span class="pre">T</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I0_NSt6size_tEEeqbRKNSt4spanI1TEERKNSt5arrayI1T4sizeEE" title="operator==::size"><span class="n"><span class="pre">size</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_array</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4I0_NSt6size_tEEeqbRKNSt4spanI1TEERKNSt5arrayI1T4sizeEE" title="Link to this definition">#</a><br /></dt>
-<dd><p>Provides <code class="docutils literal notranslate"><span class="pre">operator==</span></code> between spans and arrays. </p>
-<dl class="field-list simple">
-<dt class="field-odd">Template Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>T</strong> – - element type of array &amp; span </p></li>
-<li><p><strong>size</strong> – - compile time size of the array </p></li>
-</ul>
-</dd>
-<dt class="field-even">Parameters<span class="colon">:</span></dt>
-<dd class="field-even"><ul class="simple">
-<li><p><strong>p_span</strong> – - span object </p></li>
-<li><p><strong>p_array</strong> – - array object </p></li>
-</ul>
-</dd>
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>true - if the two are equal in length and contents </p>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>false - if the two are not equal to length or by contents </p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4I0_NSt6size_tEEnebRKNSt5arrayI1T4sizeEERKNSt4spanI1TEE">
-<span id="_CPPv3I0_NSt6size_tEEneRKNSt5arrayI1T4sizeEERKNSt4spanI1TEE"></span><span id="_CPPv2I0_NSt6size_tEEneRKNSt5arrayI1T4sizeEERKNSt4spanI1TEE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">T</span></span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">size</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="group__Comparison_1ga7fb055867c9e61a73265080eeb8951e7"></span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">!=</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">array</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I0_NSt6size_tEEnebRKNSt5arrayI1T4sizeEERKNSt4spanI1TEE" title="operator!=::T"><span class="n"><span class="pre">T</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I0_NSt6size_tEEnebRKNSt5arrayI1T4sizeEERKNSt4spanI1TEE" title="operator!=::size"><span class="n"><span class="pre">size</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_array</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">span</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I0_NSt6size_tEEnebRKNSt5arrayI1T4sizeEERKNSt4spanI1TEE" title="operator!=::T"><span class="n"><span class="pre">T</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_span</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4I0_NSt6size_tEEnebRKNSt5arrayI1T4sizeEERKNSt4spanI1TEE" title="Link to this definition">#</a><br /></dt>
-<dd><p>Provides <code class="docutils literal notranslate"><span class="pre">operator!=</span></code> between arrays and spans. </p>
-<dl class="field-list simple">
-<dt class="field-odd">Template Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>T</strong> – - element type of array &amp; span </p></li>
-<li><p><strong>size</strong> – - compile time size of the array </p></li>
-</ul>
-</dd>
-<dt class="field-even">Parameters<span class="colon">:</span></dt>
-<dd class="field-even"><ul class="simple">
-<li><p><strong>p_array</strong> – - array object </p></li>
-<li><p><strong>p_span</strong> – - span object </p></li>
-</ul>
-</dd>
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>true - if the two are equal in length and contents </p>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>false - if the two are not equal to length or by contents </p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4I0_NSt6size_tEEnebRKNSt4spanI1TEERKNSt5arrayI1T4sizeEE">
-<span id="_CPPv3I0_NSt6size_tEEneRKNSt4spanI1TEERKNSt5arrayI1T4sizeEE"></span><span id="_CPPv2I0_NSt6size_tEEneRKNSt4spanI1TEERKNSt5arrayI1T4sizeEE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">T</span></span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">size</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="group__Comparison_1gab747bee86b69ff367b26714e1b8cc49b"></span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">!=</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">span</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I0_NSt6size_tEEnebRKNSt4spanI1TEERKNSt5arrayI1T4sizeEE" title="operator!=::T"><span class="n"><span class="pre">T</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_span</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">array</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I0_NSt6size_tEEnebRKNSt4spanI1TEERKNSt5arrayI1T4sizeEE" title="operator!=::T"><span class="n"><span class="pre">T</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I0_NSt6size_tEEnebRKNSt4spanI1TEERKNSt5arrayI1T4sizeEE" title="operator!=::size"><span class="n"><span class="pre">size</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_array</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4I0_NSt6size_tEEnebRKNSt4spanI1TEERKNSt5arrayI1T4sizeEE" title="Link to this definition">#</a><br /></dt>
-<dd><p>Provides <code class="docutils literal notranslate"><span class="pre">operator!=</span></code> between spans and arrays. </p>
-<dl class="field-list simple">
-<dt class="field-odd">Template Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>T</strong> – - element type of array &amp; span </p></li>
-<li><p><strong>size</strong> – - compile time size of the array </p></li>
-</ul>
-</dd>
-<dt class="field-even">Parameters<span class="colon">:</span></dt>
-<dd class="field-even"><ul class="simple">
-<li><p><strong>p_array</strong> – - array object </p></li>
-<li><p><strong>p_span</strong> – - span object </p></li>
-</ul>
-</dd>
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>true - if the two are equal in length and contents </p>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>false - if the two are not equal to length or by contents </p>
+<dd class="field-odd"><p>constexpr std::array&lt;char, N + 1&gt; - the char array object </p>
 </dd>
 </dl>
 </dd></dl>
@@ -810,20 +738,20 @@
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="busy_scope.html"
+       href="rescale.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">busy scope</p>
+        <p class="prev-next-title">rescale</p>
       </div>
     </a>
     <a class="right-next"
-       href="enum.html"
+       href="units.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">enum</p>
+        <p class="prev-next-title">Units</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -846,17 +774,14 @@
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I0_NSt6size_tEEeqbRKNSt5arrayI1T4sizeEERKNSt4spanI1TEE"><code class="docutils literal notranslate"><span class="pre">operator==()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I0_NSt6size_tEEeqbRKNSt4spanI1TEERKNSt5arrayI1T4sizeEE"><code class="docutils literal notranslate"><span class="pre">operator==()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I0_NSt6size_tEEnebRKNSt5arrayI1T4sizeEERKNSt4spanI1TEE"><code class="docutils literal notranslate"><span class="pre">operator!=()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I0_NSt6size_tEEnebRKNSt4spanI1TEERKNSt5arrayI1T4sizeEE"><code class="docutils literal notranslate"><span class="pre">operator!=()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I_NSt6size_tEE8to_arrayNSt5arrayIcXpl1NL1EEEENSt11string_viewE"><code class="docutils literal notranslate"><span class="pre">to_array()</span></code></a></li>
 </ul>
   </nav></div>
 
   <div class="sidebar-secondary-item">
 
   <div class="tocsection sourcelink">
-    <a href="_sources/comparison.md.txt">
+    <a href="_sources/to_array.md.txt">
       <i class="fa-solid fa-file-lines"></i> Show Source
     </a>
   </div>

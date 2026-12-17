@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>interrupts &#8212; libhal-util  documentation</title>
+    <title>API changes &#8212; libhal-util  documentation</title>
   
   
   
@@ -41,11 +41,11 @@
     <script src="_static/documentation_options.js?v=5929fcd5"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
-    <script>DOCUMENTATION_OPTIONS.pagename = 'interrupts';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'api_changes';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://libhal.github.io/api/libhal-util/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.0.0-alpha.25';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.0.0-alpha.26';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             false;
         </script>
@@ -53,8 +53,8 @@
     <link rel="icon" href="_static/favicon.ico"/>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="lambda adapters" href="lambda.html" />
-    <link rel="prev" title="inert drivers" href="inert.html" />
+    <link rel="next" title="can" href="can.html" />
+    <link rel="prev" title="libhal-util v6 API documentation" href="index.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
@@ -240,6 +240,13 @@
 <nav>
   <ul class="bd-navbar-elements navbar-nav">
     
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
+    API changes
+  </a>
+</li>
+
+
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="can.html">
     can
@@ -261,16 +268,9 @@
 </li>
 
 
-<li class="nav-item current active">
-  <a class="nav-link nav-internal" href="#" aria-current="page">
-    interrupts
-  </a>
-</li>
-
-
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="lambda.html">
-    lambda adapters
+  <a class="nav-link nav-internal" href="interrupts.html">
+    interrupts
   </a>
 </li>
 
@@ -282,6 +282,13 @@
                 </button>
                 <ul id="pst-nav-more-links" class="dropdown-menu">
                     
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="lambda.html">
+    lambda adapters
+  </a>
+</li>
+
+
 <li class=" ">
   <a class="nav-link dropdown-item nav-internal" href="serial.html">
     serial
@@ -480,6 +487,13 @@
 <nav>
   <ul class="bd-navbar-elements navbar-nav">
     
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
+    API changes
+  </a>
+</li>
+
+
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="can.html">
     can
@@ -501,8 +515,8 @@
 </li>
 
 
-<li class="nav-item current active">
-  <a class="nav-link nav-internal" href="#" aria-current="page">
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="interrupts.html">
     interrupts
   </a>
 </li>
@@ -674,7 +688,7 @@
         <i class="fa-solid fa-house"></i>
       </a>
     </li>
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">interrupts</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">API changes</span></li>
   </ul>
 </nav>
 </div>
@@ -691,97 +705,72 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="interrupts">
-<h1>interrupts<a class="headerlink" href="#interrupts" title="Link to this heading">#</a></h1>
-<dl class="cpp class">
-<dt class="sig sig-object cpp" id="_CPPv4I_NSt6size_tEEN3hal35edge_triggered_interrupt_dispatcherE">
-<span id="_CPPv3I_NSt6size_tEEN3hal35edge_triggered_interrupt_dispatcherE"></span><span id="_CPPv2I_NSt6size_tEEN3hal35edge_triggered_interrupt_dispatcherE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">SlotCount</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="classhal_1_1edge__triggered__interrupt__dispatcher"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">edge_triggered_interrupt_dispatcher</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">private</span></span><span class="w"> </span><span class="n"><span class="pre">edge_triggered_callback</span></span><a class="headerlink" href="#_CPPv4I_NSt6size_tEEN3hal35edge_triggered_interrupt_dispatcherE" title="Link to this definition">#</a><br /></dt>
-<dd><p>Shares one edge triggered interrupt among several subscribers. </p>
-<p><code class="docutils literal notranslate"><span class="pre">hal::edge_triggered_interrupt</span></code> accepts one subscriber at a time. The dispatcher subscribes once to a real pin and provides <code class="docutils literal notranslate"><span class="pre">SlotCount</span></code> slots. Each slot is a <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1edge__triggered__interrupt__slot"><span class="std std-ref"><span class="pre">hal::edge_triggered_interrupt_slot</span></span></a></code>, a <code class="docutils literal notranslate"><span class="pre">hal::edge_triggered_interrupt</span></code> with its own subscriber and its own trigger setting.</p>
-<p>The dispatcher configures the real pin to trigger on both edges. When an edge occurs, it calls, in slot order, each slot’s subscriber whose trigger setting matches the new pin state. That happens in interrupt context, and costs O(SlotCount) per edge.</p>
-<p>Neither the dispatcher nor its slots may outlive the pin, and the slots may not outlive the dispatcher.</p>
-<p>Usage:</p>
-<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">hal</span><span class="o">::</span><span class="n">edge_triggered_interrupt_dispatcher</span><span class="o">&lt;</span><span class="mi">2</span><span class="o">&gt;</span><span class="w"> </span><span class="n">dispatcher</span><span class="p">(</span><span class="n">pin</span><span class="p">);</span>
-<span class="n">button_counter</span><span class="w"> </span><span class="nf">counter</span><span class="p">(</span><span class="n">dispatcher</span><span class="p">[</span><span class="mi">0</span><span class="p">]);</span>
-<span class="n">wake_up_handler</span><span class="w"> </span><span class="nf">wake_up</span><span class="p">(</span><span class="n">dispatcher</span><span class="p">[</span><span class="mi">1</span><span class="p">]);</span>
-</pre></div>
-</div>
-<dl class="field-list simple">
-<dt class="field-odd">Template Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>SlotCount</strong> – - number of slots </p>
-</dd>
-</dl>
-<div class="breathe-sectiondef docutils container">
-<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N3hal35edge_triggered_interrupt_dispatcher35edge_triggered_interrupt_dispatcherER24edge_triggered_interrupt">
-<span id="_CPPv3N3hal35edge_triggered_interrupt_dispatcher35edge_triggered_interrupt_dispatcherER24edge_triggered_interrupt"></span><span id="_CPPv2N3hal35edge_triggered_interrupt_dispatcher35edge_triggered_interrupt_dispatcherER24edge_triggered_interrupt"></span><span id="hal::edge_triggered_interrupt_dispatcher::edge_triggered_interrupt_dispatcher__edge_triggered_interruptR"></span><span class="target" id="classhal_1_1edge__triggered__interrupt__dispatcher_1a4f8c50fec08e5dd9b3cc60b76196579f"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">explicit</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">edge_triggered_interrupt_dispatcher</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">edge_triggered_interrupt</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_pin</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal35edge_triggered_interrupt_dispatcher35edge_triggered_interrupt_dispatcherER24edge_triggered_interrupt" title="Link to this definition">#</a><br /></dt>
-<dd><p>Subscribe to a pin and provide its slots. </p>
-<p>Configures the pin to trigger on both edges.</p>
-<div class="admonition warning">
-<p class="admonition-title">Warning</p>
-<p>Never construct the dispatcher from an interrupt service routine. It subscribes to the pin, which throws <code class="docutils literal notranslate"><span class="pre">hal::subscription_busy</span></code> if the pin already has a subscriber.</p>
-</div>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>p_pin</strong> – - the pin to share </p>
-</dd>
-<dt class="field-even">Throws<span class="colon">:</span></dt>
-<dd class="field-even"><ul class="simple">
-<li><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">hal</span><span class="p">::</span><span class="n">subscription_busy</span></span></span> – - if the pin already has a subscriber </p></li>
-<li><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">hal</span><span class="p">::</span><span class="n">operation_not_supported</span></span></span> – - if the pin cannot trigger on both edges </p></li>
+  <section id="api-changes">
+<h1>API changes<a class="headerlink" href="#api-changes" title="Link to this heading">#</a></h1>
+<p>This version starts a new API, so this page lists the whole API.
+Members are in the docs of each class.</p>
+<section id="api">
+<h2>API<a class="headerlink" href="#api" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>class <a class="reference internal" href="overflow_counter.html#_CPPv4I_NSt17unsigned_integralEEN3hal17basic_lap_counterE" title="hal::basic_lap_counter"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::basic_lap_counter</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="i2c.html#_CPPv4N3hal12bit_bang_i2cE" title="hal::bit_bang_i2c"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::bit_bang_i2c</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="spi.html#_CPPv4N3hal12bit_bang_spiE" title="hal::bit_bang_spi"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::bit_bang_spi</span></code></a></p></li>
+<li><p>struct <a class="reference internal" href="bit.html#_CPPv4I_NSt6size_tE_NSt8integralEEN3hal10bit_limitsE" title="hal::bit_limits"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::bit_limits</span></code></a></p></li>
+<li><p>struct <a class="reference internal" href="bit.html#_CPPv4N3hal8bit_maskE" title="hal::bit_mask"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::bit_mask</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="bit.html#_CPPv4I_NSt17unsigned_integralEEN3hal10bit_modifyE" title="hal::bit_modify"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::bit_modify</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="bit.html#_CPPv4I_NSt17unsigned_integralEEN3hal9bit_valueE" title="hal::bit_value"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::bit_value</span></code></a></p></li>
+<li><p>function <a class="reference internal" href="can.html#_CPPv4N3hal9bit_widthERK17can_bus_divider_t" title="hal::bit_width"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::bit_width()</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="busy_scope.html#_CPPv4N3hal10busy_scopeE" title="hal::busy_scope"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::busy_scope</span></code></a></p></li>
+<li><p>struct <a class="reference internal" href="bit.html#_CPPv4I_NSt6size_tE_NSt6size_tEEN3hal9byte_maskE" title="hal::byte_mask"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::byte_mask</span></code></a></p></li>
+<li><p>struct <a class="reference internal" href="can.html#_CPPv4N3hal17can_bus_divider_tE" title="hal::can_bus_divider_t"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::can_bus_divider_t</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="can.html#_CPPv4I_NSt6size_tEEN3hal24can_interrupt_dispatcherE" title="hal::can_interrupt_dispatcher"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::can_interrupt_dispatcher</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="can.html#_CPPv4N3hal18can_interrupt_slotE" title="hal::can_interrupt_slot"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::can_interrupt_slot</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="can.html#_CPPv4N3hal18can_message_finderE" title="hal::can_message_finder"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::can_message_finder</span></code></a></p></li>
+<li><p>concept <a class="reference internal" href="as_bytes.html#_CPPv4I0EN3hal20convertible_to_bytesE" title="hal::convertible_to_bytes"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::convertible_to_bytes</span></code></a></p></li>
+<li><p>function <code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::distance</span></code></p></li>
+<li><p>struct <a class="reference internal" href="math.html#_CPPv4I_NSt8integralEEN3hal8divisionE" title="hal::division"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::division</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="interrupts.html#_CPPv4I_NSt6size_tEEN3hal35edge_triggered_interrupt_dispatcherE" title="hal::edge_triggered_interrupt_dispatcher"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::edge_triggered_interrupt_dispatcher</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="interrupts.html#_CPPv4N3hal29edge_triggered_interrupt_slotE" title="hal::edge_triggered_interrupt_slot"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::edge_triggered_interrupt_slot</span></code></a></p></li>
+<li><p>concept <a class="reference internal" href="enum.html#_CPPv4I0EN3hal11enumerationE" title="hal::enumeration"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::enumeration</span></code></a></p></li>
+<li><p>concept <a class="reference internal" href="i2c.html#_CPPv4I0EN3hal16i2c_rated_deviceE" title="hal::i2c_rated_device"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::i2c_rated_device</span></code></a></p></li>
+<li><p>concept <a class="reference internal" href="i2c.html#_CPPv4I0EN3hal21i2c_stretching_deviceE" title="hal::i2c_stretching_device"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::i2c_stretching_device</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="inert.html#_CPPv4N3hal11inert_adc16E" title="hal::inert_adc16"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::inert_adc16</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="inert.html#_CPPv4N3hal11inert_adc24E" title="hal::inert_adc24"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::inert_adc24</span></code></a></p></li>
+<li><p>struct <a class="reference internal" href="lambda.html#_CPPv4I00EN3hal17input_pin_lambdasE" title="hal::input_pin_lambdas"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::input_pin_lambdas</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="lambda.html#_CPPv4I0EN3hal20lambda_accelerometerE" title="hal::lambda_accelerometer"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::lambda_accelerometer</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="lambda.html#_CPPv4I0EN3hal12lambda_adc16E" title="hal::lambda_adc16"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::lambda_adc16</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="lambda.html#_CPPv4I0EN3hal12lambda_adc24E" title="hal::lambda_adc24"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::lambda_adc24</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="lambda.html#_CPPv4I0EN3hal30lambda_angular_velocity_sensorE" title="hal::lambda_angular_velocity_sensor"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::lambda_angular_velocity_sensor</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="lambda.html#_CPPv4I0EN3hal21lambda_current_sensorE" title="hal::lambda_current_sensor"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::lambda_current_sensor</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="lambda.html#_CPPv4I0EN3hal12lambda_dac16E" title="hal::lambda_dac16"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::lambda_dac16</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="lambda.html#_CPPv4I0EN3hal22lambda_distance_sensorE" title="hal::lambda_distance_sensor"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::lambda_distance_sensor</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="lambda.html#_CPPv4I0EN3hal16lambda_gyroscopeE" title="hal::lambda_gyroscope"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::lambda_gyroscope</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="lambda.html#_CPPv4I0EN3hal10lambda_i2cE" title="hal::lambda_i2c"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::lambda_i2c</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="lambda.html#_CPPv4I00EN3hal16lambda_input_pinE" title="hal::lambda_input_pin"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::lambda_input_pin</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="lambda.html#_CPPv4I0EN3hal19lambda_magnetometerE" title="hal::lambda_magnetometer"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::lambda_magnetometer</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="lambda.html#_CPPv4I0EN3hal12lambda_motorE" title="hal::lambda_motor"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::lambda_motor</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="lambda.html#_CPPv4I000EN3hal17lambda_output_pinE" title="hal::lambda_output_pin"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::lambda_output_pin</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="lambda.html#_CPPv4I000EN3hal12lambda_pwm16E" title="hal::lambda_pwm16"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::lambda_pwm16</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="lambda.html#_CPPv4I0EN3hal22lambda_rotation_sensorE" title="hal::lambda_rotation_sensor"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::lambda_rotation_sensor</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="lambda.html#_CPPv4I00EN3hal19lambda_steady_clockE" title="hal::lambda_steady_clock"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::lambda_steady_clock</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="lambda.html#_CPPv4I0EN3hal25lambda_temperature_sensorE" title="hal::lambda_temperature_sensor"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::lambda_temperature_sensor</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="lambda.html#_CPPv4I0000EN3hal21lambda_velocity_motorE" title="hal::lambda_velocity_motor"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::lambda_velocity_motor</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="lambda.html#_CPPv4I0EN3hal18lambda_volt_sensorE" title="hal::lambda_volt_sensor"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::lambda_volt_sensor</span></code></a></p></li>
+<li><p>struct <a class="reference internal" href="bit.html#_CPPv4I_NSt6size_tE_NSt6size_tEEN3hal11nibble_maskE" title="hal::nibble_mask"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::nibble_mask</span></code></a></p></li>
+<li><p>struct <a class="reference internal" href="lambda.html#_CPPv4I000EN3hal18output_pin_lambdasE" title="hal::output_pin_lambdas"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::output_pin_lambdas</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="overflow_counter.html#_CPPv4I_NSt6size_tEEN3hal16overflow_counterE" title="hal::overflow_counter"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::overflow_counter</span></code></a></p></li>
+<li><p>function <a class="reference internal" href="serial.html#_CPPv4IDpEN3hal5printEvRN3hal6serialENSt4spanIcEEPKcDp10Parameters" title="hal::print"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::print()</span></code></a></p></li>
+<li><p>struct <a class="reference internal" href="lambda.html#_CPPv4I000EN3hal13pwm16_lambdasE" title="hal::pwm16_lambdas"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::pwm16_lambdas</span></code></a></p></li>
+<li><p>struct <a class="reference internal" href="rescale.html#_CPPv4I0EN3hal5rangeE" title="hal::range"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::range</span></code></a></p></li>
+<li><p>typedef <a class="reference internal" href="rescale.html#_CPPv4I00EN3hal9rescale_tE" title="hal::rescale_t"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::rescale_t</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="bit_ranges.html#_CPPv4I_NSt17unsigned_integralEEN3hal13set_bits_viewE" title="hal::set_bits_view"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::set_bits_view</span></code></a></p></li>
+<li><p>struct <a class="reference internal" href="lambda.html#_CPPv4I00EN3hal20steady_clock_lambdasE" title="hal::steady_clock_lambdas"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::steady_clock_lambdas</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="i2c.html#_CPPv4I0EN3hal15thread_safe_i2cE" title="hal::thread_safe_i2c"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::thread_safe_i2c</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="i2c.html#_CPPv4N3hal20thread_safe_i2c_baseE" title="hal::thread_safe_i2c_base"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::thread_safe_i2c_base</span></code></a></p></li>
+<li><p>struct <a class="reference internal" href="lambda.html#_CPPv4I0000EN3hal22velocity_motor_lambdasE" title="hal::velocity_motor_lambdas"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::velocity_motor_lambdas</span></code></a></p></li>
+<li><p>struct <a class="reference internal" href="bit_ranges.html#_CPPv4N3hal5views11set_bits_fnE" title="hal::views::set_bits_fn"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::views::set_bits_fn</span></code></a></p></li>
 </ul>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4NR3hal35edge_triggered_interrupt_dispatcherixENSt6size_tE">
-<span id="_CPPv3NR3hal35edge_triggered_interrupt_dispatcherixENSt6size_tE"></span><span id="_CPPv2NR3hal35edge_triggered_interrupt_dispatcherixENSt6size_tE"></span><span id="hal::edge_triggered_interrupt_dispatcher::subscript-operator__std::sR"></span><span class="target" id="classhal_1_1edge__triggered__interrupt__dispatcher_1a3164f1e4c34621893affe49580eec630"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal29edge_triggered_interrupt_slotE" title="hal::edge_triggered_interrupt_slot"><span class="n"><span class="pre">edge_triggered_interrupt_slot</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">[]</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_index</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><a class="headerlink" href="#_CPPv4NR3hal35edge_triggered_interrupt_dispatcherixENSt6size_tE" title="Link to this definition">#</a><br /></dt>
-<dd><p>Access a slot. </p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>p_index</strong> – - index of the slot </p>
-</dd>
-<dt class="field-even">Throws<span class="colon">:</span></dt>
-<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">hal</span><span class="p">::</span><span class="n">out_of_range</span></span></span> – - if p_index is not less than SlotCount </p>
-</dd>
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference internal" href="#classhal_1_1edge__triggered__interrupt__slot"><span class="std std-ref">edge_triggered_interrupt_slot</span></a>&amp; - the slot, which must not outlive the dispatcher </p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4NO3hal35edge_triggered_interrupt_dispatcherixENSt6size_tE">
-<span id="_CPPv3NO3hal35edge_triggered_interrupt_dispatcherixENSt6size_tE"></span><span id="_CPPv2NO3hal35edge_triggered_interrupt_dispatcherixENSt6size_tE"></span><span id="hal::edge_triggered_interrupt_dispatcher::subscript-operator__std::sO"></span><span class="target" id="classhal_1_1edge__triggered__interrupt__dispatcher_1ad5c9fcd838d4b5605abf873658aa3faa"></span><a class="reference internal" href="#_CPPv4N3hal29edge_triggered_interrupt_slotE" title="hal::edge_triggered_interrupt_slot"><span class="n"><span class="pre">edge_triggered_interrupt_slot</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">[]</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_index</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="p"><span class="pre">&amp;&amp;</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">delete</span></span><a class="headerlink" href="#_CPPv4NO3hal35edge_triggered_interrupt_dispatcherixENSt6size_tE" title="Link to this definition">#</a><br /></dt>
-<dd><p>A slot of a temporary dispatcher would dangle immediately. </p>
-</dd></dl>
-
-</div>
-<div class="breathe-sectiondef docutils container">
-<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-functions">Public Static Functions</p>
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N3hal35edge_triggered_interrupt_dispatcher4sizeEv">
-<span id="_CPPv3N3hal35edge_triggered_interrupt_dispatcher4sizeEv"></span><span id="_CPPv2N3hal35edge_triggered_interrupt_dispatcher4sizeEv"></span><span id="hal::edge_triggered_interrupt_dispatcher::sizeCE"></span><span class="target" id="classhal_1_1edge__triggered__interrupt__dispatcher_1a05b0a9483369796cd1700f365e5a226e"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">size</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hal35edge_triggered_interrupt_dispatcher4sizeEv" title="Link to this definition">#</a><br /></dt>
-<dd><dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>std::size_t - number of slots </p>
-</dd>
-</dl>
-</dd></dl>
-
-</div>
-</dd></dl>
-
-<dl class="cpp class">
-<dt class="sig sig-object cpp" id="_CPPv4N3hal29edge_triggered_interrupt_slotE">
-<span id="_CPPv3N3hal29edge_triggered_interrupt_slotE"></span><span id="_CPPv2N3hal29edge_triggered_interrupt_slotE"></span><span id="hal::edge_triggered_interrupt_slot"></span><span class="target" id="classhal_1_1edge__triggered__interrupt__slot"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">edge_triggered_interrupt_slot</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">edge_triggered_interrupt</span></span><a class="headerlink" href="#_CPPv4N3hal29edge_triggered_interrupt_slotE" title="Link to this definition">#</a><br /></dt>
-<dd><p>One subscriber’s view of a pin shared by <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1edge__triggered__interrupt__dispatcher"><span class="std std-ref"><span class="pre">hal::edge_triggered_interrupt_dispatcher</span></span></a></code>. </p>
-<p>Only a dispatcher can create slots; get them from its <code class="docutils literal notranslate"><span class="pre">operator[]</span></code>. Every dispatcher, whatever its slot count, uses this one type.</p>
-<p>A slot starts with the trigger setting <code class="docutils literal notranslate"><span class="pre">edge_trigger::rising</span></code>. Configuring a slot changes only which edges reach its subscriber, not the real pin. </p>
-</dd></dl>
-
+</section>
 </section>
 
 
@@ -795,20 +784,20 @@
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="inert.html"
+       href="index.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">inert drivers</p>
+        <p class="prev-next-title">libhal-util v6 API documentation</p>
       </div>
     </a>
     <a class="right-next"
-       href="lambda.html"
+       href="can.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">lambda adapters</p>
+        <p class="prev-next-title">can</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -831,21 +820,14 @@
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I_NSt6size_tEEN3hal35edge_triggered_interrupt_dispatcherE"><code class="docutils literal notranslate"><span class="pre">hal::edge_triggered_interrupt_dispatcher</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal35edge_triggered_interrupt_dispatcher35edge_triggered_interrupt_dispatcherER24edge_triggered_interrupt"><code class="docutils literal notranslate"><span class="pre">edge_triggered_interrupt_dispatcher()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NR3hal35edge_triggered_interrupt_dispatcherixENSt6size_tE"><code class="docutils literal notranslate"><span class="pre">operator[]()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NO3hal35edge_triggered_interrupt_dispatcherixENSt6size_tE"><code class="docutils literal notranslate"><span class="pre">operator[]()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal35edge_triggered_interrupt_dispatcher4sizeEv"><code class="docutils literal notranslate"><span class="pre">size()</span></code></a></li>
-</ul>
-</li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal29edge_triggered_interrupt_slotE"><code class="docutils literal notranslate"><span class="pre">hal::edge_triggered_interrupt_slot</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#api">API</a></li>
 </ul>
   </nav></div>
 
   <div class="sidebar-secondary-item">
 
   <div class="tocsection sourcelink">
-    <a href="_sources/interrupts.md.txt">
+    <a href="_sources/api_changes.rst.txt">
       <i class="fa-solid fa-file-lines"></i> Show Source
     </a>
   </div>
