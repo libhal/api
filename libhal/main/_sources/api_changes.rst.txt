@@ -3,6 +3,18 @@ API changes
 
 The newest commits that changed the public API, newest first.
 
+v5 Add stream\_adc16 and stream\_dac16 (#307)
+---------------------------------------------
+
+Commit `a828a5e <https://github.com/libhal/libhal/commit/a828a5e9b48ec40feacef12194daafc240b20c17>`__, 2026-12-17
+
+Added
+^^^^^
+
+- class :cpp:any:`hal::stream_adc16`
+- class :cpp:any:`hal::stream_dac16`
+
+
 v5 Construct SPI channels from the bus manager (#305)
 -----------------------------------------------------
 
@@ -449,24 +461,4 @@ Removed
 - class ``hal::owner_control``
 - class ``hal::spi_bus_storage``
 - class ``hal::spi_bus_storage<raw_spi_bus>``
-
-
-v5: Rename driver\_read\_frequency() to driver\_frequency() (#282)
-------------------------------------------------------------------
-
-Commit `a05f2e4 <https://github.com/libhal/libhal/commit/a05f2e4612dfc7df00d14b67b592051789f929b4>`__, 2026-11-30
-
-Changed
-^^^^^^^
-
-- function :cpp:any:`hal::pwm16::driver_frequency`
-
-  .. code-block:: diff
-
-     + virtual hertz driver_frequency() = 0
-
-Removed
-^^^^^^^
-
-- function ``hal::pwm16::driver_read_frequency``
 
