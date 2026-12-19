@@ -3,6 +3,17 @@ API changes
 
 The newest commits that changed the public API, newest first.
 
+v5 Add hal::zero\_celsius (#309)
+--------------------------------
+
+Commit `072e014 <https://github.com/libhal/libhal/commit/072e01491581c7981c01e0eed158f8295977d855>`__, 2026-12-19
+
+Added
+^^^^^
+
+- variable :cpp:any:`hal::zero_celsius`
+
+
 v5 Add stream\_adc16 and stream\_dac16 (#307)
 ---------------------------------------------
 
@@ -443,22 +454,4 @@ Changed
 
      - void write(mem::scatter_span<byte const> p_data)
      + void write(mem::scatter_span<byte const> p_data, time_duration p_time_limit)
-
-
-v5 Add versioned module API documentation (#285)
-------------------------------------------------
-
-Commit `97c5d82 <https://github.com/libhal/libhal/commit/97c5d82b80b4676d906d3b4785b5cd8424a75af9>`__, 2026-12-04
-
-Removed
-^^^^^^^
-
-- struct ``hal::from_factory_t``
-- variable ``hal::matches_signature``
-- variable ``hal::matches_signature<Callable, Result(Args...) noexcept>``
-- variable ``hal::matches_signature<Callable, Result(Args...)>``
-- class ``hal::owner_block``
-- class ``hal::owner_control``
-- class ``hal::spi_bus_storage``
-- class ``hal::spi_bus_storage<raw_spi_bus>``
 
