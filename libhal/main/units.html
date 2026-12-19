@@ -974,6 +974,18 @@ run time is slow on 32-bit microcontrollers.</p>
 <dd><p>Temperature in whole nanokelvin, counted from absolute zero: 0 °C is 273,150,000,000 nK, and the largest value is about 9.2 billion K. Kelvin is an offset unit in mp-units, so construct one with <code class="docutils literal notranslate"><span class="pre">mp_units::delta&lt;si::nano&lt;si::kelvin&gt;&gt;(value)</span></code>, not <code class="docutils literal notranslate"><span class="pre">value</span> <span class="pre">*</span> <span class="pre">unit</span></code>. </p>
 </dd></dl>
 
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal12zero_celsiusE">
+<span id="_CPPv3N3hal12zero_celsiusE"></span><span id="_CPPv2N3hal12zero_celsiusE"></span><span id="hal::zero_celsius__nanokelvin"></span><span class="target" id="namespacehal_1a8230394c9983dc0ddcf0d2ac88eee983"></span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal10nanokelvinE" title="hal::nanokelvin"><span class="n"><span class="pre">nanokelvin</span></span></a><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">zero_celsius</span></span></span><a class="headerlink" href="#_CPPv4N3hal12zero_celsiusE" title="Link to this definition">#</a><br /></dt>
+<dd><p>0 °C as a temperature reading: 273,150,000,000 nK </p>
+<p>Add it to a difference in degrees Celsius to get a reading:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">mp_units</span><span class="o">::</span><span class="nn">si</span><span class="o">::</span><span class="nn">unit_symbols</span><span class="p">;</span>
+<span class="k">constexpr</span><span class="w"> </span><span class="n">hal</span><span class="o">::</span><span class="n">nanokelvin</span><span class="w"> </span><span class="n">one_degree</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mp_units</span><span class="o">::</span><span class="n">delta</span><span class="o">&lt;</span><span class="n">deg_C</span><span class="o">&gt;</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
+<span class="k">return</span><span class="w"> </span><span class="n">hal</span><span class="o">::</span><span class="n">zero_celsius</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">degrees</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">one_degree</span><span class="p">);</span>
+</pre></div>
+</div>
+</dd></dl>
+
 <dl class="cpp struct">
 <dt class="sig sig-object cpp" id="_CPPv4N3hal16standard_gravityE">
 <span id="_CPPv3N3hal16standard_gravityE"></span><span id="_CPPv2N3hal16standard_gravityE"></span><span id="hal::standard_gravity"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">standard_gravity</span></span></span><a class="headerlink" href="#_CPPv4N3hal16standard_gravityE" title="Link to this definition">#</a><br /></dt>
@@ -1766,6 +1778,7 @@ normalized controls such as duty cycle and motor power.</p>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal10nanoteslasE"><code class="docutils literal notranslate"><span class="pre">nanoteslas</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal18micronewton_metersE"><code class="docutils literal notranslate"><span class="pre">micronewton_meters</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal10nanokelvinE"><code class="docutils literal notranslate"><span class="pre">nanokelvin</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal12zero_celsiusE"><code class="docutils literal notranslate"><span class="pre">zero_celsius</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal16standard_gravityE"><code class="docutils literal notranslate"><span class="pre">standard_gravity</span></code></a></li>
 </ul>
 </li>
