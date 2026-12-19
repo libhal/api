@@ -15,8 +15,9 @@
 # limitations under the License.
 
 """
-Tests for merge_docs_prs.py. Each test uses a throwaway git repository, and
-replaces the GitHub CLI, so nothing reaches GitHub.
+Tests for merge_docs_prs.py. Each test uses throwaway git repositories, one of
+them in place of GitHub's, and replaces the GitHub CLI, so nothing reaches
+GitHub.
 
 Usage:
     python3 -m unittest discover -s .github/scripts -p "test_*.py"
@@ -48,10 +49,15 @@ class MergeDocsPrsTest(unittest.TestCase):
         self.git("config", "user.email", "test@example.com")
         self.git("config", "commit.gpgsign", "false")
         self.commit("libhal/main/index.html", "libhal-util/main/index.html")
-        self.git("update-ref", "refs/remotes/origin/main", "HEAD")
+        remote = str(Path(temp.name) / "remote.git")
+        self.git("init", "-q", "--bare", remote)
+        self.git("remote", "add", "origin", remote)
+        self.git("push", "-q", "origin", "main")
 
         self.prs = []
         self.merged = []
+        # Pull requests whose branch gets another commit right after the merge
+        self.pushed_after_merge = []
         # How many times GitHub refuses to merge each pull request
         self.refusals = {}
         self.real_run = merge_docs_prs.run
@@ -83,6 +89,7 @@ class MergeDocsPrsTest(unittest.TestCase):
         """Add a pull request that changes the given files"""
         self.git("checkout", "-q", "-b", branch, "origin/main")
         self.commit(*paths)
+        self.git("push", "-q", "origin", branch)
         self.prs.append({
             "number": number,
             "headRefName": branch,
@@ -105,12 +112,20 @@ class MergeDocsPrsTest(unittest.TestCase):
             if pr["number"] == number:
                 self.assertEqual(command[4:], (
                     "--squash", "--match-head-commit", pr["headRefOid"]))
+                if number in self.pushed_after_merge:
+                    self.git("checkout", "-q", pr["headRefName"])
+                    self.commit("libhal/main/newer.html")
+                    self.git("push", "-q", "origin", pr["headRefName"])
         self.merged.append(number)
         return ""
 
     def merge_docs(self, *args):
         with mock.patch("sys.argv", ["merge_docs_prs.py", *args]):
             return merge_docs_prs.main()
+
+    def remote_branches(self):
+        lines = self.git("ls-remote", "--heads", "origin").splitlines()
+        return [line.split("refs/heads/")[1] for line in lines]
 
     def reported_merges(self):
         return self.output.exists() and "merged=true" in self.output.read_text()
@@ -193,6 +208,46 @@ class MergeDocsPrsTest(unittest.TestCase):
         self.assertEqual(result, 0)
         self.assertEqual(self.merged, [])
         self.assertFalse(self.reported_merges())
+
+    # ========================= Deleting branches ==========================
+
+    def test_only_merged_branches_are_deleted(self):
+        # Setup
+        self.open_pr(1, "libhal", ["libhal/main/index.html"])
+        self.open_pr(2, "libhal-util", ["libhal-util/main/index.html"])
+        self.open_pr(3, "strong_ptr", ["strong_ptr/main/index.html"])
+        self.refusals[2] = merge_docs_prs.MERGE_ATTEMPTS
+
+        # Exercise
+        self.merge_docs()
+
+        # Verify
+        self.assertEqual(self.merged, [1])
+        self.assertEqual(
+            self.remote_branches(), ["libhal-util", "main", "strong_ptr"])
+
+    def test_branch_pushed_to_after_the_merge_is_kept(self):
+        # Setup
+        self.open_pr(1, "libhal", ["libhal/main/index.html"])
+        self.pushed_after_merge = [1]
+
+        # Exercise
+        result = self.merge_docs()
+
+        # Verify
+        self.assertEqual(result, 0)
+        self.assertEqual(self.merged, [1])
+        self.assertEqual(self.remote_branches(), ["libhal", "main"])
+
+    def test_dry_run_keeps_branches(self):
+        # Setup
+        self.open_pr(1, "libhal", ["libhal/main/index.html"])
+
+        # Exercise
+        self.merge_docs("--dry-run")
+
+        # Verify
+        self.assertEqual(self.remote_branches(), ["libhal", "main"])
 
     # ========================== Refused merges ============================
 
