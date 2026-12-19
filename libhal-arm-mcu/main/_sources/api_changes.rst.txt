@@ -3,6 +3,67 @@ API changes
 
 The newest commits that changed the public API, newest first.
 
+v2 Add a stream ADC for the STM32F1 (#318)
+------------------------------------------
+
+Commit `8859b40 <https://github.com/libhal/libhal-arm-mcu/commit/8859b400aa88500b9e2432cc8394d7dd6095ea26>`__, 2026-12-19
+
+Added
+^^^^^
+
+- struct :cpp:any:`hal::stm32_generic::counter_period`
+- class :cpp:any:`hal::stm32_generic::trigger_timer`
+- class :cpp:any:`hal::stm32f1::adc::stream`
+
+Changed
+^^^^^^^
+
+- function :cpp:any:`hal::stm32_generic::pwm::period`
+
+  .. code-block:: diff
+
+     - void period(pwm_period p_period) noexcept
+     + void period(counter_period p_period) noexcept
+
+- function :cpp:any:`hal::stm32_generic::pwm::read_period`
+
+  .. code-block:: diff
+
+     - pwm_period read_period() const noexcept
+     + counter_period read_period() const noexcept
+
+- function :cpp:any:`hal::stm32_generic::pwm::start`
+
+  .. code-block:: diff
+
+     - void start(pwm_period p_period) noexcept
+     + void start(counter_period p_period) noexcept
+
+- function :cpp:any:`hal::stm32_generic::pwm_periods`
+
+  .. code-block:: diff
+
+     - constexpr pwm_period pwm_periods(pwm_rate p_rate)
+     + constexpr counter_period pwm_periods(pwm_rate p_rate)
+
+- function :cpp:any:`hal::stm32f1::dma_channel::dma_channel`
+
+  .. code-block:: diff
+
+     + dma_channel(dma_request p_request, cortex_m::interrupt_pointer p_handler)
+
+- function :cpp:any:`hal::stm32f1::dma_channel::receive`
+
+  .. code-block:: diff
+
+     + void receive(u32 const volatile& p_register, std::span<u16> p_buffer, hal::notifier& p_notifier)
+
+Removed
+^^^^^^^
+
+- struct ``hal::stm32_generic::pwm_period``
+
+
 v2 Build every CAN interface from the CAN driver (#314)
 -------------------------------------------------------
 
@@ -377,40 +438,4 @@ Changed
 
      - u64 frequency_hz
      + u32 frequency_hz
-
-
-v2 Lint v2 with pre-commit in CI (#284)
----------------------------------------
-
-Commit `63c5e13 <https://github.com/libhal/libhal-arm-mcu/commit/63c5e134fdc02bcff1401a94052f1513cbffb017>`__, 2026-11-29
-
-Added
-^^^^^
-
-- variable :cpp:any:`hal::stm32_generic::i2c_sr1::byte_transfer_finished`
-- variable :cpp:any:`hal::stm32_generic::i2c_sr2::transmitter_receiver`
-- variable :cpp:any:`hal::stm32f1::clock_configuration::usb_prescaler`
-- variable :cpp:any:`hal::stm32f1::pin_remap2::tim1_remap`
-- variable :cpp:any:`hal::stm32f1::pin_remap2::tim2_remap`
-- variable :cpp:any:`hal::stm32f1::pin_remap2::tim3_remap`
-- variable :cpp:any:`hal::stm32f1::pin_remap2::tim4_remap`
-- variable :cpp:any:`hal::stm32f1::pin_remap::tim1_remap`
-- variable :cpp:any:`hal::stm32f1::pin_remap::tim2_remap`
-- variable :cpp:any:`hal::stm32f1::pin_remap::tim3_remap`
-- variable :cpp:any:`hal::stm32f1::pin_remap::tim4_remap`
-
-Removed
-^^^^^^^
-
-- variable ``hal::stm32_generic::i2c_sr1::byte_transfered_finish``
-- variable ``hal::stm32_generic::i2c_sr2::trans_reciever``
-- variable ``hal::stm32f1::clock_configuration::usb_prescalar``
-- variable ``hal::stm32f1::pin_remap2::tim1_rempap``
-- variable ``hal::stm32f1::pin_remap2::tim2_rempap``
-- variable ``hal::stm32f1::pin_remap2::tim3_rempap``
-- variable ``hal::stm32f1::pin_remap2::tim4_rempap``
-- variable ``hal::stm32f1::pin_remap::tim1_rempap``
-- variable ``hal::stm32f1::pin_remap::tim2_rempap``
-- variable ``hal::stm32f1::pin_remap::tim3_rempap``
-- variable ``hal::stm32f1::pin_remap::tim4_rempap``
 

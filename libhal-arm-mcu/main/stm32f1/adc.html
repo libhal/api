@@ -499,8 +499,8 @@
 <dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f13adcE">
 <span id="_CPPv3N3hal7stm32f13adcE"></span><span id="_CPPv2N3hal7stm32f13adcE"></span><span id="hal::stm32f1::adc"></span><span class="target" id="classhal_1_1stm32f1_1_1adc"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">adc</span></span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f13adcE" title="Link to this definition">#</a><br /></dt>
 <dd><p>STM32F1 ADC peripheral manager. </p>
-<p>Owns one of the STM32F1’s ADC hardware blocks and keeps it powered for as long as the manager lives. Construct an <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1stm32f1_1_1adc_1_1channel"><span class="std std-ref"><span class="pre">adc::channel</span></span></a></code> from it for each analog input pin. Every channel shares the one converter, which runs one conversion at a time. Only <code class="docutils literal notranslate"><span class="pre">adc1</span></code> and <code class="docutils literal notranslate"><span class="pre">adc2</span></code> are supported.</p>
-<p>Every read holds the manager’s lock for its whole conversion, so channels read from different contexts (RTOS threads, or a thread and an interrupt) take turns. If every channel is read from one context, pass a <code class="docutils literal notranslate"><span class="pre">hal::no_op_lock</span></code>. A read that interrupts another read of the same ADC then throws <code class="docutils literal notranslate"><span class="pre">hal::device_or_resource_busy</span></code> instead of switching the channel under it.</p>
+<p>Owns one of the STM32F1’s ADC hardware blocks and keeps it powered for as long as the manager lives. Construct an <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1stm32f1_1_1adc_1_1channel"><span class="std std-ref"><span class="pre">adc::channel</span></span></a></code> from it for each analog input pin that is read one sample at a time, and an <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1stm32f1_1_1adc_1_1stream"><span class="std std-ref"><span class="pre">adc::stream</span></span></a></code> for a pin that is sampled at a steady rate. They all share the one converter, which runs one conversion at a time. Only <code class="docutils literal notranslate"><span class="pre">adc1</span></code> and <code class="docutils literal notranslate"><span class="pre">adc2</span></code> are supported.</p>
+<p>Every read holds the manager’s lock until it is done, so channels read from different contexts (RTOS threads, or a thread and an interrupt) take turns. If everything is read from one context, pass a <code class="docutils literal notranslate"><span class="pre">hal::no_op_lock</span></code>. A read that interrupts another read of the same ADC then throws <code class="docutils literal notranslate"><span class="pre">hal::device_or_resource_busy</span></code> instead of switching the channel under it.</p>
 <div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">static</span><span class="w"> </span><span class="n">hal</span><span class="o">::</span><span class="n">no_op_lock</span><span class="w"> </span><span class="n">single_context</span><span class="p">;</span>
 <span class="k">static</span><span class="w"> </span><span class="n">hal</span><span class="o">::</span><span class="n">stm32f1</span><span class="o">::</span><span class="n">adc</span><span class="w"> </span><span class="nf">adc1</span><span class="p">(</span>
 <span class="w">  </span><span class="n">hal</span><span class="o">::</span><span class="n">stm32f1</span><span class="o">::</span><span class="n">peripheral</span><span class="o">::</span><span class="n">adc1</span><span class="p">,</span><span class="w"> </span><span class="n">clock</span><span class="p">,</span><span class="w"> </span><span class="n">single_context</span><span class="p">);</span>
@@ -516,13 +516,13 @@
 <dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f13adc3adcE10peripheralR12steady_clockN3hal3refI10basic_lockEE">
 <span id="_CPPv3N3hal7stm32f13adc3adcE10peripheralR12steady_clockN3hal3refI10basic_lockEE"></span><span id="_CPPv2N3hal7stm32f13adc3adcE10peripheralR12steady_clockN3hal3refI10basic_lockEE"></span><span id="hal::stm32f1::adc::adc__peripheral.steady_clockR.hal::ref:basic_lock:"></span><span class="target" id="classhal_1_1stm32f1_1_1adc_1abf66da586d4eaa766a0f4c037afcfc98"></span><span class="sig-name descname"><span class="n"><span class="pre">adc</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="constants.html#_CPPv4N3hal7stm32f110peripheralE" title="hal::stm32f1::peripheral"><span class="n"><span class="pre">peripheral</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_id</span></span>, <span class="n"><span class="pre">steady_clock</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_clock</span></span>, <span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">ref</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">basic_lock</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_lock</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal7stm32f13adc3adcE10peripheralR12steady_clockN3hal3refI10basic_lockEE" title="Link to this definition">#</a><br /></dt>
 <dd><p>Claim an ADC peripheral, power it on, and calibrate it. </p>
-<p>The peripheral is powered off and released when the manager is destroyed. The manager must outlive every channel constructed from it.</p>
+<p>The peripheral is powered off and released when the manager is destroyed. The manager must outlive every channel and stream constructed from it.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>p_id</strong> – - which ADC peripheral to manage. Must be <code class="docutils literal notranslate"><span class="pre">adc1</span></code> or <code class="docutils literal notranslate"><span class="pre">adc2</span></code>. </p></li>
 <li><p><strong>p_clock</strong> – - times the converter’s power-up before calibration. It is only used during construction, so it needn’t outlive the manager. </p></li>
-<li><p><strong>p_lock</strong> – - lock held for each conversion, which takes a few microseconds. It must outlive the manager. If an interrupt reads this ADC, the lock must be safe to take from that interrupt, which most RTOS mutexes aren’t. Use <code class="docutils literal notranslate"><span class="pre">hal::no_op_lock</span></code> if every channel is read from one context. </p></li>
+<li><p><strong>p_lock</strong> – - lock held for each read. A channel’s read takes a few microseconds, and a stream’s read takes as long as its buffer needs to fill. It must outlive the manager. If an interrupt reads this ADC, the lock must be safe to take from that interrupt, which most RTOS mutexes aren’t. Use <code class="docutils literal notranslate"><span class="pre">hal::no_op_lock</span></code> if everything is read from one context. </p></li>
 </ul>
 </dd>
 <dt class="field-even">Throws<span class="colon">:</span></dt>
@@ -570,6 +570,62 @@
 <dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f13adc7channelD0Ev">
 <span id="_CPPv3N3hal7stm32f13adc7channelD0Ev"></span><span id="_CPPv2N3hal7stm32f13adc7channelD0Ev"></span><span id="hal::stm32f1::adc::channel::~channel"></span><span class="target" id="classhal_1_1stm32f1_1_1adc_1_1channel_1aab6bc63c0fb8cd82f63e98255b9820b7"></span><span class="sig-name descname"><span class="n"><span class="pre">~channel</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal7stm32f13adc7channelD0Ev" title="Link to this definition">#</a><br /></dt>
 <dd><p>Return the pin to its reset state and release it. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f13adc6streamE">
+<span id="_CPPv3N3hal7stm32f13adc6streamE"></span><span id="_CPPv2N3hal7stm32f13adc6streamE"></span><span id="hal::stm32f1::adc::stream"></span><span class="target" id="classhal_1_1stm32f1_1_1adc_1_1stream"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">stream</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">stream_adc16</span></span><a class="headerlink" href="#_CPPv4N3hal7stm32f13adc6streamE" title="Link to this definition">#</a><br /></dt>
+<dd><p>An analog input pin sampled at a steady rate by the STM32F1’s ADC1. </p>
+<p>TIM3 starts each conversion and DMA1 channel 1 stores the result, so the spacing of the samples doesn’t depend on the CPU, and the calling context sleeps while a block fills. The stream claims both for as long as it lives, so there can only be one, and TIM3 can’t be used for anything else.</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">mp_units</span><span class="o">::</span><span class="nn">si</span><span class="o">::</span><span class="nn">unit_symbols</span><span class="p">;</span>
+
+<span class="k">static</span><span class="w"> </span><span class="n">hal</span><span class="o">::</span><span class="n">stm32f1</span><span class="o">::</span><span class="n">adc</span><span class="o">::</span><span class="n">stream</span><span class="w"> </span><span class="nf">microphone</span><span class="p">(</span>
+<span class="w">  </span><span class="n">adc1</span><span class="p">,</span><span class="w"> </span><span class="n">hal</span><span class="o">::</span><span class="n">stm32f1</span><span class="o">::</span><span class="n">adc_pins</span><span class="o">::</span><span class="n">pb0</span><span class="p">,</span><span class="w"> </span><span class="mi">16</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">kHz</span><span class="p">);</span>
+<span class="n">std</span><span class="o">::</span><span class="n">array</span><span class="o">&lt;</span><span class="n">hal</span><span class="o">::</span><span class="n">u16</span><span class="p">,</span><span class="w"> </span><span class="mi">512</span><span class="o">&gt;</span><span class="w"> </span><span class="n">samples</span><span class="p">{};</span>
+<span class="n">microphone</span><span class="p">.</span><span class="n">read</span><span class="p">(</span><span class="n">samples</span><span class="p">);</span>
+</pre></div>
+</div>
+<section id="classhal_1_1stm32f1_1_1adc_1_1stream_1autotoc_md0">
+<h2>Rate<a class="headerlink" href="#classhal_1_1stm32f1_1_1adc_1_1stream_1autotoc_md0" title="Link to this heading">#</a></h2>
+<p id="classhal_1_1stm32f1_1_1adc_1_1stream_1autotoc_md0">The fastest rate is one sample every 16 ADC clock cycles: 750 kHz from a 12 MHz ADC clock. The slowest is the timer’s longest period, about 60 s from a 72 MHz timer clock. Rates outside of that run at the closest end.</p>
+<p>A conversion starts on an ADC clock edge, so if the sample period isn’t a whole number of ADC clock cycles, each sample can be up to one cycle away from its exact time.</p>
+<p>Each conversion connects the pin to the converter for a while before measuring it. At slower rates the stream makes that time longer, up to 239.5 ADC clock cycles, which measures signals with a high source impedance more accurately.</p>
+</section>
+<section id="classhal_1_1stm32f1_1_1adc_1_1stream_1autotoc_md1">
+<h2>Going from one block to the next<a class="headerlink" href="#classhal_1_1stm32f1_1_1adc_1_1stream_1autotoc_md1" title="Link to this heading">#</a></h2>
+<p id="classhal_1_1stm32f1_1_1adc_1_1stream_1autotoc_md1">The DMA interrupt has one sample period to start the upcoming block. If another interrupt holds it up for longer, or the rate is too fast for it, <code class="docutils literal notranslate"><span class="pre">read_blocks()</span></code> throws <code class="docutils literal notranslate"><span class="pre">hal::io_error</span></code>. </p>
+</section>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f13adc6stream6streamEN3hal3refI3adcEE8adc_pinsN3hal5hertzE">
+<span id="_CPPv3N3hal7stm32f13adc6stream6streamEN3hal3refI3adcEE8adc_pinsN3hal5hertzE"></span><span id="_CPPv2N3hal7stm32f13adc6stream6streamEN3hal3refI3adcEE8adc_pinsN3hal5hertzE"></span><span id="hal::stm32f1::adc::stream::stream__hal::ref:adc:.adc_pins.hal::hertz"></span><span class="target" id="classhal_1_1stm32f1_1_1adc_1_1stream_1adaaef49190f9f03c66b5075d3ae523b4"></span><span class="sig-name descname"><span class="n"><span class="pre">stream</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">ref</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N3hal7stm32f13adcE" title="hal::stm32f1::adc"><span class="n"><span class="pre">adc</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_manager</span></span>, <a class="reference internal" href="#_CPPv4N3hal7stm32f18adc_pinsE" title="hal::stm32f1::adc_pins"><span class="n"><span class="pre">adc_pins</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_pin</span></span>, <span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference external" href="https://libhal.github.io/api/libhal/main/units.html#_CPPv4N3hal5hertzE" title="(in libhal)"><span class="n"><span class="pre">hertz</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_rate</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal7stm32f13adc6stream6streamEN3hal3refI3adcEE8adc_pinsN3hal5hertzE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Claim an analog input pin, TIM3 and DMA1 channel 1. </p>
+<p>Sets the pin to analog input mode. No conversions run until a read.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>p_manager</strong> – - the ADC that samples the pin. Must manage <code class="docutils literal notranslate"><span class="pre">adc1</span></code>, the only one with DMA that the manager supports. It must outlive the stream. </p></li>
+<li><p><strong>p_pin</strong> – - analog input pin to sample </p></li>
+<li><p><strong>p_rate</strong> – - how many samples to take per second, see <code class="docutils literal notranslate"><span class="pre">rate()</span></code></p></li>
+</ul>
+</dd>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">hal</span><span class="p">::</span><a class="reference external" href="https://libhal.github.io/api/libhal/main/error.html#_CPPv4N3hal23operation_not_supportedE" title="(in libhal)"><span class="n">operation_not_supported</span></a></span></span> – - if <code class="docutils literal notranslate"><span class="pre">p_manager</span></code> doesn’t manage <code class="docutils literal notranslate"><span class="pre">adc1</span></code></p></li>
+<li><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">hal</span><span class="p">::</span><a class="reference external" href="https://libhal.github.io/api/libhal/main/error.html#_CPPv4N3hal23device_or_resource_busyE" title="(in libhal)"><span class="n">device_or_resource_busy</span></a></span></span> – - if another driver has claimed the pin, TIM3 or DMA1 channel 1 </p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f13adc6streamD0Ev">
+<span id="_CPPv3N3hal7stm32f13adc6streamD0Ev"></span><span id="_CPPv2N3hal7stm32f13adc6streamD0Ev"></span><span id="hal::stm32f1::adc::stream::~stream"></span><span class="target" id="classhal_1_1stm32f1_1_1adc_1_1stream_1a4be8e75ea8e7645708f4d74da88c8def"></span><span class="sig-name descname"><span class="n"><span class="pre">~stream</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal7stm32f13adc6streamD0Ev" title="Link to this definition">#</a><br /></dt>
+<dd><p>Return the pin to its reset state and release it, TIM3 and the DMA channel </p>
 </dd></dl>
 
 </div>
@@ -719,6 +775,11 @@
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f13adc7channelE"><code class="docutils literal notranslate"><span class="pre">hal::stm32f1::adc::channel</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f13adc7channel7channelEN3hal3refI3adcEE8adc_pins"><code class="docutils literal notranslate"><span class="pre">channel()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f13adc7channelD0Ev"><code class="docutils literal notranslate"><span class="pre">~channel()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f13adc6streamE"><code class="docutils literal notranslate"><span class="pre">hal::stm32f1::adc::stream</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f13adc6stream6streamEN3hal3refI3adcEE8adc_pinsN3hal5hertzE"><code class="docutils literal notranslate"><span class="pre">stream()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7stm32f13adc6streamD0Ev"><code class="docutils literal notranslate"><span class="pre">~stream()</span></code></a></li>
 </ul>
 </li>
 </ul>
