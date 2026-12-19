@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Index &#8212; libhal-usb  documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="_static/extra.css?v=e42c4877" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'genindex';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://libhal.github.io/api/libhal-usb/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.0.6';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="_static/favicon.ico"/>
+    <link rel="index" title="Index" href="#" />
+    <link rel="search" title="Search" href="search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/logo.png" class="logo__image only-light" alt="libhal-usb  documentation - Home"/>
+    <img src="_static/logo.png" class="logo__image only-dark pst-js-only" alt="libhal-usb  documentation - Home"/>
+  
+  
+</a></div>
+    
+      <div class="navbar-item">
+<nav class="navbar-nav">
+  <p
+    class="sidebar-header-items__title"
+    role="heading"
+    aria-level="2"
+    aria-label="Site Navigation"
+  ></p>
+  <ul class="bd-navbar-elements navbar-nav">
+    <li class="nav-item">
+      <a class="nav-link nav-external" href="https://libhal.github.io/api/">
+        All API docs
+      </a>
+    </li>
+    <li class="nav-item dropdown">
+      <button
+        class="btn dropdown-toggle nav-item"
+        type="button"
+        data-bs-toggle="dropdown"
+        aria-expanded="false"
+        aria-controls="pst-nav-more-links"
+      >
+        Guides
+      </button>
+      <ul id="pst-nav-more-links" class="dropdown-menu">
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/"
+          >
+            🏡 Introduction
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/getting_started/"
+          >
+            🚀 Getting Started
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/user_guide/fundamentals/"
+          >
+            📖 User Guide
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/contributor_guide/philosophy/"
+          >
+            📚 Contributor Guides
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/project_information/status/"
+          >
+            📊 Project Information
+          </a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</nav></div>
+    
+      <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="api_changes.html">
+    API changes
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="enumerator.html">
+    enumerator
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="cdc_serial.html">
+    cdc_serial
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="endpoints.html">
+    endpoints
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="descriptors.html">
+    descriptors
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="constants.html">
+    constants
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+    <div class="navbar-persistent--mobile">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="api_changes.html">
+    API changes
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="enumerator.html">
+    enumerator
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="cdc_serial.html">
+    cdc_serial
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="endpoints.html">
+    endpoints
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="descriptors.html">
+    descriptors
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="constants.html">
+    constants
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none"></div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+
+<h1 id="index">Index</h1>
+
+<div class="genindex-jumpbox">
+ <a href="#H"><strong>H</strong></a>
+ 
+</div>
+<h2 id="H">H</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="cdc_serial.html#_CPPv4N3hal3usb17cdc_control_linesE">hal::usb::cdc_control_lines (C++ struct)</a>
+</li>
+      <li><a href="cdc_serial.html#_CPPv4NK3hal3usb17cdc_control_lines3dtrEv">hal::usb::cdc_control_lines::dtr (C++ function)</a>
+</li>
+      <li><a href="cdc_serial.html#_CPPv4NK3hal3usb17cdc_control_lineseqERK17cdc_control_lines">hal::usb::cdc_control_lines::operator== (C++ function)</a>
+</li>
+      <li><a href="cdc_serial.html#_CPPv4N3hal3usb17cdc_control_lines3rawE">hal::usb::cdc_control_lines::raw (C++ member)</a>
+</li>
+      <li><a href="cdc_serial.html#_CPPv4NK3hal3usb17cdc_control_lines3rtsEv">hal::usb::cdc_control_lines::rts (C++ function)</a>
+</li>
+      <li><a href="cdc_serial.html#_CPPv4N3hal3usb15cdc_line_codingE">hal::usb::cdc_line_coding (C++ struct)</a>
+</li>
+      <li><a href="cdc_serial.html#_CPPv4NK3hal3usb15cdc_line_coding9baud_rateEv">hal::usb::cdc_line_coding::baud_rate (C++ function)</a>
+</li>
+      <li><a href="cdc_serial.html#_CPPv4NK3hal3usb15cdc_line_coding9data_bitsEv">hal::usb::cdc_line_coding::data_bits (C++ function)</a>
+</li>
+      <li><a href="cdc_serial.html#_CPPv4NK3hal3usb15cdc_line_codingeqERK15cdc_line_coding">hal::usb::cdc_line_coding::operator== (C++ function)</a>
+</li>
+      <li><a href="cdc_serial.html#_CPPv4NK3hal3usb15cdc_line_coding6parityEv">hal::usb::cdc_line_coding::parity (C++ function)</a>
+</li>
+      <li><a href="cdc_serial.html#_CPPv4N3hal3usb15cdc_line_coding11parity_typeE">hal::usb::cdc_line_coding::parity_type (C++ enum)</a>
+</li>
+      <li><a href="cdc_serial.html#_CPPv4N3hal3usb15cdc_line_coding11parity_type4evenE">hal::usb::cdc_line_coding::parity_type::even (C++ enumerator)</a>
+</li>
+      <li><a href="cdc_serial.html#_CPPv4N3hal3usb15cdc_line_coding11parity_type4markE">hal::usb::cdc_line_coding::parity_type::mark (C++ enumerator)</a>
+</li>
+      <li><a href="cdc_serial.html#_CPPv4N3hal3usb15cdc_line_coding11parity_type4noneE">hal::usb::cdc_line_coding::parity_type::none (C++ enumerator)</a>
+</li>
+      <li><a href="cdc_serial.html#_CPPv4N3hal3usb15cdc_line_coding11parity_type3oddE">hal::usb::cdc_line_coding::parity_type::odd (C++ enumerator)</a>
+</li>
+      <li><a href="cdc_serial.html#_CPPv4N3hal3usb15cdc_line_coding11parity_type5spaceE">hal::usb::cdc_line_coding::parity_type::space (C++ enumerator)</a>
+</li>
+      <li><a href="cdc_serial.html#_CPPv4N3hal3usb15cdc_line_coding3rawE">hal::usb::cdc_line_coding::raw (C++ member)</a>
+</li>
+      <li><a href="cdc_serial.html#_CPPv4NK3hal3usb15cdc_line_coding9stop_bitsEv">hal::usb::cdc_line_coding::stop_bits (C++ function)</a>
+</li>
+      <li><a href="cdc_serial.html#_CPPv4N3hal3usb15cdc_line_coding14stop_bits_typeE">hal::usb::cdc_line_coding::stop_bits_type (C++ enum)</a>
+</li>
+      <li><a href="cdc_serial.html#_CPPv4N3hal3usb15cdc_line_coding14stop_bits_type3oneE">hal::usb::cdc_line_coding::stop_bits_type::one (C++ enumerator)</a>
+</li>
+      <li><a href="cdc_serial.html#_CPPv4N3hal3usb15cdc_line_coding14stop_bits_type14one_and_a_halfE">hal::usb::cdc_line_coding::stop_bits_type::one_and_a_half (C++ enumerator)</a>
+</li>
+      <li><a href="cdc_serial.html#_CPPv4N3hal3usb15cdc_line_coding14stop_bits_type3twoE">hal::usb::cdc_line_coding::stop_bits_type::two (C++ enumerator)</a>
+</li>
+      <li><a href="cdc_serial.html#_CPPv4N3hal3usb10cdc_serialE">hal::usb::cdc_serial (C++ class)</a>
+</li>
+      <li><a href="cdc_serial.html#_CPPv4N3hal3usb10cdc_serial10cdc_serialEN3hal3refI12steady_clockEEN3hal3refI17bulk_out_endpointEEN3hal3refI16bulk_in_endpointEEN3hal3refI21interrupt_in_endpointEENSt4spanI4byteEE">hal::usb::cdc_serial::cdc_serial (C++ function)</a>
+</li>
+      <li><a href="cdc_serial.html#_CPPv4NK3hal3usb10cdc_serial13control_linesEv">hal::usb::cdc_serial::control_lines (C++ function)</a>
+</li>
+      <li><a href="cdc_serial.html#_CPPv4NK3hal3usb10cdc_serial11line_codingEv">hal::usb::cdc_serial::line_coding (C++ function)</a>
+</li>
+      <li><a href="cdc_serial.html#_CPPv4N3hal3usb10cdc_serial4portE">hal::usb::cdc_serial::port (C++ class)</a>
+</li>
+      <li><a href="cdc_serial.html#_CPPv4N3hal3usb10cdc_serial4port4portEN3hal3refI10cdc_serialEE">hal::usb::cdc_serial::port::port (C++ function)</a>
+</li>
+      <li><a href="constants.html#_CPPv4N3hal3usb10class_codeE">hal::usb::class_code (C++ enum)</a>
+</li>
+      <li><a href="constants.html#_CPPv4N3hal3usb10class_code20application_specificE">hal::usb::class_code::application_specific (C++ enumerator)</a>
+</li>
+      <li><a href="constants.html#_CPPv4N3hal3usb10class_code5audioE">hal::usb::class_code::audio (C++ enumerator)</a>
+</li>
+      <li><a href="constants.html#_CPPv4N3hal3usb10class_code11audio_videoE">hal::usb::class_code::audio_video (C++ enumerator)</a>
+</li>
+      <li><a href="constants.html#_CPPv4N3hal3usb10class_code9billboardE">hal::usb::class_code::billboard (C++ enumerator)</a>
+</li>
+      <li><a href="constants.html#_CPPv4N3hal3usb10class_code12bulk_displayE">hal::usb::class_code::bulk_display (C++ enumerator)</a>
+</li>
+      <li><a href="constants.html#_CPPv4N3hal3usb10class_code11cdc_controlE">hal::usb::class_code::cdc_control (C++ enumerator)</a>
+</li>
+      <li><a href="constants.html#_CPPv4N3hal3usb10class_code8cdc_dataE">hal::usb::class_code::cdc_data (C++ enumerator)</a>
+</li>
+      <li><a href="constants.html#_CPPv4N3hal3usb10class_code16content_securityE">hal::usb::class_code::content_security (C++ enumerator)</a>
+</li>
+      <li><a href="constants.html#_CPPv4N3hal3usb10class_code10diagnosticE">hal::usb::class_code::diagnostic (C++ enumerator)</a>
+</li>
+      <li><a href="constants.html#_CPPv4N3hal3usb10class_code3hidE">hal::usb::class_code::hid (C++ enumerator)</a>
+</li>
+      <li><a href="constants.html#_CPPv4N3hal3usb10class_code3hubE">hal::usb::class_code::hub (C++ enumerator)</a>
+</li>
+      <li><a href="constants.html#_CPPv4N3hal3usb10class_code3i3cE">hal::usb::class_code::i3c (C++ enumerator)</a>
+</li>
+      <li><a href="constants.html#_CPPv4N3hal3usb10class_code5imageE">hal::usb::class_code::image (C++ enumerator)</a>
+</li>
+      <li><a href="constants.html#_CPPv4N3hal3usb10class_code12mass_storageE">hal::usb::class_code::mass_storage (C++ enumerator)</a>
+</li>
+      <li><a href="constants.html#_CPPv4N3hal3usb10class_code4mctpE">hal::usb::class_code::mctp (C++ enumerator)</a>
+</li>
+      <li><a href="constants.html#_CPPv4N3hal3usb10class_code4miscE">hal::usb::class_code::misc (C++ enumerator)</a>
+</li>
+      <li><a href="constants.html#_CPPv4N3hal3usb10class_code19personal_healthcareE">hal::usb::class_code::personal_healthcare (C++ enumerator)</a>
+</li>
+      <li><a href="constants.html#_CPPv4N3hal3usb10class_code8physicalE">hal::usb::class_code::physical (C++ enumerator)</a>
+</li>
+      <li><a href="constants.html#_CPPv4N3hal3usb10class_code7printerE">hal::usb::class_code::printer (C++ enumerator)</a>
+</li>
+      <li><a href="constants.html#_CPPv4N3hal3usb10class_code10smart_cardE">hal::usb::class_code::smart_card (C++ enumerator)</a>
+</li>
+      <li><a href="constants.html#_CPPv4N3hal3usb10class_code12usb_c_bridgeE">hal::usb::class_code::usb_c_bridge (C++ enumerator)</a>
+</li>
+      <li><a href="constants.html#_CPPv4N3hal3usb10class_code24use_interface_descriptorE">hal::usb::class_code::use_interface_descriptor (C++ enumerator)</a>
+</li>
+      <li><a href="constants.html#_CPPv4N3hal3usb10class_code15vendor_specificE">hal::usb::class_code::vendor_specific (C++ enumerator)</a>
+</li>
+      <li><a href="constants.html#_CPPv4N3hal3usb10class_code5videoE">hal::usb::class_code::video (C++ enumerator)</a>
+</li>
+      <li><a href="constants.html#_CPPv4N3hal3usb10class_code19wireless_controllerE">hal::usb::class_code::wireless_controller (C++ enumerator)</a>
+</li>
+      <li><a href="constants.html#_CPPv4N3hal3usb9constantsE">hal::usb::constants (C++ type)</a>
+</li>
+      <li><a href="constants.html#_CPPv4N3hal3usb9constants29configuration_descriptor_sizeE">hal::usb::constants::configuration_descriptor_size (C++ member)</a>
+</li>
+      <li><a href="constants.html#_CPPv4N3hal3usb9constants22device_descriptor_sizeE">hal::usb::constants::device_descriptor_size (C++ member)</a>
+</li>
+      <li><a href="constants.html#_CPPv4N3hal3usb9constants24endpoint_descriptor_sizeE">hal::usb::constants::endpoint_descriptor_size (C++ member)</a>
+</li>
+      <li><a href="constants.html#_CPPv4N3hal3usb9constants37interface_association_descriptor_sizeE">hal::usb::constants::interface_association_descriptor_size (C++ member)</a>
+</li>
+      <li><a href="constants.html#_CPPv4N3hal3usb9constants25interface_descriptor_sizeE">hal::usb::constants::interface_descriptor_size (C++ member)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="constants.html#_CPPv4N3hal3usb9constants21standard_request_sizeE">hal::usb::constants::standard_request_size (C++ member)</a>
+</li>
+      <li><a href="constants.html#_CPPv4N3hal3usb15descriptor_typeE">hal::usb::descriptor_type (C++ enum)</a>
+</li>
+      <li><a href="constants.html#_CPPv4N3hal3usb15descriptor_type3bosE">hal::usb::descriptor_type::bos (C++ enumerator)</a>
+</li>
+      <li><a href="constants.html#_CPPv4N3hal3usb15descriptor_type13configurationE">hal::usb::descriptor_type::configuration (C++ enumerator)</a>
+</li>
+      <li><a href="constants.html#_CPPv4N3hal3usb15descriptor_type5debugE">hal::usb::descriptor_type::debug (C++ enumerator)</a>
+</li>
+      <li><a href="constants.html#_CPPv4N3hal3usb15descriptor_type6deviceE">hal::usb::descriptor_type::device (C++ enumerator)</a>
+</li>
+      <li><a href="constants.html#_CPPv4N3hal3usb15descriptor_type17device_capabilityE">hal::usb::descriptor_type::device_capability (C++ enumerator)</a>
+</li>
+      <li><a href="constants.html#_CPPv4N3hal3usb15descriptor_type16device_qualifierE">hal::usb::descriptor_type::device_qualifier (C++ enumerator)</a>
+</li>
+      <li><a href="constants.html#_CPPv4N3hal3usb15descriptor_type15encryption_typeE">hal::usb::descriptor_type::encryption_type (C++ enumerator)</a>
+</li>
+      <li><a href="constants.html#_CPPv4N3hal3usb15descriptor_type8endpointE">hal::usb::descriptor_type::endpoint (C++ enumerator)</a>
+</li>
+      <li><a href="constants.html#_CPPv4N3hal3usb15descriptor_type9interfaceE">hal::usb::descriptor_type::interface (C++ enumerator)</a>
+</li>
+      <li><a href="constants.html#_CPPv4N3hal3usb15descriptor_type21interface_associationE">hal::usb::descriptor_type::interface_association (C++ enumerator)</a>
+</li>
+      <li><a href="constants.html#_CPPv4N3hal3usb15descriptor_type15interface_powerE">hal::usb::descriptor_type::interface_power (C++ enumerator)</a>
+</li>
+      <li><a href="constants.html#_CPPv4N3hal3usb15descriptor_type3keyE">hal::usb::descriptor_type::key (C++ enumerator)</a>
+</li>
+      <li><a href="constants.html#_CPPv4N3hal3usb15descriptor_type3otgE">hal::usb::descriptor_type::otg (C++ enumerator)</a>
+</li>
+      <li><a href="constants.html#_CPPv4N3hal3usb15descriptor_type25other_speed_configurationE">hal::usb::descriptor_type::other_speed_configuration (C++ enumerator)</a>
+</li>
+      <li><a href="constants.html#_CPPv4N3hal3usb15descriptor_type8securityE">hal::usb::descriptor_type::security (C++ enumerator)</a>
+</li>
+      <li><a href="constants.html#_CPPv4N3hal3usb15descriptor_type6stringE">hal::usb::descriptor_type::string (C++ enumerator)</a>
+</li>
+      <li><a href="constants.html#_CPPv4N3hal3usb15descriptor_type29superspeed_endpoint_companionE">hal::usb::descriptor_type::superspeed_endpoint_companion (C++ enumerator)</a>
+</li>
+      <li><a href="constants.html#_CPPv4N3hal3usb15descriptor_type41superspeed_endpoint_isochronous_companionE">hal::usb::descriptor_type::superspeed_endpoint_isochronous_companion (C++ enumerator)</a>
+</li>
+      <li><a href="constants.html#_CPPv4N3hal3usb15descriptor_type27wireless_endpoint_companionE">hal::usb::descriptor_type::wireless_endpoint_companion (C++ enumerator)</a>
+</li>
+      <li><a href="enumerator.html#_CPPv4N3hal3usb10enumeratorE">hal::usb::enumerator (C++ class)</a>
+</li>
+      <li><a href="enumerator.html#_CPPv4N3hal3usb10enumerator10enumeratorEN3hal3refI16control_endpointEERK4infoNSt4spanIN3hal3refI9interfaceEEEE">hal::usb::enumerator::enumerator (C++ function)</a>
+</li>
+      <li><a href="enumerator.html#_CPPv4NK3hal3usb10enumerator13is_enumeratedEv">hal::usb::enumerator::is_enumerated (C++ function)</a>
+</li>
+      <li><a href="enumerator.html#_CPPv4N3hal3usb10enumerator4pollEv">hal::usb::enumerator::poll (C++ function)</a>
+</li>
+      <li><a href="descriptors.html#_CPPv4N3hal3usb28generate_endpoint_descriptorER17usb_endpoint_type2u8">hal::usb::generate_endpoint_descriptor (C++ function)</a>
+</li>
+      <li><a href="descriptors.html#_CPPv4N3hal3usb29generate_interface_descriptorE25interface_descriptor_info">hal::usb::generate_interface_descriptor (C++ function)</a>
+</li>
+      <li><a href="enumerator.html#_CPPv4N3hal3usb4infoE">hal::usb::info (C++ struct)</a>
+</li>
+      <li><a href="enumerator.html#_CPPv4N3hal3usb4info24control_write_time_limitE">hal::usb::info::control_write_time_limit (C++ member)</a>
+</li>
+      <li><a href="enumerator.html#_CPPv4N3hal3usb4info14device_versionE">hal::usb::info::device_version (C++ member)</a>
+</li>
+      <li><a href="enumerator.html#_CPPv4N3hal3usb4info7lang_idE">hal::usb::info::lang_id (C++ member)</a>
+</li>
+      <li><a href="enumerator.html#_CPPv4N3hal3usb4info12manufacturerE">hal::usb::info::manufacturer (C++ member)</a>
+</li>
+      <li><a href="enumerator.html#_CPPv4N3hal3usb4info12max_power_mAE">hal::usb::info::max_power_mA (C++ member)</a>
+</li>
+      <li><a href="enumerator.html#_CPPv4N3hal3usb4info7productE">hal::usb::info::product (C++ member)</a>
+</li>
+      <li><a href="enumerator.html#_CPPv4N3hal3usb4info10product_idE">hal::usb::info::product_id (C++ member)</a>
+</li>
+      <li><a href="enumerator.html#_CPPv4N3hal3usb4info13remote_wakeupE">hal::usb::info::remote_wakeup (C++ member)</a>
+</li>
+      <li><a href="enumerator.html#_CPPv4N3hal3usb4info9retry_maxE">hal::usb::info::retry_max (C++ member)</a>
+</li>
+      <li><a href="enumerator.html#_CPPv4N3hal3usb4info12self_poweredE">hal::usb::info::self_powered (C++ member)</a>
+</li>
+      <li><a href="enumerator.html#_CPPv4N3hal3usb4info13serial_numberE">hal::usb::info::serial_number (C++ member)</a>
+</li>
+      <li><a href="enumerator.html#_CPPv4N3hal3usb4info11usb_versionE">hal::usb::info::usb_version (C++ member)</a>
+</li>
+      <li><a href="enumerator.html#_CPPv4N3hal3usb4info9vendor_idE">hal::usb::info::vendor_id (C++ member)</a>
+</li>
+      <li><a href="enumerator.html#_CPPv4I_5usizeEN3hal3usb18inplace_enumeratorE">hal::usb::inplace_enumerator (C++ class)</a>
+</li>
+      <li><a href="enumerator.html#_CPPv4I_DpNSt12derived_fromI9interfaceEEEN3hal3usb18inplace_enumerator18inplace_enumeratorEN3hal3refI16control_endpointEERK4infoDpR10Interfaces">hal::usb::inplace_enumerator::inplace_enumerator (C++ function)</a>
+</li>
+      <li><a href="descriptors.html#_CPPv4N3hal3usb25interface_descriptor_infoE">hal::usb::interface_descriptor_info (C++ struct)</a>
+</li>
+      <li><a href="descriptors.html#_CPPv4N3hal3usb25interface_descriptor_info17alternate_settingE">hal::usb::interface_descriptor_info::alternate_setting (C++ member)</a>
+</li>
+      <li><a href="descriptors.html#_CPPv4N3hal3usb25interface_descriptor_info15interface_classE">hal::usb::interface_descriptor_info::interface_class (C++ member)</a>
+</li>
+      <li><a href="descriptors.html#_CPPv4N3hal3usb25interface_descriptor_info16interface_numberE">hal::usb::interface_descriptor_info::interface_number (C++ member)</a>
+</li>
+      <li><a href="descriptors.html#_CPPv4N3hal3usb25interface_descriptor_info18interface_protocolE">hal::usb::interface_descriptor_info::interface_protocol (C++ member)</a>
+</li>
+      <li><a href="descriptors.html#_CPPv4N3hal3usb25interface_descriptor_info22interface_string_indexE">hal::usb::interface_descriptor_info::interface_string_index (C++ member)</a>
+</li>
+      <li><a href="descriptors.html#_CPPv4N3hal3usb25interface_descriptor_info18interface_subclassE">hal::usb::interface_descriptor_info::interface_subclass (C++ member)</a>
+</li>
+      <li><a href="descriptors.html#_CPPv4N3hal3usb25interface_descriptor_info13num_endpointsE">hal::usb::interface_descriptor_info::num_endpoints (C++ member)</a>
+</li>
+      <li><a href="endpoints.html#_CPPv4N3hal3usb4readER12out_endpointN3mem12scatter_spanIN3hal4byteEEE">hal::usb::read (C++ function)</a>, <a href="endpoints.html#_CPPv4N3hal3usb4readER12out_endpointNSt4spanIN3hal4byteEEE">[1]</a>, <a href="endpoints.html#_CPPv4N3hal3usb4readER16control_endpointN3mem12scatter_spanIN3hal4byteEEE">[2]</a>, <a href="endpoints.html#_CPPv4N3hal3usb4readER16control_endpointNSt4spanIN3hal4byteEEE">[3]</a>
+</li>
+      <li><a href="constants.html#_CPPv4N3hal3usb13transfer_typeE">hal::usb::transfer_type (C++ enum)</a>
+</li>
+      <li><a href="constants.html#_CPPv4N3hal3usb13transfer_type4bulkE">hal::usb::transfer_type::bulk (C++ enumerator)</a>
+</li>
+      <li><a href="constants.html#_CPPv4N3hal3usb13transfer_type7controlE">hal::usb::transfer_type::control (C++ enumerator)</a>
+</li>
+      <li><a href="constants.html#_CPPv4N3hal3usb13transfer_type9interruptE">hal::usb::transfer_type::interrupt (C++ enumerator)</a>
+</li>
+      <li><a href="constants.html#_CPPv4N3hal3usb13transfer_type11isochronousE">hal::usb::transfer_type::isochronous (C++ enumerator)</a>
+</li>
+      <li><a href="descriptors.html#_CPPv4I0EN3hal3usb17usb_endpoint_typeE">hal::usb::usb_endpoint_type (C++ concept)</a>
+</li>
+      <li><a href="descriptors.html#_CPPv4I0EN3hal3usb21usb_interface_conceptE">hal::usb::usb_interface_concept (C++ concept)</a>
+</li>
+      <li><a href="endpoints.html#_CPPv4N3hal3usb5writeER11in_endpoint13time_durationDpN3mem8spanableE">hal::usb::write (C++ function)</a>, <a href="endpoints.html#_CPPv4N3hal3usb5writeER11in_endpointN3mem12scatter_spanIKN3hal4byteEEE13time_duration">[1]</a>, <a href="endpoints.html#_CPPv4N3hal3usb5writeER11in_endpointNSt4spanIKN3hal4byteEEE13time_duration">[2]</a>, <a href="endpoints.html#_CPPv4N3hal3usb5writeER16control_endpointN3mem12scatter_spanIKN3hal4byteEEE13time_duration">[3]</a>, <a href="endpoints.html#_CPPv4N3hal3usb5writeER16control_endpointNSt4spanIKN3hal4byteEEE13time_duration">[4]</a>
+</li>
+      <li><a href="endpoints.html#_CPPv4N3hal3usb15write_and_flushER11in_endpoint13time_durationDpN3mem8spanableE">hal::usb::write_and_flush (C++ function)</a>, <a href="endpoints.html#_CPPv4N3hal3usb15write_and_flushER11in_endpointN3mem12scatter_spanIKN3hal4byteEEE13time_duration">[1]</a>, <a href="endpoints.html#_CPPv4N3hal3usb15write_and_flushER11in_endpointNSt4spanIKN3hal4byteEEE13time_duration">[2]</a>, <a href="endpoints.html#_CPPv4N3hal3usb15write_and_flushER16control_endpointN3mem12scatter_spanIKN3hal4byteEEE13time_duration">[3]</a>, <a href="endpoints.html#_CPPv4N3hal3usb15write_and_flushER16control_endpointNSt4spanIKN3hal4byteEEE13time_duration">[4]</a>
+</li>
+  </ul></td>
+</tr></table>
+
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

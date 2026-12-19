@@ -1,0 +1,34 @@
+libhal-usb v1 API documentation
+===============================
+
+.. toctree::
+   :maxdepth: 1
+
+   api_changes
+
+
+This reference covers the USB device library. Import ``hal.usb`` to use it. It
+builds on the USB interfaces in libhal, such as ``hal::usb::control_endpoint``
+and ``hal::usb::interface``.
+
+.. list-table::
+   :widths: 30 70
+   :header-rows: 0
+   :stub-columns: 1
+
+   * - Running a USB device
+     - :doc:`Enumerator <enumerator>`
+   * - Ready-made USB interfaces
+     - :doc:`CDC serial port <cdc_serial>`
+   * - Writing a USB interface
+     - :doc:`Endpoints <endpoints>`, :doc:`Descriptors <descriptors>`, :doc:`Constants <constants>`
+
+.. toctree::
+   :hidden:
+   :maxdepth: 1
+
+   enumerator
+   cdc_serial
+   endpoints
+   descriptors
+   constants

@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>constants &#8212; libhal-usb  documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="_static/extra.css?v=e42c4877" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'constants';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://libhal.github.io/api/libhal-usb/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'main';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="_static/favicon.ico"/>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="prev" title="descriptors" href="descriptors.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/logo.png" class="logo__image only-light" alt="libhal-usb  documentation - Home"/>
+    <img src="_static/logo.png" class="logo__image only-dark pst-js-only" alt="libhal-usb  documentation - Home"/>
+  
+  
+</a></div>
+    
+      <div class="navbar-item">
+<nav class="navbar-nav">
+  <p
+    class="sidebar-header-items__title"
+    role="heading"
+    aria-level="2"
+    aria-label="Site Navigation"
+  ></p>
+  <ul class="bd-navbar-elements navbar-nav">
+    <li class="nav-item">
+      <a class="nav-link nav-external" href="https://libhal.github.io/api/">
+        All API docs
+      </a>
+    </li>
+    <li class="nav-item dropdown">
+      <button
+        class="btn dropdown-toggle nav-item"
+        type="button"
+        data-bs-toggle="dropdown"
+        aria-expanded="false"
+        aria-controls="pst-nav-more-links"
+      >
+        Guides
+      </button>
+      <ul id="pst-nav-more-links" class="dropdown-menu">
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/"
+          >
+            🏡 Introduction
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/getting_started/"
+          >
+            🚀 Getting Started
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/user_guide/fundamentals/"
+          >
+            📖 User Guide
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/contributor_guide/philosophy/"
+          >
+            📚 Contributor Guides
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link dropdown-item nav-external"
+            href="https://libhal.github.io/project_information/status/"
+          >
+            📊 Project Information
+          </a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</nav></div>
+    
+      <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="api_changes.html">
+    API changes
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="enumerator.html">
+    enumerator
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="cdc_serial.html">
+    cdc_serial
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="endpoints.html">
+    endpoints
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="descriptors.html">
+    descriptors
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
+    constants
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+    <div class="navbar-persistent--mobile">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="api_changes.html">
+    API changes
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="enumerator.html">
+    enumerator
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="cdc_serial.html">
+    cdc_serial
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="endpoints.html">
+    endpoints
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="descriptors.html">
+    descriptors
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
+    constants
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"></div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">constants</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="constants">
+<h1>constants<a class="headerlink" href="#constants" title="Link to this heading">#</a></h1>
+<dl class="cpp enum-class">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb10class_codeE">
+<span id="_CPPv3N3hal3usb10class_codeE"></span><span id="_CPPv2N3hal3usb10class_codeE"></span><span class="target" id="constants_8cppm_1a066dc301f27806f002e2f53079c68cdc"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">usb</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">class_code</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference external" href="https://libhal.github.io/api/libhal/main/units.html#_CPPv4N3hal4byteE" title="(in libhal)"><span class="n"><span class="pre">byte</span></span></a><a class="headerlink" href="#_CPPv4N3hal3usb10class_codeE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Class codes assigned by the USB Implementers Forum (USB-IF). </p>
+<p><em>Values:</em></p>
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb10class_code24use_interface_descriptorE">
+<span id="_CPPv3N3hal3usb10class_code24use_interface_descriptorE"></span><span id="_CPPv2N3hal3usb10class_code24use_interface_descriptorE"></span><span class="target" id="constants_8cppm_1a066dc301f27806f002e2f53079c68cdca6a4a05e59c2f96a4d68d2f654795a679"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">use_interface_descriptor</span></span></span><a class="headerlink" href="#_CPPv4N3hal3usb10class_code24use_interface_descriptorE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Use class information in the Interface Descriptors. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb10class_code5audioE">
+<span id="_CPPv3N3hal3usb10class_code5audioE"></span><span id="_CPPv2N3hal3usb10class_code5audioE"></span><span class="target" id="constants_8cppm_1a066dc301f27806f002e2f53079c68cdcaa5ca0b5894324f8bb54bb9fffad29d1e"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">audio</span></span></span><a class="headerlink" href="#_CPPv4N3hal3usb10class_code5audioE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Audio device class. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb10class_code11cdc_controlE">
+<span id="_CPPv3N3hal3usb10class_code11cdc_controlE"></span><span id="_CPPv2N3hal3usb10class_code11cdc_controlE"></span><span class="target" id="constants_8cppm_1a066dc301f27806f002e2f53079c68cdca067110d4e4ea16946a5ee2e6d07e1607"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">cdc_control</span></span></span><a class="headerlink" href="#_CPPv4N3hal3usb10class_code11cdc_controlE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Communications and CDC Control. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb10class_code3hidE">
+<span id="_CPPv3N3hal3usb10class_code3hidE"></span><span id="_CPPv2N3hal3usb10class_code3hidE"></span><span class="target" id="constants_8cppm_1a066dc301f27806f002e2f53079c68cdca85166c9881acdf2380c617fdff476a22"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">hid</span></span></span><a class="headerlink" href="#_CPPv4N3hal3usb10class_code3hidE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Human Interface Device. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb10class_code8physicalE">
+<span id="_CPPv3N3hal3usb10class_code8physicalE"></span><span id="_CPPv2N3hal3usb10class_code8physicalE"></span><span class="target" id="constants_8cppm_1a066dc301f27806f002e2f53079c68cdca842e5a39b01fadaead6970f5ff5de1d5"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">physical</span></span></span><a class="headerlink" href="#_CPPv4N3hal3usb10class_code8physicalE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Physical device class. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb10class_code5imageE">
+<span id="_CPPv3N3hal3usb10class_code5imageE"></span><span id="_CPPv2N3hal3usb10class_code5imageE"></span><span class="target" id="constants_8cppm_1a066dc301f27806f002e2f53079c68cdca78805a221a988e79ef3f42d7c5bfd418"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">image</span></span></span><a class="headerlink" href="#_CPPv4N3hal3usb10class_code5imageE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Still Imaging device. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb10class_code7printerE">
+<span id="_CPPv3N3hal3usb10class_code7printerE"></span><span id="_CPPv2N3hal3usb10class_code7printerE"></span><span class="target" id="constants_8cppm_1a066dc301f27806f002e2f53079c68cdcaa9358f4ce02708d5b5a2a70818b2a6da"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">printer</span></span></span><a class="headerlink" href="#_CPPv4N3hal3usb10class_code7printerE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Printer device. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb10class_code12mass_storageE">
+<span id="_CPPv3N3hal3usb10class_code12mass_storageE"></span><span id="_CPPv2N3hal3usb10class_code12mass_storageE"></span><span class="target" id="constants_8cppm_1a066dc301f27806f002e2f53079c68cdcae09308bc0b52470a9dd11edf07563022"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">mass_storage</span></span></span><a class="headerlink" href="#_CPPv4N3hal3usb10class_code12mass_storageE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Mass Storage device. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb10class_code3hubE">
+<span id="_CPPv3N3hal3usb10class_code3hubE"></span><span id="_CPPv2N3hal3usb10class_code3hubE"></span><span class="target" id="constants_8cppm_1a066dc301f27806f002e2f53079c68cdca5261539cab7de0487b6b41415acc7f61"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">hub</span></span></span><a class="headerlink" href="#_CPPv4N3hal3usb10class_code3hubE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Hub device. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb10class_code8cdc_dataE">
+<span id="_CPPv3N3hal3usb10class_code8cdc_dataE"></span><span id="_CPPv2N3hal3usb10class_code8cdc_dataE"></span><span class="target" id="constants_8cppm_1a066dc301f27806f002e2f53079c68cdcaeaf525511845f5413fc1d3291668aa27"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">cdc_data</span></span></span><a class="headerlink" href="#_CPPv4N3hal3usb10class_code8cdc_dataE" title="Link to this definition">#</a><br /></dt>
+<dd><p>CDC-Data device. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb10class_code10smart_cardE">
+<span id="_CPPv3N3hal3usb10class_code10smart_cardE"></span><span id="_CPPv2N3hal3usb10class_code10smart_cardE"></span><span class="target" id="constants_8cppm_1a066dc301f27806f002e2f53079c68cdca67c56601e56312d3ae1cc192aadfa697"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">smart_card</span></span></span><a class="headerlink" href="#_CPPv4N3hal3usb10class_code10smart_cardE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Smart Card device. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb10class_code16content_securityE">
+<span id="_CPPv3N3hal3usb10class_code16content_securityE"></span><span id="_CPPv2N3hal3usb10class_code16content_securityE"></span><span class="target" id="constants_8cppm_1a066dc301f27806f002e2f53079c68cdcac7b3f09daebdd7731c889479262db765"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">content_security</span></span></span><a class="headerlink" href="#_CPPv4N3hal3usb10class_code16content_securityE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Content Security device. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb10class_code5videoE">
+<span id="_CPPv3N3hal3usb10class_code5videoE"></span><span id="_CPPv2N3hal3usb10class_code5videoE"></span><span class="target" id="constants_8cppm_1a066dc301f27806f002e2f53079c68cdca421b47ffd946ca083b65cd668c6b17e6"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">video</span></span></span><a class="headerlink" href="#_CPPv4N3hal3usb10class_code5videoE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Video device. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb10class_code19personal_healthcareE">
+<span id="_CPPv3N3hal3usb10class_code19personal_healthcareE"></span><span id="_CPPv2N3hal3usb10class_code19personal_healthcareE"></span><span class="target" id="constants_8cppm_1a066dc301f27806f002e2f53079c68cdca971121c84b0e554aa504d06f36078b73"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">personal_healthcare</span></span></span><a class="headerlink" href="#_CPPv4N3hal3usb10class_code19personal_healthcareE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Personal Healthcare device. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb10class_code11audio_videoE">
+<span id="_CPPv3N3hal3usb10class_code11audio_videoE"></span><span id="_CPPv2N3hal3usb10class_code11audio_videoE"></span><span class="target" id="constants_8cppm_1a066dc301f27806f002e2f53079c68cdca2b3aed45208625a1559f062eb55b6e8c"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">audio_video</span></span></span><a class="headerlink" href="#_CPPv4N3hal3usb10class_code11audio_videoE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Audio/Video Devices. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb10class_code9billboardE">
+<span id="_CPPv3N3hal3usb10class_code9billboardE"></span><span id="_CPPv2N3hal3usb10class_code9billboardE"></span><span class="target" id="constants_8cppm_1a066dc301f27806f002e2f53079c68cdca834be8728d4e4921e2f48b2ac1836dec"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">billboard</span></span></span><a class="headerlink" href="#_CPPv4N3hal3usb10class_code9billboardE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Billboard Device Class. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb10class_code12usb_c_bridgeE">
+<span id="_CPPv3N3hal3usb10class_code12usb_c_bridgeE"></span><span id="_CPPv2N3hal3usb10class_code12usb_c_bridgeE"></span><span class="target" id="constants_8cppm_1a066dc301f27806f002e2f53079c68cdca41111e1a3d3b917d17831d94c96d881f"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">usb_c_bridge</span></span></span><a class="headerlink" href="#_CPPv4N3hal3usb10class_code12usb_c_bridgeE" title="Link to this definition">#</a><br /></dt>
+<dd><p>USB Type-C Bridge Class. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb10class_code12bulk_displayE">
+<span id="_CPPv3N3hal3usb10class_code12bulk_displayE"></span><span id="_CPPv2N3hal3usb10class_code12bulk_displayE"></span><span class="target" id="constants_8cppm_1a066dc301f27806f002e2f53079c68cdcabcee9b01aefc1043510f1705663e8c98"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">bulk_display</span></span></span><a class="headerlink" href="#_CPPv4N3hal3usb10class_code12bulk_displayE" title="Link to this definition">#</a><br /></dt>
+<dd><p>USB Bulk Display Protocol Device Class. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb10class_code4mctpE">
+<span id="_CPPv3N3hal3usb10class_code4mctpE"></span><span id="_CPPv2N3hal3usb10class_code4mctpE"></span><span class="target" id="constants_8cppm_1a066dc301f27806f002e2f53079c68cdcadb3d966a5acf22c2a1f1cd2da50fb57f"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">mctp</span></span></span><a class="headerlink" href="#_CPPv4N3hal3usb10class_code4mctpE" title="Link to this definition">#</a><br /></dt>
+<dd><p>MCTP over USB Protocol Endpoint Device Class. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb10class_code3i3cE">
+<span id="_CPPv3N3hal3usb10class_code3i3cE"></span><span id="_CPPv2N3hal3usb10class_code3i3cE"></span><span class="target" id="constants_8cppm_1a066dc301f27806f002e2f53079c68cdca8c3923e5a8d9ef60d72c4130dac5d866"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">i3c</span></span></span><a class="headerlink" href="#_CPPv4N3hal3usb10class_code3i3cE" title="Link to this definition">#</a><br /></dt>
+<dd><p>I3C Device Class. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb10class_code10diagnosticE">
+<span id="_CPPv3N3hal3usb10class_code10diagnosticE"></span><span id="_CPPv2N3hal3usb10class_code10diagnosticE"></span><span class="target" id="constants_8cppm_1a066dc301f27806f002e2f53079c68cdca1b2415052ea497897c757a8069a97686"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">diagnostic</span></span></span><a class="headerlink" href="#_CPPv4N3hal3usb10class_code10diagnosticE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Diagnostic Device. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb10class_code19wireless_controllerE">
+<span id="_CPPv3N3hal3usb10class_code19wireless_controllerE"></span><span id="_CPPv2N3hal3usb10class_code19wireless_controllerE"></span><span class="target" id="constants_8cppm_1a066dc301f27806f002e2f53079c68cdca9550c1c3adf0000d8e90bfa4e08ccdd2"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">wireless_controller</span></span></span><a class="headerlink" href="#_CPPv4N3hal3usb10class_code19wireless_controllerE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Wireless Controller. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb10class_code4miscE">
+<span id="_CPPv3N3hal3usb10class_code4miscE"></span><span id="_CPPv2N3hal3usb10class_code4miscE"></span><span class="target" id="constants_8cppm_1a066dc301f27806f002e2f53079c68cdcabc957e26ff41470c556ee5d09e96880b"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">misc</span></span></span><a class="headerlink" href="#_CPPv4N3hal3usb10class_code4miscE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Miscellaneous. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb10class_code20application_specificE">
+<span id="_CPPv3N3hal3usb10class_code20application_specificE"></span><span id="_CPPv2N3hal3usb10class_code20application_specificE"></span><span class="target" id="constants_8cppm_1a066dc301f27806f002e2f53079c68cdcacc1b3d0f3d9c9a57e4aff7ad34c0a16c"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">application_specific</span></span></span><a class="headerlink" href="#_CPPv4N3hal3usb10class_code20application_specificE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Application Specific. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb10class_code15vendor_specificE">
+<span id="_CPPv3N3hal3usb10class_code15vendor_specificE"></span><span id="_CPPv2N3hal3usb10class_code15vendor_specificE"></span><span class="target" id="constants_8cppm_1a066dc301f27806f002e2f53079c68cdca76fd687228d0ef6b5d5e85cc1dbed34b"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">vendor_specific</span></span></span><a class="headerlink" href="#_CPPv4N3hal3usb10class_code15vendor_specificE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Vendor Specific. </p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="cpp enum-class">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb13transfer_typeE">
+<span id="_CPPv3N3hal3usb13transfer_typeE"></span><span id="_CPPv2N3hal3usb13transfer_typeE"></span><span class="target" id="constants_8cppm_1a27782154ce8fd56f8c16235b06f28d35"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">usb</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">transfer_type</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference external" href="https://libhal.github.io/api/libhal/main/units.html#_CPPv4N3hal4byteE" title="(in libhal)"><span class="n"><span class="pre">byte</span></span></a><a class="headerlink" href="#_CPPv4N3hal3usb13transfer_typeE" title="Link to this definition">#</a><br /></dt>
+<dd><p>How an endpoint transfers data, as encoded in its endpoint descriptor. </p>
+<p><em>Values:</em></p>
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb13transfer_type7controlE">
+<span id="_CPPv3N3hal3usb13transfer_type7controlE"></span><span id="_CPPv2N3hal3usb13transfer_type7controlE"></span><span class="target" id="constants_8cppm_1a27782154ce8fd56f8c16235b06f28d35afc5364bf9dbfa34954526becad136d4b"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">control</span></span></span><a class="headerlink" href="#_CPPv4N3hal3usb13transfer_type7controlE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb13transfer_type11isochronousE">
+<span id="_CPPv3N3hal3usb13transfer_type11isochronousE"></span><span id="_CPPv2N3hal3usb13transfer_type11isochronousE"></span><span class="target" id="constants_8cppm_1a27782154ce8fd56f8c16235b06f28d35a1ccb1e43be64fd715fae60b8f048ecf4"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">isochronous</span></span></span><a class="headerlink" href="#_CPPv4N3hal3usb13transfer_type11isochronousE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb13transfer_type4bulkE">
+<span id="_CPPv3N3hal3usb13transfer_type4bulkE"></span><span id="_CPPv2N3hal3usb13transfer_type4bulkE"></span><span class="target" id="constants_8cppm_1a27782154ce8fd56f8c16235b06f28d35a14f098921bc8c68a8dc0c5529b7013b4"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">bulk</span></span></span><a class="headerlink" href="#_CPPv4N3hal3usb13transfer_type4bulkE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb13transfer_type9interruptE">
+<span id="_CPPv3N3hal3usb13transfer_type9interruptE"></span><span id="_CPPv2N3hal3usb13transfer_type9interruptE"></span><span class="target" id="constants_8cppm_1a27782154ce8fd56f8c16235b06f28d35a2414c252176310b2c04547257948c7b7"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">interrupt</span></span></span><a class="headerlink" href="#_CPPv4N3hal3usb13transfer_type9interruptE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="cpp enum-class">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb15descriptor_typeE">
+<span id="_CPPv3N3hal3usb15descriptor_typeE"></span><span id="_CPPv2N3hal3usb15descriptor_typeE"></span><span class="target" id="constants_8cppm_1abc858ddda4595ff1b347126d27c0f96a"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">usb</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">descriptor_type</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference external" href="https://libhal.github.io/api/libhal/main/units.html#_CPPv4N3hal4byteE" title="(in libhal)"><span class="n"><span class="pre">byte</span></span></a><a class="headerlink" href="#_CPPv4N3hal3usb15descriptor_typeE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The type field of a standard descriptor. </p>
+<p><em>Values:</em></p>
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb15descriptor_type6deviceE">
+<span id="_CPPv3N3hal3usb15descriptor_type6deviceE"></span><span id="_CPPv2N3hal3usb15descriptor_type6deviceE"></span><span class="target" id="constants_8cppm_1abc858ddda4595ff1b347126d27c0f96aa913f9c49dcb544e2087cee284f4a00b7"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">device</span></span></span><a class="headerlink" href="#_CPPv4N3hal3usb15descriptor_type6deviceE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb15descriptor_type13configurationE">
+<span id="_CPPv3N3hal3usb15descriptor_type13configurationE"></span><span id="_CPPv2N3hal3usb15descriptor_type13configurationE"></span><span class="target" id="constants_8cppm_1abc858ddda4595ff1b347126d27c0f96aaccd1066343c95877b75b79d47c36bebe"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">configuration</span></span></span><a class="headerlink" href="#_CPPv4N3hal3usb15descriptor_type13configurationE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb15descriptor_type6stringE">
+<span id="_CPPv3N3hal3usb15descriptor_type6stringE"></span><span id="_CPPv2N3hal3usb15descriptor_type6stringE"></span><span class="target" id="constants_8cppm_1abc858ddda4595ff1b347126d27c0f96aab45cffe084dd3d20d928bee85e7b0f21"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">string</span></span></span><a class="headerlink" href="#_CPPv4N3hal3usb15descriptor_type6stringE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb15descriptor_type9interfaceE">
+<span id="_CPPv3N3hal3usb15descriptor_type9interfaceE"></span><span id="_CPPv2N3hal3usb15descriptor_type9interfaceE"></span><span class="target" id="constants_8cppm_1abc858ddda4595ff1b347126d27c0f96aa8eb58dd5e328e978169c7b0cbd30d43f"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">interface</span></span></span><a class="headerlink" href="#_CPPv4N3hal3usb15descriptor_type9interfaceE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb15descriptor_type8endpointE">
+<span id="_CPPv3N3hal3usb15descriptor_type8endpointE"></span><span id="_CPPv2N3hal3usb15descriptor_type8endpointE"></span><span class="target" id="constants_8cppm_1abc858ddda4595ff1b347126d27c0f96aaad65d91ba5fc5f4494e00822c04e583b"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">endpoint</span></span></span><a class="headerlink" href="#_CPPv4N3hal3usb15descriptor_type8endpointE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb15descriptor_type16device_qualifierE">
+<span id="_CPPv3N3hal3usb15descriptor_type16device_qualifierE"></span><span id="_CPPv2N3hal3usb15descriptor_type16device_qualifierE"></span><span class="target" id="constants_8cppm_1abc858ddda4595ff1b347126d27c0f96aa2664877bf008776007147384fb99998a"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">device_qualifier</span></span></span><a class="headerlink" href="#_CPPv4N3hal3usb15descriptor_type16device_qualifierE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb15descriptor_type25other_speed_configurationE">
+<span id="_CPPv3N3hal3usb15descriptor_type25other_speed_configurationE"></span><span id="_CPPv2N3hal3usb15descriptor_type25other_speed_configurationE"></span><span class="target" id="constants_8cppm_1abc858ddda4595ff1b347126d27c0f96aa72a8cc5019bb79af2c2289bf9e91571e"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">other_speed_configuration</span></span></span><a class="headerlink" href="#_CPPv4N3hal3usb15descriptor_type25other_speed_configurationE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb15descriptor_type15interface_powerE">
+<span id="_CPPv3N3hal3usb15descriptor_type15interface_powerE"></span><span id="_CPPv2N3hal3usb15descriptor_type15interface_powerE"></span><span class="target" id="constants_8cppm_1abc858ddda4595ff1b347126d27c0f96aa8a0a53f5b3746b6bada7efc11b5a9461"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">interface_power</span></span></span><a class="headerlink" href="#_CPPv4N3hal3usb15descriptor_type15interface_powerE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb15descriptor_type3otgE">
+<span id="_CPPv3N3hal3usb15descriptor_type3otgE"></span><span id="_CPPv2N3hal3usb15descriptor_type3otgE"></span><span class="target" id="constants_8cppm_1abc858ddda4595ff1b347126d27c0f96aa4a7d3a468b8eb6ec0acb1960d4b58ed6"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">otg</span></span></span><a class="headerlink" href="#_CPPv4N3hal3usb15descriptor_type3otgE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb15descriptor_type5debugE">
+<span id="_CPPv3N3hal3usb15descriptor_type5debugE"></span><span id="_CPPv2N3hal3usb15descriptor_type5debugE"></span><span class="target" id="constants_8cppm_1abc858ddda4595ff1b347126d27c0f96aaad42f6697b035b7580e4fef93be20b4d"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">debug</span></span></span><a class="headerlink" href="#_CPPv4N3hal3usb15descriptor_type5debugE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb15descriptor_type21interface_associationE">
+<span id="_CPPv3N3hal3usb15descriptor_type21interface_associationE"></span><span id="_CPPv2N3hal3usb15descriptor_type21interface_associationE"></span><span class="target" id="constants_8cppm_1abc858ddda4595ff1b347126d27c0f96aa61c8d4d1d6cf819583c9f815f55ac2f3"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">interface_association</span></span></span><a class="headerlink" href="#_CPPv4N3hal3usb15descriptor_type21interface_associationE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb15descriptor_type8securityE">
+<span id="_CPPv3N3hal3usb15descriptor_type8securityE"></span><span id="_CPPv2N3hal3usb15descriptor_type8securityE"></span><span class="target" id="constants_8cppm_1abc858ddda4595ff1b347126d27c0f96aae91e6348157868de9dd8b25c81aebfb9"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">security</span></span></span><a class="headerlink" href="#_CPPv4N3hal3usb15descriptor_type8securityE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb15descriptor_type3keyE">
+<span id="_CPPv3N3hal3usb15descriptor_type3keyE"></span><span id="_CPPv2N3hal3usb15descriptor_type3keyE"></span><span class="target" id="constants_8cppm_1abc858ddda4595ff1b347126d27c0f96aa3c6e0b8a9c15224a8228b9a98ca1531d"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">key</span></span></span><a class="headerlink" href="#_CPPv4N3hal3usb15descriptor_type3keyE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb15descriptor_type15encryption_typeE">
+<span id="_CPPv3N3hal3usb15descriptor_type15encryption_typeE"></span><span id="_CPPv2N3hal3usb15descriptor_type15encryption_typeE"></span><span class="target" id="constants_8cppm_1abc858ddda4595ff1b347126d27c0f96aa395e01b59265fc3e4be2db2da6982bf5"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">encryption_type</span></span></span><a class="headerlink" href="#_CPPv4N3hal3usb15descriptor_type15encryption_typeE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb15descriptor_type3bosE">
+<span id="_CPPv3N3hal3usb15descriptor_type3bosE"></span><span id="_CPPv2N3hal3usb15descriptor_type3bosE"></span><span class="target" id="constants_8cppm_1abc858ddda4595ff1b347126d27c0f96aa15fc4a53992beba40ae91e5244e79dff"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">bos</span></span></span><a class="headerlink" href="#_CPPv4N3hal3usb15descriptor_type3bosE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb15descriptor_type17device_capabilityE">
+<span id="_CPPv3N3hal3usb15descriptor_type17device_capabilityE"></span><span id="_CPPv2N3hal3usb15descriptor_type17device_capabilityE"></span><span class="target" id="constants_8cppm_1abc858ddda4595ff1b347126d27c0f96aab6bd2cba5e6aa798624af956fd516ec4"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">device_capability</span></span></span><a class="headerlink" href="#_CPPv4N3hal3usb15descriptor_type17device_capabilityE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb15descriptor_type27wireless_endpoint_companionE">
+<span id="_CPPv3N3hal3usb15descriptor_type27wireless_endpoint_companionE"></span><span id="_CPPv2N3hal3usb15descriptor_type27wireless_endpoint_companionE"></span><span class="target" id="constants_8cppm_1abc858ddda4595ff1b347126d27c0f96aa7a5a7817e24aa8d2b80570ae416a8d93"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">wireless_endpoint_companion</span></span></span><a class="headerlink" href="#_CPPv4N3hal3usb15descriptor_type27wireless_endpoint_companionE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb15descriptor_type29superspeed_endpoint_companionE">
+<span id="_CPPv3N3hal3usb15descriptor_type29superspeed_endpoint_companionE"></span><span id="_CPPv2N3hal3usb15descriptor_type29superspeed_endpoint_companionE"></span><span class="target" id="constants_8cppm_1abc858ddda4595ff1b347126d27c0f96aa63bfa8ecbf7510d653d74ba80ee1fb8d"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">superspeed_endpoint_companion</span></span></span><a class="headerlink" href="#_CPPv4N3hal3usb15descriptor_type29superspeed_endpoint_companionE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb15descriptor_type41superspeed_endpoint_isochronous_companionE">
+<span id="_CPPv3N3hal3usb15descriptor_type41superspeed_endpoint_isochronous_companionE"></span><span id="_CPPv2N3hal3usb15descriptor_type41superspeed_endpoint_isochronous_companionE"></span><span class="target" id="constants_8cppm_1abc858ddda4595ff1b347126d27c0f96aa74ac3bd44caeb09f2418585dd48d46a6"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">superspeed_endpoint_isochronous_companion</span></span></span><a class="headerlink" href="#_CPPv4N3hal3usb15descriptor_type41superspeed_endpoint_isochronous_companionE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb9constantsE">
+<span id="_CPPv3N3hal3usb9constantsE"></span><span id="_CPPv2N3hal3usb9constantsE"></span><span id="hal::usb::constants"></span><span class="target" id="namespacehal_1_1usb_1_1constants"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">constants</span></span></span><a class="headerlink" href="#_CPPv4N3hal3usb9constantsE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Sizes of the standard USB descriptors and requests, in bytes. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-variables">Variables</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb9constants22device_descriptor_sizeE">
+<span id="_CPPv3N3hal3usb9constants22device_descriptor_sizeE"></span><span id="_CPPv2N3hal3usb9constants22device_descriptor_sizeE"></span><span id="hal::usb::constants::device_descriptor_size__byte"></span><span class="target" id="namespacehal_1_1usb_1_1constants_1a53709f38d8be2b6ac2c05236cad02c86"></span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="n"><span class="pre">byte</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">device_descriptor_size</span></span></span><a class="headerlink" href="#_CPPv4N3hal3usb9constants22device_descriptor_sizeE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Size of a device descriptor. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb9constants29configuration_descriptor_sizeE">
+<span id="_CPPv3N3hal3usb9constants29configuration_descriptor_sizeE"></span><span id="_CPPv2N3hal3usb9constants29configuration_descriptor_sizeE"></span><span id="hal::usb::constants::configuration_descriptor_size__byte"></span><span class="target" id="namespacehal_1_1usb_1_1constants_1a66be19c25d13eada0bb63872d6228510"></span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="n"><span class="pre">byte</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">configuration_descriptor_size</span></span></span><a class="headerlink" href="#_CPPv4N3hal3usb9constants29configuration_descriptor_sizeE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Size of a configuration descriptor, without the descriptors that follow it. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb9constants25interface_descriptor_sizeE">
+<span id="_CPPv3N3hal3usb9constants25interface_descriptor_sizeE"></span><span id="_CPPv2N3hal3usb9constants25interface_descriptor_sizeE"></span><span id="hal::usb::constants::interface_descriptor_size__byte"></span><span class="target" id="namespacehal_1_1usb_1_1constants_1a9f2ffb2e3ef4ae326d1940e431baeaec"></span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="n"><span class="pre">byte</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">interface_descriptor_size</span></span></span><a class="headerlink" href="#_CPPv4N3hal3usb9constants25interface_descriptor_sizeE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Size of an interface descriptor. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb9constants24endpoint_descriptor_sizeE">
+<span id="_CPPv3N3hal3usb9constants24endpoint_descriptor_sizeE"></span><span id="_CPPv2N3hal3usb9constants24endpoint_descriptor_sizeE"></span><span id="hal::usb::constants::endpoint_descriptor_size__byte"></span><span class="target" id="namespacehal_1_1usb_1_1constants_1a867a52f3d90f19ec11ea987feb56bfad"></span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="n"><span class="pre">byte</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">endpoint_descriptor_size</span></span></span><a class="headerlink" href="#_CPPv4N3hal3usb9constants24endpoint_descriptor_sizeE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Size of an endpoint descriptor. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb9constants37interface_association_descriptor_sizeE">
+<span id="_CPPv3N3hal3usb9constants37interface_association_descriptor_sizeE"></span><span id="_CPPv2N3hal3usb9constants37interface_association_descriptor_sizeE"></span><span id="hal::usb::constants::interface_association_descriptor_size__byte"></span><span class="target" id="namespacehal_1_1usb_1_1constants_1a3fb769eed00ad47547f2d9292ad42f88"></span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="n"><span class="pre">byte</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">interface_association_descriptor_size</span></span></span><a class="headerlink" href="#_CPPv4N3hal3usb9constants37interface_association_descriptor_sizeE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Size of an interface association descriptor. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3usb9constants21standard_request_sizeE">
+<span id="_CPPv3N3hal3usb9constants21standard_request_sizeE"></span><span id="_CPPv2N3hal3usb9constants21standard_request_sizeE"></span><span id="hal::usb::constants::standard_request_size__byte"></span><span class="target" id="namespacehal_1_1usb_1_1constants_1a2856d1ef0ef6df54baab755e3fdb850a"></span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="n"><span class="pre">byte</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">standard_request_size</span></span></span><a class="headerlink" href="#_CPPv4N3hal3usb9constants21standard_request_sizeE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Size of a setup packet. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="descriptors.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">descriptors</p>
+      </div>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb10class_codeE"><code class="docutils literal notranslate"><span class="pre">class_code</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb10class_code24use_interface_descriptorE"><code class="docutils literal notranslate"><span class="pre">use_interface_descriptor</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb10class_code5audioE"><code class="docutils literal notranslate"><span class="pre">audio</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb10class_code11cdc_controlE"><code class="docutils literal notranslate"><span class="pre">cdc_control</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb10class_code3hidE"><code class="docutils literal notranslate"><span class="pre">hid</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb10class_code8physicalE"><code class="docutils literal notranslate"><span class="pre">physical</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb10class_code5imageE"><code class="docutils literal notranslate"><span class="pre">image</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb10class_code7printerE"><code class="docutils literal notranslate"><span class="pre">printer</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb10class_code12mass_storageE"><code class="docutils literal notranslate"><span class="pre">mass_storage</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb10class_code3hubE"><code class="docutils literal notranslate"><span class="pre">hub</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb10class_code8cdc_dataE"><code class="docutils literal notranslate"><span class="pre">cdc_data</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb10class_code10smart_cardE"><code class="docutils literal notranslate"><span class="pre">smart_card</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb10class_code16content_securityE"><code class="docutils literal notranslate"><span class="pre">content_security</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb10class_code5videoE"><code class="docutils literal notranslate"><span class="pre">video</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb10class_code19personal_healthcareE"><code class="docutils literal notranslate"><span class="pre">personal_healthcare</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb10class_code11audio_videoE"><code class="docutils literal notranslate"><span class="pre">audio_video</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb10class_code9billboardE"><code class="docutils literal notranslate"><span class="pre">billboard</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb10class_code12usb_c_bridgeE"><code class="docutils literal notranslate"><span class="pre">usb_c_bridge</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb10class_code12bulk_displayE"><code class="docutils literal notranslate"><span class="pre">bulk_display</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb10class_code4mctpE"><code class="docutils literal notranslate"><span class="pre">mctp</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb10class_code3i3cE"><code class="docutils literal notranslate"><span class="pre">i3c</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb10class_code10diagnosticE"><code class="docutils literal notranslate"><span class="pre">diagnostic</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb10class_code19wireless_controllerE"><code class="docutils literal notranslate"><span class="pre">wireless_controller</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb10class_code4miscE"><code class="docutils literal notranslate"><span class="pre">misc</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb10class_code20application_specificE"><code class="docutils literal notranslate"><span class="pre">application_specific</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb10class_code15vendor_specificE"><code class="docutils literal notranslate"><span class="pre">vendor_specific</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb13transfer_typeE"><code class="docutils literal notranslate"><span class="pre">transfer_type</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb13transfer_type7controlE"><code class="docutils literal notranslate"><span class="pre">control</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb13transfer_type11isochronousE"><code class="docutils literal notranslate"><span class="pre">isochronous</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb13transfer_type4bulkE"><code class="docutils literal notranslate"><span class="pre">bulk</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb13transfer_type9interruptE"><code class="docutils literal notranslate"><span class="pre">interrupt</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb15descriptor_typeE"><code class="docutils literal notranslate"><span class="pre">descriptor_type</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb15descriptor_type6deviceE"><code class="docutils literal notranslate"><span class="pre">device</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb15descriptor_type13configurationE"><code class="docutils literal notranslate"><span class="pre">configuration</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb15descriptor_type6stringE"><code class="docutils literal notranslate"><span class="pre">string</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb15descriptor_type9interfaceE"><code class="docutils literal notranslate"><span class="pre">interface</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb15descriptor_type8endpointE"><code class="docutils literal notranslate"><span class="pre">endpoint</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb15descriptor_type16device_qualifierE"><code class="docutils literal notranslate"><span class="pre">device_qualifier</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb15descriptor_type25other_speed_configurationE"><code class="docutils literal notranslate"><span class="pre">other_speed_configuration</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb15descriptor_type15interface_powerE"><code class="docutils literal notranslate"><span class="pre">interface_power</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb15descriptor_type3otgE"><code class="docutils literal notranslate"><span class="pre">otg</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb15descriptor_type5debugE"><code class="docutils literal notranslate"><span class="pre">debug</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb15descriptor_type21interface_associationE"><code class="docutils literal notranslate"><span class="pre">interface_association</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb15descriptor_type8securityE"><code class="docutils literal notranslate"><span class="pre">security</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb15descriptor_type3keyE"><code class="docutils literal notranslate"><span class="pre">key</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb15descriptor_type15encryption_typeE"><code class="docutils literal notranslate"><span class="pre">encryption_type</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb15descriptor_type3bosE"><code class="docutils literal notranslate"><span class="pre">bos</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb15descriptor_type17device_capabilityE"><code class="docutils literal notranslate"><span class="pre">device_capability</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb15descriptor_type27wireless_endpoint_companionE"><code class="docutils literal notranslate"><span class="pre">wireless_endpoint_companion</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb15descriptor_type29superspeed_endpoint_companionE"><code class="docutils literal notranslate"><span class="pre">superspeed_endpoint_companion</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb15descriptor_type41superspeed_endpoint_isochronous_companionE"><code class="docutils literal notranslate"><span class="pre">superspeed_endpoint_isochronous_companion</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb9constantsE"><code class="docutils literal notranslate"><span class="pre">hal::usb::constants</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb9constants22device_descriptor_sizeE"><code class="docutils literal notranslate"><span class="pre">device_descriptor_size</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb9constants29configuration_descriptor_sizeE"><code class="docutils literal notranslate"><span class="pre">configuration_descriptor_size</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb9constants25interface_descriptor_sizeE"><code class="docutils literal notranslate"><span class="pre">interface_descriptor_size</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb9constants24endpoint_descriptor_sizeE"><code class="docutils literal notranslate"><span class="pre">endpoint_descriptor_size</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb9constants37interface_association_descriptor_sizeE"><code class="docutils literal notranslate"><span class="pre">interface_association_descriptor_size</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3usb9constants21standard_request_sizeE"><code class="docutils literal notranslate"><span class="pre">standard_request_size</span></code></a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="_sources/constants.md.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

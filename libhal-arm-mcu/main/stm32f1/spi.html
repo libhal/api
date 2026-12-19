@@ -242,6 +242,13 @@
   <ul class="bd-navbar-elements navbar-nav">
     
 <li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api_changes.html">
+    API changes
+  </a>
+</li>
+
+
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="../cortex_m/index.html">
     Cortex M
   </a>
@@ -359,6 +366,13 @@
 <nav>
   <ul class="bd-navbar-elements navbar-nav">
     
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api_changes.html">
+    API changes
+  </a>
+</li>
+
+
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../cortex_m/index.html">
     Cortex M
@@ -486,13 +500,13 @@
 <span id="_CPPv3N3hal7stm32f13spiE"></span><span id="_CPPv2N3hal7stm32f13spiE"></span><span id="hal::stm32f1::spi"></span><span class="target" id="classhal_1_1stm32f1_1_1spi"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">spi</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference external" href="https://libhal.github.io/api/libhal/main/spi.html#_CPPv4N3hal11raw_spi_busE" title="(in libhal)"><span class="n"><span class="pre">raw_spi_bus</span></span></a><a class="headerlink" href="#_CPPv4N3hal7stm32f13spiE" title="Link to this definition">#</a><br /></dt>
 <dd><p>STM32F1 SPI bus. </p>
 <p>Owns one of the STM32F1’s SPI hardware blocks and its clock, CIPO and COPI pins, and keeps it powered for as long as it lives. Only <code class="docutils literal notranslate"><span class="pre">spi1</span></code>, <code class="docutils literal notranslate"><span class="pre">spi2</span></code>, and <code class="docutils literal notranslate"><span class="pre">spi3</span></code> are supported.</p>
-<p>It has no chip select. To share the bus between devices, give it to a <code class="docutils literal notranslate"><span class="pre">hal::spi_bus_manager</span></code>, which hands out a <code class="docutils literal notranslate"><span class="pre">hal::spi_channel</span></code> per device. Built inside the manager from a factory, the bus can’t be used behind the manager’s back:</p>
+<p>It has no chip select. To share the bus between devices, give it to a <code class="docutils literal notranslate"><span class="pre">hal::spi_bus_manager</span></code> and construct a <code class="docutils literal notranslate"><span class="pre">hal::spi_bus_channel</span></code> per device. Built inside the manager from a factory, the bus can’t be used behind the manager’s back:</p>
 <div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">static</span><span class="w"> </span><span class="n">hal</span><span class="o">::</span><span class="n">no_op_lock</span><span class="w"> </span><span class="n">single_context</span><span class="p">;</span>
 <span class="k">static</span><span class="w"> </span><span class="n">hal</span><span class="o">::</span><span class="n">spi_bus_manager</span><span class="w"> </span><span class="nf">spi1</span><span class="p">(</span>
 <span class="w">  </span><span class="p">[]</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">hal</span><span class="o">::</span><span class="n">stm32f1</span><span class="o">::</span><span class="n">spi</span><span class="p">(</span><span class="n">hal</span><span class="o">::</span><span class="n">stm32f1</span><span class="o">::</span><span class="n">peripheral</span><span class="o">::</span><span class="n">spi1</span><span class="p">);</span><span class="w"> </span><span class="p">},</span>
 <span class="w">  </span><span class="n">single_context</span><span class="p">);</span>
 <span class="k">static</span><span class="w"> </span><span class="n">hal</span><span class="o">::</span><span class="n">stm32f1</span><span class="o">::</span><span class="n">output_pin</span><span class="w"> </span><span class="n">flash_select</span><span class="p">({</span><span class="w"> </span><span class="p">.</span><span class="n">port</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sc">'A'</span><span class="p">,</span><span class="w"> </span><span class="p">.</span><span class="n">pin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="p">});</span>
-<span class="k">static</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">flash</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">spi1</span><span class="p">.</span><span class="n">acquire_channel</span><span class="p">(</span><span class="n">flash_select</span><span class="p">);</span>
+<span class="k">static</span><span class="w"> </span><span class="n">hal</span><span class="o">::</span><span class="n">spi_bus_channel</span><span class="w"> </span><span class="nf">flash</span><span class="p">(</span><span class="n">spi1</span><span class="p">,</span><span class="w"> </span><span class="n">flash_select</span><span class="p">);</span>
 </pre></div>
 </div>
 <p>The peripheral’s hardware chip select (NSS) is left unused.</p>
