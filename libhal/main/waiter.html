@@ -782,18 +782,18 @@
 <span id="_CPPv3N3hal15blocking_waiterE"></span><span id="_CPPv2N3hal15blocking_waiterE"></span><span id="hal::blocking_waiter"></span><span class="target" id="classhal_1_1blocking__waiter"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">blocking_waiter</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4N3hal6waiterE" title="hal::waiter"><span class="n"><span class="pre">waiter</span></span></a><a class="headerlink" href="#_CPPv4N3hal15blocking_waiterE" title="Link to this definition">#</a><br /></dt>
 <dd><p>The context-facing half of a waiter. </p>
 <p>Implemented by waiter providers: a WFI/sleep based provider on bare metal, an RTOS provider, a fiber provider, or a std-based provider on hosts. Each context of execution (the main loop, a task, a fiber, a thread) owns exactly one blocking waiter, returned by <code class="docutils literal notranslate"><a class="reference internal" href="#namespacehal_1ab5f8592f5e669498bede60d9cebbe4ea"><span class="std std-ref"><span class="pre">hal::current_waiter()</span></span></a></code> while that context is running.</p>
-<section id="classhal_1_1blocking__waiter_1autotoc_md40">
-<h2>Lifetime<a class="headerlink" href="#classhal_1_1blocking__waiter_1autotoc_md40" title="Link to this heading">#</a></h2>
-<p id="classhal_1_1blocking__waiter_1autotoc_md40">A waiter must have static lifetime, or live for as long as the application that uses it. An interrupt that captured a pointer to a waiter may notify it after the operation that armed it has ended, so a waiter must never be destroyed while any notifier could still reach it.</p>
+<section id="classhal_1_1blocking__waiter_1autotoc_md48">
+<h2>Lifetime<a class="headerlink" href="#classhal_1_1blocking__waiter_1autotoc_md48" title="Link to this heading">#</a></h2>
+<p id="classhal_1_1blocking__waiter_1autotoc_md48">A waiter must have static lifetime, or live for as long as the application that uses it. An interrupt that captured a pointer to a waiter may notify it after the operation that armed it has ended, so a waiter must never be destroyed while any notifier could still reach it.</p>
 </section>
-<section id="classhal_1_1blocking__waiter_1autotoc_md41">
-<h2>Timing granularity<a class="headerlink" href="#classhal_1_1blocking__waiter_1autotoc_md41" title="Link to this heading">#</a></h2>
-<p id="classhal_1_1blocking__waiter_1autotoc_md41">The resolution of every duration passed to this interface is defined by the provider. A provider that can only wait in whole milliseconds waits in whole milliseconds. That is the granularity the system provides.</p>
+<section id="classhal_1_1blocking__waiter_1autotoc_md49">
+<h2>Timing granularity<a class="headerlink" href="#classhal_1_1blocking__waiter_1autotoc_md49" title="Link to this heading">#</a></h2>
+<p id="classhal_1_1blocking__waiter_1autotoc_md49">The resolution of every duration passed to this interface is defined by the provider. A provider that can only wait in whole milliseconds waits in whole milliseconds. That is the granularity the system provides.</p>
 <p>A provider rounds a duration up to its granularity, never down, so a timeout never ends early and a sleep is never shorter than requested. A provider that waits in whole milliseconds waits 3 ms when given 2.5 ms. Drivers rely on this: a timeout that ends early can fail an operation that would have finished.</p>
 </section>
-<section id="classhal_1_1blocking__waiter_1autotoc_md42">
-<h2>Interrupt context<a class="headerlink" href="#classhal_1_1blocking__waiter_1autotoc_md42" title="Link to this heading">#</a></h2>
-<p id="classhal_1_1blocking__waiter_1autotoc_md42">None of the blocking APIs may be called from an interrupt service routine. Doing so is a contract violation. Providers are encouraged to detect this and terminate. </p>
+<section id="classhal_1_1blocking__waiter_1autotoc_md50">
+<h2>Interrupt context<a class="headerlink" href="#classhal_1_1blocking__waiter_1autotoc_md50" title="Link to this heading">#</a></h2>
+<p id="classhal_1_1blocking__waiter_1autotoc_md50">None of the blocking APIs may be called from an interrupt service routine. Doing so is a contract violation. Providers are encouraged to detect this and terminate. </p>
 </section>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
@@ -869,13 +869,13 @@
 <span class="p">}</span>
 </pre></div>
 </div>
-<section id="classhal_1_1notifier_1autotoc_md43">
-<h2>Concurrency<a class="headerlink" href="#classhal_1_1notifier_1autotoc_md43" title="Link to this heading">#</a></h2>
-<p id="classhal_1_1notifier_1autotoc_md43">The slot is a volatile pointer, not an atomic one, so no atomic support is required from the target. On a single core, an interrupt observes either the old or the new pointer. Because waiters have static lifetime and drivers re-check their hardware after every wakeup, both outcomes are safe: the worst case is one extra trip around the driver’s wait loop. Completing an operation from another core or a host thread is not synchronized by the notifier itself. Providers that support that are responsible for routing such notifications safely.</p>
+<section id="classhal_1_1notifier_1autotoc_md51">
+<h2>Concurrency<a class="headerlink" href="#classhal_1_1notifier_1autotoc_md51" title="Link to this heading">#</a></h2>
+<p id="classhal_1_1notifier_1autotoc_md51">The slot is a volatile pointer, not an atomic one, so no atomic support is required from the target. On a single core, an interrupt observes either the old or the new pointer. Because waiters have static lifetime and drivers re-check their hardware after every wakeup, both outcomes are safe: the worst case is one extra trip around the driver’s wait loop. Completing an operation from another core or a host thread is not synchronized by the notifier itself. Providers that support that are responsible for routing such notifications safely.</p>
 </section>
-<section id="classhal_1_1notifier_1autotoc_md44">
-<h2>Sharing<a class="headerlink" href="#classhal_1_1notifier_1autotoc_md44" title="Link to this heading">#</a></h2>
-<p id="classhal_1_1notifier_1autotoc_md44">A notifier serves one operation at a time. A driver shared between contexts must serialize its operations, for example with a mutex. Starting a second operation while one is in progress is a contract violation. </p>
+<section id="classhal_1_1notifier_1autotoc_md52">
+<h2>Sharing<a class="headerlink" href="#classhal_1_1notifier_1autotoc_md52" title="Link to this heading">#</a></h2>
+<p id="classhal_1_1notifier_1autotoc_md52">A notifier serves one operation at a time. A driver shared between contexts must serialize its operations, for example with a mutex. Starting a second operation while one is in progress is a contract violation. </p>
 </section>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>

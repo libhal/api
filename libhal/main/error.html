@@ -782,9 +782,9 @@
 <span id="_CPPv3N3hal22argument_out_of_domainE"></span><span id="_CPPv2N3hal22argument_out_of_domainE"></span><span id="hal::argument_out_of_domain"></span><span class="target" id="structhal_1_1argument__out__of__domain"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">argument_out_of_domain</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4N3hal9exceptionE" title="hal::exception"><span class="n"><span class="pre">exception</span></span></a><a class="headerlink" href="#_CPPv4N3hal22argument_out_of_domainE" title="Link to this definition">#</a><br /></dt>
 <dd><p>Raised when an input passed to a function is outside the domain of the function. </p>
 <p>Thrown by interfaces and drivers with necessarily unbounded inputs. For example, hal::servo takes a position variable centered at a zero position. A servo will have a bounded range. But servos also have a variety of possible ranges and thus the interface must allow for an unbounded set of input positions. When an input position is given that exceeds what the servo can perform, it raises this exception.</p>
-<section id="structhal_1_1argument__out__of__domain_1autotoc_md22">
-<h2>How to recover from this?<a class="headerlink" href="#structhal_1_1argument__out__of__domain_1autotoc_md22" title="Link to this heading">#</a></h2>
-<p id="structhal_1_1argument__out__of__domain_1autotoc_md22">TBD: but in most cases this is a bug in the application and not recoverable. In general, this is only recoverable if an application is trying to determine the bounds of a servo. </p>
+<section id="structhal_1_1argument__out__of__domain_1autotoc_md30">
+<h2>How to recover from this?<a class="headerlink" href="#structhal_1_1argument__out__of__domain_1autotoc_md30" title="Link to this heading">#</a></h2>
+<p id="structhal_1_1argument__out__of__domain_1autotoc_md30">TBD: but in most cases this is a bug in the application and not recoverable. In general, this is only recoverable if an application is trying to determine the bounds of a servo. </p>
 </section>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
@@ -812,14 +812,14 @@
 <span id="_CPPv3N3hal11broken_pipeE"></span><span id="_CPPv2N3hal11broken_pipeE"></span><span id="hal::broken_pipe"></span><span class="target" id="structhal_1_1broken__pipe"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">broken_pipe</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4N3hal9exceptionE" title="hal::exception"><span class="n"><span class="pre">exception</span></span></a><a class="headerlink" href="#_CPPv4N3hal11broken_pipeE" title="Link to this definition">#</a><br /></dt>
 <dd><p>Raised when a receiver that had answered stops accepting an operation. </p>
 <p>The name comes from POSIX’s <code class="docutils literal notranslate"><span class="pre">EPIPE</span></code>: a write to something that no longer reads what is written to it.</p>
-<section id="structhal_1_1broken__pipe_1autotoc_md13">
-<h2>When to raise this<a class="headerlink" href="#structhal_1_1broken__pipe_1autotoc_md13" title="Link to this heading">#</a></h2>
-<p id="structhal_1_1broken__pipe_1autotoc_md13">Raise this when a receiver answered and then refused what came next. The operation stops, and nothing more of it is sent. A receiver that never answered raises <code class="docutils literal notranslate"><a class="reference internal" href="#structhal_1_1no__such__device"><span class="std std-ref"><span class="pre">hal::no_such_device</span></span></a></code> instead.</p>
+<section id="structhal_1_1broken__pipe_1autotoc_md21">
+<h2>When to raise this<a class="headerlink" href="#structhal_1_1broken__pipe_1autotoc_md21" title="Link to this heading">#</a></h2>
+<p id="structhal_1_1broken__pipe_1autotoc_md21">Raise this when a receiver answered and then refused what came next. The operation stops, and nothing more of it is sent. A receiver that never answered raises <code class="docutils literal notranslate"><a class="reference internal" href="#structhal_1_1no__such__device"><span class="std std-ref"><span class="pre">hal::no_such_device</span></span></a></code> instead.</p>
 <p>For example, an I2C device that acknowledged its address raises this when it doesn’t acknowledge a byte written to it.</p>
 </section>
-<section id="structhal_1_1broken__pipe_1autotoc_md14">
-<h2>How to recover from this?<a class="headerlink" href="#structhal_1_1broken__pipe_1autotoc_md14" title="Link to this heading">#</a></h2>
-<p id="structhal_1_1broken__pipe_1autotoc_md14">Only the code that knows the receiver can tell why it refused, so the driver for that device handles this, using the receiver’s documentation:</p>
+<section id="structhal_1_1broken__pipe_1autotoc_md22">
+<h2>How to recover from this?<a class="headerlink" href="#structhal_1_1broken__pipe_1autotoc_md22" title="Link to this heading">#</a></h2>
+<p id="structhal_1_1broken__pipe_1autotoc_md22">Only the code that knows the receiver can tell why it refused, so the driver for that device handles this, using the receiver’s documentation:</p>
 <p><ul class="simple">
 <li><p>The receiver is busy. Despite the name, this can be temporary: wait, then try again.</p></li>
 <li><p>The receiver can’t accept any more. <code class="docutils literal notranslate"><a class="reference internal" href="#structhal_1_1broken__pipe_1a4253d6b571089212663f76b69e3456e2"><span class="std std-ref"><span class="pre">progress</span></span></a></code> says how much it took, so the rest can be sent later, in smaller pieces.</p></li>
@@ -869,20 +869,20 @@
 <dt class="sig sig-object cpp" id="_CPPv4N3hal23device_or_resource_busyE">
 <span id="_CPPv3N3hal23device_or_resource_busyE"></span><span id="_CPPv2N3hal23device_or_resource_busyE"></span><span id="hal::device_or_resource_busy"></span><span class="target" id="structhal_1_1device__or__resource__busy"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">device_or_resource_busy</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4N3hal9exceptionE" title="hal::exception"><span class="n"><span class="pre">exception</span></span></a><a class="headerlink" href="#_CPPv4N3hal23device_or_resource_busyE" title="Link to this definition">#</a><br /></dt>
 <dd><p>Raised when a hardware resource is in use and cannot be acquired. </p>
-<section id="structhal_1_1device__or__resource__busy_1autotoc_md7">
-<h2>When to Raise this<a class="headerlink" href="#structhal_1_1device__or__resource__busy_1autotoc_md7" title="Link to this heading">#</a></h2>
-<p id="structhal_1_1device__or__resource__busy_1autotoc_md7">This exception should be raised when application code attempts to construct or acquire a hardware resource that is already in use by another driver object, or starts an operation on a driver while another is still running, for example from a second thread.</p>
+<section id="structhal_1_1device__or__resource__busy_1autotoc_md15">
+<h2>When to Raise this<a class="headerlink" href="#structhal_1_1device__or__resource__busy_1autotoc_md15" title="Link to this heading">#</a></h2>
+<p id="structhal_1_1device__or__resource__busy_1autotoc_md15">This exception should be raised when application code attempts to construct or acquire a hardware resource that is already in use by another driver object, or starts an operation on a driver while another is still running, for example from a second thread.</p>
 </section>
-<section id="structhal_1_1device__or__resource__busy_1autotoc_md8">
-<h2>How to recover from this?<a class="headerlink" href="#structhal_1_1device__or__resource__busy_1autotoc_md8" title="Link to this heading">#</a></h2>
-<section id="structhal_1_1device__or__resource__busy_1autotoc_md9">
-<span id="structhal_1_1device__or__resource__busy_1autotoc_md8"></span><h3>1. Use an alternative resource<a class="headerlink" href="#structhal_1_1device__or__resource__busy_1autotoc_md9" title="Link to this heading">#</a></h3>
-<p id="structhal_1_1device__or__resource__busy_1autotoc_md9">If an alternative resource exists that the application an take advantage of, then the application can catch this exception and attempt to acquire the alternative resource.</p>
+<section id="structhal_1_1device__or__resource__busy_1autotoc_md16">
+<h2>How to recover from this?<a class="headerlink" href="#structhal_1_1device__or__resource__busy_1autotoc_md16" title="Link to this heading">#</a></h2>
+<section id="structhal_1_1device__or__resource__busy_1autotoc_md17">
+<span id="structhal_1_1device__or__resource__busy_1autotoc_md16"></span><h3>1. Use an alternative resource<a class="headerlink" href="#structhal_1_1device__or__resource__busy_1autotoc_md17" title="Link to this heading">#</a></h3>
+<p id="structhal_1_1device__or__resource__busy_1autotoc_md17">If an alternative resource exists that the application an take advantage of, then the application can catch this exception and attempt to acquire the alternative resource.</p>
 <p>For example, consider <code class="docutils literal notranslate"><span class="pre">hal::can_identifier_filter</span></code> and <code class="docutils literal notranslate"><a class="reference internal" href="can.html#namespacehal_1af24caf554a8a64fe2cd1186afe1b4639"><span class="std std-ref"><span class="pre">hal::can_mask_filter</span></span></a></code>. One could use a mask filter in place of an identifier filter. If an attempt to acquire an identifier filter fails, then the code could fallback to acquiring a mask filter.</p>
 </section>
-<section id="structhal_1_1device__or__resource__busy_1autotoc_md10">
-<h3>2. Otherwise, this is a runtime bug<a class="headerlink" href="#structhal_1_1device__or__resource__busy_1autotoc_md10" title="Link to this heading">#</a></h3>
-<p id="structhal_1_1device__or__resource__busy_1autotoc_md10">If none of the above apply to your application, then this exception is considered a bug in the application. The application should handle this error as it would any other bugs in the application. </p>
+<section id="structhal_1_1device__or__resource__busy_1autotoc_md18">
+<h3>2. Otherwise, this is a runtime bug<a class="headerlink" href="#structhal_1_1device__or__resource__busy_1autotoc_md18" title="Link to this heading">#</a></h3>
+<p id="structhal_1_1device__or__resource__busy_1autotoc_md18">If none of the above apply to your application, then this exception is considered a bug in the application. The application should handle this error as it would any other bugs in the application. </p>
 </section>
 </section>
 <div class="breathe-sectiondef docutils container">
@@ -1028,11 +1028,11 @@
 <dt class="sig sig-object cpp" id="_CPPv4N3hal12message_sizeE">
 <span id="_CPPv3N3hal12message_sizeE"></span><span id="_CPPv2N3hal12message_sizeE"></span><span id="hal::message_size"></span><span class="target" id="structhal_1_1message__size"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">message_size</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4N3hal9exceptionE" title="hal::exception"><span class="n"><span class="pre">exception</span></span></a><a class="headerlink" href="#_CPPv4N3hal12message_sizeE" title="Link to this definition">#</a><br /></dt>
 <dd><p>Raised when a message, packet, or payload is greater than what can be sent. </p>
-<section id="structhal_1_1message__size_1autotoc_md23">
-<h2>How do to recover from this?<a class="headerlink" href="#structhal_1_1message__size_1autotoc_md23" title="Link to this heading">#</a></h2>
-<section id="structhal_1_1message__size_1autotoc_md24">
-<span id="structhal_1_1message__size_1autotoc_md23"></span><h3>Attempt Largest Packet Size, Trim &amp; Retry<a class="headerlink" href="#structhal_1_1message__size_1autotoc_md24" title="Link to this heading">#</a></h3>
-<p id="structhal_1_1message__size_1autotoc_md24">This error can be recovered from by catching the exception and using the <code class="docutils literal notranslate"><a class="reference internal" href="#structhal_1_1message__size_1a64c7f806608d161129bfc09d6d9388d0"><span class="std std-ref"><span class="pre">max_size</span></span></a></code> field to split your packets into smaller chunks and then calling the API with each chunk in order.</p>
+<section id="structhal_1_1message__size_1autotoc_md31">
+<h2>How do to recover from this?<a class="headerlink" href="#structhal_1_1message__size_1autotoc_md31" title="Link to this heading">#</a></h2>
+<section id="structhal_1_1message__size_1autotoc_md32">
+<span id="structhal_1_1message__size_1autotoc_md31"></span><h3>Attempt Largest Packet Size, Trim &amp; Retry<a class="headerlink" href="#structhal_1_1message__size_1autotoc_md32" title="Link to this heading">#</a></h3>
+<p id="structhal_1_1message__size_1autotoc_md32">This error can be recovered from by catching the exception and using the <code class="docutils literal notranslate"><a class="reference internal" href="#structhal_1_1message__size_1a64c7f806608d161129bfc09d6d9388d0"><span class="std std-ref"><span class="pre">max_size</span></span></a></code> field to split your packets into smaller chunks and then calling the API with each chunk in order.</p>
 <p>A good policy for using libhal libraries is to ask for forgiveness not permission. Meaning attempt to send the greatest amount of data at once and see if you can get away with it. Wrap such calls to send/transfer like APIs with a catch for this exception type and use it to determine the new largest packet size to send. </p>
 </section>
 </section>
@@ -1070,15 +1070,15 @@
 <dt class="sig sig-object cpp" id="_CPPv4N3hal14no_such_deviceE">
 <span id="_CPPv3N3hal14no_such_deviceE"></span><span id="_CPPv2N3hal14no_such_deviceE"></span><span id="hal::no_such_device"></span><span class="target" id="structhal_1_1no__such__device"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">no_such_device</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4N3hal9exceptionE" title="hal::exception"><span class="n"><span class="pre">exception</span></span></a><a class="headerlink" href="#_CPPv4N3hal14no_such_deviceE" title="Link to this definition">#</a><br /></dt>
 <dd><p>Raised when an device was expected to exist and did not. </p>
-<section id="structhal_1_1no__such__device_1autotoc_md0">
-<h2>How to recover from this?<a class="headerlink" href="#structhal_1_1no__such__device_1autotoc_md0" title="Link to this heading">#</a></h2>
-<section id="structhal_1_1no__such__device_1autotoc_md1">
-<span id="structhal_1_1no__such__device_1autotoc_md0"></span><h3>1. Scanning<a class="headerlink" href="#structhal_1_1no__such__device_1autotoc_md1" title="Link to this heading">#</a></h3>
-<p id="structhal_1_1no__such__device_1autotoc_md1">Lets consider I2C. A developer may want a system that can scan a bus for devices and determine if a device is present. Normally, in I2C, devices will acknowledge the <a class="reference internal" href="i2c.html#classhal_1_1i2c"><span class="std std-ref">i2c</span></a> bus controller if they see their address on the bus. So this is a rare type of error. But when scanning, its quite common as many of the available addresses will not have devices to listen on them. In this case, the error can be handled locally to the call and each call that does not result in an exception is an address with a device.</p>
+<section id="structhal_1_1no__such__device_1autotoc_md8">
+<h2>How to recover from this?<a class="headerlink" href="#structhal_1_1no__such__device_1autotoc_md8" title="Link to this heading">#</a></h2>
+<section id="structhal_1_1no__such__device_1autotoc_md9">
+<span id="structhal_1_1no__such__device_1autotoc_md8"></span><h3>1. Scanning<a class="headerlink" href="#structhal_1_1no__such__device_1autotoc_md9" title="Link to this heading">#</a></h3>
+<p id="structhal_1_1no__such__device_1autotoc_md9">Lets consider I2C. A developer may want a system that can scan a bus for devices and determine if a device is present. Normally, in I2C, devices will acknowledge the <a class="reference internal" href="i2c.html#classhal_1_1i2c"><span class="std std-ref">i2c</span></a> bus controller if they see their address on the bus. So this is a rare type of error. But when scanning, its quite common as many of the available addresses will not have devices to listen on them. In this case, the error can be handled locally to the call and each call that does not result in an exception is an address with a device.</p>
 </section>
-<section id="structhal_1_1no__such__device_1autotoc_md2">
-<h3>2. Polling after reset<a class="headerlink" href="#structhal_1_1no__such__device_1autotoc_md2" title="Link to this heading">#</a></h3>
-<p id="structhal_1_1no__such__device_1autotoc_md2">Lets consider I2C. In this situation, lets consider a device that must be reset in order for a configuration setting to be used. In this situation, a driver may have to poll on a device, attempting to get it to acknowledge it before it can use the device. This happens when a driver resets a device before configuring it to put it in a known state. This could also happen for drivers that determine that the ROM settings of a device are not configured to a stat that it can handle, it modifies the ROM and then requests a software reset of the device.</p>
+<section id="structhal_1_1no__such__device_1autotoc_md10">
+<h3>2. Polling after reset<a class="headerlink" href="#structhal_1_1no__such__device_1autotoc_md10" title="Link to this heading">#</a></h3>
+<p id="structhal_1_1no__such__device_1autotoc_md10">Lets consider I2C. In this situation, lets consider a device that must be reset in order for a configuration setting to be used. In this situation, a driver may have to poll on a device, attempting to get it to acknowledge it before it can use the device. This happens when a driver resets a device before configuring it to put it in a known state. This could also happen for drivers that determine that the ROM settings of a device are not configured to a stat that it can handle, it modifies the ROM and then requests a software reset of the device.</p>
 <p>To handle this, simply do:</p>
 <div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">number_of_attempts</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="k">try</span><span class="w"> </span><span class="p">{</span>
@@ -1091,13 +1091,13 @@
 </div>
 <p>or use <code class="docutils literal notranslate"><span class="pre">hal::probe(i2c)</span></code> in the while loop that performs the try catch for you and returns a bool if it was successfully able to communicate with the device.</p>
 </section>
-<section id="structhal_1_1no__such__device_1autotoc_md3">
-<h3>3. Temporary/Intermittent<a class="headerlink" href="#structhal_1_1no__such__device_1autotoc_md3" title="Link to this heading">#</a></h3>
-<p id="structhal_1_1no__such__device_1autotoc_md3">There are some cases where communication with a device is intermittent in nature. In these cases, such an exception is temporary in nature and another attempt at communication should work appropriately. In these situations, drivers should either handle the error locally and poll on the device to until it ACKs or until a timeout time. The user may request at the construction of the object to skip catching the error and allow it propagate out of the driver such that user code can handle.</p>
+<section id="structhal_1_1no__such__device_1autotoc_md11">
+<h3>3. Temporary/Intermittent<a class="headerlink" href="#structhal_1_1no__such__device_1autotoc_md11" title="Link to this heading">#</a></h3>
+<p id="structhal_1_1no__such__device_1autotoc_md11">There are some cases where communication with a device is intermittent in nature. In these cases, such an exception is temporary in nature and another attempt at communication should work appropriately. In these situations, drivers should either handle the error locally and poll on the device to until it ACKs or until a timeout time. The user may request at the construction of the object to skip catching the error and allow it propagate out of the driver such that user code can handle.</p>
 </section>
-<section id="structhal_1_1no__such__device_1autotoc_md4">
-<h3>4. Else, not recoverable<a class="headerlink" href="#structhal_1_1no__such__device_1autotoc_md4" title="Link to this heading">#</a></h3>
-<p id="structhal_1_1no__such__device_1autotoc_md4">If none of the above apply to your application, this error is considered, generally non-recoverable and will terminate your application. This would be an unexpected bug due to hardware misconfiguration or some runtime hardware fault. </p>
+<section id="structhal_1_1no__such__device_1autotoc_md12">
+<h3>4. Else, not recoverable<a class="headerlink" href="#structhal_1_1no__such__device_1autotoc_md12" title="Link to this heading">#</a></h3>
+<p id="structhal_1_1no__such__device_1autotoc_md12">If none of the above apply to your application, this error is considered, generally non-recoverable and will terminate your application. This would be an unexpected bug due to hardware misconfiguration or some runtime hardware fault. </p>
 </section>
 </section>
 <div class="breathe-sectiondef docutils container">
@@ -1143,11 +1143,11 @@
 <span id="_CPPv3N3hal13not_connectedE"></span><span id="_CPPv2N3hal13not_connectedE"></span><span id="hal::not_connected"></span><span class="target" id="structhal_1_1not__connected"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">not_connected</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4N3hal9exceptionE" title="hal::exception"><span class="n"><span class="pre">exception</span></span></a><a class="headerlink" href="#_CPPv4N3hal13not_connectedE" title="Link to this definition">#</a><br /></dt>
 <dd><p>Raised when an operation is attempted on an unestablished connection. </p>
 <p>This error is typically encountered in network programming, serial communication, or other contexts where a logical or physical connection is required before communication can occur. It signifies that the connection expected for the operation is not currently established.</p>
-<section id="structhal_1_1not__connected_1autotoc_md25">
-<h2>How to recover from this?<a class="headerlink" href="#structhal_1_1not__connected_1autotoc_md25" title="Link to this heading">#</a></h2>
-<section id="structhal_1_1not__connected_1autotoc_md26">
-<span id="structhal_1_1not__connected_1autotoc_md25"></span><h3>Check Connection Status, Re-establish &amp; Retry<a class="headerlink" href="#structhal_1_1not__connected_1autotoc_md26" title="Link to this heading">#</a></h3>
-<p id="structhal_1_1not__connected_1autotoc_md26">Recovery from this error involves ensuring that the connection has been successfully established before retrying the operation. This might include:</p>
+<section id="structhal_1_1not__connected_1autotoc_md33">
+<h2>How to recover from this?<a class="headerlink" href="#structhal_1_1not__connected_1autotoc_md33" title="Link to this heading">#</a></h2>
+<section id="structhal_1_1not__connected_1autotoc_md34">
+<span id="structhal_1_1not__connected_1autotoc_md33"></span><h3>Check Connection Status, Re-establish &amp; Retry<a class="headerlink" href="#structhal_1_1not__connected_1autotoc_md34" title="Link to this heading">#</a></h3>
+<p id="structhal_1_1not__connected_1autotoc_md34">Recovery from this error involves ensuring that the connection has been successfully established before retrying the operation. This might include:</p>
 <p><ul class="simple">
 <li><p>Checking the connection status through appropriate API calls.</p></li>
 <li><p>Attempting to re-establish the connection using the connection setup or initialization function.</p></li>
@@ -1182,15 +1182,15 @@
 <dt class="sig sig-object cpp" id="_CPPv4N3hal23operation_not_permittedE">
 <span id="_CPPv3N3hal23operation_not_permittedE"></span><span id="_CPPv2N3hal23operation_not_permittedE"></span><span id="hal::operation_not_permitted"></span><span class="target" id="structhal_1_1operation__not__permitted"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">operation_not_permitted</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4N3hal9exceptionE" title="hal::exception"><span class="n"><span class="pre">exception</span></span></a><a class="headerlink" href="#_CPPv4N3hal23operation_not_permittedE" title="Link to this definition">#</a><br /></dt>
 <dd><p>Raised when an operation could not be performed because it is no longer permitted to use a resource. </p>
-<section id="structhal_1_1operation__not__permitted_1autotoc_md19">
-<h2>How do to recover from this?<a class="headerlink" href="#structhal_1_1operation__not__permitted_1autotoc_md19" title="Link to this heading">#</a></h2>
-<section id="structhal_1_1operation__not__permitted_1autotoc_md20">
-<span id="structhal_1_1operation__not__permitted_1autotoc_md19"></span><h3>1. hal::can<a class="headerlink" href="#structhal_1_1operation__not__permitted_1autotoc_md20" title="Link to this heading">#</a></h3>
-<p id="structhal_1_1operation__not__permitted_1autotoc_md20">See the API docs for <code class="docutils literal notranslate"><span class="pre">hal::can::bus_on()</span></code> and <code class="docutils literal notranslate"><span class="pre">hal::can::send()</span></code> for details on how to recover from this. It will explain in detail how to recover from this situation.</p>
+<section id="structhal_1_1operation__not__permitted_1autotoc_md27">
+<h2>How do to recover from this?<a class="headerlink" href="#structhal_1_1operation__not__permitted_1autotoc_md27" title="Link to this heading">#</a></h2>
+<section id="structhal_1_1operation__not__permitted_1autotoc_md28">
+<span id="structhal_1_1operation__not__permitted_1autotoc_md27"></span><h3>1. hal::can<a class="headerlink" href="#structhal_1_1operation__not__permitted_1autotoc_md28" title="Link to this heading">#</a></h3>
+<p id="structhal_1_1operation__not__permitted_1autotoc_md28">See the API docs for <code class="docutils literal notranslate"><span class="pre">hal::can::bus_on()</span></code> and <code class="docutils literal notranslate"><span class="pre">hal::can::send()</span></code> for details on how to recover from this. It will explain in detail how to recover from this situation.</p>
 </section>
-<section id="structhal_1_1operation__not__permitted_1autotoc_md21">
-<h3>2. Else?<a class="headerlink" href="#structhal_1_1operation__not__permitted_1autotoc_md21" title="Link to this heading">#</a></h3>
-<p id="structhal_1_1operation__not__permitted_1autotoc_md21">This would be context specific and the API that throws this error should explain why the operation is not permitted and how to allow the operation to become permitted. </p>
+<section id="structhal_1_1operation__not__permitted_1autotoc_md29">
+<h3>2. Else?<a class="headerlink" href="#structhal_1_1operation__not__permitted_1autotoc_md29" title="Link to this heading">#</a></h3>
+<p id="structhal_1_1operation__not__permitted_1autotoc_md29">This would be context specific and the API that throws this error should explain why the operation is not permitted and how to allow the operation to become permitted. </p>
 </section>
 </section>
 <div class="breathe-sectiondef docutils container">
@@ -1218,20 +1218,20 @@
 <dt class="sig sig-object cpp" id="_CPPv4N3hal23operation_not_supportedE">
 <span id="_CPPv3N3hal23operation_not_supportedE"></span><span id="_CPPv2N3hal23operation_not_supportedE"></span><span id="hal::operation_not_supported"></span><span class="target" id="structhal_1_1operation__not__supported"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">operation_not_supported</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4N3hal9exceptionE" title="hal::exception"><span class="n"><span class="pre">exception</span></span></a><a class="headerlink" href="#_CPPv4N3hal23operation_not_supportedE" title="Link to this definition">#</a><br /></dt>
 <dd><p>Raised exclusively when a driver cannot configure itself based on the settings passed to it. </p>
-<section id="structhal_1_1operation__not__supported_1autotoc_md15">
-<h2>How do to recover from this?<a class="headerlink" href="#structhal_1_1operation__not__supported_1autotoc_md15" title="Link to this heading">#</a></h2>
-<section id="structhal_1_1operation__not__supported_1autotoc_md16">
-<span id="structhal_1_1operation__not__supported_1autotoc_md15"></span><h3>1. Adjust settings at runtime if applicable<a class="headerlink" href="#structhal_1_1operation__not__supported_1autotoc_md16" title="Link to this heading">#</a></h3>
-<p id="structhal_1_1operation__not__supported_1autotoc_md16">This option requires the settings for a driver to be fluid. In most cases, a configuration is a HARD requirement and cannot be simply adjusted to get the code to work. But in some cases, settings can be adjusted such as an spi clock rate. Most devices can deal with a wide range of clock rates for spi, so adjusting the clock rate could work if the application can handle this change as well.</p>
+<section id="structhal_1_1operation__not__supported_1autotoc_md23">
+<h2>How do to recover from this?<a class="headerlink" href="#structhal_1_1operation__not__supported_1autotoc_md23" title="Link to this heading">#</a></h2>
+<section id="structhal_1_1operation__not__supported_1autotoc_md24">
+<span id="structhal_1_1operation__not__supported_1autotoc_md23"></span><h3>1. Adjust settings at runtime if applicable<a class="headerlink" href="#structhal_1_1operation__not__supported_1autotoc_md24" title="Link to this heading">#</a></h3>
+<p id="structhal_1_1operation__not__supported_1autotoc_md24">This option requires the settings for a driver to be fluid. In most cases, a configuration is a HARD requirement and cannot be simply adjusted to get the code to work. But in some cases, settings can be adjusted such as an spi clock rate. Most devices can deal with a wide range of clock rates for spi, so adjusting the clock rate could work if the application can handle this change as well.</p>
 </section>
-<section id="structhal_1_1operation__not__supported_1autotoc_md17">
-<h3>2. Else?<a class="headerlink" href="#structhal_1_1operation__not__supported_1autotoc_md17" title="Link to this heading">#</a></h3>
-<p id="structhal_1_1operation__not__supported_1autotoc_md17">Normally, the configuration settings of an application are determined early at boot. So if a driver was expected to work with a specific setting such as a baud rate for <a class="reference internal" href="serial.html#classhal_1_1serial"><span class="std std-ref">hal::serial</span></a>, but it could not achieve that rate due to the peripheral clock rate being too low or an overall limitation on the hardware, then the application was never valid to begin with. This is then would be considered a bug and NOT RECOVERABLE. Either the code must be modified or the hardware changed to resolve this error.</p>
+<section id="structhal_1_1operation__not__supported_1autotoc_md25">
+<h3>2. Else?<a class="headerlink" href="#structhal_1_1operation__not__supported_1autotoc_md25" title="Link to this heading">#</a></h3>
+<p id="structhal_1_1operation__not__supported_1autotoc_md25">Normally, the configuration settings of an application are determined early at boot. So if a driver was expected to work with a specific setting such as a baud rate for <a class="reference internal" href="serial.html#classhal_1_1serial"><span class="std std-ref">hal::serial</span></a>, but it could not achieve that rate due to the peripheral clock rate being too low or an overall limitation on the hardware, then the application was never valid to begin with. This is then would be considered a bug and NOT RECOVERABLE. Either the code must be modified or the hardware changed to resolve this error.</p>
 </section>
 </section>
-<section id="structhal_1_1operation__not__supported_1autotoc_md18">
-<h2>How to Log this?<a class="headerlink" href="#structhal_1_1operation__not__supported_1autotoc_md18" title="Link to this heading">#</a></h2>
-<p id="structhal_1_1operation__not__supported_1autotoc_md18">Get the address of the offending object using the <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1exception_1ae5ab9168ba57e0a76efb8910ee956914"><span class="std std-ref"><span class="pre">instance()</span></span></a></code> function and compare it to the series of objects used within the try block and log a message for any object in the try that matches the instance address. If the settings are also accessible and within scope, that can be logged as well to inform a user of the application what went wrong and for what driver. </p>
+<section id="structhal_1_1operation__not__supported_1autotoc_md26">
+<h2>How to Log this?<a class="headerlink" href="#structhal_1_1operation__not__supported_1autotoc_md26" title="Link to this heading">#</a></h2>
+<p id="structhal_1_1operation__not__supported_1autotoc_md26">Get the address of the offending object using the <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1exception_1ae5ab9168ba57e0a76efb8910ee956914"><span class="std std-ref"><span class="pre">instance()</span></span></a></code> function and compare it to the series of objects used within the try block and log a message for any object in the try that matches the instance address. If the settings are also accessible and within scope, that can be logged as well to inform a user of the application what went wrong and for what driver. </p>
 </section>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
@@ -1318,14 +1318,14 @@
 <dt class="sig sig-object cpp" id="_CPPv4N3hal30resource_unavailable_try_againE">
 <span id="_CPPv3N3hal30resource_unavailable_try_againE"></span><span id="_CPPv2N3hal30resource_unavailable_try_againE"></span><span id="hal::resource_unavailable_try_again"></span><span class="target" id="structhal_1_1resource__unavailable__try__again"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">resource_unavailable_try_again</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4N3hal9exceptionE" title="hal::exception"><span class="n"><span class="pre">exception</span></span></a><a class="headerlink" href="#_CPPv4N3hal30resource_unavailable_try_againE" title="Link to this definition">#</a><br /></dt>
 <dd><p>Raised when a resource is unavailable but another attempt may work. </p>
-<section id="structhal_1_1resource__unavailable__try__again_1autotoc_md5">
-<h2>When to raise this<a class="headerlink" href="#structhal_1_1resource__unavailable__try__again_1autotoc_md5" title="Link to this heading">#</a></h2>
-<p id="structhal_1_1resource__unavailable__try__again_1autotoc_md5">Raise this when an operation can’t have a resource right now, and may if it is tried again later. Raise it at once, without waiting for the resource or trying again, so that the caller decides how long to wait and how often to try. Contention inside this program, such as a resource held by another driver object or a driver already in use by another thread, raises <code class="docutils literal notranslate"><a class="reference internal" href="#structhal_1_1device__or__resource__busy"><span class="std std-ref"><span class="pre">hal::device_or_resource_busy</span></span></a></code> instead. Don’t raise this when trying again can’t succeed, such as when every resource of a kind has been claimed.</p>
+<section id="structhal_1_1resource__unavailable__try__again_1autotoc_md13">
+<h2>When to raise this<a class="headerlink" href="#structhal_1_1resource__unavailable__try__again_1autotoc_md13" title="Link to this heading">#</a></h2>
+<p id="structhal_1_1resource__unavailable__try__again_1autotoc_md13">Raise this when an operation can’t have a resource right now, and may if it is tried again later. Raise it at once, without waiting for the resource or trying again, so that the caller decides how long to wait and how often to try. Contention inside this program, such as a resource held by another driver object or a driver already in use by another thread, raises <code class="docutils literal notranslate"><a class="reference internal" href="#structhal_1_1device__or__resource__busy"><span class="std std-ref"><span class="pre">hal::device_or_resource_busy</span></span></a></code> instead. Don’t raise this when trying again can’t succeed, such as when every resource of a kind has been claimed.</p>
 <p>For example, a bus that more than one controller can drive, such as I2C, raises this when it can’t have the bus: the bus was busy when the operation started, or the hardware reports that another controller won arbitration, because both started at the same time and the other one took the bus. Nothing more of the operation is sent. A bus error the hardware reports raises <code class="docutils literal notranslate"><a class="reference internal" href="#structhal_1_1io__error"><span class="std std-ref"><span class="pre">hal::io_error</span></span></a></code> instead.</p>
 </section>
-<section id="structhal_1_1resource__unavailable__try__again_1autotoc_md6">
-<h2>How to recover from this?<a class="headerlink" href="#structhal_1_1resource__unavailable__try__again_1autotoc_md6" title="Link to this heading">#</a></h2>
-<p id="structhal_1_1resource__unavailable__try__again_1autotoc_md6">This isn’t an error by itself. Wait, for example by sleeping, then try again. A resource that stays unavailable for longer than the application expects is a fault, since the driver can’t always tell why it is unavailable. For example, hardware can’t tell another I2C controller using the bus apart from a device holding a line low. Handle such a fault as you would <code class="docutils literal notranslate"><a class="reference internal" href="#structhal_1_1io__error"><span class="std std-ref"><span class="pre">hal::io_error</span></span></a></code>. On an I2C bus with only one controller, nothing else should hold the bus, so that can be soon, even the first time. </p>
+<section id="structhal_1_1resource__unavailable__try__again_1autotoc_md14">
+<h2>How to recover from this?<a class="headerlink" href="#structhal_1_1resource__unavailable__try__again_1autotoc_md14" title="Link to this heading">#</a></h2>
+<p id="structhal_1_1resource__unavailable__try__again_1autotoc_md14">This isn’t an error by itself. Wait, for example by sleeping, then try again. A resource that stays unavailable for longer than the application expects is a fault, since the driver can’t always tell why it is unavailable. For example, hardware can’t tell another I2C controller using the bus apart from a device holding a line low. Handle such a fault as you would <code class="docutils literal notranslate"><a class="reference internal" href="#structhal_1_1io__error"><span class="std std-ref"><span class="pre">hal::io_error</span></span></a></code>. On an I2C bus with only one controller, nothing else should hold the bus, so that can be soon, even the first time. </p>
 </section>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
@@ -1359,11 +1359,11 @@
 <dd><p>Raised when an operation doesn’t finish, or stops making progress, within a time limit. </p>
 <p>Time outs can be generated from time sources such as a <a class="reference internal" href="steady_clock.html#classhal_1_1steady__clock"><span class="std std-ref">hal::steady_clock</span></a> or hal::timer as well as external sources such as an interrupt or input pin.</p>
 <p>NOTE: Do not throw exceptions in an interrupt context! Interrupts have priority over the entire scheduler and must be made to be as small as possible. If an interrupt is needed to signal a timeout, the interrupt should set a some flag, signal, semaphore etc that indicates to the application that something is done.</p>
-<section id="structhal_1_1timed__out_1autotoc_md11">
-<h2>How do to recover from this?<a class="headerlink" href="#structhal_1_1timed__out_1autotoc_md11" title="Link to this heading">#</a></h2>
-<section id="structhal_1_1timed__out_1autotoc_md12">
-<span id="structhal_1_1timed__out_1autotoc_md11"></span><h3>1. Context Required<a class="headerlink" href="#structhal_1_1timed__out_1autotoc_md12" title="Link to this heading">#</a></h3>
-<p id="structhal_1_1timed__out_1autotoc_md12">This entirely depends on your application. If a timeout is too small, it may not give calling code enough time to perform the operation. But in many cases, the meaning of a timeout depends on the operation that was called. The caller should have context for what a timeout means. If the calling function does not know how to handle a timeout with its level context, it should inform the developer via documentation that its functions can throw a <a class="reference internal" href="#structhal_1_1timed__out"><span class="std std-ref">hal::timed_out</span></a> exception and what it means. </p>
+<section id="structhal_1_1timed__out_1autotoc_md19">
+<h2>How do to recover from this?<a class="headerlink" href="#structhal_1_1timed__out_1autotoc_md19" title="Link to this heading">#</a></h2>
+<section id="structhal_1_1timed__out_1autotoc_md20">
+<span id="structhal_1_1timed__out_1autotoc_md19"></span><h3>1. Context Required<a class="headerlink" href="#structhal_1_1timed__out_1autotoc_md20" title="Link to this heading">#</a></h3>
+<p id="structhal_1_1timed__out_1autotoc_md20">This entirely depends on your application. If a timeout is too small, it may not give calling code enough time to perform the operation. But in many cases, the meaning of a timeout depends on the operation that was called. The caller should have context for what a timeout means. If the calling function does not know how to handle a timeout with its level context, it should inform the developer via documentation that its functions can throw a <a class="reference internal" href="#structhal_1_1timed__out"><span class="std std-ref">hal::timed_out</span></a> exception and what it means. </p>
 </section>
 </section>
 <div class="breathe-sectiondef docutils container">
