@@ -21,6 +21,9 @@ A deploy pushes to a branch named after its library, and changes only that
 library's folder. Pull requests that don't match this, such as ones written by
 hand, are left alone.
 
+Deletes each branch it merges. A deploy continues its library's branch if there
+is one, and continuing one that was squash merged conflicts with main.
+
 Requires git, the GitHub CLI, and a clone of this repository with the branches
 of all pull requests. In a GitHub Actions job, sets the output "merged" to
 "true" if it merged anything.
@@ -114,6 +117,23 @@ def merge(pr: dict) -> bool:
     return False
 
 
+def delete_branch(pr: dict):
+    """
+    Delete a merged pull request's branch, unless a deploy has pushed to it
+    since the merge.
+    """
+    branch = pr["headRefName"]
+    try:
+        # With a lease, git deletes the branch only if it's still at the commit
+        # that was merged.
+        run("git", "push",
+            f"--force-with-lease=refs/heads/{branch}:{pr['headRefOid']}",
+            "origin", f":refs/heads/{branch}")
+    except subprocess.CalledProcessError as error:
+        print(f"::warning::Could not delete the branch {branch}: "
+              f"{error.stderr.strip()}")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
         description="Merge the open docs pull requests")
@@ -138,6 +158,7 @@ def main() -> int:
         elif merge(pr):
             print(f"Merged {name}")
             merged += 1
+            delete_branch(pr)
         else:
             print(f"::error::Could not merge {name}")
             failed += 1
