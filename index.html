@@ -1,135 +1,468 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>libhal API Documentation</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="API reference for every libhal package, for each version." />
+  <title>libhal API reference</title>
+  <link rel="icon" type="image/png" href="logo.png" />
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      color-scheme: light dark;
+      --page: #f6f7f9;
+      --panel: #fff;
+      --text: #1c1e21;
+      --muted: #5c6570;
+      --line: #dde1e6;
+      --link: #0b5bd3;
+      --chip: #eef2f8;
+      --newest: #0b5bd3;
+      --newest-text: #fff;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --page: #16181c;
+        --panel: #1f2227;
+        --text: #e8eaed;
+        --muted: #9aa3ad;
+        --line: #33383f;
+        --link: #7ab0ff;
+        --chip: #2a2f37;
+        --newest: #7ab0ff;
+        --newest-text: #10141a;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-                   "Helvetica Neue", Arial, sans-serif;
-      background: #f5f7fa;
-      color: #1a1a2e;
-      line-height: 1.6;
-      padding: 2rem 1rem;
+      margin: 0;
+      background: var(--page);
+      color: var(--text);
+      font: 1rem/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     }
+
+    a {
+      color: var(--link);
+    }
+
+    .page {
+      max-width: 60rem;
+      margin: 0 auto;
+      padding: 2rem 1rem 3rem;
+    }
+
+    /* Title and filter */
+
     header {
-      text-align: center;
-      margin-bottom: 2.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem 1.25rem;
+      margin-bottom: 1.5rem;
     }
-    header h1 {
-      font-size: 2rem;
-      font-weight: 700;
-      margin-bottom: 0.25rem;
+
+    header img {
+      width: 3.5rem;
+      height: 3.5rem;
     }
+
+    header div {
+      flex: 1;
+      min-width: 14rem;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.6rem;
+    }
+
     header p {
-      color: #555;
+      margin: 0;
+      color: var(--muted);
+    }
+
+    #filter {
+      width: 16rem;
+      max-width: 100%;
+      padding: 0.45rem 0.75rem;
+      border: 1px solid var(--line);
+      border-radius: 0.4rem;
+      background: var(--panel);
+      color: inherit;
+      font: inherit;
+    }
+
+    /* One group of packages, such as the platforms */
+
+    h2 {
+      margin: 1.75rem 0 0.5rem;
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      border: 1px solid var(--line);
+      border-radius: 0.5rem;
+      background: var(--panel);
+    }
+
+    li + li {
+      border-top: 1px solid var(--line);
+    }
+
+    /* A package: its name and description, then its versions */
+
+    .package {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      gap: 0.5rem 1.5rem;
+      align-items: center;
+      padding: 0.75rem 1rem;
+    }
+
+    .package h3 {
+      margin: 0;
       font-size: 1.05rem;
     }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 1.25rem;
-      max-width: 960px;
-      margin: 0 auto;
-    }
-    .card {
-      background: #fff;
-      border: 1px solid #e0e4ea;
-      border-radius: 8px;
-      padding: 1.25rem 1.5rem;
-    }
-    .card h2 {
-      font-size: 1.15rem;
-      margin-bottom: 0.75rem;
-    }
-    .card h2 a {
-      color: #1a1a2e;
+
+    .package h3 a {
       text-decoration: none;
     }
-    .card h2 a:hover {
-      color: #3a6df0;
+
+    .package h3 a:hover {
+      text-decoration: underline;
     }
+
+    .package p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+
     .versions {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.4rem;
+      gap: 0.35rem;
+      justify-content: flex-end;
     }
-    a.version {
-      display: inline-block;
-      padding: 0.2rem 0.6rem;
-      background: #eef1f6;
-      border-radius: 4px;
-      font-size: 0.85rem;
-      color: #3a6df0;
+
+    .versions a,
+    .versions button {
+      padding: 0.1rem 0.55rem;
+      border: 1px solid transparent;
+      border-radius: 1rem;
+      background: var(--chip);
+      color: var(--link);
+      font: 0.8rem/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       text-decoration: none;
+      white-space: nowrap;
     }
-    a.version:hover {
-      background: #3a6df0;
-      color: #fff;
+
+    .versions a:hover {
+      border-color: var(--link);
     }
-    #error {
-      text-align: center;
-      color: #c0392b;
-      margin-top: 2rem;
+
+    /* The newest release, which most people want */
+    .versions a.newest {
+      background: var(--newest);
+      color: var(--newest-text);
+    }
+
+    /* Prereleases and main, which can still change */
+    .versions a.unstable {
+      background: none;
+      border-color: var(--line);
+    }
+
+    .versions button {
+      background: none;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .package[hidden],
+    .versions .older[hidden] {
       display: none;
     }
+
+    /* Packages that libhal no longer uses */
+    .note {
+      margin: -0.25rem 0 0.5rem;
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+
+    .retired ul {
+      opacity: 0.65;
+    }
+
+    .retired .versions a.newest {
+      background: var(--chip);
+      color: var(--link);
+    }
+
+    #message {
+      color: var(--muted);
+    }
+
     footer {
-      text-align: center;
-      margin-top: 3rem;
-      font-size: 0.85rem;
-      color: #888;
+      margin-top: 2.5rem;
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+
+    @media (max-width: 40rem) {
+      .package {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .versions {
+        justify-content: flex-start;
+      }
     }
   </style>
 </head>
+
 <body>
-  <header>
-    <h1>libhal API Documentation</h1>
-    <p>Browse API references for all libhal libraries</p>
-  </header>
-  <div class="grid" id="grid"></div>
-  <p id="error">Could not load library data.</p>
-  <footer>
-    Auto-generated from repository contents
-  </footer>
+  <div class="page">
+    <header>
+      <img src="logo.png" alt="" width="56" height="56" />
+      <div>
+        <h1>libhal API reference</h1>
+        <p>The API docs of every libhal package, for each version.</p>
+      </div>
+      <input type="search" id="filter" placeholder="Find a package" aria-label="Find a package" />
+    </header>
+
+    <main id="packages"></main>
+    <p id="message" role="status" hidden></p>
+
+    <footer>
+      <p>The filled version is the newest release. Outlined ones can still change: <b>main</b> is the code that isn't
+        released yet, and versions such as <b>5.0.0-alpha.1</b> are prereleases. Each version is the newest patch of
+        that major and minor version.</p>
+      <p><a href="https://libhal.github.io/">libhal documentation</a> ·
+        <a href="https://github.com/libhal/api">How these docs are made</a></p>
+    </footer>
+  </div>
 
   <script>
-    fetch("libraries.json")
-      .then(function (res) {
-        if (!res.ok) throw new Error(res.statusText);
-        return res.json();
-      })
-      .then(function (libraries) {
-        var grid = document.getElementById("grid");
-        libraries.forEach(function (lib) {
-          var card = document.createElement("div");
-          card.className = "card";
+    // The groups, in the order they appear, and what each package is for.
+    // A package that isn't listed here goes under "Other", above the packages
+    // that libhal no longer uses.
+    const GROUPS = [
+      ["Foundation", {
+        "scatter_span": "A span over data that's split across several buffers, which libhal's interfaces use",
+        "libhal": "The interfaces that every libhal driver implements",
+        "libhal-util": "Functions, wrappers and types for using libhal interfaces",
+      }],
+      ["Platforms", {
+        "libhal-arm-mcu": "Drivers for Arm Cortex-M microcontrollers, such as STM32 and LPC40",
+        "libhal-picosdk": "libhal on the Raspberry Pi Pico, through the Pico SDK",
+        "libhal-mac": "libhal on macOS, for running apps and tests on a Mac",
+      }],
+      ["Devices", {
+        "libhal-sensor": "Drivers for sensors, such as IMUs, temperature and light sensors",
+        "libhal-usb": "USB host and device drivers",
+      }],
+    ];
+    const RETIRED = ["No longer used", {
+      "strong_ptr": "A smart pointer that's never null",
+      "async_context": "Coroutines for embedded systems, without dynamic memory",
+    }, "libhal no longer uses these. Their docs stay here for reference."];
 
-          var heading = document.createElement("h2");
-          var link = document.createElement("a");
-          link.href = lib.latest_url;
-          link.textContent = lib.name;
-          heading.appendChild(link);
-          card.appendChild(heading);
+    // How many versions show before "+N older"
+    const SHOWN_VERSIONS = 4;
 
-          var versions = document.createElement("div");
-          versions.className = "versions";
-          lib.versions.forEach(function (v) {
-            var a = document.createElement("a");
-            a.className = "version";
-            a.href = v.url;
-            a.textContent = v.version;
-            versions.appendChild(a);
-          });
-          card.appendChild(versions);
+    /**
+     * @returns {number} below 0 if version `a` is newer than `b`, so that
+     * sorting puts main first, then releases and prereleases, newest first.
+     * Prereleases compare like semantic versions: alpha.9 < alpha.10 < beta.1.
+     */
+    function compareNewestFirst({ version: a }, { version: b }) {
+      if (a === b) {
+        return 0;
+      }
+      if (a === "main" || b === "main") {
+        return a === "main" ? -1 : 1;
+      }
+      const [release_a, prerelease_a] = a.split(/-(.*)/);
+      const [release_b, prerelease_b] = b.split(/-(.*)/);
+      // A folder such as "4.23" holds the newest patch of 4.23
+      const numbers_a = release_a.split(".").map(Number);
+      const numbers_b = release_b.split(".").map(Number);
+      for (let i = 0; i < 3; i++) {
+        const left = numbers_a[i] ?? Infinity;
+        const right = numbers_b[i] ?? Infinity;
+        if (left !== right) {
+          return right - left;
+        }
+      }
+      // A release is newer than its prereleases
+      if (prerelease_a === undefined || prerelease_b === undefined) {
+        return prerelease_a === undefined ? -1 : 1;
+      }
+      const parts_a = prerelease_a.split(".");
+      const parts_b = prerelease_b.split(".");
+      for (let i = 0; i < Math.max(parts_a.length, parts_b.length); i++) {
+        const left = parts_a[i];
+        const right = parts_b[i];
+        if (left === right) {
+          continue;
+        }
+        // The one with more parts is newer
+        if (left === undefined || right === undefined) {
+          return left === undefined ? 1 : -1;
+        }
+        const is_number_a = /^\d+$/.test(left);
+        const is_number_b = /^\d+$/.test(right);
+        if (is_number_a && is_number_b) {
+          return Number(right) - Number(left);
+        }
+        // Words, such as "beta", are newer than numbers
+        if (is_number_a !== is_number_b) {
+          return is_number_a ? 1 : -1;
+        }
+        return right < left ? -1 : 1;
+      }
+      return 0;
+    }
 
-          grid.appendChild(card);
+    function isStable(version) {
+      return version !== "main" && !version.includes("-");
+    }
+
+    function makeElement(tag, properties, children = []) {
+      const element = Object.assign(document.createElement(tag), properties);
+      element.append(...children);
+      return element;
+    }
+
+    function makePackage(library, description) {
+      const versions = [...library.versions].sort(compareNewestFirst);
+      const newest = versions.find((v) => isStable(v.version));
+      // The name opens main if there is one, since it's the most complete
+      const home = versions[0];
+
+      const chips = versions.map((v, i) => {
+        let className = isStable(v.version) ? "" : "unstable";
+        if (v === newest) {
+          className = "newest";
+        }
+        const chip = makeElement("a", { href: v.url, className, textContent: v.version });
+        if (v.version === "main") {
+          chip.title = "The newest code, not released yet";
+        } else if (v === newest) {
+          chip.title = "The newest release";
+        }
+        if (i >= SHOWN_VERSIONS) {
+          chip.classList.add("older");
+          chip.hidden = true;
+        }
+        return chip;
+      });
+
+      const older = chips.length - SHOWN_VERSIONS;
+      if (older > 0) {
+        const button = makeElement("button", {
+          type: "button",
+          textContent: `+${older} older`,
         });
+        button.addEventListener("click", () => {
+          for (const chip of chips) {
+            chip.hidden = false;
+          }
+          button.remove();
+        });
+        chips.push(button);
+      }
+
+      const item = makeElement("li", { className: "package" }, [
+        makeElement("div", {}, [
+          makeElement("h3", {}, [makeElement("a", { href: home.url, textContent: library.name })]),
+          makeElement("p", { textContent: description ?? "" }),
+        ]),
+        makeElement("div", { className: "versions" }, chips),
+      ]);
+      item.dataset.search = `${library.name} ${description ?? ""}`.toLowerCase();
+      return item;
+    }
+
+    function show(libraries) {
+      const byName = new Map(libraries.map((library) => [library.name, library]));
+      const other = {};
+      const groups = [...GROUPS, ["Other", other], RETIRED];
+      const listed = new Set(groups.flatMap(([, packages]) => Object.keys(packages)));
+      for (const library of libraries) {
+        if (!listed.has(library.name)) {
+          other[library.name] = "";
+        }
+      }
+
+      const main = document.querySelector("#packages");
+      for (const group of groups) {
+        const [title, packages, note] = group;
+        const items = Object.entries(packages)
+          .filter(([name]) => byName.has(name))
+          .map(([name, description]) => makePackage(byName.get(name), description));
+        if (items.length > 0) {
+          const section = makeElement("section", {}, [makeElement("h2", { textContent: title })]);
+          if (note) {
+            section.append(makeElement("p", { className: "note", textContent: note }));
+          }
+          section.append(makeElement("ul", {}, items));
+          section.classList.toggle("retired", group === RETIRED);
+          main.append(section);
+        }
+      }
+    }
+
+    function filter() {
+      const text = document.querySelector("#filter").value.trim().toLowerCase();
+      let found = 0;
+      for (const section of document.querySelectorAll("#packages section")) {
+        let shown = 0;
+        for (const item of section.querySelectorAll(".package")) {
+          item.hidden = !item.dataset.search.includes(text);
+          shown += item.hidden ? 0 : 1;
+        }
+        section.hidden = shown === 0;
+        found += shown;
+      }
+      const message = document.querySelector("#message");
+      message.hidden = found > 0;
+      message.textContent = "No package matches.";
+    }
+
+    document.querySelector("#filter").addEventListener("input", filter);
+
+    fetch("libraries.json")
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error(response.statusText);
+        }
+        return response.json();
       })
-      .catch(function () {
-        document.getElementById("error").style.display = "block";
+      .then(show)
+      .catch((error) => {
+        console.error(error);
+        const message = document.querySelector("#message");
+        message.hidden = false;
+        message.innerHTML =
+          'Couldn\'t load the list of packages. Try reloading, or browse them on <a href="https://github.com/libhal/api">GitHub</a>.';
       });
   </script>
 </body>
+
 </html>
