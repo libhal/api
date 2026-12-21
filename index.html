@@ -196,6 +196,22 @@
       display: none;
     }
 
+    /* Packages that libhal no longer uses */
+    .note {
+      margin: -0.25rem 0 0.5rem;
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+
+    .retired ul {
+      opacity: 0.65;
+    }
+
+    .retired .versions a.newest {
+      background: var(--chip);
+      color: var(--link);
+    }
+
     #message {
       color: var(--muted);
     }
@@ -243,9 +259,11 @@
 
   <script>
     // The groups, in the order they appear, and what each package is for.
-    // A package that isn't listed here goes under "Other".
+    // A package that isn't listed here goes under "Other", above the packages
+    // that libhal no longer uses.
     const GROUPS = [
-      ["Core", {
+      ["Foundation", {
+        "scatter_span": "A span over data that's split across several buffers, which libhal's interfaces use",
         "libhal": "The interfaces that every libhal driver implements",
         "libhal-util": "Functions, wrappers and types for using libhal interfaces",
       }],
@@ -258,12 +276,11 @@
         "libhal-sensor": "Drivers for sensors, such as IMUs, temperature and light sensors",
         "libhal-usb": "USB host and device drivers",
       }],
-      ["Building blocks", {
-        "async_context": "Coroutines for embedded systems, without dynamic memory",
-        "scatter_span": "A span over data that's split across several buffers",
-        "strong_ptr": "A smart pointer that's never null",
-      }],
     ];
+    const RETIRED = ["No longer used", {
+      "strong_ptr": "A smart pointer that's never null",
+      "async_context": "Coroutines for embedded systems, without dynamic memory",
+    }, "libhal no longer uses these. Their docs stay here for reference."];
 
     // How many versions show before "+N older"
     const SHOWN_VERSIONS = 4;
@@ -384,24 +401,29 @@
 
     function show(libraries) {
       const byName = new Map(libraries.map((library) => [library.name, library]));
-      const groups = [...GROUPS, ["Other", {}]];
-      const listed = new Set(GROUPS.flatMap(([, packages]) => Object.keys(packages)));
+      const other = {};
+      const groups = [...GROUPS, ["Other", other], RETIRED];
+      const listed = new Set(groups.flatMap(([, packages]) => Object.keys(packages)));
       for (const library of libraries) {
         if (!listed.has(library.name)) {
-          groups.at(-1)[1][library.name] = "";
+          other[library.name] = "";
         }
       }
 
       const main = document.querySelector("#packages");
-      for (const [title, packages] of groups) {
+      for (const group of groups) {
+        const [title, packages, note] = group;
         const items = Object.entries(packages)
           .filter(([name]) => byName.has(name))
           .map(([name, description]) => makePackage(byName.get(name), description));
         if (items.length > 0) {
-          main.append(makeElement("section", {}, [
-            makeElement("h2", { textContent: title }),
-            makeElement("ul", {}, items),
-          ]));
+          const section = makeElement("section", {}, [makeElement("h2", { textContent: title })]);
+          if (note) {
+            section.append(makeElement("p", { className: "note", textContent: note }));
+          }
+          section.append(makeElement("ul", {}, items));
+          section.classList.toggle("retired", group === RETIRED);
+          main.append(section);
         }
       }
     }
