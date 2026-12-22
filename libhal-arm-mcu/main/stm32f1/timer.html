@@ -498,8 +498,8 @@
 <dl class="cpp class">
 <dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f125chained_32bit_timer_clockE">
 <span id="_CPPv3N3hal7stm32f125chained_32bit_timer_clockE"></span><span id="_CPPv2N3hal7stm32f125chained_32bit_timer_clockE"></span><span id="hal::stm32f1::chained_32bit_timer_clock"></span><span class="target" id="classhal_1_1stm32f1_1_1chained__32bit__timer__clock"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">chained_32bit_timer_clock</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference external" href="https://libhal.github.io/api/libhal/main/steady_clock.html#_CPPv4N3hal12steady_clockE" title="(in libhal)"><span class="n"><span class="pre">steady_clock</span></span></a><a class="headerlink" href="#_CPPv4N3hal7stm32f125chained_32bit_timer_clockE" title="Link to this definition">#</a><br /></dt>
-<dd><p>Two STM32F1 timers chained into a 64-bit <code class="docutils literal notranslate"><span class="pre">hal::steady_clock</span></code>. </p>
-<p>Claims both timers. The low timer counts every timer clock cycle and the high timer counts its wraps in hardware, so together they count 32 bits at the full timer clock: 13.9 ns ticks at 72 MHz. Only the 32-bit count’s wraps raise an interrupt, once every 59.6 s at 72 MHz, which extends it to 64 bits. <code class="docutils literal notranslate"><span class="pre">uptime()</span></code> stays right however rarely it is called, and interrupts may stay masked for up to one wrap, 59.6 s at 72 MHz.</p>
+<dd><p>Two STM32F1 timers chained into a 64-bit <a class="reference external" href="https://libhal.github.io/api/libhal/main/steady_clock.html#_CPPv4N3hal12steady_clockE" title="(in libhal)"><code class="docutils literal notranslate"><span class="pre">hal::steady_clock</span></code></a>. </p>
+<p>Claims both timers. The low timer counts every timer clock cycle and the high timer counts its wraps in hardware, so together they count 32 bits at the full timer clock: 13.9 ns ticks at 72 MHz. Only the 32-bit count’s wraps raise an interrupt, once every 59.6 s at 72 MHz, which extends it to 64 bits. <a class="reference external" href="https://libhal.github.io/api/libhal/main/steady_clock.html#_CPPv4N3hal12steady_clock6uptimeEv" title="(in libhal)"><code class="docutils literal notranslate"><span class="pre">uptime()</span></code></a> stays right however rarely it is called, and interrupts may stay masked for up to one wrap, 59.6 s at 72 MHz.</p>
 <p>The pair must be one whose timers are wired to chain: see <code class="docutils literal notranslate"><span class="pre">timer_pair</span></code>. </p>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
@@ -529,7 +529,7 @@
 <dl class="cpp class">
 <dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f15timerE">
 <span id="_CPPv3N3hal7stm32f15timerE"></span><span id="_CPPv2N3hal7stm32f15timerE"></span><span id="hal::stm32f1::timer"></span><span class="target" id="classhal_1_1stm32f1_1_1timer"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">timer</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference external" href="https://libhal.github.io/api/libhal/main/interrupts.html#_CPPv4N3hal15timed_interruptE" title="(in libhal)"><span class="n"><span class="pre">timed_interrupt</span></span></a><a class="headerlink" href="#_CPPv4N3hal7stm32f15timerE" title="Link to this definition">#</a><br /></dt>
-<dd><p>One STM32F1 timer, TIM1 to TIM8, as a <code class="docutils literal notranslate"><span class="pre">hal::timed_interrupt</span></code>. </p>
+<dd><p>One STM32F1 timer, TIM1 to TIM8, as a <a class="reference external" href="https://libhal.github.io/api/libhal/main/interrupts.html#_CPPv4N3hal15timed_interruptE" title="(in libhal)"><code class="docutils literal notranslate"><span class="pre">hal::timed_interrupt</span></code></a>. </p>
 <p>Claims the whole timer: a timer that counts delays can’t also run PWM or a quadrature encoder, since those use the same counter.</p>
 <p>A periodic timer reloads in hardware, so it keeps its period exactly. One period counts up to 65,536 * 65,536 timer clock cycles, about 59.6 s at 72 MHz. A longer delay runs as several equal periods, counted by the update interrupt. Each period rounds up to a whole tick, so a delay runs less than one prescaled tick per period longer than asked, and never ends early.</p>
 <p>TIM5 to TIM8 exist only on high-density and larger parts, such as the STM32F103ZG. On other parts, constructing them is undefined behavior. </p>
@@ -542,7 +542,7 @@
 <p>Leaves the timer stopped.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>p_id</strong> – - the timer: <code class="docutils literal notranslate"><span class="pre">peripheral::timer1</span></code> to <code class="docutils literal notranslate"><span class="pre">peripheral::timer8</span></code></p>
+<dd class="field-odd"><p><strong>p_id</strong> – - the timer: <a class="reference internal" href="constants.html#_CPPv4N3hal7stm32f110peripheral6timer1E" title="hal::stm32f1::peripheral::timer1"><code class="docutils literal notranslate"><span class="pre">peripheral::timer1</span></code></a> to <a class="reference internal" href="constants.html#_CPPv4N3hal7stm32f110peripheral6timer8E" title="hal::stm32f1::peripheral::timer8"><code class="docutils literal notranslate"><span class="pre">peripheral::timer8</span></code></a></p>
 </dd>
 <dt class="field-even">Throws<span class="colon">:</span></dt>
 <dd class="field-even"><ul class="simple">
@@ -871,8 +871,8 @@
 <dl class="cpp class">
 <dt class="sig sig-object cpp" id="_CPPv4N3hal7stm32f117timer_clock_16bitE">
 <span id="_CPPv3N3hal7stm32f117timer_clock_16bitE"></span><span id="_CPPv2N3hal7stm32f117timer_clock_16bitE"></span><span id="hal::stm32f1::timer_clock_16bit"></span><span class="target" id="classhal_1_1stm32f1_1_1timer__clock__16bit"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">timer_clock_16bit</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference external" href="https://libhal.github.io/api/libhal/main/steady_clock.html#_CPPv4N3hal12steady_clockE" title="(in libhal)"><span class="n"><span class="pre">steady_clock</span></span></a><a class="headerlink" href="#_CPPv4N3hal7stm32f117timer_clock_16bitE" title="Link to this definition">#</a><br /></dt>
-<dd><p>One STM32F1 timer, TIM1 to TIM8, as a 64-bit <code class="docutils literal notranslate"><span class="pre">hal::steady_clock</span></code>. </p>
-<p>Claims the whole timer. Its 16-bit counter counts prescaled ticks, and the update interrupt counts each wrap, so <code class="docutils literal notranslate"><span class="pre">uptime()</span></code> never needs to be called on a schedule to keep the time right.</p>
+<dd><p>One STM32F1 timer, TIM1 to TIM8, as a 64-bit <a class="reference external" href="https://libhal.github.io/api/libhal/main/steady_clock.html#_CPPv4N3hal12steady_clockE" title="(in libhal)"><code class="docutils literal notranslate"><span class="pre">hal::steady_clock</span></code></a>. </p>
+<p>Claims the whole timer. Its 16-bit counter counts prescaled ticks, and the update interrupt counts each wrap, so <a class="reference external" href="https://libhal.github.io/api/libhal/main/steady_clock.html#_CPPv4N3hal12steady_clock6uptimeEv" title="(in libhal)"><code class="docutils literal notranslate"><span class="pre">uptime()</span></code></a> never needs to be called on a schedule to keep the time right.</p>
 <p>Finer ticks mean more interrupts: the counter wraps <code class="docutils literal notranslate"><span class="pre">frequency()</span> <span class="pre">/</span> <span class="pre">65,536</span></code> times a second. The settings give the most interrupts a second the application accepts, and the clock picks the finest tick that stays under it. At a 72 MHz timer clock:</p>
 <p><div class="pst-scrollable-table-container"><table class="table">
 <thead>
@@ -908,7 +908,7 @@
 </div>
 </p>
 <p>The rate also bounds how long interrupts may stay masked: if they are masked for longer than one wrap period (1 / the interrupt rate), a wrap is lost and the clock falls behind by 65,536 ticks.</p>
-<p><code class="docutils literal notranslate"><span class="pre">frequency()</span></code> reports the tick rate rounded down to a whole hertz, which reads it less than 1 Hz low: under 16 ppm at 65 kHz, and under 1 ppm at 1 MHz or more.</p>
+<p><a class="reference external" href="https://libhal.github.io/api/libhal/main/steady_clock.html#_CPPv4N3hal12steady_clock9frequencyEv" title="(in libhal)"><code class="docutils literal notranslate"><span class="pre">frequency()</span></code></a> reports the tick rate rounded down to a whole hertz, which reads it less than 1 Hz low: under 16 ppm at 65 kHz, and under 1 ppm at 1 MHz or more.</p>
 <p>TIM5 to TIM8 exist only on high-density and larger parts, such as the STM32F103ZG. On other parts, constructing them is undefined behavior. </p>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
@@ -919,7 +919,7 @@
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>p_id</strong> – - the timer: <code class="docutils literal notranslate"><span class="pre">peripheral::timer1</span></code> to <code class="docutils literal notranslate"><span class="pre">peripheral::timer8</span></code></p></li>
+<li><p><strong>p_id</strong> – - the timer: <a class="reference internal" href="constants.html#_CPPv4N3hal7stm32f110peripheral6timer1E" title="hal::stm32f1::peripheral::timer1"><code class="docutils literal notranslate"><span class="pre">peripheral::timer1</span></code></a> to <a class="reference internal" href="constants.html#_CPPv4N3hal7stm32f110peripheral6timer8E" title="hal::stm32f1::peripheral::timer8"><code class="docutils literal notranslate"><span class="pre">peripheral::timer8</span></code></a></p></li>
 <li><p><strong>p_settings</strong> – - the most interrupts a second to accept. A rate too low to reach, 0 Hz included, gets the fewest: one wrap every 59.6 s at 72 MHz. </p></li>
 </ul>
 </dd>
