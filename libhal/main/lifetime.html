@@ -790,8 +790,9 @@ owner type to callers.</p>
 <p><code class="docutils literal notranslate"><span class="pre">hal::ref&lt;T&gt;</span></code> represents a borrowed dependency, and its lifetime annotations help
 Clang diagnose references that outlive their owners. <code class="docutils literal notranslate"><span class="pre">hal::static_ref&lt;T&gt;</span></code> instead
 checks at construction that an object has static storage duration, allowing a
-driver to retain it without tying its own lifetime to a local owner. For static
-objects that should never be destroyed, <code class="docutils literal notranslate"><span class="pre">hal::no_destroy&lt;T&gt;</span></code> also avoids
+driver to retain it without tying its own lifetime to a local owner.
+<code class="docutils literal notranslate"><span class="pre">hal::static_span&lt;T&gt;</span></code> makes the same check for an array, such as a receive
+buffer that a driver keeps for the rest of the program. For static objects that should never be destroyed, <code class="docutils literal notranslate"><span class="pre">hal::no_destroy&lt;T&gt;</span></code> also avoids
 registering an exit-time destructor on bare-metal targets.</p>
 <dl class="cpp struct">
 <dt class="sig sig-object cpp" id="_CPPv4N3hal17no_bare_new_mixinE">
@@ -1329,6 +1330,49 @@ registering an exit-time destructor on bare-metal targets.</p>
 </div>
 </dd></dl>
 
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4I0EN3hal11static_spanE">
+<span id="_CPPv3I0EN3hal11static_spanE"></span><span id="_CPPv2I0EN3hal11static_spanE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">T</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="classhal_1_1static__span"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">static_span</span></span></span><a class="headerlink" href="#_CPPv4I0EN3hal11static_spanE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Non-owning view of an array with static storage duration. </p>
+<p>Take one by value in a function that keeps a buffer for the rest of the program. Callers pass a static array of any size directly:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="kt">void</span><span class="w"> </span><span class="nf">setup_console</span><span class="p">(</span><span class="n">hal</span><span class="o">::</span><span class="n">static_span</span><span class="o">&lt;</span><span class="n">hal</span><span class="o">::</span><span class="kt">byte</span><span class="o">&gt;</span><span class="w"> </span><span class="n">p_receive_buffer</span><span class="p">);</span>
+
+<span class="k">static</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">array</span><span class="o">&lt;</span><span class="n">hal</span><span class="o">::</span><span class="kt">byte</span><span class="p">,</span><span class="w"> </span><span class="mi">128</span><span class="o">&gt;</span><span class="w"> </span><span class="n">receive_buffer</span><span class="p">{};</span>
+<span class="n">setup_console</span><span class="p">(</span><span class="n">receive_buffer</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>The constructor is consteval, so it is checked like <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1static__ref"><span class="std std-ref"><span class="pre">hal::static_ref</span></span></a></code>’s: a local array, heap memory, or a <code class="docutils literal notranslate"><span class="pre">std::span</span></code> made at runtime doesn’t compile. Neither does an empty array, so a <a class="reference internal" href="#classhal_1_1static__span"><span class="std std-ref">static_span</span></a> always has at least one element.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Template Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>T</strong> – - the element type. Use a const type for read only memory. </p>
+</dd>
+</dl>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4I0EN3hal11static_span11static_spanER5Array">
+<span id="_CPPv3I0EN3hal11static_span11static_spanER5Array"></span><span id="_CPPv2I0EN3hal11static_span11static_spanER5Array"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Array</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="classhal_1_1static__span_1acbef1b6507d64dc753ad03061fdc4a36"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">consteval</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">static_span</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4I0EN3hal11static_span11static_spanER5Array" title="hal::static_span::static_span::Array"><span class="n"><span class="pre">Array</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_array</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4I0EN3hal11static_span11static_spanER5Array" title="Link to this definition">#</a><br /></dt>
+<dd><p>View all of a static array. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_array</strong> – - array with static storage duration and at least one element </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK3hal11static_span3getEv">
+<span id="_CPPv3NK3hal11static_span3getEv"></span><span id="_CPPv2NK3hal11static_span3getEv"></span><span id="hal::static_span::getCCE"></span><span class="target" id="classhal_1_1static__span_1aba5f8122b8452606b7bbbb8a4ddd81d3"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">span</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I0EN3hal11static_spanE" title="hal::static_span::T"><span class="n"><span class="pre">T</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4NK3hal11static_span3getEv" title="Link to this definition">#</a><br /></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>std::span&lt;T&gt; - the array’s elements </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+</dd></dl>
+
 <dl class="cpp concept">
 <dt class="sig sig-object cpp" id="_CPPv4I00EN3hal10factory_ofE">
 <span id="_CPPv3I00EN3hal10factory_ofE"></span><span id="_CPPv2I00EN3hal10factory_ofE"></span><span class="target" id="concepthal_1_1factory__of"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Factory</span></span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">T</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="k"><span class="pre">concept</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">factory_of</span></span></span><a class="headerlink" href="#_CPPv4I00EN3hal10factory_ofE" title="Link to this definition">#</a><br /></dt>
@@ -1535,6 +1579,11 @@ registering an exit-time destructor on bare-metal targets.</p>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hal10static_refmlEv"><code class="docutils literal notranslate"><span class="pre">operator*()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hal10static_refptEv"><code class="docutils literal notranslate"><span class="pre">operator-&gt;()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal10static_ref20unsafe_assume_staticER1T"><code class="docutils literal notranslate"><span class="pre">unsafe_assume_static()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I0EN3hal11static_spanE"><code class="docutils literal notranslate"><span class="pre">hal::static_span</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I0EN3hal11static_span11static_spanER5Array"><code class="docutils literal notranslate"><span class="pre">static_span()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hal11static_span3getEv"><code class="docutils literal notranslate"><span class="pre">get()</span></code></a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I00EN3hal10factory_ofE"><code class="docutils literal notranslate"><span class="pre">factory_of</span></code></a></li>
