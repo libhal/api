@@ -3,6 +3,17 @@ API changes
 
 The newest commits that changed the public API, newest first.
 
+v2 Add hal::cortex\_m::connect\_stdio() to use a serial port for stdio (#322)
+-----------------------------------------------------------------------------
+
+Commit `606d26b <https://github.com/libhal/libhal-arm-mcu/commit/606d26b7fb8dcc0ea7a9fb3ef22bea63ccd85cf5>`__, 2026-12-21
+
+Added
+^^^^^
+
+- function :cpp:any:`hal::cortex_m::connect_stdio`
+
+
 v2 Add a stream ADC for the STM32F1 (#318)
 ------------------------------------------
 
@@ -415,27 +426,4 @@ Removed
 - struct ``hal::stm32_generic::counter_reading``
 - function ``hal::stm32_generic::counter_ticks``
 - enum ``hal::stm32_generic::pending_wrap``
-
-
-v2 Compute STM32 PWM periods and compare values in 32 bits (#285)
------------------------------------------------------------------
-
-Commit `801e795 <https://github.com/libhal/libhal-arm-mcu/commit/801e7957f0c43d1bbc22602714ed73d23a28eee2>`__, 2026-11-29
-
-Changed
-^^^^^^^
-
-- variable :cpp:any:`hal::stm32_generic::pwm_rate::clock_hz`
-
-  .. code-block:: diff
-
-     - u64 clock_hz
-     + u32 clock_hz
-
-- variable :cpp:any:`hal::stm32_generic::pwm_rate::frequency_hz`
-
-  .. code-block:: diff
-
-     - u64 frequency_hz
-     + u32 frequency_hz
 
