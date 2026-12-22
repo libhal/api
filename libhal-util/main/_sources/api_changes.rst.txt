@@ -3,6 +3,17 @@ API changes
 
 The newest commits that changed the public API, newest first.
 
+v6 Remove hal::print() (#176)
+-----------------------------
+
+Commit `cc25f48 <https://github.com/libhal/libhal-util/commit/cc25f48138251e007d5f2b2e7ab21145f5081c50>`__, 2026-12-22
+
+Removed
+^^^^^^^
+
+- function ``hal::print``
+
+
 v6 Add hal::retrying\_i2c to retry a taken bus (#173)
 -----------------------------------------------------
 
@@ -137,35 +148,4 @@ Removed
 
 - class ``hal::thread_safe_i2c_storage``
 - class ``hal::thread_safe_i2c_storage<hal::i2c>``
-
-
-v6: Add hal::basic\_lap\_counter for 64-bit totals (#141)
----------------------------------------------------------
-
-Commit `2847083 <https://github.com/libhal/libhal-util/commit/284708373461766cc367e820be042dc0d769d227>`__, 2026-11-29
-
-Added
-^^^^^
-
-- class :cpp:any:`hal::basic_lap_counter`
-
-Changed
-^^^^^^^
-
-- typedef :cpp:any:`hal::lap_counter`
-
-  .. code-block:: diff
-
-     - class lap_counter
-     + using lap_counter = basic_lap_counter<hal::u32>
-
-Removed
-^^^^^^^
-
-- function ``hal::lap_counter::count_lap``
-- function ``hal::lap_counter::lap_counter``
-- function ``hal::lap_counter::operator=``
-- function ``hal::lap_counter::reset``
-- function ``hal::lap_counter::total``
-- function ``hal::lap_counter::~lap_counter``
 
