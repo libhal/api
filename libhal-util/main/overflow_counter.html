@@ -725,7 +725,7 @@
 </ul>
 </p>
 <p><code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1basic__lap__counter_1a9dee7c5fd3292fbc875ef3488cb43d46"><span class="std std-ref"><span class="pre">total()</span></span></a></code> returns after at most two reads, however short the laps are.</p>
-<p><code class="docutils literal notranslate"><span class="pre">Laps</span></code> is the type of the lap count and the lap length. <code class="docutils literal notranslate"><a class="reference internal" href="#group__OverflowCounter_1ga618dcf2597a55350f41e5fa39f64f3d3"><span class="std std-ref"><span class="pre">hal::lap_counter</span></span></a></code> counts laps in a <code class="docutils literal notranslate"><span class="pre">hal::u32</span></code>, which suits a <code class="docutils literal notranslate"><span class="pre">hal::u32</span></code> total, such as bytes received. A 64-bit total needs <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1basic__lap__counter"><span class="std std-ref"><span class="pre">basic_lap_counter</span></span></a><span class="pre">&lt;hal::u64&gt;</span></code>: with 32-bit laps, a <code class="docutils literal notranslate"><span class="pre">hal::u64</span></code> total wraps back to 0 after 2^32 laps. A 16-bit timer steady clock with no prescaler gets there in 45 days at 72 MHz. The 64-bit lap length also allows a 2^32 count lap, such as two chained 16-bit timers.</p>
+<p><code class="docutils literal notranslate"><span class="pre">Laps</span></code> is the type of the lap count and the lap length. <code class="docutils literal notranslate"><span class="pre">hal::lap_counter</span></code> counts laps in a <code class="docutils literal notranslate"><span class="pre">hal::u32</span></code>, which suits a <code class="docutils literal notranslate"><span class="pre">hal::u32</span></code> total, such as bytes received. A 64-bit total needs <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1basic__lap__counter"><span class="std std-ref"><span class="pre">basic_lap_counter</span></span></a><span class="pre">&lt;hal::u64&gt;</span></code>: with 32-bit laps, a <code class="docutils literal notranslate"><span class="pre">hal::u64</span></code> total wraps back to 0 after 2^32 laps. A 16-bit timer steady clock with no prescaler gets there in 45 days at 72 MHz. The 64-bit lap length also allows a 2^32 count lap, such as two chained 16-bit timers.</p>
 <p>On a 32-bit core, reading a 64-bit lap count can tear when <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1basic__lap__counter_1adf1b29a2aeaa9477d696770deb8c7883"><span class="std std-ref"><span class="pre">count_lap()</span></span></a></code> carries into its upper half. <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1basic__lap__counter_1a9dee7c5fd3292fbc875ef3488cb43d46"><span class="std std-ref"><span class="pre">total()</span></span></a></code> then sees two different lap counts and reads again. A tear in that second read goes unnoticed, but it needs the interrupt to count a lap during both reads, with laps about as short as a read, and the carry to land on the second of them: once every 2^32 laps.</p>
 <p><div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="c1">// Start of a circular DMA receive, before enabling its interrupt</span>
 <span class="n">laps</span><span class="p">.</span><span class="n">reset</span><span class="p">();</span>
@@ -820,11 +820,34 @@ The interrupt must run at least once per lap: a lap that finishes while the flag
 <dd class="field-odd"><p><strong>count_bit_width</strong> – - the bit width of the counter before the count value overflows. </p>
 </dd>
 </dl>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal16overflow_counter6updateENSt8uint32_tE">
+<span id="_CPPv3N3hal16overflow_counter6updateENSt8uint32_tE"></span><span id="_CPPv2N3hal16overflow_counter6updateENSt8uint32_tE"></span><span id="hal::overflow_counter::update__std::uint32_tCE"></span><span class="target" id="classhal_1_1overflow__counter_1ab58f39e5da1bcca5620e75895fa72d6c"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">update</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_new_count</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal16overflow_counter6updateENSt8uint32_tE" title="Link to this definition">#</a><br /></dt>
+<dd><p>update the overflow counter, detect if an overflow has occurred, and return the combined </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_new_count</strong> – - must be an increasing value and should only decrease when an overflow event occurs. </p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>constexpr uint64_t - 64-bit count combining the new count value and the overflow count value. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal16overflow_counter5resetEv">
+<span id="_CPPv3N3hal16overflow_counter5resetEv"></span><span id="_CPPv2N3hal16overflow_counter5resetEv"></span><span id="hal::overflow_counter::resetCE"></span><span class="target" id="classhal_1_1overflow__counter_1a6e5e6af674ca173ac9d9c84acaf294eb"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">reset</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal16overflow_counter5resetEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Reset the overflow count back to zero. </p>
+</dd></dl>
+
+</div>
 </dd></dl>
 
 <dl class="cpp type">
-<dt class="sig sig-object cpp" id="_CPPv411lap_counter">
-<span id="_CPPv311lap_counter"></span><span id="_CPPv211lap_counter"></span><span class="target" id="group__OverflowCounter_1ga618dcf2597a55350f41e5fa39f64f3d3"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">lap_counter</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">basic_lap_counter</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference external" href="https://libhal.github.io/api/libhal/main/units.html#_CPPv4N3hal3u32E" title="(in libhal)"><span class="n"><span class="pre">u32</span></span></a><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv411lap_counter" title="Link to this definition">#</a><br /></dt>
+<dt class="sig sig-object cpp" id="_CPPv4N3hal11lap_counterE">
+<span id="_CPPv3N3hal11lap_counterE"></span><span id="_CPPv2N3hal11lap_counterE"></span><span class="target" id="overflow__counter_8cppm_1a618dcf2597a55350f41e5fa39f64f3d3"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">lap_counter</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I_NSt17unsigned_integralEEN3hal17basic_lap_counterE" title="hal::basic_lap_counter"><span class="n"><span class="pre">basic_lap_counter</span></span></a><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference external" href="https://libhal.github.io/api/libhal/main/units.html#_CPPv4N3hal3u32E" title="(in libhal)"><span class="n"><span class="pre">u32</span></span></a><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv4N3hal11lap_counterE" title="Link to this definition">#</a><br /></dt>
 <dd><p>A <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1basic__lap__counter"><span class="std std-ref"><span class="pre">hal::basic_lap_counter</span></span></a></code> with a 32-bit lap count, for 32-bit totals. </p>
 </dd></dl>
 
@@ -883,8 +906,12 @@ The interrupt must run at least once per lap: a lap that finishes while the flag
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I_NSt17unsigned_integralEENK3hal17basic_lap_counter5totalE5Count4LapsRRN3hal8callableIFbvEEERRN3hal8callableIFN3hal3u32EvEEE"><code class="docutils literal notranslate"><span class="pre">total()</span></code></a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I_NSt6size_tEEN3hal16overflow_counterE"><code class="docutils literal notranslate"><span class="pre">hal::overflow_counter</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv411lap_counter"><code class="docutils literal notranslate"><span class="pre">lap_counter</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I_NSt6size_tEEN3hal16overflow_counterE"><code class="docutils literal notranslate"><span class="pre">hal::overflow_counter</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal16overflow_counter6updateENSt8uint32_tE"><code class="docutils literal notranslate"><span class="pre">update()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal16overflow_counter5resetEv"><code class="docutils literal notranslate"><span class="pre">reset()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal11lap_counterE"><code class="docutils literal notranslate"><span class="pre">lap_counter</span></code></a></li>
 </ul>
   </nav></div>
 

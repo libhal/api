@@ -751,6 +751,12 @@
 </pre></div>
 </div>
 </li>
+<li><p>function <a class="reference internal" href="i2c.html#_CPPv4N3hal16to_8_bit_addressEN3hal4byteE13i2c_operation" title="hal::to_8_bit_address"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::to_8_bit_address()</span></code></a></p>
+<div class="highlight-diff notranslate"><div class="highlight"><pre><span></span><span class="gd">- hal::byte to_8_bit_address(hal::byte p_address, i2c_operation p_operation) noexcept</span>
+<span class="gi">+ hal::byte to_8_bit_address(hal::byte p_address, i2c_operation p_operation)</span>
+</pre></div>
+</div>
+</li>
 </ul>
 </section>
 </section>
@@ -787,11 +793,21 @@
 </ul>
 </section>
 </section>
+<section id="v6-add-hal-sign-extend-151">
+<h2>v6: Add hal::sign_extend (#151)<a class="headerlink" href="#v6-add-hal-sign-extend-151" title="Link to this heading">#</a></h2>
+<p>Commit <a class="reference external" href="https://github.com/libhal/libhal-util/commit/1edba43a2d9a47b6051fb6def260fd17afc388f2">1edba43</a>, 2026-12-13</p>
+<section id="id4">
+<h3>Added<a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>function <code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::sign_extend</span></code></p></li>
+</ul>
+</section>
+</section>
 <section id="v6-add-hal-bit-bang-spi-149">
 <h2>v6: Add hal::bit_bang_spi (#149)<a class="headerlink" href="#v6-add-hal-bit-bang-spi-149" title="Link to this heading">#</a></h2>
 <p>Commit <a class="reference external" href="https://github.com/libhal/libhal-util/commit/dfb2cdc1a56bcad96e3bb96d3fd0607e0e9a3b7f">dfb2cdc</a>, 2026-12-12</p>
-<section id="id4">
-<h3>Added<a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
+<section id="id5">
+<h3>Added<a class="headerlink" href="#id5" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>class <a class="reference internal" href="spi.html#_CPPv4N3hal12bit_bang_spiE" title="hal::bit_bang_spi"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::bit_bang_spi</span></code></a></p></li>
 </ul>
@@ -800,8 +816,8 @@
 <section id="v6-add-hal-bit-bang-i2c-148">
 <h2>v6: Add hal::bit_bang_i2c (#148)<a class="headerlink" href="#v6-add-hal-bit-bang-i2c-148" title="Link to this heading">#</a></h2>
 <p>Commit <a class="reference external" href="https://github.com/libhal/libhal-util/commit/39a398b8f84eb9af7a39b86811225ef6a0f109ca">39a398b</a>, 2026-12-12</p>
-<section id="id5">
-<h3>Added<a class="headerlink" href="#id5" title="Link to this heading">#</a></h3>
+<section id="id6">
+<h3>Added<a class="headerlink" href="#id6" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>class <a class="reference internal" href="i2c.html#_CPPv4N3hal12bit_bang_i2cE" title="hal::bit_bang_i2c"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::bit_bang_i2c</span></code></a></p></li>
 </ul>
@@ -813,9 +829,6 @@
 <section id="removed">
 <h3>Removed<a class="headerlink" href="#removed" title="Link to this heading">#</a></h3>
 <ul class="simple">
-<li><p>function <code class="docutils literal notranslate"><span class="pre">hal::bit_limits::max</span></code></p></li>
-<li><p>function <code class="docutils literal notranslate"><span class="pre">hal::bit_limits::min</span></code></p></li>
-<li><p>function <code class="docutils literal notranslate"><span class="pre">hal::generate_field_of_ones</span></code></p></li>
 <li><p>class <code class="docutils literal notranslate"><span class="pre">hal::thread_safe_i2c_storage</span></code></p></li>
 <li><p>class <code class="docutils literal notranslate"><span class="pre">hal::thread_safe_i2c_storage&lt;hal::i2c&gt;</span></code></p></li>
 </ul>
@@ -824,27 +837,32 @@
 <section id="v6-add-hal-basic-lap-counter-for-64-bit-totals-141">
 <h2>v6: Add hal::basic_lap_counter for 64-bit totals (#141)<a class="headerlink" href="#v6-add-hal-basic-lap-counter-for-64-bit-totals-141" title="Link to this heading">#</a></h2>
 <p>Commit <a class="reference external" href="https://github.com/libhal/libhal-util/commit/284708373461766cc367e820be042dc0d769d227">2847083</a>, 2026-11-29</p>
-<section id="id6">
-<h3>Added<a class="headerlink" href="#id6" title="Link to this heading">#</a></h3>
+<section id="id7">
+<h3>Added<a class="headerlink" href="#id7" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>class <a class="reference internal" href="overflow_counter.html#_CPPv4I_NSt17unsigned_integralEEN3hal17basic_lap_counterE" title="hal::basic_lap_counter"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::basic_lap_counter</span></code></a></p></li>
 </ul>
 </section>
-<section id="id7">
-<h3>Removed<a class="headerlink" href="#id7" title="Link to this heading">#</a></h3>
-<ul class="simple">
-<li><p>class <code class="docutils literal notranslate"><span class="pre">hal::lap_counter</span></code></p></li>
+<section id="id8">
+<h3>Changed<a class="headerlink" href="#id8" title="Link to this heading">#</a></h3>
+<ul>
+<li><p>typedef <a class="reference internal" href="overflow_counter.html#_CPPv4N3hal11lap_counterE" title="hal::lap_counter"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::lap_counter</span></code></a></p>
+<div class="highlight-diff notranslate"><div class="highlight"><pre><span></span><span class="gd">- class lap_counter</span>
+<span class="gi">+ using lap_counter = basic_lap_counter&lt;hal::u32&gt;</span>
+</pre></div>
+</div>
+</li>
 </ul>
 </section>
-</section>
-<section id="v6-replace-hal-map-with-a-template-hal-rescale-143">
-<h2>v6: Replace hal::map() with a template hal::rescale() (#143)<a class="headerlink" href="#v6-replace-hal-map-with-a-template-hal-rescale-143" title="Link to this heading">#</a></h2>
-<p>Commit <a class="reference external" href="https://github.com/libhal/libhal-util/commit/13f3fd29dd60723b54aab9e3f534cb879057dcf7">13f3fd2</a>, 2026-11-29</p>
-<section id="id8">
-<h3>Added<a class="headerlink" href="#id8" title="Link to this heading">#</a></h3>
+<section id="id9">
+<h3>Removed<a class="headerlink" href="#id9" title="Link to this heading">#</a></h3>
 <ul class="simple">
-<li><p>struct <a class="reference internal" href="rescale.html#_CPPv4I0EN3hal5rangeE" title="hal::range"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::range</span></code></a></p></li>
-<li><p>typedef <a class="reference internal" href="rescale.html#_CPPv4I00EN3hal9rescale_tE" title="hal::rescale_t"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::rescale_t</span></code></a></p></li>
+<li><p>function <code class="docutils literal notranslate"><span class="pre">hal::lap_counter::count_lap</span></code></p></li>
+<li><p>function <code class="docutils literal notranslate"><span class="pre">hal::lap_counter::lap_counter</span></code></p></li>
+<li><p>function <code class="docutils literal notranslate"><span class="pre">hal::lap_counter::operator=</span></code></p></li>
+<li><p>function <code class="docutils literal notranslate"><span class="pre">hal::lap_counter::reset</span></code></p></li>
+<li><p>function <code class="docutils literal notranslate"><span class="pre">hal::lap_counter::total</span></code></p></li>
+<li><p>function <code class="docutils literal notranslate"><span class="pre">hal::lap_counter::~lap_counter</span></code></p></li>
 </ul>
 </section>
 </section>
@@ -917,12 +935,16 @@
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">Added</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v6-add-hal-bit-bang-spi-149">v6: Add hal::bit_bang_spi (#149)</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v6-add-hal-sign-extend-151">v6: Add hal::sign_extend (#151)</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">Added</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v6-add-hal-bit-bang-i2c-148">v6: Add hal::bit_bang_i2c (#148)</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v6-add-hal-bit-bang-spi-149">v6: Add hal::bit_bang_spi (#149)</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">Added</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v6-add-hal-bit-bang-i2c-148">v6: Add hal::bit_bang_i2c (#148)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">Added</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v6-publish-module-apis-separately-from-stable-docs-144">v6 Publish module APIs separately from stable docs (#144)</a><ul class="nav section-nav flex-column">
@@ -930,12 +952,9 @@
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v6-add-hal-basic-lap-counter-for-64-bit-totals-141">v6: Add hal::basic_lap_counter for 64-bit totals (#141)</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">Added</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">Removed</a></li>
-</ul>
-</li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v6-replace-hal-map-with-a-template-hal-rescale-143">v6: Replace hal::map() with a template hal::rescale() (#143)</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">Added</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">Added</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">Changed</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">Removed</a></li>
 </ul>
 </li>
 </ul>
