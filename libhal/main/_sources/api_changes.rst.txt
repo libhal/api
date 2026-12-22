@@ -3,6 +3,17 @@ API changes
 
 The newest commits that changed the public API, newest first.
 
+v5 Add hal::static\_span (#311)
+-------------------------------
+
+Commit `fab129e <https://github.com/libhal/libhal/commit/fab129ec3792c7b9b013de1e9a77e2257e902333>`__, 2026-12-22
+
+Added
+^^^^^
+
+- class :cpp:any:`hal::static_span`
+
+
 v5 Add hal::zero\_celsius (#309)
 --------------------------------
 
@@ -417,41 +428,4 @@ Added
 ^^^^^
 
 - function :cpp:any:`hal::static_ref::member`
-
-
-v5: Give USB endpoint writes a time limit (#286)
-------------------------------------------------
-
-Commit `759875d <https://github.com/libhal/libhal/commit/759875da6d7b48b430f1b65a8ea2e9db4cf08b80>`__, 2026-12-04
-
-Changed
-^^^^^^^
-
-- function :cpp:any:`hal::usb::control_endpoint::driver_write`
-
-  .. code-block:: diff
-
-     - virtual void driver_write(mem::scatter_span<byte const> p_data) = 0
-     + virtual void driver_write(mem::scatter_span<byte const> p_data, time_duration p_time_limit) = 0
-
-- function :cpp:any:`hal::usb::control_endpoint::write`
-
-  .. code-block:: diff
-
-     - void write(mem::scatter_span<byte const> p_data)
-     + void write(mem::scatter_span<byte const> p_data, time_duration p_time_limit)
-
-- function :cpp:any:`hal::usb::in_endpoint::driver_write`
-
-  .. code-block:: diff
-
-     - virtual void driver_write(mem::scatter_span<byte const> p_data) = 0
-     + virtual void driver_write(mem::scatter_span<byte const> p_data, time_duration p_time_limit) = 0
-
-- function :cpp:any:`hal::usb::in_endpoint::write`
-
-  .. code-block:: diff
-
-     - void write(mem::scatter_span<byte const> p_data)
-     + void write(mem::scatter_span<byte const> p_data, time_duration p_time_limit)
 
