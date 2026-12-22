@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>as bytes &#8212; libhal-util  documentation</title>
+    <title>enum &#8212; libhal-util  documentation</title>
   
   
   
@@ -41,11 +41,11 @@
     <script src="_static/documentation_options.js?v=5929fcd5"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
-    <script>DOCUMENTATION_OPTIONS.pagename = 'as_bytes';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'enum';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://libhal.github.io/api/libhal-util/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.0.0-alpha.26';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.0.0-alpha.27';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             false;
         </script>
@@ -53,8 +53,8 @@
     <link rel="icon" href="_static/favicon.ico"/>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="bit" href="bit.html" />
-    <link rel="prev" title="steady clock" href="steady_clock.html" />
+    <link rel="next" title="Math" href="math.html" />
+    <link rel="prev" title="Comparisons" href="comparison.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
@@ -310,8 +310,8 @@
 </li>
 
 
-<li class=" current active">
-  <a class="nav-link dropdown-item nav-internal" href="#" aria-current="page">
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="as_bytes.html">
     as bytes
   </a>
 </li>
@@ -345,8 +345,8 @@
 </li>
 
 
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="enum.html">
+<li class=" current active">
+  <a class="nav-link dropdown-item nav-internal" href="#" aria-current="page">
     enum
   </a>
 </li>
@@ -550,8 +550,8 @@
 </li>
 
 
-<li class="nav-item current active">
-  <a class="nav-link nav-internal" href="#" aria-current="page">
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="as_bytes.html">
     as bytes
   </a>
 </li>
@@ -585,8 +585,8 @@
 </li>
 
 
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="enum.html">
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
     enum
   </a>
 </li>
@@ -688,7 +688,7 @@
         <i class="fa-solid fa-house"></i>
       </a>
     </li>
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">as bytes</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">enum</span></li>
   </ul>
 </nav>
 </div>
@@ -705,89 +705,29 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="as-bytes">
-<h1>as bytes<a class="headerlink" href="#as-bytes" title="Link to this heading">#</a></h1>
+  <section id="enum">
+<h1>enum<a class="headerlink" href="#enum" title="Link to this heading">#</a></h1>
 <dl class="cpp concept">
-<dt class="sig sig-object cpp" id="_CPPv4I0EN3hal20convertible_to_bytesE">
-<span id="_CPPv3I0EN3hal20convertible_to_bytesE"></span><span id="_CPPv2I0EN3hal20convertible_to_bytesE"></span><span class="target" id="concepthal_1_1convertible__to__bytes"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">T</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="k"><span class="pre">concept</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">convertible_to_bytes</span></span></span><a class="headerlink" href="#_CPPv4I0EN3hal20convertible_to_bytesE" title="Link to this definition">#</a><br /></dt>
-<dd><p>A concept for determining if something can be used by <code class="docutils literal notranslate"><span class="pre">as_writable_bytes()</span></code> and <code class="docutils literal notranslate"><span class="pre">as_bytes()</span></code>. </p>
+<dt class="sig sig-object cpp" id="_CPPv4I0EN3hal11enumerationE">
+<span id="_CPPv3I0EN3hal11enumerationE"></span><span id="_CPPv2I0EN3hal11enumerationE"></span><span class="target" id="concepthal_1_1enumeration"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">T</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="k"><span class="pre">concept</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">enumeration</span></span></span><a class="headerlink" href="#_CPPv4I0EN3hal11enumerationE" title="Link to this definition">#</a><br /></dt>
+<dd><p>concept for enumeration types </p>
 <dl class="field-list simple">
 <dt class="field-odd">tparam T<span class="colon">:</span></dt>
-<dd class="field-odd"><p>- type of the container </p>
+<dd class="field-odd"><p>- enum type </p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4I0E17as_writable_bytesNSt4spanIN3hal4byteEEEP1TNSt6size_tE">
-<span id="_CPPv3I0E17as_writable_bytesP1TNSt6size_tE"></span><span id="_CPPv2I0E17as_writable_bytesP1TNSt6size_tE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">T</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="group__AsBytes_1gabab240ea5dea07f586af43e6253e8f17"></span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">span</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference external" href="https://libhal.github.io/api/libhal/main/units.html#_CPPv4N3hal4byteE" title="(in libhal)"><span class="n"><span class="pre">byte</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">as_writable_bytes</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4I0E17as_writable_bytesNSt4spanIN3hal4byteEEEP1TNSt6size_tE" title="as_writable_bytes::T"><span class="n"><span class="pre">T</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">p_address</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_number_of_elements</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4I0E17as_writable_bytesNSt4spanIN3hal4byteEEEP1TNSt6size_tE" title="Link to this definition">#</a><br /></dt>
-<dd><p>Converts a pointer and length to a writeable (mutable) span of T elements. </p>
+<dt class="sig sig-object cpp" id="_CPPv45value11enumeration">
+<span id="_CPPv35value11enumeration"></span><span id="_CPPv25value11enumeration"></span><span id="value__enumerationCE"></span><span class="target" id="group__Enum_1ga611c8ae4842fd8659993a6cc1f2e0829"></span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="kt"><span class="pre">auto</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">value</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">enumeration</span></span><span class="w"> </span><span class="k"><span class="pre">auto</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_enum_value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv45value11enumeration" title="Link to this definition">#</a><br /></dt>
+<dd><p>Helper function to convert an enum to its integral value. </p>
 <dl class="field-list simple">
-<dt class="field-odd">Template Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>T</strong> – - element type </p>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_enum_value</strong> – - the enumeration you want to convert into an integral value </p>
 </dd>
-<dt class="field-even">Parameters<span class="colon">:</span></dt>
-<dd class="field-even"><ul class="simple">
-<li><p><strong>p_address</strong> – - address of the first element </p></li>
-<li><p><strong>p_number_of_elements</strong> – - the number of valid elements after the first </p></li>
-</ul>
-</dd>
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>constexpr std::span&lt;hal::byte&gt; - span of elements </p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4I0E8as_bytesNSt4spanIKN3hal4byteEEEPK1TNSt6size_tE">
-<span id="_CPPv3I0E8as_bytesPK1TNSt6size_tE"></span><span id="_CPPv2I0E8as_bytesPK1TNSt6size_tE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">T</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="group__AsBytes_1ga92169be9455b5089d029d4f1992bb5d5"></span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">span</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference external" href="https://libhal.github.io/api/libhal/main/units.html#_CPPv4N3hal4byteE" title="(in libhal)"><span class="n"><span class="pre">byte</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">as_bytes</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4I0E8as_bytesNSt4spanIKN3hal4byteEEEPK1TNSt6size_tE" title="as_bytes::T"><span class="n"><span class="pre">T</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">p_address</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_number_of_elements</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4I0E8as_bytesNSt4spanIKN3hal4byteEEEPK1TNSt6size_tE" title="Link to this definition">#</a><br /></dt>
-<dd><p>Converts a pointer and length to a constant span of T elements. </p>
-<dl class="field-list simple">
-<dt class="field-odd">Template Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>T</strong> – - element type </p>
-</dd>
-<dt class="field-even">Parameters<span class="colon">:</span></dt>
-<dd class="field-even"><ul class="simple">
-<li><p><strong>p_address</strong> – - address of the first element </p></li>
-<li><p><strong>p_number_of_elements</strong> – - the number of valid elements after the first </p></li>
-</ul>
-</dd>
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>constexpr std::span&lt;hal::byte const&gt; - span of elements </p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv417as_writable_bytesR20convertible_to_bytes">
-<span id="_CPPv317as_writable_bytesR20convertible_to_bytes"></span><span id="_CPPv217as_writable_bytesR20convertible_to_bytes"></span><span id="as_writable_bytes__convertible_to_bytesRCE"></span><span class="target" id="group__AsBytes_1ga8c57d270d9d9b47275f58a752c57e272"></span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">span</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference external" href="https://libhal.github.io/api/libhal/main/units.html#_CPPv4N3hal4byteE" title="(in libhal)"><span class="n"><span class="pre">byte</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">as_writable_bytes</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">convertible_to_bytes</span></span><span class="w"> </span><span class="k"><span class="pre">auto</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_container</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv417as_writable_bytesR20convertible_to_bytes" title="Link to this definition">#</a><br /></dt>
-<dd><p>Converts a container to a writable (mutable) span of T elements. </p>
-<dl class="field-list simple">
-<dt class="field-odd">Template Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>T</strong> – - element type </p>
-</dd>
-<dt class="field-even">Parameters<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>p_container</strong> – - Container containing the contiguous array of elements. </p>
-</dd>
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>constexpr std::span&lt;hal::byte const&gt; - span of elements </p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv48as_bytesRK20convertible_to_bytes">
-<span id="_CPPv38as_bytesRK20convertible_to_bytes"></span><span id="_CPPv28as_bytesRK20convertible_to_bytes"></span><span id="as_bytes__convertible_to_bytesCRCE"></span><span class="target" id="group__AsBytes_1gac886e528961e2c9653d37e5a0a677f81"></span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">span</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference external" href="https://libhal.github.io/api/libhal/main/units.html#_CPPv4N3hal4byteE" title="(in libhal)"><span class="n"><span class="pre">byte</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">as_bytes</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">convertible_to_bytes</span></span><span class="w"> </span><span class="k"><span class="pre">auto</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_container</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv48as_bytesRK20convertible_to_bytes" title="Link to this definition">#</a><br /></dt>
-<dd><p>Converts a container to a constant span of T elements. </p>
-<dl class="field-list simple">
-<dt class="field-odd">Template Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>T</strong> – - element type </p>
-</dd>
-<dt class="field-even">Parameters<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>p_container</strong> – - Container containing the contiguous array of elements. </p>
-</dd>
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>constexpr std::span&lt;hal::byte const&gt; - span of elements </p>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>constexpr auto - return the integral value of the enum with the same type as the enumeration. </p>
 </dd>
 </dl>
 </dd></dl>
@@ -805,20 +745,20 @@
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="steady_clock.html"
+       href="comparison.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">steady clock</p>
+        <p class="prev-next-title">Comparisons</p>
       </div>
     </a>
     <a class="right-next"
-       href="bit.html"
+       href="math.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">bit</p>
+        <p class="prev-next-title">Math</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -841,18 +781,15 @@
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I0EN3hal20convertible_to_bytesE"><code class="docutils literal notranslate"><span class="pre">convertible_to_bytes</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I0E17as_writable_bytesNSt4spanIN3hal4byteEEEP1TNSt6size_tE"><code class="docutils literal notranslate"><span class="pre">as_writable_bytes()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I0E8as_bytesNSt4spanIKN3hal4byteEEEPK1TNSt6size_tE"><code class="docutils literal notranslate"><span class="pre">as_bytes()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv417as_writable_bytesR20convertible_to_bytes"><code class="docutils literal notranslate"><span class="pre">as_writable_bytes()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv48as_bytesRK20convertible_to_bytes"><code class="docutils literal notranslate"><span class="pre">as_bytes()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I0EN3hal11enumerationE"><code class="docutils literal notranslate"><span class="pre">enumeration</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv45value11enumeration"><code class="docutils literal notranslate"><span class="pre">value()</span></code></a></li>
 </ul>
   </nav></div>
 
   <div class="sidebar-secondary-item">
 
   <div class="tocsection sourcelink">
-    <a href="_sources/as_bytes.md.txt">
+    <a href="_sources/enum.md.txt">
       <i class="fa-solid fa-file-lines"></i> Show Source
     </a>
   </div>

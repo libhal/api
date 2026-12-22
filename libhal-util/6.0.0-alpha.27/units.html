@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>inert drivers &#8212; libhal-util  documentation</title>
+    <title>Units &#8212; libhal-util  documentation</title>
   
   
   
@@ -41,11 +41,11 @@
     <script src="_static/documentation_options.js?v=5929fcd5"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
-    <script>DOCUMENTATION_OPTIONS.pagename = 'inert';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'units';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://libhal.github.io/api/libhal-util/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.0.0-alpha.26';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.0.0-alpha.27';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             false;
         </script>
@@ -53,8 +53,7 @@
     <link rel="icon" href="_static/favicon.ico"/>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="interrupts" href="interrupts.html" />
-    <link rel="prev" title="i2c" href="i2c.html" />
+    <link rel="prev" title="to array" href="to_array.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
@@ -261,8 +260,8 @@
 </li>
 
 
-<li class="nav-item current active">
-  <a class="nav-link nav-internal" href="#" aria-current="page">
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="inert.html">
     inert drivers
   </a>
 </li>
@@ -380,8 +379,8 @@
 </li>
 
 
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="units.html">
+<li class=" current active">
+  <a class="nav-link dropdown-item nav-internal" href="#" aria-current="page">
     Units
   </a>
 </li>
@@ -508,8 +507,8 @@
 </li>
 
 
-<li class="nav-item current active">
-  <a class="nav-link nav-internal" href="#" aria-current="page">
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="inert.html">
     inert drivers
   </a>
 </li>
@@ -620,8 +619,8 @@
 </li>
 
 
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="units.html">
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
     Units
   </a>
 </li>
@@ -688,7 +687,7 @@
         <i class="fa-solid fa-house"></i>
       </a>
     </li>
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">inert drivers</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Units</span></li>
   </ul>
 </nav>
 </div>
@@ -705,64 +704,104 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="inert-drivers">
-<h1>inert drivers<a class="headerlink" href="#inert-drivers" title="Link to this heading">#</a></h1>
-<p>Implementations of libhal interfaces that do nothing and return fixed values.
-They stand in for hardware an application doesn’t have, such as a board without
-a sensor, and make placeholders in demos and resource lists.</p>
-<dl class="cpp class">
-<dt class="sig sig-object cpp" id="_CPPv4N3hal11inert_adc16E">
-<span id="_CPPv3N3hal11inert_adc16E"></span><span id="_CPPv2N3hal11inert_adc16E"></span><span id="hal::inert_adc16"></span><span class="target" id="classhal_1_1inert__adc16"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">inert_adc16</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference external" href="https://libhal.github.io/api/libhal/main/analog.html#_CPPv4N3hal5adc16E" title="(in libhal)"><span class="n"><span class="pre">adc16</span></span></a><a class="headerlink" href="#_CPPv4N3hal11inert_adc16E" title="Link to this definition">#</a><br /></dt>
-<dd><p>A <code class="docutils literal notranslate"><span class="pre">hal::adc16</span></code> that always reads the same value. </p>
-<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">hal</span><span class="o">::</span><span class="n">inert_adc16</span><span class="w"> </span><span class="nf">battery</span><span class="p">(</span><span class="mh">0x8000</span><span class="p">);</span><span class="w">  </span><span class="c1">// always reads half of full scale</span>
-</pre></div>
-</div>
-<div class="breathe-sectiondef docutils container">
-<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+  <section id="units">
+<h1>Units<a class="headerlink" href="#units" title="Link to this heading">#</a></h1>
 <dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N3hal11inert_adc1611inert_adc16EN3hal3u16E">
-<span id="_CPPv3N3hal11inert_adc1611inert_adc16EN3hal3u16E"></span><span id="_CPPv2N3hal11inert_adc1611inert_adc16EN3hal3u16E"></span><span id="hal::inert_adc16::inert_adc16__hal::u16CE"></span><span class="target" id="classhal_1_1inert__adc16_1a52d55610ea241f4fe22ff2736b278ed2"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">explicit</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">inert_adc16</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference external" href="https://libhal.github.io/api/libhal/main/units.html#_CPPv4N3hal3u16E" title="(in libhal)"><span class="n"><span class="pre">u16</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal11inert_adc1611inert_adc16EN3hal3u16E" title="Link to this definition">#</a><br /></dt>
-<dd><p>Read a fixed value. </p>
+<dt class="sig sig-object cpp" id="_CPPv410cycles_per5hertzN3hal13time_durationE">
+<span id="_CPPv310cycles_per5hertzN3hal13time_durationE"></span><span id="_CPPv210cycles_per5hertzN3hal13time_durationE"></span><span id="cycles_per__hertz.hal::time_durationCE"></span><span class="target" id="group__UnitsUtils_1ga03910019815cc6dbaf8dccd0230226d4"></span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference external" href="https://libhal.github.io/api/libhal/main/units.html#_CPPv4N3hal3u64E" title="(in libhal)"><span class="n"><span class="pre">u64</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">cycles_per</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">hertz</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_source</span></span>, <span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference external" href="https://libhal.github.io/api/libhal/main/units.html#_CPPv4N3hal13time_durationE" title="(in libhal)"><span class="n"><span class="pre">time_duration</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_duration</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv410cycles_per5hertzN3hal13time_durationE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Calculate the number of cycles of this frequency within the time duration. This function is meant for timers to determine how many count cycles are needed to reach a particular time duration at this frequency. </p>
+<p>The result rounds up, so the cycles never take less than the duration, as a timer’s delay must not. A positive duration shorter than one cycle gives 1.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>p_value</strong> – - what <code class="docutils literal notranslate"><a class="reference internal" href="i2c.html#group__I2CUtils_1gab8372e60500d4a31df98c3b6423366ab"><span class="std std-ref"><span class="pre">read()</span></span></a></code> returns, 0 to 65,535 </p>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>p_source</strong> – - source frequency </p></li>
+<li><p><strong>p_duration</strong> – - the amount of time to convert to cycles </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>hal::u64 - number of cycles: 0 if <code class="docutils literal notranslate"><span class="pre">p_duration</span></code> isn’t positive, and the largest <code class="docutils literal notranslate"><span class="pre">hal::u64</span></code> if it is 2^32 seconds (about 136 years) or more </p>
 </dd>
 </dl>
 </dd></dl>
 
-</div>
-</dd></dl>
-
-<dl class="cpp class">
-<dt class="sig sig-object cpp" id="_CPPv4N3hal11inert_adc24E">
-<span id="_CPPv3N3hal11inert_adc24E"></span><span id="_CPPv2N3hal11inert_adc24E"></span><span id="hal::inert_adc24"></span><span class="target" id="classhal_1_1inert__adc24"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">inert_adc24</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference external" href="https://libhal.github.io/api/libhal/main/analog.html#_CPPv4N3hal5adc24E" title="(in libhal)"><span class="n"><span class="pre">adc24</span></span></a><a class="headerlink" href="#_CPPv4N3hal11inert_adc24E" title="Link to this definition">#</a><br /></dt>
-<dd><p>A <code class="docutils literal notranslate"><span class="pre">hal::adc24</span></code> that always reads the same value. </p>
-<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">hal</span><span class="o">::</span><span class="n">inert_adc24</span><span class="w"> </span><span class="n">load_cell</span><span class="p">(</span><span class="mh">0x80'0000</span><span class="p">);</span><span class="w">  </span><span class="c1">// always reads half of full scale</span>
-</pre></div>
-</div>
-<div class="breathe-sectiondef docutils container">
-<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
 <dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N3hal11inert_adc2411inert_adc24EN3hal3u32E">
-<span id="_CPPv3N3hal11inert_adc2411inert_adc24EN3hal3u32E"></span><span id="_CPPv2N3hal11inert_adc2411inert_adc24EN3hal3u32E"></span><span id="hal::inert_adc24::inert_adc24__hal::u32CE"></span><span class="target" id="classhal_1_1inert__adc24_1adc87f9a8dccaaefebb0525e742736d12"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">explicit</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">inert_adc24</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference external" href="https://libhal.github.io/api/libhal/main/units.html#_CPPv4N3hal3u32E" title="(in libhal)"><span class="n"><span class="pre">u32</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal11inert_adc2411inert_adc24EN3hal3u32E" title="Link to this definition">#</a><br /></dt>
-<dd><p>Read a fixed value. </p>
+<dt class="sig sig-object cpp" id="_CPPv4I0E10wavelengthDa5hertz">
+<span id="_CPPv3I0E10wavelength5hertz"></span><span id="_CPPv2I0E10wavelength5hertz"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Period</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference external" href="https://libhal.github.io/api/libhal/main/units.html#_CPPv4N3hal13time_durationE" title="(in libhal)"><span class="n"><span class="pre">time_duration</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">period</span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="group__UnitsUtils_1gad8c1576fb3b1a021d902b67774346be4"></span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="kt"><span class="pre">auto</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">wavelength</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">hertz</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_source</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4I0E10wavelengthDa5hertz" title="Link to this definition">#</a><br /></dt>
+<dd><p>Calculates and returns the wavelength in seconds. </p>
 <dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>p_value</strong> – - what <code class="docutils literal notranslate"><a class="reference internal" href="i2c.html#group__I2CUtils_1gab8372e60500d4a31df98c3b6423366ab"><span class="std std-ref"><span class="pre">read()</span></span></a></code> returns. Values above <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1inert__adc24_1afb475f61454435a67a24369cc059697b"><span class="std std-ref"><span class="pre">max</span></span></a></code> (2^24 - 1) saturate at it. </p>
+<dt class="field-odd">Template Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>Period</strong> – - desired period (defaults to std::femto for femtoseconds). </p>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>p_source</strong> – - source frequency to convert to wavelength </p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>std::chrono::duration&lt;hal::u32, Period&gt; - time based wavelength of the frequency. </p>
 </dd>
 </dl>
 </dd></dl>
 
-</div>
-<div class="breathe-sectiondef docutils container">
-<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
-<dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N3hal11inert_adc243maxE">
-<span id="_CPPv3N3hal11inert_adc243maxE"></span><span id="_CPPv2N3hal11inert_adc243maxE"></span><span id="hal::inert_adc24::max__hal::u32"></span><span class="target" id="classhal_1_1inert__adc24_1afb475f61454435a67a24369cc059697b"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference external" href="https://libhal.github.io/api/libhal/main/units.html#_CPPv4N3hal3u32E" title="(in libhal)"><span class="n"><span class="pre">u32</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">max</span></span></span><a class="headerlink" href="#_CPPv4N3hal11inert_adc243maxE" title="Link to this definition">#</a><br /></dt>
-<dd><p>The largest value a 24-bit ADC reads. </p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv410wavelength5hertz">
+<span id="_CPPv310wavelength5hertz"></span><span id="_CPPv210wavelength5hertz"></span><span id="wavelength__hertzCE"></span><span class="target" id="group__UnitsUtils_1gac884b3e7857a710a51651bf449c5dd86"></span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">wavelength</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">hertz</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_source</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv410wavelength5hertz" title="Link to this definition">#</a><br /></dt>
+<dd><p>Calculates and returns the wavelength in seconds as a float. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Template Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>float_t</strong> – - float type </p></li>
+<li><p><strong>Period</strong> – - desired period </p></li>
+</ul>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>p_source</strong> – - source frequency to convert to wavelength </p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>constexpr float - float representation of the time based wavelength of the frequency. </p>
+</dd>
+</dl>
 </dd></dl>
 
-</div>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv420duration_from_cycles5hertzN3hal3u64E">
+<span id="_CPPv320duration_from_cycles5hertzN3hal3u64E"></span><span id="_CPPv220duration_from_cycles5hertzN3hal3u64E"></span><span id="duration_from_cycles__hertz.hal::u64CE"></span><span class="target" id="group__UnitsUtils_1ga5796386c998d5ce641481a9559f4c50a"></span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference external" href="https://libhal.github.io/api/libhal/main/units.html#_CPPv4N3hal13time_durationE" title="(in libhal)"><span class="n"><span class="pre">time_duration</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">duration_from_cycles</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">hertz</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_source</span></span>, <span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference external" href="https://libhal.github.io/api/libhal/main/units.html#_CPPv4N3hal3u64E" title="(in libhal)"><span class="n"><span class="pre">u64</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_cycles</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv420duration_from_cycles5hertzN3hal3u64E" title="Link to this definition">#</a><br /></dt>
+<dd><p>Calculate how long a number of cycles of a frequency takes. </p>
+<p>The reverse of <code class="docutils literal notranslate"><a class="reference internal" href="#group__UnitsUtils_1ga03910019815cc6dbaf8dccd0230226d4"><span class="std std-ref"><span class="pre">hal::cycles_per()</span></span></a></code>. For code that counts in ticks of a clock, such as a deadline on a steady clock, and needs the time left as a duration, for example to sleep until the deadline.</p>
+<p>The result rounds up, so the duration is never shorter than the cycles take, as a sleep until a deadline must not be.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>p_source</strong> – - the frequency of the cycles </p></li>
+<li><p><strong>p_cycles</strong> – - the number of cycles </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>hal::time_duration - the time the cycles take: 0 for no cycles, and <code class="docutils literal notranslate"><span class="pre">hal::time_duration::max()</span></code> (about 292 years) if they take its last second or longer, or if <code class="docutils literal notranslate"><span class="pre">p_source</span></code> is 0 Hz, which never completes a cycle. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4I00ElsRNSt13basic_ostreamI5CharT6TraitsEERNSt13basic_ostreamI5CharT6TraitsEERKN3hal4byteE">
+<span id="_CPPv3I00ElsRNSt13basic_ostreamI5CharT6TraitsEERKN3hal4byteE"></span><span id="_CPPv2I00ElsRNSt13basic_ostreamI5CharT6TraitsEERKN3hal4byteE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">CharT</span></span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Traits</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="group__UnitsUtils_1ga15f5f372e29d5f63ff05c0eacbd2be11"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">basic_ostream</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I00ElsRNSt13basic_ostreamI5CharT6TraitsEERNSt13basic_ostreamI5CharT6TraitsEERKN3hal4byteE" title="operator&lt;&lt;::CharT"><span class="n"><span class="pre">CharT</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I00ElsRNSt13basic_ostreamI5CharT6TraitsEERNSt13basic_ostreamI5CharT6TraitsEERKN3hal4byteE" title="operator&lt;&lt;::Traits"><span class="n"><span class="pre">Traits</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">&lt;&lt;</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">basic_ostream</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I00ElsRNSt13basic_ostreamI5CharT6TraitsEERNSt13basic_ostreamI5CharT6TraitsEERKN3hal4byteE" title="operator&lt;&lt;::CharT"><span class="n"><span class="pre">CharT</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I00ElsRNSt13basic_ostreamI5CharT6TraitsEERNSt13basic_ostreamI5CharT6TraitsEERKN3hal4byteE" title="operator&lt;&lt;::Traits"><span class="n"><span class="pre">Traits</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_ostream</span></span>, <span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference external" href="https://libhal.github.io/api/libhal/main/units.html#_CPPv4N3hal4byteE" title="(in libhal)"><span class="n"><span class="pre">byte</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_byte</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4I00ElsRNSt13basic_ostreamI5CharT6TraitsEERNSt13basic_ostreamI5CharT6TraitsEERKN3hal4byteE" title="Link to this definition">#</a><br /></dt>
+<dd><p>print byte type using ostreams </p>
+<p>Meant for unit testing, testing and simulation purposes C++ streams, in general, should not be used for any embedded project that will ever have to be used on an MCU due to its memory cost.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Template Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>CharT</strong> – - character type </p></li>
+<li><p><strong>Traits</strong> – - ostream traits type </p></li>
+</ul>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>p_ostream</strong> – - the ostream </p></li>
+<li><p><strong>p_byte</strong> – - object to convert to a string </p></li>
+</ul>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>std::basic_ostream&lt;CharT, Traits&gt;&amp; - reference to the ostream </p>
+</dd>
+</dl>
 </dd></dl>
 
 </section>
@@ -778,22 +817,13 @@ a sensor, and make placeholders in demos and resource lists.</p>
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="i2c.html"
+       href="to_array.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">i2c</p>
+        <p class="prev-next-title">to array</p>
       </div>
-    </a>
-    <a class="right-next"
-       href="interrupts.html"
-       title="next page">
-      <div class="prev-next-info">
-        <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">interrupts</p>
-      </div>
-      <i class="fa-solid fa-angle-right"></i>
     </a>
 </div>
                 </footer>
@@ -814,22 +844,18 @@ a sensor, and make placeholders in demos and resource lists.</p>
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal11inert_adc16E"><code class="docutils literal notranslate"><span class="pre">hal::inert_adc16</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal11inert_adc1611inert_adc16EN3hal3u16E"><code class="docutils literal notranslate"><span class="pre">inert_adc16()</span></code></a></li>
-</ul>
-</li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal11inert_adc24E"><code class="docutils literal notranslate"><span class="pre">hal::inert_adc24</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal11inert_adc2411inert_adc24EN3hal3u32E"><code class="docutils literal notranslate"><span class="pre">inert_adc24()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal11inert_adc243maxE"><code class="docutils literal notranslate"><span class="pre">max</span></code></a></li>
-</ul>
-</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv410cycles_per5hertzN3hal13time_durationE"><code class="docutils literal notranslate"><span class="pre">cycles_per()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I0E10wavelengthDa5hertz"><code class="docutils literal notranslate"><span class="pre">wavelength()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv410wavelength5hertz"><code class="docutils literal notranslate"><span class="pre">wavelength()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv420duration_from_cycles5hertzN3hal3u64E"><code class="docutils literal notranslate"><span class="pre">duration_from_cycles()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I00ElsRNSt13basic_ostreamI5CharT6TraitsEERNSt13basic_ostreamI5CharT6TraitsEERKN3hal4byteE"><code class="docutils literal notranslate"><span class="pre">operator&lt;&lt;()</span></code></a></li>
 </ul>
   </nav></div>
 
   <div class="sidebar-secondary-item">
 
   <div class="tocsection sourcelink">
-    <a href="_sources/inert.md.txt">
+    <a href="_sources/units.md.txt">
       <i class="fa-solid fa-file-lines"></i> Show Source
     </a>
   </div>
