@@ -781,18 +781,18 @@
 resources must remain alive for as long as the driver uses them. libhal provides
 common ownership and borrowing conventions so independently written drivers can
 express these relationships through their public interfaces.</p>
-<p><code class="docutils literal notranslate"><span class="pre">hal::owner&lt;T&gt;</span></code> gives one object responsibility for ending a resource’s lifetime.
+<p><a class="reference internal" href="#_CPPv4I0EN3hal5ownerE" title="hal::owner"><code class="docutils literal notranslate"><span class="pre">hal::owner&lt;T&gt;</span></code></a> gives one object responsibility for ending a resource’s lifetime.
 It destroys the complete implementation even when held through a base interface
-that has no virtual destructor. Storage can come from <code class="docutils literal notranslate"><span class="pre">hal::reusable&lt;T&gt;</span></code> in
-static storage or from an explicitly supplied allocator through <code class="docutils literal notranslate"><span class="pre">hal::make_owner</span></code>.
+that has no virtual destructor. Storage can come from <a class="reference internal" href="#_CPPv4I0EN3hal8reusableE" title="hal::reusable"><code class="docutils literal notranslate"><span class="pre">hal::reusable&lt;T&gt;</span></code></a> in
+static storage or from an explicitly supplied allocator through <a class="reference internal" href="#_CPPv4I0DpEN3hal10make_ownerE5ownerI1TENSt3pmr21polymorphic_allocatorIEEDpRR4Args" title="hal::make_owner"><code class="docutils literal notranslate"><span class="pre">hal::make_owner</span></code></a>.
 This lets applications choose their storage policy while returning the same
 owner type to callers.</p>
-<p><code class="docutils literal notranslate"><span class="pre">hal::ref&lt;T&gt;</span></code> represents a borrowed dependency, and its lifetime annotations help
-Clang diagnose references that outlive their owners. <code class="docutils literal notranslate"><span class="pre">hal::static_ref&lt;T&gt;</span></code> instead
+<p><a class="reference internal" href="#_CPPv4I0EN3hal3refE" title="hal::ref"><code class="docutils literal notranslate"><span class="pre">hal::ref&lt;T&gt;</span></code></a> represents a borrowed dependency, and its lifetime annotations help
+Clang diagnose references that outlive their owners. <a class="reference internal" href="#_CPPv4I0EN3hal10static_refE" title="hal::static_ref"><code class="docutils literal notranslate"><span class="pre">hal::static_ref&lt;T&gt;</span></code></a> instead
 checks at construction that an object has static storage duration, allowing a
 driver to retain it without tying its own lifetime to a local owner.
-<code class="docutils literal notranslate"><span class="pre">hal::static_span&lt;T&gt;</span></code> makes the same check for an array, such as a receive
-buffer that a driver keeps for the rest of the program. For static objects that should never be destroyed, <code class="docutils literal notranslate"><span class="pre">hal::no_destroy&lt;T&gt;</span></code> also avoids
+<a class="reference internal" href="#_CPPv4I0EN3hal11static_spanE" title="hal::static_span"><code class="docutils literal notranslate"><span class="pre">hal::static_span&lt;T&gt;</span></code></a> makes the same check for an array, such as a receive
+buffer that a driver keeps for the rest of the program. For static objects that should never be destroyed, <a class="reference internal" href="#_CPPv4I0EN3hal10no_destroyE" title="hal::no_destroy"><code class="docutils literal notranslate"><span class="pre">hal::no_destroy&lt;T&gt;</span></code></a> also avoids
 registering an exit-time destructor on bare-metal targets.</p>
 <dl class="cpp struct">
 <dt class="sig sig-object cpp" id="_CPPv4N3hal17no_bare_new_mixinE">

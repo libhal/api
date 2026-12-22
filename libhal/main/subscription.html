@@ -779,7 +779,7 @@
 <h1>subscription<a class="headerlink" href="#subscription" title="Link to this heading">#</a></h1>
 <p>An interrupt source can retain a callback long after the registration call
 returns. The registration therefore needs a lifetime of its own: it must end
-before either the callback or the source is destroyed. <code class="docutils literal notranslate"><span class="pre">hal::subscription</span></code>
+before either the callback or the source is destroyed. <a class="reference internal" href="#_CPPv4N3hal12subscriptionE" title="hal::subscription"><code class="docutils literal notranslate"><span class="pre">hal::subscription</span></code></a>
 represents that registration and unregisters the callback when destroyed or
 reset. Storing the returned handle keeps the callback registered; discarding it
 unregisters immediately.</p>
@@ -789,7 +789,7 @@ the old handle empty. The cleanup function must be <code class="docutils literal
 from the destructor. This gives different callback interfaces the same small,
 move-only handle without allocating a separate registration object.</p>
 <p>The callback APIs using this handle allow one subscriber per source and reject a
-second registration with <code class="docutils literal notranslate"><span class="pre">hal::subscription_busy</span></code>. Reset the existing handle
+second registration with <a class="reference internal" href="#_CPPv4N3hal17subscription_busyE" title="hal::subscription_busy"><code class="docutils literal notranslate"><span class="pre">hal::subscription_busy</span></code></a>. Reset the existing handle
 before subscribing again. Registration and cleanup happen outside interrupt
 context; the source implementation must make removal safe with respect to its
 interrupt handler.</p>
