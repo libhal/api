@@ -3,6 +3,18 @@ API changes
 
 The newest commits that changed the public API, newest first.
 
+v6 Add hal::retrying\_i2c to retry a taken bus (#173)
+-----------------------------------------------------
+
+Commit `75cbb36 <https://github.com/libhal/libhal-util/commit/75cbb364289bd4c306346267e0da6975a531c7cc>`__, 2026-12-22
+
+Added
+^^^^^
+
+- class :cpp:any:`hal::retrying_i2c`
+- struct :cpp:any:`hal::retrying_i2c_settings`
+
+
 v6 Add lambda adapters for multi-function interfaces (#169)
 -----------------------------------------------------------
 
@@ -138,41 +150,4 @@ Added
 
 - struct :cpp:any:`hal::range`
 - typedef :cpp:any:`hal::rescale_t`
-
-
-v6: Use import std (#139)
--------------------------
-
-Commit `c4d34f5 <https://github.com/libhal/libhal-util/commit/c4d34f57e1a6b4f7082214779833da8b847ffc05>`__, 2026-11-26
-
-Changed
-^^^^^^^
-
-- struct :cpp:any:`hal::bit_limits`
-
-  .. code-block:: diff
-
-     - template<size_t BitWidth, std::integral int_t> struct bit_limits
-     + template<std::size_t BitWidth, std::integral int_t> struct bit_limits
-
-- struct :cpp:any:`hal::byte_mask`
-
-  .. code-block:: diff
-
-     - template<size_t ByteIndex1, size_t ByteIndex2 = ByteIndex1> struct byte_mask
-     + template<std::size_t ByteIndex1, std::size_t ByteIndex2 = ByteIndex1> struct byte_mask
-
-- function :cpp:any:`hal::generate_field_of_ones`
-
-  .. code-block:: diff
-
-     - template<size_t BitWidth, std::integral T> T generate_field_of_ones()
-     + template<std::size_t BitWidth, std::integral T> T generate_field_of_ones()
-
-- class :cpp:any:`hal::overflow_counter`
-
-  .. code-block:: diff
-
-     - template<size_t count_bit_width = 32> class overflow_counter
-     + template<std::size_t count_bit_width = 32> class overflow_counter
 
