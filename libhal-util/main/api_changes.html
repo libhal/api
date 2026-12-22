@@ -708,11 +708,32 @@
   <section id="api-changes">
 <h1>API changes<a class="headerlink" href="#api-changes" title="Link to this heading">#</a></h1>
 <p>The newest commits that changed the public API, newest first.</p>
+<section id="v6-remove-hal-print-176">
+<h2>v6 Remove hal::print() (#176)<a class="headerlink" href="#v6-remove-hal-print-176" title="Link to this heading">#</a></h2>
+<p>Commit <a class="reference external" href="https://github.com/libhal/libhal-util/commit/cc25f48138251e007d5f2b2e7ab21145f5081c50">cc25f48</a>, 2026-12-22</p>
+<section id="removed">
+<h3>Removed<a class="headerlink" href="#removed" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>function <code class="docutils literal notranslate"><span class="pre">hal::print</span></code></p></li>
+</ul>
+</section>
+</section>
+<section id="v6-add-hal-retrying-i2c-to-retry-a-taken-bus-173">
+<h2>v6 Add hal::retrying_i2c to retry a taken bus (#173)<a class="headerlink" href="#v6-add-hal-retrying-i2c-to-retry-a-taken-bus-173" title="Link to this heading">#</a></h2>
+<p>Commit <a class="reference external" href="https://github.com/libhal/libhal-util/commit/75cbb364289bd4c306346267e0da6975a531c7cc">75cbb36</a>, 2026-12-22</p>
+<section id="added">
+<h3>Added<a class="headerlink" href="#added" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>class <code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::retrying_i2c</span></code></p></li>
+<li><p>struct <code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::retrying_i2c_settings</span></code></p></li>
+</ul>
+</section>
+</section>
 <section id="v6-add-lambda-adapters-for-multi-function-interfaces-169">
 <h2>v6 Add lambda adapters for multi-function interfaces (#169)<a class="headerlink" href="#v6-add-lambda-adapters-for-multi-function-interfaces-169" title="Link to this heading">#</a></h2>
 <p>Commit <a class="reference external" href="https://github.com/libhal/libhal-util/commit/99cebb4ac949c534cb2773abcf69c48534bf3e32">99cebb4</a>, 2026-12-13</p>
-<section id="added">
-<h3>Added<a class="headerlink" href="#added" title="Link to this heading">#</a></h3>
+<section id="id1">
+<h3>Added<a class="headerlink" href="#id1" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>struct <a class="reference internal" href="lambda.html#_CPPv4I00EN3hal17input_pin_lambdasE" title="hal::input_pin_lambdas"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::input_pin_lambdas</span></code></a></p></li>
 <li><p>class <a class="reference internal" href="lambda.html#_CPPv4I0EN3hal12lambda_dac16E" title="hal::lambda_dac16"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::lambda_dac16</span></code></a></p></li>
@@ -740,14 +761,20 @@
 </pre></div>
 </div>
 </li>
+<li><p>function <a class="reference internal" href="i2c.html#_CPPv4N3hal16to_8_bit_addressEN3hal4byteE13i2c_operation" title="hal::to_8_bit_address"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::to_8_bit_address()</span></code></a></p>
+<div class="highlight-diff notranslate"><div class="highlight"><pre><span></span><span class="gd">- hal::byte to_8_bit_address(hal::byte p_address, i2c_operation p_operation) noexcept</span>
+<span class="gi">+ hal::byte to_8_bit_address(hal::byte p_address, i2c_operation p_operation)</span>
+</pre></div>
+</div>
+</li>
 </ul>
 </section>
 </section>
 <section id="v6-add-lambda-adapters-for-single-function-interfaces-167">
 <h2>v6 Add lambda adapters for single-function interfaces (#167)<a class="headerlink" href="#v6-add-lambda-adapters-for-single-function-interfaces-167" title="Link to this heading">#</a></h2>
 <p>Commit <a class="reference external" href="https://github.com/libhal/libhal-util/commit/dcf6594fa2aeebd4e632322edcdcaa2d23dd883f">dcf6594</a>, 2026-12-13</p>
-<section id="id1">
-<h3>Added<a class="headerlink" href="#id1" title="Link to this heading">#</a></h3>
+<section id="id2">
+<h3>Added<a class="headerlink" href="#id2" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>class <a class="reference internal" href="lambda.html#_CPPv4I0EN3hal20lambda_accelerometerE" title="hal::lambda_accelerometer"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::lambda_accelerometer</span></code></a></p></li>
 <li><p>class <a class="reference internal" href="lambda.html#_CPPv4I0EN3hal12lambda_adc16E" title="hal::lambda_adc16"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::lambda_adc16</span></code></a></p></li>
@@ -768,19 +795,29 @@
 <section id="v6-add-inert-adc16-and-inert-adc24-165">
 <h2>v6 Add inert_adc16 and inert_adc24 (#165)<a class="headerlink" href="#v6-add-inert-adc16-and-inert-adc24-165" title="Link to this heading">#</a></h2>
 <p>Commit <a class="reference external" href="https://github.com/libhal/libhal-util/commit/516c1c99615472d9149deef93a5788025264d5a4">516c1c9</a>, 2026-12-13</p>
-<section id="id2">
-<h3>Added<a class="headerlink" href="#id2" title="Link to this heading">#</a></h3>
+<section id="id3">
+<h3>Added<a class="headerlink" href="#id3" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>class <a class="reference internal" href="inert.html#_CPPv4N3hal11inert_adc16E" title="hal::inert_adc16"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::inert_adc16</span></code></a></p></li>
 <li><p>class <a class="reference internal" href="inert.html#_CPPv4N3hal11inert_adc24E" title="hal::inert_adc24"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::inert_adc24</span></code></a></p></li>
 </ul>
 </section>
 </section>
+<section id="v6-add-hal-sign-extend-151">
+<h2>v6: Add hal::sign_extend (#151)<a class="headerlink" href="#v6-add-hal-sign-extend-151" title="Link to this heading">#</a></h2>
+<p>Commit <a class="reference external" href="https://github.com/libhal/libhal-util/commit/1edba43a2d9a47b6051fb6def260fd17afc388f2">1edba43</a>, 2026-12-13</p>
+<section id="id4">
+<h3>Added<a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>function <code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::sign_extend</span></code></p></li>
+</ul>
+</section>
+</section>
 <section id="v6-add-hal-bit-bang-spi-149">
 <h2>v6: Add hal::bit_bang_spi (#149)<a class="headerlink" href="#v6-add-hal-bit-bang-spi-149" title="Link to this heading">#</a></h2>
 <p>Commit <a class="reference external" href="https://github.com/libhal/libhal-util/commit/dfb2cdc1a56bcad96e3bb96d3fd0607e0e9a3b7f">dfb2cdc</a>, 2026-12-12</p>
-<section id="id3">
-<h3>Added<a class="headerlink" href="#id3" title="Link to this heading">#</a></h3>
+<section id="id5">
+<h3>Added<a class="headerlink" href="#id5" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>class <a class="reference internal" href="spi.html#_CPPv4N3hal12bit_bang_spiE" title="hal::bit_bang_spi"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::bit_bang_spi</span></code></a></p></li>
 </ul>
@@ -789,8 +826,8 @@
 <section id="v6-add-hal-bit-bang-i2c-148">
 <h2>v6: Add hal::bit_bang_i2c (#148)<a class="headerlink" href="#v6-add-hal-bit-bang-i2c-148" title="Link to this heading">#</a></h2>
 <p>Commit <a class="reference external" href="https://github.com/libhal/libhal-util/commit/39a398b8f84eb9af7a39b86811225ef6a0f109ca">39a398b</a>, 2026-12-12</p>
-<section id="id4">
-<h3>Added<a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
+<section id="id6">
+<h3>Added<a class="headerlink" href="#id6" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>class <a class="reference internal" href="i2c.html#_CPPv4N3hal12bit_bang_i2cE" title="hal::bit_bang_i2c"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::bit_bang_i2c</span></code></a></p></li>
 </ul>
@@ -799,74 +836,11 @@
 <section id="v6-publish-module-apis-separately-from-stable-docs-144">
 <h2>v6 Publish module APIs separately from stable docs (#144)<a class="headerlink" href="#v6-publish-module-apis-separately-from-stable-docs-144" title="Link to this heading">#</a></h2>
 <p>Commit <a class="reference external" href="https://github.com/libhal/libhal-util/commit/7aef365ddd8a5c0cb889d179d4eea2ee19ac0470">7aef365</a>, 2026-12-04</p>
-<section id="removed">
-<h3>Removed<a class="headerlink" href="#removed" title="Link to this heading">#</a></h3>
+<section id="id7">
+<h3>Removed<a class="headerlink" href="#id7" title="Link to this heading">#</a></h3>
 <ul class="simple">
-<li><p>function <code class="docutils literal notranslate"><span class="pre">hal::bit_limits::max</span></code></p></li>
-<li><p>function <code class="docutils literal notranslate"><span class="pre">hal::bit_limits::min</span></code></p></li>
-<li><p>function <code class="docutils literal notranslate"><span class="pre">hal::generate_field_of_ones</span></code></p></li>
 <li><p>class <code class="docutils literal notranslate"><span class="pre">hal::thread_safe_i2c_storage</span></code></p></li>
 <li><p>class <code class="docutils literal notranslate"><span class="pre">hal::thread_safe_i2c_storage&lt;hal::i2c&gt;</span></code></p></li>
-</ul>
-</section>
-</section>
-<section id="v6-add-hal-basic-lap-counter-for-64-bit-totals-141">
-<h2>v6: Add hal::basic_lap_counter for 64-bit totals (#141)<a class="headerlink" href="#v6-add-hal-basic-lap-counter-for-64-bit-totals-141" title="Link to this heading">#</a></h2>
-<p>Commit <a class="reference external" href="https://github.com/libhal/libhal-util/commit/284708373461766cc367e820be042dc0d769d227">2847083</a>, 2026-11-29</p>
-<section id="id5">
-<h3>Added<a class="headerlink" href="#id5" title="Link to this heading">#</a></h3>
-<ul class="simple">
-<li><p>class <a class="reference internal" href="overflow_counter.html#_CPPv4I_NSt17unsigned_integralEEN3hal17basic_lap_counterE" title="hal::basic_lap_counter"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::basic_lap_counter</span></code></a></p></li>
-</ul>
-</section>
-<section id="id6">
-<h3>Removed<a class="headerlink" href="#id6" title="Link to this heading">#</a></h3>
-<ul class="simple">
-<li><p>class <code class="docutils literal notranslate"><span class="pre">hal::lap_counter</span></code></p></li>
-</ul>
-</section>
-</section>
-<section id="v6-replace-hal-map-with-a-template-hal-rescale-143">
-<h2>v6: Replace hal::map() with a template hal::rescale() (#143)<a class="headerlink" href="#v6-replace-hal-map-with-a-template-hal-rescale-143" title="Link to this heading">#</a></h2>
-<p>Commit <a class="reference external" href="https://github.com/libhal/libhal-util/commit/13f3fd29dd60723b54aab9e3f534cb879057dcf7">13f3fd2</a>, 2026-11-29</p>
-<section id="id7">
-<h3>Added<a class="headerlink" href="#id7" title="Link to this heading">#</a></h3>
-<ul class="simple">
-<li><p>struct <a class="reference internal" href="rescale.html#_CPPv4I0EN3hal5rangeE" title="hal::range"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::range</span></code></a></p></li>
-<li><p>typedef <a class="reference internal" href="rescale.html#_CPPv4I00EN3hal9rescale_tE" title="hal::rescale_t"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::rescale_t</span></code></a></p></li>
-</ul>
-</section>
-</section>
-<section id="v6-use-import-std-139">
-<h2>v6: Use import std (#139)<a class="headerlink" href="#v6-use-import-std-139" title="Link to this heading">#</a></h2>
-<p>Commit <a class="reference external" href="https://github.com/libhal/libhal-util/commit/c4d34f57e1a6b4f7082214779833da8b847ffc05">c4d34f5</a>, 2026-11-26</p>
-<section id="id8">
-<h3>Changed<a class="headerlink" href="#id8" title="Link to this heading">#</a></h3>
-<ul>
-<li><p>struct <a class="reference internal" href="bit.html#_CPPv4I_NSt6size_tE_NSt8integralEEN3hal10bit_limitsE" title="hal::bit_limits"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::bit_limits</span></code></a></p>
-<div class="highlight-diff notranslate"><div class="highlight"><pre><span></span><span class="gd">- template&lt;size_t BitWidth, std::integral int_t&gt; struct bit_limits</span>
-<span class="gi">+ template&lt;std::size_t BitWidth, std::integral int_t&gt; struct bit_limits</span>
-</pre></div>
-</div>
-</li>
-<li><p>struct <a class="reference internal" href="bit.html#_CPPv4I_NSt6size_tE_NSt6size_tEEN3hal9byte_maskE" title="hal::byte_mask"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::byte_mask</span></code></a></p>
-<div class="highlight-diff notranslate"><div class="highlight"><pre><span></span><span class="gd">- template&lt;size_t ByteIndex1, size_t ByteIndex2 = ByteIndex1&gt; struct byte_mask</span>
-<span class="gi">+ template&lt;std::size_t ByteIndex1, std::size_t ByteIndex2 = ByteIndex1&gt; struct byte_mask</span>
-</pre></div>
-</div>
-</li>
-<li><p>function <code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::generate_field_of_ones</span></code></p>
-<div class="highlight-diff notranslate"><div class="highlight"><pre><span></span><span class="gd">- template&lt;size_t BitWidth, std::integral T&gt; T generate_field_of_ones()</span>
-<span class="gi">+ template&lt;std::size_t BitWidth, std::integral T&gt; T generate_field_of_ones()</span>
-</pre></div>
-</div>
-</li>
-<li><p>class <a class="reference internal" href="overflow_counter.html#_CPPv4I_NSt6size_tEEN3hal16overflow_counterE" title="hal::overflow_counter"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::overflow_counter</span></code></a></p>
-<div class="highlight-diff notranslate"><div class="highlight"><pre><span></span><span class="gd">- template&lt;size_t count_bit_width = 32&gt; class overflow_counter</span>
-<span class="gi">+ template&lt;std::size_t count_bit_width = 32&gt; class overflow_counter</span>
-</pre></div>
-</div>
-</li>
 </ul>
 </section>
 </section>
@@ -919,8 +893,16 @@
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v6-add-lambda-adapters-for-multi-function-interfaces-169">v6 Add lambda adapters for multi-function interfaces (#169)</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v6-remove-hal-print-176">v6 Remove hal::print() (#176)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#removed">Removed</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v6-add-hal-retrying-i2c-to-retry-a-taken-bus-173">v6 Add hal::retrying_i2c to retry a taken bus (#173)</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#added">Added</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v6-add-lambda-adapters-for-multi-function-interfaces-169">v6 Add lambda adapters for multi-function interfaces (#169)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Added</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v6-remove-noexcept-where-no-contract-needs-it-168">v6 Remove noexcept where no contract needs it (#168)</a><ul class="nav section-nav flex-column">
@@ -928,36 +910,27 @@
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v6-add-lambda-adapters-for-single-function-interfaces-167">v6 Add lambda adapters for single-function interfaces (#167)</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Added</a></li>
-</ul>
-</li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v6-add-inert-adc16-and-inert-adc24-165">v6 Add inert_adc16 and inert_adc24 (#165)</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Added</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v6-add-hal-bit-bang-spi-149">v6: Add hal::bit_bang_spi (#149)</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v6-add-inert-adc16-and-inert-adc24-165">v6 Add inert_adc16 and inert_adc24 (#165)</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">Added</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v6-add-hal-bit-bang-i2c-148">v6: Add hal::bit_bang_i2c (#148)</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v6-add-hal-sign-extend-151">v6: Add hal::sign_extend (#151)</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">Added</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v6-publish-module-apis-separately-from-stable-docs-144">v6 Publish module APIs separately from stable docs (#144)</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#removed">Removed</a></li>
-</ul>
-</li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v6-add-hal-basic-lap-counter-for-64-bit-totals-141">v6: Add hal::basic_lap_counter for 64-bit totals (#141)</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v6-add-hal-bit-bang-spi-149">v6: Add hal::bit_bang_spi (#149)</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">Added</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">Removed</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v6-replace-hal-map-with-a-template-hal-rescale-143">v6: Replace hal::map() with a template hal::rescale() (#143)</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">Added</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v6-add-hal-bit-bang-i2c-148">v6: Add hal::bit_bang_i2c (#148)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">Added</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v6-use-import-std-139">v6: Use import std (#139)</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">Changed</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v6-publish-module-apis-separately-from-stable-docs-144">v6 Publish module APIs separately from stable docs (#144)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">Removed</a></li>
 </ul>
 </li>
 </ul>

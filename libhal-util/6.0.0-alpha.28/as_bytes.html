@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Units &#8212; libhal-util  documentation</title>
+    <title>as bytes &#8212; libhal-util  documentation</title>
   
   
   
@@ -41,11 +41,11 @@
     <script src="_static/documentation_options.js?v=5929fcd5"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
-    <script>DOCUMENTATION_OPTIONS.pagename = 'units';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'as_bytes';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://libhal.github.io/api/libhal-util/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.0.0-alpha.26';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.0.0-alpha.28';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             false;
         </script>
@@ -53,7 +53,8 @@
     <link rel="icon" href="_static/favicon.ico"/>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="prev" title="to array" href="to_array.html" />
+    <link rel="next" title="bit" href="bit.html" />
+    <link rel="prev" title="steady clock" href="steady_clock.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
@@ -309,8 +310,8 @@
 </li>
 
 
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="as_bytes.html">
+<li class=" current active">
+  <a class="nav-link dropdown-item nav-internal" href="#" aria-current="page">
     as bytes
   </a>
 </li>
@@ -379,8 +380,8 @@
 </li>
 
 
-<li class=" current active">
-  <a class="nav-link dropdown-item nav-internal" href="#" aria-current="page">
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="units.html">
     Units
   </a>
 </li>
@@ -549,8 +550,8 @@
 </li>
 
 
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="as_bytes.html">
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
     as bytes
   </a>
 </li>
@@ -619,8 +620,8 @@
 </li>
 
 
-<li class="nav-item current active">
-  <a class="nav-link nav-internal" href="#" aria-current="page">
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="units.html">
     Units
   </a>
 </li>
@@ -687,7 +688,7 @@
         <i class="fa-solid fa-house"></i>
       </a>
     </li>
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Units</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">as bytes</span></li>
   </ul>
 </nav>
 </div>
@@ -704,102 +705,89 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="units">
-<h1>Units<a class="headerlink" href="#units" title="Link to this heading">#</a></h1>
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv410cycles_per5hertzN3hal13time_durationE">
-<span id="_CPPv310cycles_per5hertzN3hal13time_durationE"></span><span id="_CPPv210cycles_per5hertzN3hal13time_durationE"></span><span id="cycles_per__hertz.hal::time_durationCE"></span><span class="target" id="group__UnitsUtils_1ga03910019815cc6dbaf8dccd0230226d4"></span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference external" href="https://libhal.github.io/api/libhal/main/units.html#_CPPv4N3hal3u64E" title="(in libhal)"><span class="n"><span class="pre">u64</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">cycles_per</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">hertz</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_source</span></span>, <span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference external" href="https://libhal.github.io/api/libhal/main/units.html#_CPPv4N3hal13time_durationE" title="(in libhal)"><span class="n"><span class="pre">time_duration</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_duration</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv410cycles_per5hertzN3hal13time_durationE" title="Link to this definition">#</a><br /></dt>
-<dd><p>Calculate the number of cycles of this frequency within the time duration. This function is meant for timers to determine how many count cycles are needed to reach a particular time duration at this frequency. </p>
-<p>The result rounds up, so the cycles never take less than the duration, as a timer’s delay must not. A positive duration shorter than one cycle gives 1.</p>
+  <section id="as-bytes">
+<h1>as bytes<a class="headerlink" href="#as-bytes" title="Link to this heading">#</a></h1>
+<dl class="cpp concept">
+<dt class="sig sig-object cpp" id="_CPPv4I0EN3hal20convertible_to_bytesE">
+<span id="_CPPv3I0EN3hal20convertible_to_bytesE"></span><span id="_CPPv2I0EN3hal20convertible_to_bytesE"></span><span class="target" id="concepthal_1_1convertible__to__bytes"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">T</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="k"><span class="pre">concept</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">convertible_to_bytes</span></span></span><a class="headerlink" href="#_CPPv4I0EN3hal20convertible_to_bytesE" title="Link to this definition">#</a><br /></dt>
+<dd><p>A concept for determining if something can be used by <a class="reference internal" href="#_CPPv4I0EN3hal17as_writable_bytesENSt4spanIN3hal4byteEEEP1TNSt6size_tE" title="hal::as_writable_bytes"><code class="docutils literal notranslate"><span class="pre">as_writable_bytes()</span></code></a> and <a class="reference internal" href="#_CPPv4I0EN3hal8as_bytesENSt4spanIKN3hal4byteEEEPK1TNSt6size_tE" title="hal::as_bytes"><code class="docutils literal notranslate"><span class="pre">as_bytes()</span></code></a>. </p>
 <dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>p_source</strong> – - source frequency </p></li>
-<li><p><strong>p_duration</strong> – - the amount of time to convert to cycles </p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>hal::u64 - number of cycles: 0 if <code class="docutils literal notranslate"><span class="pre">p_duration</span></code> isn’t positive, and the largest <code class="docutils literal notranslate"><span class="pre">hal::u64</span></code> if it is 2^32 seconds (about 136 years) or more </p>
+<dt class="field-odd">tparam T<span class="colon">:</span></dt>
+<dd class="field-odd"><p>- type of the container </p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4I0E10wavelengthDa5hertz">
-<span id="_CPPv3I0E10wavelength5hertz"></span><span id="_CPPv2I0E10wavelength5hertz"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Period</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference external" href="https://libhal.github.io/api/libhal/main/units.html#_CPPv4N3hal13time_durationE" title="(in libhal)"><span class="n"><span class="pre">time_duration</span></span></a><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">period</span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="group__UnitsUtils_1gad8c1576fb3b1a021d902b67774346be4"></span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="kt"><span class="pre">auto</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">wavelength</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">hertz</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_source</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4I0E10wavelengthDa5hertz" title="Link to this definition">#</a><br /></dt>
-<dd><p>Calculates and returns the wavelength in seconds. </p>
+<dt class="sig sig-object cpp" id="_CPPv4I0EN3hal17as_writable_bytesENSt4spanIN3hal4byteEEEP1TNSt6size_tE">
+<span id="_CPPv3I0EN3hal17as_writable_bytesEP1TNSt6size_tE"></span><span id="_CPPv2I0EN3hal17as_writable_bytesEP1TNSt6size_tE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">T</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="as__bytes_8cppm_1abab240ea5dea07f586af43e6253e8f17"></span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">span</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference external" href="https://libhal.github.io/api/libhal/main/units.html#_CPPv4N3hal4byteE" title="(in libhal)"><span class="n"><span class="pre">byte</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">as_writable_bytes</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4I0EN3hal17as_writable_bytesENSt4spanIN3hal4byteEEEP1TNSt6size_tE" title="hal::as_writable_bytes::T"><span class="n"><span class="pre">T</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">p_address</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_number_of_elements</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4I0EN3hal17as_writable_bytesENSt4spanIN3hal4byteEEEP1TNSt6size_tE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Converts a pointer and length to a writeable (mutable) span of T elements. </p>
 <dl class="field-list simple">
 <dt class="field-odd">Template Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>Period</strong> – - desired period (defaults to std::femto for femtoseconds). </p>
-</dd>
-<dt class="field-even">Parameters<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>p_source</strong> – - source frequency to convert to wavelength </p>
-</dd>
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>std::chrono::duration&lt;hal::u32, Period&gt; - time based wavelength of the frequency. </p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv410wavelength5hertz">
-<span id="_CPPv310wavelength5hertz"></span><span id="_CPPv210wavelength5hertz"></span><span id="wavelength__hertzCE"></span><span class="target" id="group__UnitsUtils_1gac884b3e7857a710a51651bf449c5dd86"></span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">wavelength</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">hertz</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_source</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv410wavelength5hertz" title="Link to this definition">#</a><br /></dt>
-<dd><p>Calculates and returns the wavelength in seconds as a float. </p>
-<dl class="field-list simple">
-<dt class="field-odd">Template Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>float_t</strong> – - float type </p></li>
-<li><p><strong>Period</strong> – - desired period </p></li>
-</ul>
-</dd>
-<dt class="field-even">Parameters<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>p_source</strong> – - source frequency to convert to wavelength </p>
-</dd>
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>constexpr float - float representation of the time based wavelength of the frequency. </p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv420duration_from_cycles5hertzN3hal3u64E">
-<span id="_CPPv320duration_from_cycles5hertzN3hal3u64E"></span><span id="_CPPv220duration_from_cycles5hertzN3hal3u64E"></span><span id="duration_from_cycles__hertz.hal::u64CE"></span><span class="target" id="group__UnitsUtils_1ga5796386c998d5ce641481a9559f4c50a"></span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference external" href="https://libhal.github.io/api/libhal/main/units.html#_CPPv4N3hal13time_durationE" title="(in libhal)"><span class="n"><span class="pre">time_duration</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">duration_from_cycles</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">hertz</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_source</span></span>, <span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference external" href="https://libhal.github.io/api/libhal/main/units.html#_CPPv4N3hal3u64E" title="(in libhal)"><span class="n"><span class="pre">u64</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_cycles</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv420duration_from_cycles5hertzN3hal3u64E" title="Link to this definition">#</a><br /></dt>
-<dd><p>Calculate how long a number of cycles of a frequency takes. </p>
-<p>The reverse of <code class="docutils literal notranslate"><a class="reference internal" href="#group__UnitsUtils_1ga03910019815cc6dbaf8dccd0230226d4"><span class="std std-ref"><span class="pre">hal::cycles_per()</span></span></a></code>. For code that counts in ticks of a clock, such as a deadline on a steady clock, and needs the time left as a duration, for example to sleep until the deadline.</p>
-<p>The result rounds up, so the duration is never shorter than the cycles take, as a sleep until a deadline must not be.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>p_source</strong> – - the frequency of the cycles </p></li>
-<li><p><strong>p_cycles</strong> – - the number of cycles </p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>hal::time_duration - the time the cycles take: 0 for no cycles, and <code class="docutils literal notranslate"><span class="pre">hal::time_duration::max()</span></code> (about 292 years) if they take its last second or longer, or if <code class="docutils literal notranslate"><span class="pre">p_source</span></code> is 0 Hz, which never completes a cycle. </p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4I00ElsRNSt13basic_ostreamI5CharT6TraitsEERNSt13basic_ostreamI5CharT6TraitsEERKN3hal4byteE">
-<span id="_CPPv3I00ElsRNSt13basic_ostreamI5CharT6TraitsEERKN3hal4byteE"></span><span id="_CPPv2I00ElsRNSt13basic_ostreamI5CharT6TraitsEERKN3hal4byteE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">CharT</span></span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Traits</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="group__UnitsUtils_1ga15f5f372e29d5f63ff05c0eacbd2be11"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">basic_ostream</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I00ElsRNSt13basic_ostreamI5CharT6TraitsEERNSt13basic_ostreamI5CharT6TraitsEERKN3hal4byteE" title="operator&lt;&lt;::CharT"><span class="n"><span class="pre">CharT</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I00ElsRNSt13basic_ostreamI5CharT6TraitsEERNSt13basic_ostreamI5CharT6TraitsEERKN3hal4byteE" title="operator&lt;&lt;::Traits"><span class="n"><span class="pre">Traits</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">&lt;&lt;</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">basic_ostream</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I00ElsRNSt13basic_ostreamI5CharT6TraitsEERNSt13basic_ostreamI5CharT6TraitsEERKN3hal4byteE" title="operator&lt;&lt;::CharT"><span class="n"><span class="pre">CharT</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I00ElsRNSt13basic_ostreamI5CharT6TraitsEERNSt13basic_ostreamI5CharT6TraitsEERKN3hal4byteE" title="operator&lt;&lt;::Traits"><span class="n"><span class="pre">Traits</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_ostream</span></span>, <span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference external" href="https://libhal.github.io/api/libhal/main/units.html#_CPPv4N3hal4byteE" title="(in libhal)"><span class="n"><span class="pre">byte</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_byte</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4I00ElsRNSt13basic_ostreamI5CharT6TraitsEERNSt13basic_ostreamI5CharT6TraitsEERKN3hal4byteE" title="Link to this definition">#</a><br /></dt>
-<dd><p>print byte type using ostreams </p>
-<p>Meant for unit testing, testing and simulation purposes C++ streams, in general, should not be used for any embedded project that will ever have to be used on an MCU due to its memory cost.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Template Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>CharT</strong> – - character type </p></li>
-<li><p><strong>Traits</strong> – - ostream traits type </p></li>
-</ul>
+<dd class="field-odd"><p><strong>T</strong> – - element type </p>
 </dd>
 <dt class="field-even">Parameters<span class="colon">:</span></dt>
 <dd class="field-even"><ul class="simple">
-<li><p><strong>p_ostream</strong> – - the ostream </p></li>
-<li><p><strong>p_byte</strong> – - object to convert to a string </p></li>
+<li><p><strong>p_address</strong> – - address of the first element </p></li>
+<li><p><strong>p_number_of_elements</strong> – - the number of valid elements after the first </p></li>
 </ul>
 </dd>
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>std::basic_ostream&lt;CharT, Traits&gt;&amp; - reference to the ostream </p>
+<dd class="field-odd"><p>constexpr std::span&lt;hal::byte&gt; - span of elements </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4I0EN3hal8as_bytesENSt4spanIKN3hal4byteEEEPK1TNSt6size_tE">
+<span id="_CPPv3I0EN3hal8as_bytesEPK1TNSt6size_tE"></span><span id="_CPPv2I0EN3hal8as_bytesEPK1TNSt6size_tE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">T</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="as__bytes_8cppm_1a92169be9455b5089d029d4f1992bb5d5"></span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">span</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference external" href="https://libhal.github.io/api/libhal/main/units.html#_CPPv4N3hal4byteE" title="(in libhal)"><span class="n"><span class="pre">byte</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">as_bytes</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4I0EN3hal8as_bytesENSt4spanIKN3hal4byteEEEPK1TNSt6size_tE" title="hal::as_bytes::T"><span class="n"><span class="pre">T</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">p_address</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_number_of_elements</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4I0EN3hal8as_bytesENSt4spanIKN3hal4byteEEEPK1TNSt6size_tE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Converts a pointer and length to a constant span of T elements. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Template Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>T</strong> – - element type </p>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>p_address</strong> – - address of the first element </p></li>
+<li><p><strong>p_number_of_elements</strong> – - the number of valid elements after the first </p></li>
+</ul>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>constexpr std::span&lt;hal::byte const&gt; - span of elements </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal17as_writable_bytesER20convertible_to_bytes">
+<span id="_CPPv3N3hal17as_writable_bytesER20convertible_to_bytes"></span><span id="_CPPv2N3hal17as_writable_bytesER20convertible_to_bytes"></span><span id="hal::as_writable_bytes__convertible_to_bytesRCE"></span><span class="target" id="as__bytes_8cppm_1a8c57d270d9d9b47275f58a752c57e272"></span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">span</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference external" href="https://libhal.github.io/api/libhal/main/units.html#_CPPv4N3hal4byteE" title="(in libhal)"><span class="n"><span class="pre">byte</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">as_writable_bytes</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4I0EN3hal20convertible_to_bytesE" title="hal::convertible_to_bytes"><span class="n"><span class="pre">convertible_to_bytes</span></span></a><span class="w"> </span><span class="k"><span class="pre">auto</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_container</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal17as_writable_bytesER20convertible_to_bytes" title="Link to this definition">#</a><br /></dt>
+<dd><p>Converts a container to a writable (mutable) span of T elements. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Template Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>T</strong> – - element type </p>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>p_container</strong> – - Container containing the contiguous array of elements. </p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>constexpr std::span&lt;hal::byte const&gt; - span of elements </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal8as_bytesERK20convertible_to_bytes">
+<span id="_CPPv3N3hal8as_bytesERK20convertible_to_bytes"></span><span id="_CPPv2N3hal8as_bytesERK20convertible_to_bytes"></span><span id="hal::as_bytes__convertible_to_bytesCRCE"></span><span class="target" id="as__bytes_8cppm_1ac886e528961e2c9653d37e5a0a677f81"></span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">span</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference external" href="https://libhal.github.io/api/libhal/main/units.html#_CPPv4N3hal4byteE" title="(in libhal)"><span class="n"><span class="pre">byte</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">as_bytes</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4I0EN3hal20convertible_to_bytesE" title="hal::convertible_to_bytes"><span class="n"><span class="pre">convertible_to_bytes</span></span></a><span class="w"> </span><span class="k"><span class="pre">auto</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_container</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal8as_bytesERK20convertible_to_bytes" title="Link to this definition">#</a><br /></dt>
+<dd><p>Converts a container to a constant span of T elements. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Template Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>T</strong> – - element type </p>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>p_container</strong> – - Container containing the contiguous array of elements. </p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>constexpr std::span&lt;hal::byte const&gt; - span of elements </p>
 </dd>
 </dl>
 </dd></dl>
@@ -817,13 +805,22 @@
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="to_array.html"
+       href="steady_clock.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">to array</p>
+        <p class="prev-next-title">steady clock</p>
       </div>
+    </a>
+    <a class="right-next"
+       href="bit.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">bit</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
     </a>
 </div>
                 </footer>
@@ -844,18 +841,18 @@
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv410cycles_per5hertzN3hal13time_durationE"><code class="docutils literal notranslate"><span class="pre">cycles_per()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I0E10wavelengthDa5hertz"><code class="docutils literal notranslate"><span class="pre">wavelength()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv410wavelength5hertz"><code class="docutils literal notranslate"><span class="pre">wavelength()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv420duration_from_cycles5hertzN3hal3u64E"><code class="docutils literal notranslate"><span class="pre">duration_from_cycles()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I00ElsRNSt13basic_ostreamI5CharT6TraitsEERNSt13basic_ostreamI5CharT6TraitsEERKN3hal4byteE"><code class="docutils literal notranslate"><span class="pre">operator&lt;&lt;()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I0EN3hal20convertible_to_bytesE"><code class="docutils literal notranslate"><span class="pre">convertible_to_bytes</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I0EN3hal17as_writable_bytesENSt4spanIN3hal4byteEEEP1TNSt6size_tE"><code class="docutils literal notranslate"><span class="pre">as_writable_bytes()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I0EN3hal8as_bytesENSt4spanIKN3hal4byteEEEPK1TNSt6size_tE"><code class="docutils literal notranslate"><span class="pre">as_bytes()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal17as_writable_bytesER20convertible_to_bytes"><code class="docutils literal notranslate"><span class="pre">as_writable_bytes()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal8as_bytesERK20convertible_to_bytes"><code class="docutils literal notranslate"><span class="pre">as_bytes()</span></code></a></li>
 </ul>
   </nav></div>
 
   <div class="sidebar-secondary-item">
 
   <div class="tocsection sourcelink">
-    <a href="_sources/units.md.txt">
+    <a href="_sources/as_bytes.md.txt">
       <i class="fa-solid fa-file-lines"></i> Show Source
     </a>
   </div>

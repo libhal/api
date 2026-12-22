@@ -3,6 +3,29 @@ API changes
 
 The newest commits that changed the public API, newest first.
 
+v6 Remove hal::print() (#176)
+-----------------------------
+
+Commit `cc25f48 <https://github.com/libhal/libhal-util/commit/cc25f48138251e007d5f2b2e7ab21145f5081c50>`__, 2026-12-22
+
+Removed
+^^^^^^^
+
+- function ``hal::print``
+
+
+v6 Add hal::retrying\_i2c to retry a taken bus (#173)
+-----------------------------------------------------
+
+Commit `75cbb36 <https://github.com/libhal/libhal-util/commit/75cbb364289bd4c306346267e0da6975a531c7cc>`__, 2026-12-22
+
+Added
+^^^^^
+
+- class :cpp:any:`hal::retrying_i2c`
+- struct :cpp:any:`hal::retrying_i2c_settings`
+
+
 v6 Add lambda adapters for multi-function interfaces (#169)
 -----------------------------------------------------------
 
@@ -38,6 +61,13 @@ Changed
 
      - constexpr constexpr range(T p_first, T p_last) noexcept
      + constexpr constexpr range(T p_first, T p_last)
+
+- function :cpp:any:`hal::to_8_bit_address`
+
+  .. code-block:: diff
+
+     - hal::byte to_8_bit_address(hal::byte p_address, i2c_operation p_operation) noexcept
+     + hal::byte to_8_bit_address(hal::byte p_address, i2c_operation p_operation)
 
 
 v6 Add lambda adapters for single-function interfaces (#167)
@@ -75,6 +105,17 @@ Added
 - class :cpp:any:`hal::inert_adc24`
 
 
+v6: Add hal::sign\_extend (#151)
+--------------------------------
+
+Commit `1edba43 <https://github.com/libhal/libhal-util/commit/1edba43a2d9a47b6051fb6def260fd17afc388f2>`__, 2026-12-13
+
+Added
+^^^^^
+
+- function :cpp:any:`hal::sign_extend`
+
+
 v6: Add hal::bit\_bang\_spi (#149)
 ----------------------------------
 
@@ -105,74 +146,6 @@ Commit `7aef365 <https://github.com/libhal/libhal-util/commit/7aef365ddd8a5c0cb8
 Removed
 ^^^^^^^
 
-- function ``hal::bit_limits::max``
-- function ``hal::bit_limits::min``
-- function ``hal::generate_field_of_ones``
 - class ``hal::thread_safe_i2c_storage``
 - class ``hal::thread_safe_i2c_storage<hal::i2c>``
-
-
-v6: Add hal::basic\_lap\_counter for 64-bit totals (#141)
----------------------------------------------------------
-
-Commit `2847083 <https://github.com/libhal/libhal-util/commit/284708373461766cc367e820be042dc0d769d227>`__, 2026-11-29
-
-Added
-^^^^^
-
-- class :cpp:any:`hal::basic_lap_counter`
-
-Removed
-^^^^^^^
-
-- class ``hal::lap_counter``
-
-
-v6: Replace hal::map() with a template hal::rescale() (#143)
-------------------------------------------------------------
-
-Commit `13f3fd2 <https://github.com/libhal/libhal-util/commit/13f3fd29dd60723b54aab9e3f534cb879057dcf7>`__, 2026-11-29
-
-Added
-^^^^^
-
-- struct :cpp:any:`hal::range`
-- typedef :cpp:any:`hal::rescale_t`
-
-
-v6: Use import std (#139)
--------------------------
-
-Commit `c4d34f5 <https://github.com/libhal/libhal-util/commit/c4d34f57e1a6b4f7082214779833da8b847ffc05>`__, 2026-11-26
-
-Changed
-^^^^^^^
-
-- struct :cpp:any:`hal::bit_limits`
-
-  .. code-block:: diff
-
-     - template<size_t BitWidth, std::integral int_t> struct bit_limits
-     + template<std::size_t BitWidth, std::integral int_t> struct bit_limits
-
-- struct :cpp:any:`hal::byte_mask`
-
-  .. code-block:: diff
-
-     - template<size_t ByteIndex1, size_t ByteIndex2 = ByteIndex1> struct byte_mask
-     + template<std::size_t ByteIndex1, std::size_t ByteIndex2 = ByteIndex1> struct byte_mask
-
-- function :cpp:any:`hal::generate_field_of_ones`
-
-  .. code-block:: diff
-
-     - template<size_t BitWidth, std::integral T> T generate_field_of_ones()
-     + template<std::size_t BitWidth, std::integral T> T generate_field_of_ones()
-
-- class :cpp:any:`hal::overflow_counter`
-
-  .. code-block:: diff
-
-     - template<size_t count_bit_width = 32> class overflow_counter
-     + template<std::size_t count_bit_width = 32> class overflow_counter
 
