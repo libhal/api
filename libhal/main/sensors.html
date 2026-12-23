@@ -1034,6 +1034,35 @@
 
 </dd></dl>
 
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal15pressure_sensorE">
+<span id="_CPPv3N3hal15pressure_sensorE"></span><span id="_CPPv2N3hal15pressure_sensorE"></span><span id="hal::pressure_sensor"></span><span class="target" id="classhal_1_1pressure__sensor"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pressure_sensor</span></span></span><a class="headerlink" href="#_CPPv4N3hal15pressure_sensorE" title="Link to this definition">#</a><br /></dt>
+<dd><p>An absolute pressure sensor hardware abstraction interface. </p>
+<p>Every reading is absolute pressure, measured from a vacuum. So code that takes a <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1pressure__sensor"><span class="std std-ref"><span class="pre">pressure_sensor</span></span></a></code>, such as an altitude calculation, works with any of them. These sensors measure something else and must not implement this interface:</p>
+<p><ul class="simple">
+<li><p>Gauge sensors, which measure from the air around them</p></li>
+<li><p>Differential sensors, which measure between two ports</p></li>
+<li><p>Pirani and ionization vacuum gauges, whose readings depend on the gas</p></li>
+</ul>
+</p>
+<p>Readings are whole micropascals in an <a class="reference internal" href="units.html#namespacehal_1a151d495998bf8da3a998d133343aca28"><span class="std std-ref">i64</span></a>: up to about ±9.2 × 10¹² pascals, in 1 µPa steps. Air at sea level is about 101,325,000,000 µPa. A sensor’s offset error can make a reading near a vacuum slightly negative. <code class="docutils literal notranslate"><a class="reference internal" href="units.html#namespacehal_1a5be1088e5da585c0b2283ccac350862a"><span class="std std-ref"><span class="pre">hal::to_pascals()</span></span></a></code> and <code class="docutils literal notranslate"><a class="reference internal" href="units.html#namespacehal_1a337142e605a1f4b42546d2e8a2ac8df1"><span class="std std-ref"><span class="pre">hal::to_hectopascals()</span></span></a></code> convert a reading for display. See <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1current__sensor"><span class="std std-ref"><span class="pre">hal::current_sensor</span></span></a></code> for why to avoid dividing readings by run-time values. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal15pressure_sensor4readEv">
+<span id="_CPPv3N3hal15pressure_sensor4readEv"></span><span id="_CPPv2N3hal15pressure_sensor4readEv"></span><span id="hal::pressure_sensor::read"></span><span class="target" id="classhal_1_1pressure__sensor_1aaea5380e166bc0d4a8e187e1f9647744"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="units.html#_CPPv4N3hal12micropascalsE" title="hal::micropascals"><span class="n"><span class="pre">micropascals</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">read</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal15pressure_sensor4readEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Read the current pressure measured by the device. </p>
+<p>This may wait for the device to finish a measurement. On common parts that takes from under a millisecond to about half a second. Each driver documents its longest wait.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>micropascals - the pressure, rounded to the nearest micropascal </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+</dd></dl>
+
 <dl class="cpp struct">
 <dt class="sig sig-object cpp" id="_CPPv4N3hal14rotation_scaleE">
 <span id="_CPPv3N3hal14rotation_scaleE"></span><span id="_CPPv2N3hal14rotation_scaleE"></span><span id="hal::rotation_scale"></span><span class="target" id="structhal_1_1rotation__scale"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">rotation_scale</span></span></span><a class="headerlink" href="#_CPPv4N3hal14rotation_scaleE" title="Link to this definition">#</a><br /></dt>
@@ -1286,6 +1315,10 @@
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal12magnetometer6read_t1zE"><code class="docutils literal notranslate"><span class="pre">z</span></code></a></li>
 </ul>
 </li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal15pressure_sensorE"><code class="docutils literal notranslate"><span class="pre">hal::pressure_sensor</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal15pressure_sensor4readEv"><code class="docutils literal notranslate"><span class="pre">read()</span></code></a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal14rotation_scaleE"><code class="docutils literal notranslate"><span class="pre">hal::rotation_scale</span></code></a><ul class="nav section-nav flex-column">

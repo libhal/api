@@ -787,10 +787,10 @@ keep a sequence of bus transactions together. A lock prevents another execution
 context from changing the device’s state halfway through that sequence. The
 application supplies the lock implementation, so the same driver can work with
 an RTOS, a host operating system, or a bare-metal program.</p>
-<p><code class="docutils literal notranslate"><span class="pre">hal::basic_lock</span></code>, <code class="docutils literal notranslate"><span class="pre">hal::pollable_lock</span></code>, and <code class="docutils literal notranslate"><span class="pre">hal::timed_lock</span></code> provide the standard
+<p><a class="reference internal" href="#_CPPv4N3hal10basic_lockE" title="hal::basic_lock"><code class="docutils literal notranslate"><span class="pre">hal::basic_lock</span></code></a>, <a class="reference internal" href="#_CPPv4N3hal13pollable_lockE" title="hal::pollable_lock"><code class="docutils literal notranslate"><span class="pre">hal::pollable_lock</span></code></a>, and <a class="reference internal" href="#_CPPv4N3hal10timed_lockE" title="hal::timed_lock"><code class="docutils literal notranslate"><span class="pre">hal::timed_lock</span></code></a> provide the standard
 C++ locking operations and can be used with compatible standard lock guards.
 When every user of the resource runs in a single context, pass a
-<code class="docutils literal notranslate"><span class="pre">hal::no_op_lock</span></code>; it satisfies the same interface and performs no locking.</p>
+<a class="reference internal" href="#_CPPv4N3hal10no_op_lockE" title="hal::no_op_lock"><code class="docutils literal notranslate"><span class="pre">hal::no_op_lock</span></code></a>; it satisfies the same interface and performs no locking.</p>
 <dl class="cpp class">
 <dt class="sig sig-object cpp" id="_CPPv4N3hal10basic_lockE">
 <span id="_CPPv3N3hal10basic_lockE"></span><span id="_CPPv2N3hal10basic_lockE"></span><span id="hal::basic_lock"></span><span class="target" id="classhal_1_1basic__lock"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">basic_lock</span></span></span><a class="headerlink" href="#_CPPv4N3hal10basic_lockE" title="Link to this definition">#</a><br /></dt>
