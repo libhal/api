@@ -31,7 +31,6 @@
 
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="_static/extra.css?v=e42c4877" />
-    <link rel="stylesheet" type="text/css" href="_static/extra.css?v=e42c4877" />
   
   <!-- So that users can add custom icons -->
   <script defer src="_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
@@ -54,8 +53,8 @@
     <link rel="icon" href="_static/favicon.ico"/>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="API" href="api/index.html" />
-    <link rel="prev" title="libhal-mac API documentation" href="index.html" />
+    <link rel="next" title="Serial port" href="serial.html" />
+    <link rel="prev" title="libhal-mac v2 API documentation" href="index.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
@@ -146,6 +145,11 @@
     aria-label="Site Navigation"
   ></p>
   <ul class="bd-navbar-elements navbar-nav">
+    <li class="nav-item">
+      <a class="nav-link nav-external" href="https://libhal.github.io/api/">
+        All API docs
+      </a>
+    </li>
     <li class="nav-item dropdown">
       <button
         class="btn dropdown-toggle nav-item"
@@ -244,8 +248,22 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="api/index.html">
-    API
+  <a class="nav-link nav-internal" href="serial.html">
+    Serial port
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="waiter.html">
+    Waiter
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="steady_clock.html">
+    Steady clock
   </a>
 </li>
 
@@ -355,8 +373,22 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="api/index.html">
-    API
+  <a class="nav-link nav-internal" href="serial.html">
+    Serial port
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="waiter.html">
+    Waiter
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="steady_clock.html">
+    Steady clock
   </a>
 </li>
 
@@ -441,7 +473,32 @@
                   
   <section id="api-changes">
 <h1>API changes<a class="headerlink" href="#api-changes" title="Link to this heading">#</a></h1>
-<p>No recent commit changed the public API.</p>
+<p>The newest commits that changed the public API, newest first.</p>
+<section id="v2-use-the-serial-port-s-signals-as-pins-23">
+<h2>v2 Use the serial port’s signals as pins (#23)<a class="headerlink" href="#v2-use-the-serial-port-s-signals-as-pins-23" title="Link to this heading">#</a></h2>
+<p>Commit <a class="reference external" href="https://github.com/libhal/libhal-mac/commit/c686e986209837e0bad2ada25cf0db537431fde0">c686e98</a>, 2026-12-24</p>
+<section id="added">
+<h3>Added<a class="headerlink" href="#added" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>class <a class="reference internal" href="serial.html#_CPPv4N3hal3mac6serial9input_pinE" title="hal::mac::serial::input_pin"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::mac::serial::input_pin</span></code></a></p></li>
+<li><p>enum <a class="reference internal" href="serial.html#_CPPv4N3hal3mac6serial12input_signalE" title="hal::mac::serial::input_signal"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::mac::serial::input_signal</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="serial.html#_CPPv4N3hal3mac6serial10output_pinE" title="hal::mac::serial::output_pin"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::mac::serial::output_pin</span></code></a></p></li>
+<li><p>enum <a class="reference internal" href="serial.html#_CPPv4N3hal3mac6serial13output_signalE" title="hal::mac::serial::output_signal"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::mac::serial::output_signal</span></code></a></p></li>
+</ul>
+</section>
+</section>
+<section id="v2-add-the-waiter-and-port-the-steady-clock-18">
+<h2>v2 Add the waiter and port the steady clock (#18)<a class="headerlink" href="#v2-add-the-waiter-and-port-the-steady-clock-18" title="Link to this heading">#</a></h2>
+<p>Commit <a class="reference external" href="https://github.com/libhal/libhal-mac/commit/8f0a3a945f4b58215f0b44a2d0c8290cabc4ab41">8f0a3a9</a>, 2026-12-24</p>
+<section id="id1">
+<h3>Added<a class="headerlink" href="#id1" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>function <a class="reference internal" href="waiter.html#_CPPv4N3hal3mac23install_waiter_providerEv" title="hal::mac::install_waiter_provider"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::mac::install_waiter_provider()</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="steady_clock.html#_CPPv4N3hal3mac12steady_clockE" title="hal::mac::steady_clock"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::mac::steady_clock</span></code></a></p></li>
+<li><p>class <code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::mac::thread_waiter</span></code></p></li>
+</ul>
+</section>
+</section>
 </section>
 
 
@@ -460,15 +517,15 @@
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">libhal-mac API documentation</p>
+        <p class="prev-next-title">libhal-mac v2 API documentation</p>
       </div>
     </a>
     <a class="right-next"
-       href="api/index.html"
+       href="serial.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">API</p>
+        <p class="prev-next-title">Serial port</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -482,6 +539,25 @@
                 <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
                 <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v2-use-the-serial-port-s-signals-as-pins-23">v2 Use the serial port’s signals as pins (#23)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#added">Added</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v2-add-the-waiter-and-port-the-steady-clock-18">v2 Add the waiter and port the steady clock (#18)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Added</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
 
   <div class="sidebar-secondary-item">
 
