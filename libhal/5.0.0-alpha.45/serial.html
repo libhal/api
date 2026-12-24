@@ -45,7 +45,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://libhal.github.io/api/libhal/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '5.0.0-alpha.44';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '5.0.0-alpha.45';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             false;
         </script>
@@ -1022,7 +1022,8 @@ Its default is <code class="docutils literal notranslate"><span class="pre">sett
 <dt class="sig sig-object cpp" id="_CPPv4N3hal23serial_receive_callbackE">
 <span id="_CPPv3N3hal23serial_receive_callbackE"></span><span id="_CPPv2N3hal23serial_receive_callbackE"></span><span id="hal::serial_receive_callback"></span><span class="target" id="structhal_1_1serial__receive__callback"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">serial_receive_callback</span></span></span><a class="headerlink" href="#_CPPv4N3hal23serial_receive_callbackE" title="Link to this definition">#</a><br /></dt>
 <dd><p>Callback object invoked by a <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1serial__interrupt"><span class="std std-ref"><span class="pre">serial_interrupt</span></span></a></code> on receive events. </p>
-<p>The callback runs in interrupt context. It must be short, must not block, and must not throw: an exception cannot unwind out of an interrupt service routine. Read data through <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1serial_1a5ada16596710ee3347822686886be730"><span class="std std-ref"><span class="pre">serial::receive_buffer()</span></span></a></code> outside of the callback. </p>
+<p>The callback runs in interrupt context. It must be short, must not block, and must not throw: an exception cannot unwind out of an interrupt service routine. Read data through <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1serial_1a5ada16596710ee3347822686886be730"><span class="std std-ref"><span class="pre">serial::receive_buffer()</span></span></a></code> outside of the callback. The exception is a driver that turns the data into something else, such as CAN messages, and has a callback of its own to call.</p>
+<p>On a computer or a chip with several cores, the callback can run at the same time as the rest of the program, instead of pausing it. Share data with it through <code class="docutils literal notranslate"><span class="pre">std::atomic</span></code> or <code class="docutils literal notranslate"><span class="pre">std::atomic_thread_fence()</span></code>, not <code class="docutils literal notranslate"><span class="pre">std::atomic_signal_fence()</span></code>. </p>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
 <dl class="cpp function">

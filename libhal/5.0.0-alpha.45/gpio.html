@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>hal &#8212; libhal  documentation</title>
+    <title>gpio &#8212; libhal  documentation</title>
   
   
   
@@ -41,11 +41,11 @@
     <script src="_static/documentation_options.js?v=5929fcd5"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
-    <script>DOCUMENTATION_OPTIONS.pagename = 'hal';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'gpio';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://libhal.github.io/api/libhal/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '5.0.0-alpha.44';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '5.0.0-alpha.45';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             false;
         </script>
@@ -53,8 +53,8 @@
     <link rel="icon" href="_static/favicon.ico"/>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="containers" href="containers.html" />
-    <link rel="prev" title="waiter" href="waiter.html" />
+    <link rel="next" title="i2c" href="i2c.html" />
+    <link rel="prev" title="can" href="can.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
@@ -261,8 +261,8 @@
 </li>
 
 
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="gpio.html">
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
     gpio
   </a>
 </li>
@@ -387,8 +387,8 @@
 </li>
 
 
-<li class=" current active">
-  <a class="nav-link dropdown-item nav-internal" href="#" aria-current="page">
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="hal.html">
     hal
   </a>
 </li>
@@ -543,8 +543,8 @@
 </li>
 
 
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="gpio.html">
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
     gpio
   </a>
 </li>
@@ -662,8 +662,8 @@
 </li>
 
 
-<li class="nav-item current active">
-  <a class="nav-link nav-internal" href="#" aria-current="page">
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="hal.html">
     hal
   </a>
 </li>
@@ -758,7 +758,7 @@
         <i class="fa-solid fa-house"></i>
       </a>
     </li>
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">hal</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">gpio</span></li>
   </ul>
 </nav>
 </div>
@@ -775,12 +775,119 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="hal">
-<h1>hal<a class="headerlink" href="#hal" title="Link to this heading">#</a></h1>
+  <section id="gpio">
+<h1>gpio<a class="headerlink" href="#gpio" title="Link to this heading">#</a></h1>
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal9input_pinE">
+<span id="_CPPv3N3hal9input_pinE"></span><span id="_CPPv2N3hal9input_pinE"></span><span id="hal::input_pin"></span><span class="target" id="classhal_1_1input__pin"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">input_pin</span></span></span><a class="headerlink" href="#_CPPv4N3hal9input_pinE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Digital input pin hardware abstraction interface. </p>
+<p>Use this to read a pin and determine if the voltage on it is HIGH or LOW. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal9input_pin9configureERK12pin_settings">
+<span id="_CPPv3N3hal9input_pin9configureERK12pin_settings"></span><span id="_CPPv2N3hal9input_pin9configureERK12pin_settings"></span><span id="hal::input_pin::configure__pin_settingsCR"></span><span class="target" id="classhal_1_1input__pin_1a796b676a14107225f26c247d7eec89da"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">configure</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hal12pin_settingsE" title="hal::pin_settings"><span class="n"><span class="pre">pin_settings</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_settings</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal9input_pin9configureERK12pin_settings" title="Link to this definition">#</a><br /></dt>
+<dd><p>Configure the input pin to match the settings supplied. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_settings</strong> – - settings to apply to input pin </p>
+</dd>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">hal</span><span class="p">::</span><a class="reference internal" href="error.html#_CPPv4N3hal23operation_not_supportedE" title="hal::operation_not_supported"><span class="n">operation_not_supported</span></a></span></span> – - if the settings could not be achieved. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal9input_pin5levelEv">
+<span id="_CPPv3N3hal9input_pin5levelEv"></span><span id="_CPPv2N3hal9input_pin5levelEv"></span><span id="hal::input_pin::level"></span><span class="target" id="classhal_1_1input__pin_1a792935ee4701b06815dd4320d1952179"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">level</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal9input_pin5levelEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Read the state of the input pin. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool - true indicates HIGH voltage level and false indicates LOW voltage level </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal10output_pinE">
+<span id="_CPPv3N3hal10output_pinE"></span><span id="_CPPv2N3hal10output_pinE"></span><span id="hal::output_pin"></span><span class="target" id="classhal_1_1output__pin"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">output_pin</span></span></span><a class="headerlink" href="#_CPPv4N3hal10output_pinE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Digital output pin hardware abstraction. </p>
+<p>Use this to drive a pin HIGH or LOW in order to send a control signal or turn off or on an LED.</p>
+<p>Implementations of this interface can be backed by external devices such as I/O expanders or other micro-controllers. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal10output_pin9configureERK12pin_settings">
+<span id="_CPPv3N3hal10output_pin9configureERK12pin_settings"></span><span id="_CPPv2N3hal10output_pin9configureERK12pin_settings"></span><span id="hal::output_pin::configure__pin_settingsCR"></span><span class="target" id="classhal_1_1output__pin_1a006556c86afb925c6b8bcc4008c10b27"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">configure</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hal12pin_settingsE" title="hal::pin_settings"><span class="n"><span class="pre">pin_settings</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_settings</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal10output_pin9configureERK12pin_settings" title="Link to this definition">#</a><br /></dt>
+<dd><p>Configure the output pin to match the settings supplied. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_settings</strong> – - settings to apply to output pin </p>
+</dd>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">hal</span><span class="p">::</span><a class="reference internal" href="error.html#_CPPv4N3hal23operation_not_supportedE" title="hal::operation_not_supported"><span class="n">operation_not_supported</span></a></span></span> – - if the settings could not be achieved. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal10output_pin5levelEb">
+<span id="_CPPv3N3hal10output_pin5levelEb"></span><span id="_CPPv2N3hal10output_pin5levelEb"></span><span id="hal::output_pin::level__b"></span><span class="target" id="classhal_1_1output__pin_1aafbc164adf98a905ffe1b04f2ee5b2f6"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">level</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_high</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal10output_pin5levelEb" title="Link to this definition">#</a><br /></dt>
+<dd><p>Set the state of the pin. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_high</strong> – - if true then the pin state is set to HIGH voltage. If false, the pin state is set to LOW voltage. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal10output_pin5levelEv">
+<span id="_CPPv3N3hal10output_pin5levelEv"></span><span id="_CPPv2N3hal10output_pin5levelEv"></span><span id="hal::output_pin::level"></span><span class="target" id="classhal_1_1output__pin_1aed4e95ad6c2ecacd3108bae6d7713f1b"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">level</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal10output_pin5levelEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Read the current state of the output pin. </p>
+<p>If the pin is configured as open_drain, then the pin’s state matches the state of the pin externally. Otherwise, the state of the pin matches the last state set by the <a class="reference internal" href="#classhal_1_1output__pin_1aafbc164adf98a905ffe1b04f2ee5b2f6"><span class="std std-ref">level</span></a> setter API.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>True when the pin is high; false when it is low. </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal12pin_settingsE">
+<span id="_CPPv3N3hal12pin_settingsE"></span><span id="_CPPv2N3hal12pin_settingsE"></span><span id="hal::pin_settings"></span><span class="target" id="structhal_1_1pin__settings"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pin_settings</span></span></span><a class="headerlink" href="#_CPPv4N3hal12pin_settingsE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Generic settings for input/output pins. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK3hal12pin_settingseqERK12pin_settings">
+<span id="_CPPv3NK3hal12pin_settingseqERK12pin_settings"></span><span id="_CPPv2NK3hal12pin_settingseqERK12pin_settings"></span><span id="hal::pin_settings::eq-operator__pin_settingsCRC"></span><span class="target" id="structhal_1_1pin__settings_1a4ae60d45bcc2b4d391d2063d1981afd8"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">==</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hal12pin_settingsE" title="hal::pin_settings"><span class="n"><span class="pre">pin_settings</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="p"><span class="pre">&amp;</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">default</span></span><a class="headerlink" href="#_CPPv4NK3hal12pin_settingseqERK12pin_settings" title="Link to this definition">#</a><br /></dt>
+<dd><p>Enables default equality comparison. </p>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
 <dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N3hal7versionE">
-<span id="_CPPv3N3hal7versionE"></span><span id="_CPPv2N3hal7versionE"></span><span id="hal::version__auto"></span><span class="target" id="namespacehal_1ac9bf8a070265c9db44519cd84c0a1b25"></span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="kt"><span class="pre">auto</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">version</span></span></span><a class="headerlink" href="#_CPPv4N3hal7versionE" title="Link to this definition">#</a><br /></dt>
-<dd><p>Core API major-version identifier. </p>
+<dt class="sig sig-object cpp" id="_CPPv4N3hal12pin_settings8resistorE">
+<span id="_CPPv3N3hal12pin_settings8resistorE"></span><span id="_CPPv2N3hal12pin_settings8resistorE"></span><span id="hal::pin_settings::resistor__pin_resistor"></span><span class="target" id="structhal_1_1pin__settings_1af078552f28743e6d58b3d6661953b491"></span><a class="reference internal" href="units.html#_CPPv4N3hal12pin_resistorE" title="hal::pin_resistor"><span class="n"><span class="pre">pin_resistor</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">resistor</span></span></span><a class="headerlink" href="#_CPPv4N3hal12pin_settings8resistorE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Pull resistor for an input pin. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal12pin_settings10open_drainE">
+<span id="_CPPv3N3hal12pin_settings10open_drainE"></span><span id="_CPPv2N3hal12pin_settings10open_drainE"></span><span id="hal::pin_settings::open_drain__b"></span><span class="target" id="structhal_1_1pin__settings_1a697f836cc8f5c0740412e86a89ff13b1"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">open_drain</span></span></span><a class="headerlink" href="#_CPPv4N3hal12pin_settings10open_drainE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Set to true to configure the pin to be in open drain mode. </p>
+</dd></dl>
+
+</div>
 </dd></dl>
 
 </section>
@@ -796,20 +903,20 @@
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="waiter.html"
+       href="can.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">waiter</p>
+        <p class="prev-next-title">can</p>
       </div>
     </a>
     <a class="right-next"
-       href="containers.html"
+       href="i2c.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">containers</p>
+        <p class="prev-next-title">i2c</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -832,14 +939,30 @@
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7versionE"><code class="docutils literal notranslate"><span class="pre">version</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal9input_pinE"><code class="docutils literal notranslate"><span class="pre">hal::input_pin</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal9input_pin9configureERK12pin_settings"><code class="docutils literal notranslate"><span class="pre">configure()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal9input_pin5levelEv"><code class="docutils literal notranslate"><span class="pre">level()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal10output_pinE"><code class="docutils literal notranslate"><span class="pre">hal::output_pin</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal10output_pin9configureERK12pin_settings"><code class="docutils literal notranslate"><span class="pre">configure()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal10output_pin5levelEb"><code class="docutils literal notranslate"><span class="pre">level()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal10output_pin5levelEv"><code class="docutils literal notranslate"><span class="pre">level()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal12pin_settingsE"><code class="docutils literal notranslate"><span class="pre">hal::pin_settings</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hal12pin_settingseqERK12pin_settings"><code class="docutils literal notranslate"><span class="pre">operator==()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal12pin_settings8resistorE"><code class="docutils literal notranslate"><span class="pre">resistor</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal12pin_settings10open_drainE"><code class="docutils literal notranslate"><span class="pre">open_drain</span></code></a></li>
+</ul>
+</li>
 </ul>
   </nav></div>
 
   <div class="sidebar-secondary-item">
 
   <div class="tocsection sourcelink">
-    <a href="_sources/hal.md.txt">
+    <a href="_sources/gpio.md.txt">
       <i class="fa-solid fa-file-lines"></i> Show Source
     </a>
   </div>

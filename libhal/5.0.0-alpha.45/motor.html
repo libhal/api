@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>memory copier &#8212; libhal  documentation</title>
+    <title>motor &#8212; libhal  documentation</title>
   
   
   
@@ -41,11 +41,11 @@
     <script src="_static/documentation_options.js?v=5929fcd5"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
-    <script>DOCUMENTATION_OPTIONS.pagename = 'memory_copier';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'motor';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://libhal.github.io/api/libhal/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '5.0.0-alpha.44';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '5.0.0-alpha.45';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             false;
         </script>
@@ -53,8 +53,8 @@
     <link rel="icon" href="_static/favicon.ico"/>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="motor" href="motor.html" />
-    <link rel="prev" title="interrupts" href="interrupts.html" />
+    <link rel="next" title="pwm" href="pwm.html" />
+    <link rel="prev" title="memory copier" href="memory_copier.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
@@ -289,15 +289,15 @@
 </li>
 
 
-<li class=" current active">
-  <a class="nav-link dropdown-item nav-internal" href="#" aria-current="page">
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="memory_copier.html">
     memory copier
   </a>
 </li>
 
 
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="motor.html">
+<li class=" current active">
+  <a class="nav-link dropdown-item nav-internal" href="#" aria-current="page">
     motor
   </a>
 </li>
@@ -564,15 +564,15 @@
 </li>
 
 
-<li class="nav-item current active">
-  <a class="nav-link nav-internal" href="#" aria-current="page">
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="memory_copier.html">
     memory copier
   </a>
 </li>
 
 
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="motor.html">
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
     motor
   </a>
 </li>
@@ -758,7 +758,7 @@
         <i class="fa-solid fa-house"></i>
       </a>
     </li>
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">memory copier</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">motor</span></li>
   </ul>
 </nav>
 </div>
@@ -775,54 +775,141 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="memory-copier">
-<h1>memory copier<a class="headerlink" href="#memory-copier" title="Link to this heading">#</a></h1>
+  <section id="motor">
+<h1>motor<a class="headerlink" href="#motor" title="Link to this heading">#</a></h1>
 <dl class="cpp class">
-<dt class="sig sig-object cpp" id="_CPPv4N3hal13memory_copierE">
-<span id="_CPPv3N3hal13memory_copierE"></span><span id="_CPPv2N3hal13memory_copierE"></span><span id="hal::memory_copier"></span><span class="target" id="classhal_1_1memory__copier"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">memory_copier</span></span></span><a class="headerlink" href="#_CPPv4N3hal13memory_copierE" title="Link to this definition">#</a><br /></dt>
-<dd><p>Copies and fills memory, typically with a DMA controller. </p>
-<p>Use this to move large blocks of memory, such as a frame buffer or a block of storage, without the CPU copying each byte. Implementations backed by hardware usually sleep the calling context on its waiter while the copy runs, so other contexts can use the CPU. An implementation that copies with the CPU, using <code class="docutils literal notranslate"><span class="pre">std::memcpy</span></code>, is also valid, for platforms without copy hardware and for tests.</p>
-<p>Only memory to memory transfers are covered. Moving data between memory and a peripheral needs that peripheral’s data register and request line, which only the platform’s own drivers know, so those transfers stay in platform libraries. </p>
+<dt class="sig sig-object cpp" id="_CPPv4N3hal5motorE">
+<span id="_CPPv3N3hal5motorE"></span><span id="_CPPv2N3hal5motorE"></span><span id="hal::motor"></span><span class="target" id="classhal_1_1motor"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">motor</span></span></span><a class="headerlink" href="#_CPPv4N3hal5motorE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Hardware abstraction for an open loop rotational actuator. </p>
+<p>The motor interface can represent a variety of things such as:</p>
+<p><ul class="simple">
+<li><p>A driver for motor controller IC like the DRV8801</p></li>
+<li><p>A driver for a motor with integrated controller &amp; serial interface</p></li>
+<li><p>A unidirectional motor controlled by a single transistor</p></li>
+<li><p>A servo with open loop motor control </p></li>
+</ul>
+</p>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
 <dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N3hal13memory_copier4copyEN3mem12scatter_spanIK4byteEEN3mem12scatter_spanI4byteEE">
-<span id="_CPPv3N3hal13memory_copier4copyEN3mem12scatter_spanIK4byteEEN3mem12scatter_spanI4byteEE"></span><span id="_CPPv2N3hal13memory_copier4copyEN3mem12scatter_spanIK4byteEEN3mem12scatter_spanI4byteEE"></span><span id="hal::memory_copier::copy__mem::scatter_span:byteC:.mem::scatter_span:byte:"></span><span class="target" id="classhal_1_1memory__copier_1ae3941d0bfb4d89a7dad399bd7ec07ea6"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">copy</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">mem</span></span><span class="p"><span class="pre">::</span></span><a class="reference external" href="https://libhal.github.io/api/scatter_span/main/api/scatter_span.html#_CPPv4I0EN3mem12scatter_spanE" title="(in scatter_span)"><span class="n"><span class="pre">scatter_span</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="units.html#_CPPv4N3hal4byteE" title="hal::byte"><span class="n"><span class="pre">byte</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_source</span></span>, <span class="n"><span class="pre">mem</span></span><span class="p"><span class="pre">::</span></span><a class="reference external" href="https://libhal.github.io/api/scatter_span/main/api/scatter_span.html#_CPPv4I0EN3mem12scatter_spanE" title="(in scatter_span)"><span class="n"><span class="pre">scatter_span</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="units.html#_CPPv4N3hal4byteE" title="hal::byte"><span class="n"><span class="pre">byte</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_destination</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal13memory_copier4copyEN3mem12scatter_spanIK4byteEEN3mem12scatter_spanI4byteEE" title="Link to this definition">#</a><br /></dt>
-<dd><p>Copy bytes from one block of memory to another. </p>
-<p>Copies <code class="docutils literal notranslate"><span class="pre">min(p_source.length(),</span> <span class="pre">p_destination.length())</span></code> bytes, in order, across the chunks of both scatter spans. Blocks the calling context until the copy is done.</p>
-<p>If the source and destination overlap, the contents of the destination are unspecified afterwards.</p>
+<dt class="sig sig-object cpp" id="_CPPv4N3hal5motor5powerE10spercent16">
+<span id="_CPPv3N3hal5motor5powerE10spercent16"></span><span id="_CPPv2N3hal5motor5powerE10spercent16"></span><span id="hal::motor::power__spercent16"></span><span class="target" id="classhal_1_1motor_1a89a99e0240112b83d3f6606c66f8cd89"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">power</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="units.html#_CPPv4N3hal10spercent16E" title="hal::spercent16"><span class="n"><span class="pre">spercent16</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_power</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal5motor5powerE10spercent16" title="Link to this definition">#</a><br /></dt>
+<dd><p>Apply power to the motor. </p>
+<p>Power is a percentage and thus cannot be used as a way to gauge how fast the motor is moving. In general applying more power means to increase speed and/or torque to the motor.</p>
+<p><ul class="simple">
+<li><p>0% power would mean that no power is being applied to the motor. In this situation an unloaded motor will not move. 0% power does not guarantee that the motor will hold its position. These specifics depend greatly on the type of motor used and careful selection of motor and motor driver are important for applications using this interface.</p></li>
+<li><p>100% power means that the maximum available of power is being applied to the motor. As an example, if the max voltage of a DC brushed motor’s power supply is 12V, then 12V would be supplied to this motor.</p></li>
+<li><p>50% power would mean that half of the available power is being applied to the motor. Using the same example, in this case 6V would be applied to the motor either as a DC constant voltage or via PWM at 50% duty cycle.</p></li>
+<li><p>Negative values will cause the motor to move in the opposite direction as positive values. In the event that motor driver can * only go in one direction, this function should clamp the power applied to 0%.</p></li>
+</ul>
+</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">motor</span><span class="p">.</span><span class="n">power</span><span class="p">(</span><span class="mf">-0.5f</span><span class="p">);</span><span class="w">                       </span><span class="c1">// 50% backward</span>
+<span class="n">motor</span><span class="p">.</span><span class="n">power</span><span class="p">(</span><span class="n">hal</span><span class="o">::</span><span class="n">scale</span><span class="p">{</span><span class="w"> </span><span class="n">adc</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">4095</span><span class="w"> </span><span class="p">});</span><span class="w">  </span><span class="c1">// 0 is -100%, 4095 is 100%</span>
+<span class="n">motor</span><span class="p">.</span><span class="n">power</span><span class="p">(</span><span class="n">hal</span><span class="o">::</span><span class="n">spercent16</span><span class="p">(</span><span class="n">raw</span><span class="p">));</span><span class="w">        </span><span class="c1">// already scaled</span>
+</pre></div>
+</div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>p_source</strong> – - the bytes to copy </p></li>
-<li><p><strong>p_destination</strong> – - where the bytes go </p></li>
-</ul>
-</dd>
-<dt class="field-even">Throws<span class="colon">:</span></dt>
-<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">hal</span><span class="p">::</span><a class="reference internal" href="error.html#_CPPv4N3hal8io_errorE" title="hal::io_error"><span class="n">io_error</span></a></span></span> – - the copy hardware reported a transfer error </p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N3hal13memory_copier4fillEN3mem12scatter_spanI4byteEE4byte">
-<span id="_CPPv3N3hal13memory_copier4fillEN3mem12scatter_spanI4byteEE4byte"></span><span id="_CPPv2N3hal13memory_copier4fillEN3mem12scatter_spanI4byteEE4byte"></span><span id="hal::memory_copier::fill__mem::scatter_span:byte:.byte"></span><span class="target" id="classhal_1_1memory__copier_1a455946cc82b520493c2585aab8d9dfdf"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fill</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">mem</span></span><span class="p"><span class="pre">::</span></span><a class="reference external" href="https://libhal.github.io/api/scatter_span/main/api/scatter_span.html#_CPPv4I0EN3mem12scatter_spanE" title="(in scatter_span)"><span class="n"><span class="pre">scatter_span</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="units.html#_CPPv4N3hal4byteE" title="hal::byte"><span class="n"><span class="pre">byte</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_destination</span></span>, <a class="reference internal" href="units.html#_CPPv4N3hal4byteE" title="hal::byte"><span class="n"><span class="pre">byte</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal13memory_copier4fillEN3mem12scatter_spanI4byteEE4byte" title="Link to this definition">#</a><br /></dt>
-<dd><p>Set every byte of a block of memory to one value. </p>
-<p>Blocks the calling context until every byte is written.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>p_destination</strong> – - the bytes to set </p></li>
-<li><p><strong>p_value</strong> – - the value to set them to </p></li>
-</ul>
-</dd>
-<dt class="field-even">Throws<span class="colon">:</span></dt>
-<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">hal</span><span class="p">::</span><a class="reference internal" href="error.html#_CPPv4N3hal8io_errorE" title="hal::io_error"><span class="n">io_error</span></a></span></span> – - the copy hardware reported a transfer error </p>
+<dd class="field-odd"><p><strong>p_power</strong> – - -100% to 100% power; see <code class="docutils literal notranslate"><a class="reference internal" href="units.html#classhal_1_1spercent"><span class="std std-ref"><span class="pre">hal::spercent</span></span></a></code></p>
 </dd>
 </dl>
 </dd></dl>
 
 </div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal14velocity_motorE">
+<span id="_CPPv3N3hal14velocity_motorE"></span><span id="_CPPv2N3hal14velocity_motorE"></span><span id="hal::velocity_motor"></span><span class="target" id="classhal_1_1velocity__motor"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">velocity_motor</span></span></span><a class="headerlink" href="#_CPPv4N3hal14velocity_motorE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Interface for motors with closed-loop velocity control. </p>
+<p>The motor measures its own velocity and holds the commanded velocity as the load changes. Unlike <code class="docutils literal notranslate"><a class="reference internal" href="servo.html#classhal_1_1velocity__servo"><span class="std std-ref"><span class="pre">hal::velocity_servo</span></span></a></code>, it has no target position: it keeps turning until told otherwise.</p>
+<p>Velocities are whole microdegrees per second (<code class="docutils literal notranslate"><a class="reference internal" href="units.html#namespacehal_1a59d8d81646cd5ddee8d6d2bf29aa4c53"><span class="std std-ref"><span class="pre">hal::microdegrees_per_second</span></span></a></code>). Whole numbers of a larger unit convert exactly, without a cast:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">motor</span><span class="p">.</span><span class="n">velocity</span><span class="p">(</span><span class="mi">120</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">rev</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">min</span><span class="p">);</span><span class="w">    </span><span class="c1">// 720,000,000 µ°/s</span>
+<span class="n">motor</span><span class="p">.</span><span class="n">velocity</span><span class="p">(</span><span class="mi">-90</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">deg</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">s</span><span class="p">);</span><span class="w">      </span><span class="c1">// 90 °/s the other way</span>
+<span class="k">auto</span><span class="w"> </span><span class="n">rpm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hal</span><span class="o">::</span><span class="n">to_rpm</span><span class="p">(</span><span class="n">motor</span><span class="p">.</span><span class="n">status</span><span class="p">().</span><span class="n">velocity</span><span class="p">);</span>
+</pre></div>
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal14velocity_motor6enableEb">
+<span id="_CPPv3N3hal14velocity_motor6enableEb"></span><span id="_CPPv2N3hal14velocity_motor6enableEb"></span><span id="hal::velocity_motor::enable__b"></span><span class="target" id="classhal_1_1velocity__motor_1a9c5c16621b1d10ad8e02a6739e458179"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">enable</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_state</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal14velocity_motor6enableEb" title="Link to this definition">#</a><br /></dt>
+<dd><p>Enable or disable the motor. </p>
+<p>When disabled, the motor stops applying power and coasts. It may enter a low-power braking mode, but does not control its velocity.</p>
+<p>Calling this is not required to control the motor. A motor must be usable directly after construction, so calling <code class="docutils literal notranslate"><span class="pre">enable(true)</span></code> after construction does nothing. <code class="docutils literal notranslate"><span class="pre">enable(true)</span></code> is only needed to re-enable a motor after <code class="docutils literal notranslate"><span class="pre">enable(false)</span></code> was called.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_state</strong> – - true to enable, false to disable </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal14velocity_motor8velocityE23microdegrees_per_second">
+<span id="_CPPv3N3hal14velocity_motor8velocityE23microdegrees_per_second"></span><span id="_CPPv2N3hal14velocity_motor8velocityE23microdegrees_per_second"></span><span id="hal::velocity_motor::velocity__microdegrees_per_second"></span><span class="target" id="classhal_1_1velocity__motor_1a661fd6e33328f8a066afd46a734c9050"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">velocity</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="units.html#_CPPv4N3hal23microdegrees_per_secondE" title="hal::microdegrees_per_second"><span class="n"><span class="pre">microdegrees_per_second</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_velocity</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal14velocity_motor8velocityE23microdegrees_per_second" title="Link to this definition">#</a><br /></dt>
+<dd><p>Turn the motor at a velocity. </p>
+<p>The sign sets the direction. Which way a positive velocity turns depends on how the motor is mounted, so the interface doesn’t define it.</p>
+<p>A velocity beyond <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1velocity__motor_1acbe38fa4f28b28184b0d4861486d91f3"><span class="std std-ref"><span class="pre">velocity_range()</span></span></a><span class="pre">.max</span></code>, in either direction, saturates at it. When motors must keep a ratio, such as the two sides of a differential drive, scale all of their velocities to fit the range before calling this. If only one motor saturates, the ratio changes, and the robot turns differently than asked.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_velocity</strong> – - Target velocity </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal14velocity_motor6statusEv">
+<span id="_CPPv3N3hal14velocity_motor6statusEv"></span><span id="_CPPv2N3hal14velocity_motor6statusEv"></span><span id="hal::velocity_motor::status"></span><span class="target" id="classhal_1_1velocity__motor_1af2264a2e08ac4101bc16b45050dc8b85"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal14velocity_motor8status_tE" title="hal::velocity_motor::status_t"><span class="n"><span class="pre">status_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">status</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal14velocity_motor6statusEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Get the motor’s measured state. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#structhal_1_1velocity__motor_1_1status__t"><span class="std std-ref">status_t</span></a> - the measured velocity </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal14velocity_motor14velocity_rangeEv">
+<span id="_CPPv3N3hal14velocity_motor14velocity_rangeEv"></span><span id="_CPPv2N3hal14velocity_motor14velocity_rangeEv"></span><span id="hal::velocity_motor::velocity_range"></span><span class="target" id="classhal_1_1velocity__motor_1acbe38fa4f28b28184b0d4861486d91f3"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal14velocity_motor7range_tE" title="hal::velocity_motor::range_t"><span class="n"><span class="pre">range_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">velocity_range</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal14velocity_motor14velocity_rangeEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Get the velocity limits of the motor. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#structhal_1_1velocity__motor_1_1range__t"><span class="std std-ref">range_t</span></a> - the largest velocity, in either direction. Larger commands saturate at it. </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal14velocity_motor8status_tE">
+<span id="_CPPv3N3hal14velocity_motor8status_tE"></span><span id="_CPPv2N3hal14velocity_motor8status_tE"></span><span id="hal::velocity_motor::status_t"></span><span class="target" id="structhal_1_1velocity__motor_1_1status__t"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">status_t</span></span></span><a class="headerlink" href="#_CPPv4N3hal14velocity_motor8status_tE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The motor’s measured state. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal14velocity_motor8status_t8velocityE">
+<span id="_CPPv3N3hal14velocity_motor8status_t8velocityE"></span><span id="_CPPv2N3hal14velocity_motor8status_t8velocityE"></span><span id="hal::velocity_motor::status_t::velocity__microdegrees_per_second"></span><span class="target" id="structhal_1_1velocity__motor_1_1status__t_1aa0f650f5b94e6caa7df6531aaf2fe5e9"></span><a class="reference internal" href="units.html#_CPPv4N3hal23microdegrees_per_secondE" title="hal::microdegrees_per_second"><span class="n"><span class="pre">microdegrees_per_second</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">velocity</span></span></span><a class="headerlink" href="#_CPPv4N3hal14velocity_motor8status_t8velocityE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Current velocity. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal14velocity_motor7range_tE">
+<span id="_CPPv3N3hal14velocity_motor7range_tE"></span><span id="_CPPv2N3hal14velocity_motor7range_tE"></span><span id="hal::velocity_motor::range_t"></span><span class="target" id="structhal_1_1velocity__motor_1_1range__t"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">range_t</span></span></span><a class="headerlink" href="#_CPPv4N3hal14velocity_motor7range_tE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The velocity limits of the motor. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal14velocity_motor7range_t3maxE">
+<span id="_CPPv3N3hal14velocity_motor7range_t3maxE"></span><span id="_CPPv2N3hal14velocity_motor7range_t3maxE"></span><span id="hal::velocity_motor::range_t::max__microdegrees_per_second"></span><span class="target" id="structhal_1_1velocity__motor_1_1range__t_1ac8ea0cf23290d394465fc7215f91d88d"></span><a class="reference internal" href="units.html#_CPPv4N3hal23microdegrees_per_secondE" title="hal::microdegrees_per_second"><span class="n"><span class="pre">microdegrees_per_second</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">max</span></span></span><a class="headerlink" href="#_CPPv4N3hal14velocity_motor7range_t3maxE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Maximum velocity in either direction. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
 </dd></dl>
 
 </section>
@@ -838,20 +925,20 @@
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="interrupts.html"
+       href="memory_copier.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">interrupts</p>
+        <p class="prev-next-title">memory copier</p>
       </div>
     </a>
     <a class="right-next"
-       href="motor.html"
+       href="pwm.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">motor</p>
+        <p class="prev-next-title">pwm</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -874,9 +961,23 @@
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal13memory_copierE"><code class="docutils literal notranslate"><span class="pre">hal::memory_copier</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal13memory_copier4copyEN3mem12scatter_spanIK4byteEEN3mem12scatter_spanI4byteEE"><code class="docutils literal notranslate"><span class="pre">copy()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal13memory_copier4fillEN3mem12scatter_spanI4byteEE4byte"><code class="docutils literal notranslate"><span class="pre">fill()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal5motorE"><code class="docutils literal notranslate"><span class="pre">hal::motor</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal5motor5powerE10spercent16"><code class="docutils literal notranslate"><span class="pre">power()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal14velocity_motorE"><code class="docutils literal notranslate"><span class="pre">hal::velocity_motor</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal14velocity_motor6enableEb"><code class="docutils literal notranslate"><span class="pre">enable()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal14velocity_motor8velocityE23microdegrees_per_second"><code class="docutils literal notranslate"><span class="pre">velocity()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal14velocity_motor6statusEv"><code class="docutils literal notranslate"><span class="pre">status()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal14velocity_motor14velocity_rangeEv"><code class="docutils literal notranslate"><span class="pre">velocity_range()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal14velocity_motor8status_tE"><code class="docutils literal notranslate"><span class="pre">hal::velocity_motor::status_t</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal14velocity_motor8status_t8velocityE"><code class="docutils literal notranslate"><span class="pre">velocity</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal14velocity_motor7range_tE"><code class="docutils literal notranslate"><span class="pre">hal::velocity_motor::range_t</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal14velocity_motor7range_t3maxE"><code class="docutils literal notranslate"><span class="pre">max</span></code></a></li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>
@@ -885,7 +986,7 @@
   <div class="sidebar-secondary-item">
 
   <div class="tocsection sourcelink">
-    <a href="_sources/memory_copier.md.txt">
+    <a href="_sources/motor.md.txt">
       <i class="fa-solid fa-file-lines"></i> Show Source
     </a>
   </div>

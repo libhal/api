@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>lock &#8212; libhal  documentation</title>
+    <title>subscription &#8212; libhal  documentation</title>
   
   
   
@@ -41,11 +41,11 @@
     <script src="_static/documentation_options.js?v=5929fcd5"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
-    <script>DOCUMENTATION_OPTIONS.pagename = 'lock';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'subscription';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://libhal.github.io/api/libhal/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '5.0.0-alpha.44';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '5.0.0-alpha.45';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             false;
         </script>
@@ -53,8 +53,8 @@
     <link rel="icon" href="_static/favicon.ico"/>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="memory" href="memory.html" />
-    <link rel="prev" title="lifetime" href="lifetime.html" />
+    <link rel="next" title="waiter" href="waiter.html" />
+    <link rel="prev" title="memory" href="memory.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
@@ -359,8 +359,8 @@
 </li>
 
 
-<li class=" current active">
-  <a class="nav-link dropdown-item nav-internal" href="#" aria-current="page">
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="lock.html">
     lock
   </a>
 </li>
@@ -373,8 +373,8 @@
 </li>
 
 
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="subscription.html">
+<li class=" current active">
+  <a class="nav-link dropdown-item nav-internal" href="#" aria-current="page">
     subscription
   </a>
 </li>
@@ -634,8 +634,8 @@
 </li>
 
 
-<li class="nav-item current active">
-  <a class="nav-link nav-internal" href="#" aria-current="page">
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="lock.html">
     lock
   </a>
 </li>
@@ -648,8 +648,8 @@
 </li>
 
 
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="subscription.html">
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
     subscription
   </a>
 </li>
@@ -758,7 +758,7 @@
         <i class="fa-solid fa-house"></i>
       </a>
     </li>
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">lock</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">subscription</span></li>
   </ul>
 </nav>
 </div>
@@ -775,102 +775,116 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="lock">
-<h1>lock<a class="headerlink" href="#lock" title="Link to this heading">#</a></h1>
-<p>libhal includes the contracts that drivers need to work together, including
-contracts for synchronization, ownership, callbacks, and physical quantities.
-Keeping these supporting types alongside the hardware interfaces gives drivers
-a common vocabulary without requiring a particular operating system or memory
-allocation policy.</p>
-<p>For example, a driver that exposes several resources on one device may need to
-keep a sequence of bus transactions together. A lock prevents another execution
-context from changing the device’s state halfway through that sequence. The
-application supplies the lock implementation, so the same driver can work with
-an RTOS, a host operating system, or a bare-metal program.</p>
-<p><a class="reference internal" href="#_CPPv4N3hal10basic_lockE" title="hal::basic_lock"><code class="docutils literal notranslate"><span class="pre">hal::basic_lock</span></code></a>, <a class="reference internal" href="#_CPPv4N3hal13pollable_lockE" title="hal::pollable_lock"><code class="docutils literal notranslate"><span class="pre">hal::pollable_lock</span></code></a>, and <a class="reference internal" href="#_CPPv4N3hal10timed_lockE" title="hal::timed_lock"><code class="docutils literal notranslate"><span class="pre">hal::timed_lock</span></code></a> provide the standard
-C++ locking operations and can be used with compatible standard lock guards.
-When every user of the resource runs in a single context, pass a
-<a class="reference internal" href="#_CPPv4N3hal10no_op_lockE" title="hal::no_op_lock"><code class="docutils literal notranslate"><span class="pre">hal::no_op_lock</span></code></a>; it satisfies the same interface and performs no locking.</p>
+  <section id="subscription">
+<h1>subscription<a class="headerlink" href="#subscription" title="Link to this heading">#</a></h1>
+<p>An interrupt source can retain a callback long after the registration call
+returns. The registration therefore needs a lifetime of its own: it must end
+before either the callback or the source is destroyed. <a class="reference internal" href="#_CPPv4N3hal12subscriptionE" title="hal::subscription"><code class="docutils literal notranslate"><span class="pre">hal::subscription</span></code></a>
+represents that registration and unregisters the callback when destroyed or
+reset. Storing the returned handle keeps the callback registered; discarding it
+unregisters immediately.</p>
+<p>The handle stores a pointer to the source and a function that unregisters from
+that source. Moving it transfers responsibility for unregistering and leaves
+the old handle empty. The cleanup function must be <code class="docutils literal notranslate"><span class="pre">noexcept</span></code> because it runs
+from the destructor. This gives different callback interfaces the same small,
+move-only handle without allocating a separate registration object.</p>
+<p>The callback APIs using this handle allow one subscriber per source and reject a
+second registration with <a class="reference internal" href="#_CPPv4N3hal17subscription_busyE" title="hal::subscription_busy"><code class="docutils literal notranslate"><span class="pre">hal::subscription_busy</span></code></a>. Reset the existing handle
+before subscribing again. Registration and cleanup happen outside interrupt
+context; the source implementation must make removal safe with respect to its
+interrupt handler.</p>
+<p>In a composite object, declare subscription members after the callbacks and
+state they use, so subscriptions are destroyed first. Register only after that
+state is ready. The source must outlive the handle, and the callback must remain
+alive until the registration ends. These lifetime and source contracts are what
+make automatic cleanup work.</p>
 <dl class="cpp class">
-<dt class="sig sig-object cpp" id="_CPPv4N3hal10basic_lockE">
-<span id="_CPPv3N3hal10basic_lockE"></span><span id="_CPPv2N3hal10basic_lockE"></span><span id="hal::basic_lock"></span><span class="target" id="classhal_1_1basic__lock"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">basic_lock</span></span></span><a class="headerlink" href="#_CPPv4N3hal10basic_lockE" title="Link to this definition">#</a><br /></dt>
-<dd><p>Interface for a basic lock satisfying C++’s BasicLockable trait. </p>
-<p>Implemented by whatever runs more than one context, such as an RTOS, a fiber scheduler, or a host OS, so that drivers and utilities can serialize access to shared hardware without depending on any one of them. Works with <code class="docutils literal notranslate"><span class="pre">std::lock_guard</span></code> and <code class="docutils literal notranslate"><span class="pre">std::unique_lock</span></code>. <code class="docutils literal notranslate"><span class="pre">std::scoped_lock</span></code> works too where the standard library has it, but libc++ built without thread support, as on bare-metal targets, leaves it out.</p>
-<p>A program with a single context passes a <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1no__op__lock"><span class="std std-ref"><span class="pre">hal::no_op_lock</span></span></a></code> where an API asks for one. </p>
-<p>Subclassed by <a class="reference internal" href="#classhal_1_1pollable__lock"><span class="std std-ref">hal::pollable_lock</span></a></p>
-<div class="breathe-sectiondef docutils container">
-<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N3hal10basic_lock4lockEv">
-<span id="_CPPv3N3hal10basic_lock4lockEv"></span><span id="_CPPv2N3hal10basic_lock4lockEv"></span><span id="hal::basic_lock::lock"></span><span class="target" id="classhal_1_1basic__lock_1ada5c77d795d7207e468d7efc8b9cc62b"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">lock</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal10basic_lock4lockEv" title="Link to this definition">#</a><br /></dt>
-<dd><p>Acquire a lock. </p>
-<p>Block the current context until the lock has been acquired. </p>
-</dd></dl>
-
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N3hal10basic_lock6unlockEv">
-<span id="_CPPv3N3hal10basic_lock6unlockEv"></span><span id="_CPPv2N3hal10basic_lock6unlockEv"></span><span id="hal::basic_lock::unlock"></span><span class="target" id="classhal_1_1basic__lock_1adec79f11c98d6f0b392ec1d34886c3e2"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">unlock</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal10basic_lock6unlockEv" title="Link to this definition">#</a><br /></dt>
-<dd><p>Release a lock. </p>
-</dd></dl>
-
+<dt class="sig sig-object cpp" id="_CPPv4N3hal12subscriptionE">
+<span id="_CPPv3N3hal12subscriptionE"></span><span id="_CPPv2N3hal12subscriptionE"></span><span id="hal::subscription"></span><span class="target" id="classhal_1_1subscription"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">subscription</span></span></span><a class="headerlink" href="#_CPPv4N3hal12subscriptionE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Ends a callback registration when destroyed. </p>
+<p>Move-only, two pointers. Every single-subscriber callback API returns this type, so a composite listening to several sources stores plain <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1subscription"><span class="std std-ref"><span class="pre">hal::subscription</span></span></a></code> members. Declare them after the callbacks and state they reach, so they are destroyed first.</p>
+<p>A subscription can be empty: default constructed, moved from, or <a class="reference internal" href="#classhal_1_1subscription_1a96ac77600b2cfb626751e091cd404737"><span class="std std-ref">reset()</span></a>. An empty subscription is registered with nothing. That lets a member be assigned in the constructor body, where the callback can safely start running once everything it uses is set up:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">motor_controller</span><span class="p">(</span><span class="n">hal</span><span class="o">::</span><span class="n">can_interrupt</span><span class="o">&amp;</span><span class="w"> </span><span class="n">p_interrupt</span><span class="w"> </span><span class="p">[[</span><span class="na">clang</span><span class="p">::</span><span class="na">lifetimebound</span><span class="p">]])</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="n">configure</span><span class="p">();</span><span class="w">  </span><span class="c1">// whatever the callback relies on</span>
+<span class="w">  </span><span class="n">m_subscription</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p_interrupt</span><span class="p">.</span><span class="n">on_receive</span><span class="p">(</span><span class="o">*</span><span class="k">this</span><span class="p">,</span><span class="w"> </span><span class="n">filter</span><span class="p">);</span><span class="w">  </span><span class="c1">// subscribe last</span>
+<span class="p">}</span>
+</pre></div>
 </div>
-</dd></dl>
-
-<dl class="cpp class">
-<dt class="sig sig-object cpp" id="_CPPv4N3hal10no_op_lockE">
-<span id="_CPPv3N3hal10no_op_lockE"></span><span id="_CPPv2N3hal10no_op_lockE"></span><span id="hal::no_op_lock"></span><span class="target" id="classhal_1_1no__op__lock"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">no_op_lock</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4N3hal10timed_lockE" title="hal::timed_lock"><span class="n"><span class="pre">timed_lock</span></span></a><a class="headerlink" href="#_CPPv4N3hal10no_op_lockE" title="Link to this definition">#</a><br /></dt>
-<dd><p>A lock that doesn’t lock, for code that runs in one context. </p>
-<p>Every operation returns at once, and <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1pollable__lock_1a12547f81a0b40ceab81b7f01a0cd93a8"><span class="std std-ref"><span class="pre">try_lock()</span></span></a></code> and <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1timed__lock_1aff1f51834fa4b8856b647a684e23a779"><span class="std std-ref"><span class="pre">try_lock_for()</span></span></a></code> always succeed. Pass it to an API that takes a lock when everything that uses the locked resource runs in one context: one thread, with no interrupt or other thread touching that resource.</p>
-<p>It provides no mutual exclusion. Shared between threads, or between a thread and an interrupt, it lets both use the resource at the same time.</p>
-<p>It has no state, so one can serve any number of resources. </p>
-</dd></dl>
-
-<dl class="cpp class">
-<dt class="sig sig-object cpp" id="_CPPv4N3hal13pollable_lockE">
-<span id="_CPPv3N3hal13pollable_lockE"></span><span id="_CPPv2N3hal13pollable_lockE"></span><span id="hal::pollable_lock"></span><span class="target" id="classhal_1_1pollable__lock"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pollable_lock</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4N3hal10basic_lockE" title="hal::basic_lock"><span class="n"><span class="pre">basic_lock</span></span></a><a class="headerlink" href="#_CPPv4N3hal13pollable_lockE" title="Link to this definition">#</a><br /></dt>
-<dd><p>Interface for a lock satisfying C++’s Lockable trait. </p>
-<p>Subclassed by <a class="reference internal" href="#classhal_1_1timed__lock"><span class="std std-ref">hal::timed_lock</span></a></p>
+<p>To subscribe to the same source again, <a class="reference internal" href="#classhal_1_1subscription_1a96ac77600b2cfb626751e091cd404737"><span class="std std-ref">reset()</span></a> first. Assignment evaluates its right side first, which subscribes while the old subscription still holds the source’s only slot and throws <a class="reference internal" href="#structhal_1_1subscription__busy"><span class="std std-ref">hal::subscription_busy</span></a>.</p>
+<p>Never assign, <a class="reference internal" href="#classhal_1_1subscription_1a96ac77600b2cfb626751e091cd404737"><span class="std std-ref">reset()</span></a> or destroy a subscription from an interrupt service routine: each of them unregisters a callback.</p>
+<p>A source creates one with make&lt;Unsubscribe&gt;(source), where Unsubscribe is a constant callable (member function pointer or captureless lambda) invoked as Unsubscribe(source). It must be noexcept: it runs from a destructor. </p>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
 <dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N3hal13pollable_lock8try_lockEv">
-<span id="_CPPv3N3hal13pollable_lock8try_lockEv"></span><span id="_CPPv2N3hal13pollable_lock8try_lockEv"></span><span id="hal::pollable_lock::try_lock"></span><span class="target" id="classhal_1_1pollable__lock_1a12547f81a0b40ceab81b7f01a0cd93a8"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">try_lock</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal13pollable_lock8try_lockEv" title="Link to this definition">#</a><br /></dt>
-<dd><p>Attempt to acquire a lock. </p>
-<p>This call will not block the current context.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>true - if the lock has been acquired </p>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>false - if the lock could not be acquired </p>
-</dd>
-</dl>
+<dt class="sig sig-object cpp" id="_CPPv4N3hal12subscription12subscriptionEv">
+<span id="_CPPv3N3hal12subscription12subscriptionEv"></span><span id="_CPPv2N3hal12subscription12subscriptionEv"></span><span id="hal::subscription::subscriptionCE"></span><span class="target" id="classhal_1_1subscription_1a84f0a17425bfa9d09693ac76cf32279d"></span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">subscription</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">default</span></span><a class="headerlink" href="#_CPPv4N3hal12subscription12subscriptionEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Create an empty subscription, registered with nothing. </p>
 </dd></dl>
 
-</div>
-</dd></dl>
-
-<dl class="cpp class">
-<dt class="sig sig-object cpp" id="_CPPv4N3hal10timed_lockE">
-<span id="_CPPv3N3hal10timed_lockE"></span><span id="_CPPv2N3hal10timed_lockE"></span><span id="hal::timed_lock"></span><span class="target" id="classhal_1_1timed__lock"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">timed_lock</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4N3hal13pollable_lockE" title="hal::pollable_lock"><span class="n"><span class="pre">pollable_lock</span></span></a><a class="headerlink" href="#_CPPv4N3hal10timed_lockE" title="Link to this definition">#</a><br /></dt>
-<dd><p>Interface for a timed lock satisfying C++’s TimedLockable trait. </p>
-<p>Subclassed by <a class="reference internal" href="#classhal_1_1no__op__lock"><span class="std std-ref">hal::no_op_lock</span></a></p>
-<div class="breathe-sectiondef docutils container">
-<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
 <dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N3hal10timed_lock12try_lock_forE13time_duration">
-<span id="_CPPv3N3hal10timed_lock12try_lock_forE13time_duration"></span><span id="_CPPv2N3hal10timed_lock12try_lock_forE13time_duration"></span><span id="hal::timed_lock::try_lock_for__time_duration"></span><span class="target" id="classhal_1_1timed__lock_1aff1f51834fa4b8856b647a684e23a779"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">try_lock_for</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="units.html#_CPPv4N3hal13time_durationE" title="hal::time_duration"><span class="n"><span class="pre">time_duration</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_duration</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal10timed_lock12try_lock_forE13time_duration" title="Link to this definition">#</a><br /></dt>
-<dd><p>Attempt to acquire a lock, waiting up to a duration of time. </p>
-<p>Blocks the current context until the lock is acquired or <code class="docutils literal notranslate"><span class="pre">p_duration</span></code> has passed, whichever comes first.</p>
+<dt class="sig sig-object cpp" id="_CPPv4N3hal12subscription12subscriptionERR12subscription">
+<span id="_CPPv3N3hal12subscription12subscriptionERR12subscription"></span><span id="_CPPv2N3hal12subscription12subscriptionERR12subscription"></span><span id="hal::subscription::subscription__subscriptionRR"></span><span class="target" id="classhal_1_1subscription_1a85d98f95b28903cd75dda5a4f172d2f8"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">subscription</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hal12subscription12subscriptionERR12subscription" title="hal::subscription::subscription"><span class="n"><span class="pre">subscription</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_other</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hal12subscription12subscriptionERR12subscription" title="Link to this definition">#</a><br /></dt>
+<dd><p>Take over another subscription. </p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>p_duration</strong> – - how long to wait for the lock. The wait is never shorter than requested: an implementation whose timing is coarser than the duration rounds it up to its next unit. For example, a lock timed in whole milliseconds waits 3 ms when given 2.5 ms. </p>
+<dd class="field-odd"><p><strong>p_other</strong> – - subscription that is left empty </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal12subscriptionaSERR12subscription">
+<span id="_CPPv3N3hal12subscriptionaSERR12subscription"></span><span id="_CPPv2N3hal12subscriptionaSERR12subscription"></span><span id="hal::subscription::assign-operator__subscriptionRR"></span><span class="target" id="classhal_1_1subscription_1a4e03a33aa968fe5588f94bdf6d17a84b"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal12subscriptionE" title="hal::subscription"><span class="n"><span class="pre">subscription</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">=</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hal12subscriptionE" title="hal::subscription"><span class="n"><span class="pre">subscription</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_other</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hal12subscriptionaSERR12subscription" title="Link to this definition">#</a><br /></dt>
+<dd><p>End this subscription, then take over another one. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_other</strong> – - subscription that is left empty </p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>true - if the lock was acquired in the time provided. </p>
+<dd class="field-even"><p>subscription&amp; - this subscription </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal12subscriptionD0Ev">
+<span id="_CPPv3N3hal12subscriptionD0Ev"></span><span id="_CPPv2N3hal12subscriptionD0Ev"></span><span id="hal::subscription::~subscription"></span><span class="target" id="classhal_1_1subscription_1ac39ffce60f804b5d208c717742f459ff"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">~subscription</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal12subscriptionD0Ev" title="Link to this definition">#</a><br /></dt>
+<dd><p>Unregister the callback from its source. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal12subscription5resetEv">
+<span id="_CPPv3N3hal12subscription5resetEv"></span><span id="_CPPv2N3hal12subscription5resetEv"></span><span id="hal::subscription::reset"></span><span class="target" id="classhal_1_1subscription_1a96ac77600b2cfb626751e091cd404737"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">reset</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hal12subscription5resetEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Unregister the callback from its source, leaving this subscription empty. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK3hal12subscriptioncvbEv">
+<span id="_CPPv3NK3hal12subscriptioncvbEv"></span><span id="_CPPv2NK3hal12subscriptioncvbEv"></span><span id="hal::subscription::castto-b-operatorC"></span><span class="target" id="classhal_1_1subscription_1a6449ef1b181b25f9405d8b9ffd4b65f7"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">explicit</span></span><span class="w"> </span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="w"> </span><span class="kt"><span class="pre">bool</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4NK3hal12subscriptioncvbEv" title="Link to this definition">#</a><br /></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>true - if this subscription is registered with a source </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-functions">Public Static Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4I_Da0EN3hal12subscription4makeE12subscriptionR6Source">
+<span id="_CPPv3I_Da0EN3hal12subscription4makeER6Source"></span><span id="_CPPv2I_Da0EN3hal12subscription4makeER6Source"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">auto</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Unsubscribe</span></span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Source</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="classhal_1_1subscription_1af421f24a1bcec448efb02b9286cc107b"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal12subscriptionE" title="hal::subscription"><span class="n"><span class="pre">subscription</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">make</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4I_Da0EN3hal12subscription4makeE12subscriptionR6Source" title="hal::subscription::make::Source"><span class="n"><span class="pre">Source</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_source</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4I_Da0EN3hal12subscription4makeE12subscriptionR6Source" title="Link to this definition">#</a><br /></dt>
+<dd><p>Create a subscription that calls Unsubscribe(p_source) when it ends. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Template Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>Unsubscribe</strong> – - noexcept callable invoked as Unsubscribe(source) </p>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>p_source</strong> – - the callback source this subscription belongs to </p>
 </dd>
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>false - if the lock was not acquired in the time provided. </p>
+<dd class="field-odd"><p>subscription - the new registration handle </p>
 </dd>
 </dl>
 </dd></dl>
@@ -878,37 +892,34 @@ When every user of the resource runs in a single context, pass a
 </div>
 </dd></dl>
 
-<dl class="cpp concept">
-<dt class="sig sig-object cpp" id="_CPPv4I0EN3hal14basic_lockableE">
-<span id="_CPPv3I0EN3hal14basic_lockableE"></span><span id="_CPPv2I0EN3hal14basic_lockableE"></span><span class="target" id="concepthal_1_1basic__lockable"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Lock</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="k"><span class="pre">concept</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">basic_lockable</span></span></span><a class="headerlink" href="#_CPPv4I0EN3hal14basic_lockableE" title="Link to this definition">#</a><br /></dt>
-<dd><p>concept for basic_lockable </p>
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal17subscription_busyE">
+<span id="_CPPv3N3hal17subscription_busyE"></span><span id="_CPPv2N3hal17subscription_busyE"></span><span id="hal::subscription_busy"></span><span class="target" id="structhal_1_1subscription__busy"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">subscription_busy</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="error.html#_CPPv4N3hal9exceptionE" title="hal::exception"><span class="n"><span class="pre">exception</span></span></a><a class="headerlink" href="#_CPPv4N3hal17subscription_busyE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Thrown when subscribing to a source that already has a subscriber. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal17subscription_busy17subscription_busyEPKv">
+<span id="_CPPv3N3hal17subscription_busy17subscription_busyEPKv"></span><span id="_CPPv2N3hal17subscription_busy17subscription_busyEPKv"></span><span id="hal::subscription_busy::subscription_busy__voidCP"></span><span class="target" id="structhal_1_1subscription__busy_1aac7e7d2ef91bfd09418fd87955a370b3"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">explicit</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">subscription_busy</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">p_instance</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal17subscription_busy17subscription_busyEPKv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Construct a new <a class="reference internal" href="#structhal_1_1subscription__busy"><span class="std std-ref">subscription_busy</span></a> exception. </p>
 <dl class="field-list simple">
-<dt class="field-odd">tparam Lock<span class="colon">:</span></dt>
-<dd class="field-odd"><p>- lock type </p>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_instance</strong> – - the driver that already has a subscriber </p>
 </dd>
 </dl>
 </dd></dl>
 
-<dl class="cpp concept">
-<dt class="sig sig-object cpp" id="_CPPv4I0EN3hal8lockableE">
-<span id="_CPPv3I0EN3hal8lockableE"></span><span id="_CPPv2I0EN3hal8lockableE"></span><span class="target" id="concepthal_1_1lockable"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Lock</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="k"><span class="pre">concept</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">lockable</span></span></span><a class="headerlink" href="#_CPPv4I0EN3hal8lockableE" title="Link to this definition">#</a><br /></dt>
-<dd><p>concept for lockable which extends basic_lockable </p>
-<dl class="field-list simple">
-<dt class="field-odd">tparam Lock<span class="colon">:</span></dt>
-<dd class="field-odd"><p>- lock type </p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK3hal17subscription_busy4whatEv">
+<span id="_CPPv3NK3hal17subscription_busy4whatEv"></span><span id="_CPPv2NK3hal17subscription_busy4whatEv"></span><span id="hal::subscription_busy::whatC"></span><span class="target" id="structhal_1_1subscription__busy_1acc64b896b3a2659b47f2adb38013f73d"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">what</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><span class="w"> </span><span class="k"><span class="pre">final</span></span><a class="headerlink" href="#_CPPv4NK3hal17subscription_busy4whatEv" title="Link to this definition">#</a><br /></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>char const* - “hal::subscription_busy” </p>
 </dd>
 </dl>
 </dd></dl>
 
-<dl class="cpp concept">
-<dt class="sig sig-object cpp" id="_CPPv4I0EN3hal14timed_lockableE">
-<span id="_CPPv3I0EN3hal14timed_lockableE"></span><span id="_CPPv2I0EN3hal14timed_lockableE"></span><span class="target" id="concepthal_1_1timed__lockable"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Lock</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="k"><span class="pre">concept</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">timed_lockable</span></span></span><a class="headerlink" href="#_CPPv4I0EN3hal14timed_lockableE" title="Link to this definition">#</a><br /></dt>
-<dd><p>concept for timed_lockable which extends lockable </p>
-<dl class="field-list simple">
-<dt class="field-odd">tparam Lock<span class="colon">:</span></dt>
-<dd class="field-odd"><p>- lock type </p>
-</dd>
-</dl>
+</div>
 </dd></dl>
 
 </section>
@@ -924,20 +935,20 @@ When every user of the resource runs in a single context, pass a
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="lifetime.html"
+       href="memory.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">lifetime</p>
+        <p class="prev-next-title">memory</p>
       </div>
     </a>
     <a class="right-next"
-       href="memory.html"
+       href="waiter.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">memory</p>
+        <p class="prev-next-title">waiter</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -960,30 +971,28 @@ When every user of the resource runs in a single context, pass a
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal10basic_lockE"><code class="docutils literal notranslate"><span class="pre">hal::basic_lock</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal10basic_lock4lockEv"><code class="docutils literal notranslate"><span class="pre">lock()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal10basic_lock6unlockEv"><code class="docutils literal notranslate"><span class="pre">unlock()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal12subscriptionE"><code class="docutils literal notranslate"><span class="pre">hal::subscription</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal12subscription12subscriptionEv"><code class="docutils literal notranslate"><span class="pre">subscription()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal12subscription12subscriptionERR12subscription"><code class="docutils literal notranslate"><span class="pre">subscription()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal12subscriptionaSERR12subscription"><code class="docutils literal notranslate"><span class="pre">operator=()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal12subscriptionD0Ev"><code class="docutils literal notranslate"><span class="pre">~subscription()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal12subscription5resetEv"><code class="docutils literal notranslate"><span class="pre">reset()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hal12subscriptioncvbEv"><code class="docutils literal notranslate"><span class="pre">operator</span> <span class="pre">bool()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I_Da0EN3hal12subscription4makeE12subscriptionR6Source"><code class="docutils literal notranslate"><span class="pre">make()</span></code></a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal10no_op_lockE"><code class="docutils literal notranslate"><span class="pre">hal::no_op_lock</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal13pollable_lockE"><code class="docutils literal notranslate"><span class="pre">hal::pollable_lock</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal13pollable_lock8try_lockEv"><code class="docutils literal notranslate"><span class="pre">try_lock()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal17subscription_busyE"><code class="docutils literal notranslate"><span class="pre">hal::subscription_busy</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal17subscription_busy17subscription_busyEPKv"><code class="docutils literal notranslate"><span class="pre">subscription_busy()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hal17subscription_busy4whatEv"><code class="docutils literal notranslate"><span class="pre">what()</span></code></a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal10timed_lockE"><code class="docutils literal notranslate"><span class="pre">hal::timed_lock</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal10timed_lock12try_lock_forE13time_duration"><code class="docutils literal notranslate"><span class="pre">try_lock_for()</span></code></a></li>
-</ul>
-</li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I0EN3hal14basic_lockableE"><code class="docutils literal notranslate"><span class="pre">basic_lockable</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I0EN3hal8lockableE"><code class="docutils literal notranslate"><span class="pre">lockable</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I0EN3hal14timed_lockableE"><code class="docutils literal notranslate"><span class="pre">timed_lockable</span></code></a></li>
 </ul>
   </nav></div>
 
   <div class="sidebar-secondary-item">
 
   <div class="tocsection sourcelink">
-    <a href="_sources/lock.md.txt">
+    <a href="_sources/subscription.md.txt">
       <i class="fa-solid fa-file-lines"></i> Show Source
     </a>
   </div>
