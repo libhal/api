@@ -1,0 +1,278 @@
+API changes
+===========
+
+The newest commits that changed the public API, newest first.
+
+Make scatter\_span from elements or one object (#29)
+----------------------------------------------------
+
+Commit `3bdfe0d <https://github.com/libhal/scatter_span/commit/3bdfe0db857f74d373d8745cd83e65915dbb1746>`__, 2026-12-24
+
+Changed
+^^^^^^^
+
+- function :cpp:any:`mem::scatter_span::scatter_span`
+
+  .. code-block:: diff
+
+     + constexpr constexpr scatter_span(std::initializer_list<std::remove_const_t<T>> p_elements, std::span<T>&& p_chunk = {})
+     + template<typename U> requires std::same_as<std::remove_const_t<U>, std::remove_const_t<T>> and std::convertible_to<U*, T*> constexpr constexpr scatter_span(U& p_element, std::span<T>&& p_chunk = {})
+
+
+Add scatter\_span::empty() (#25)
+--------------------------------
+
+Commit `d03375a <https://github.com/libhal/scatter_span/commit/d03375aaeb1c1230f3970031ed2e31ba910e65b0>`__, 2026-11-11
+
+Added
+^^^^^
+
+- function :cpp:any:`mem::scatter_span::empty`
+
+
+Iterate scatter\_span by element, and by chunk with spans() (#23)
+-----------------------------------------------------------------
+
+Commit `e187cf9 <https://github.com/libhal/scatter_span/commit/e187cf9b64d185e5aca71b8541203412cef470be>`__, 2026-11-02
+
+Added
+^^^^^
+
+- function :cpp:any:`mem::scatter_span::span_begin`
+- function :cpp:any:`mem::scatter_span::span_end`
+- function :cpp:any:`mem::scatter_span::spans`
+- class :cpp:any:`mem::scatter_span_chunk_iterator`
+- class :cpp:any:`mem::scatter_span_chunks`
+- typedef :cpp:any:`mem::scatter_span_iterator::iterator_concept`
+- function :cpp:any:`mem::scatter_span_iterator::scatter_span_iterator`
+
+Changed
+^^^^^^^
+
+- function ``mem::scatter_span_iterator::operator*``
+
+  .. code-block:: diff
+
+     - constexpr value_type operator*() const
+     + constexpr T& operator*() const
+
+- function ``mem::scatter_span_iterator::operator->``
+
+  .. code-block:: diff
+
+     - constexpr auto operator->() const
+     + constexpr T* operator->() const
+
+- typedef :cpp:any:`mem::scatter_span_iterator::pointer`
+
+  .. code-block:: diff
+
+     - using pointer = value_type*
+     + using pointer = T*
+
+- typedef :cpp:any:`mem::scatter_span_iterator::reference`
+
+  .. code-block:: diff
+
+     - using reference = value_type&
+     + using reference = T&
+
+- typedef :cpp:any:`mem::scatter_span_iterator::value_type`
+
+  .. code-block:: diff
+
+     - using value_type = std::span<T>
+     + using value_type = std::remove_cv_t<T>
+
+Removed
+^^^^^^^
+
+- function ``mem::scatter_span_iterator::get``
+- function ``mem::scatter_span_iterator::operator!=``
+- function ``mem::scatter_span_iterator::operator+``
+- function ``mem::scatter_span_iterator::operator-``
+- function ``mem::scatter_span_iterator::operator--``
+
+
+Add for\_each\_run() to walk two scatter spans together (#19)
+-------------------------------------------------------------
+
+Commit `d059f3d <https://github.com/libhal/scatter_span/commit/d059f3d990774b0340434ee7cd25f4edc6da598b>`__, 2026-10-26
+
+Added
+^^^^^
+
+- function :cpp:any:`mem::for_each_run`
+
+
+Fix const-ness (#16)
+--------------------
+
+Commit `911463a <https://github.com/libhal/scatter_span/commit/911463a9ca59aa7738b9e6de5caf41fd72ea3910>`__, 2026-07-12
+
+Changed
+^^^^^^^
+
+- variable :cpp:any:`mem::scatter_span::m_spans`
+
+  .. code-block:: diff
+
+     - std::span<std::span<T const> const> m_spans
+     + std::span<std::span<T> const> m_spans
+
+- function :cpp:any:`mem::scatter_span::scatter_span`
+
+  .. code-block:: diff
+
+     - constexpr constexpr scatter_span(position_data p_pos, std::span<std::span<T const> const> p_spans)
+     - constexpr constexpr scatter_span(std::initializer_list<std::span<T const>> p_spans)
+     - constexpr constexpr scatter_span(std::span<std::span<T const> const> p_spans)
+     + constexpr constexpr scatter_span(position_data p_pos, std::span<std::span<T> const> p_spans)
+     + constexpr constexpr scatter_span(std::initializer_list<std::span<T>> p_spans)
+     + constexpr constexpr scatter_span(std::span<std::span<T> const> p_spans)
+
+- class :cpp:any:`mem::scatter_span_iterator`
+
+  .. code-block:: diff
+
+     - template<typename T> struct scatter_span_iterator
+     + template<typename T> class scatter_span_iterator
+
+- typedef :cpp:any:`mem::scatter_span_iterator::pointer`
+
+  .. code-block:: diff
+
+     - using pointer = value_type const*
+     + using pointer = value_type*
+
+- typedef :cpp:any:`mem::scatter_span_iterator::reference`
+
+  .. code-block:: diff
+
+     - using reference = value_type const&
+     + using reference = value_type&
+
+- typedef :cpp:any:`mem::scatter_span_iterator::value_type`
+
+  .. code-block:: diff
+
+     - using value_type = std::span<T const>
+     + using value_type = std::span<T>
+
+Removed
+^^^^^^^
+
+- variable ``mem::scatter_span_iterator::m_index``
+- variable ``mem::scatter_span_iterator::m_scatter_span``
+- function ``mem::scatter_span_iterator::scatter_span_iterator``
+
+
+Fix single span support & simplify iterator (#10)
+-------------------------------------------------
+
+Commit `e3b6ce8 <https://github.com/libhal/scatter_span/commit/e3b6ce84d725fdb3b35892b35fa7ca10b1da34e6>`__, 2026-07-12
+
+Added
+^^^^^
+
+- function :cpp:any:`mem::scatter_span_iterator::get`
+- variable :cpp:any:`mem::scatter_span_iterator::m_index`
+- variable :cpp:any:`mem::scatter_span_iterator::m_scatter_span`
+
+Changed
+^^^^^^^
+
+- function :cpp:any:`mem::scatter_span::begin`
+
+  .. code-block:: diff
+
+     + constexpr scatter_span_iterator<T> begin() const = delete
+
+- function :cpp:any:`mem::scatter_span::end`
+
+  .. code-block:: diff
+
+     + constexpr scatter_span_iterator<T> end() const = delete
+
+- function :cpp:any:`mem::scatter_span::scatter_span`
+
+  .. code-block:: diff
+
+     + constexpr constexpr scatter_span()
+
+- function :cpp:any:`mem::scatter_span::sub_scatter_span`
+
+  .. code-block:: diff
+
+     + constexpr scatter_span<T> sub_scatter_span(sub_scatter_span_args p_args) = delete
+
+- function ``mem::scatter_span_iterator::operator*``
+
+  .. code-block:: diff
+
+     - constexpr reference operator*() const
+     + constexpr value_type operator*() const
+
+- function ``mem::scatter_span_iterator::operator->``
+
+  .. code-block:: diff
+
+     - constexpr pointer operator->() const
+     + constexpr auto operator->() const
+
+- function :cpp:any:`mem::scatter_span_iterator::scatter_span_iterator`
+
+  .. code-block:: diff
+
+     - explicit constexpr constexpr scatter_span_iterator(scatter_span<T> const& p_ssp, pointer p_ptr)
+     + explicit constexpr constexpr scatter_span_iterator(scatter_span<T> const& p_ssp, size_t p_initial_index)
+
+Removed
+^^^^^^^
+
+- variable ``mem::scatter_span_iterator::m_ptr``
+- variable ``mem::scatter_span_iterator::m_ssp``
+- variable ``mem::scatter_span_iterator::m_subspan_cache``
+- function ``mem::scatter_span_iterator::update_cache``
+
+
+Added scatter\_span functionality (#3)
+--------------------------------------
+
+Commit `70f4669 <https://github.com/libhal/scatter_span/commit/70f46691930bee9f99b736906c54ae572677aef2>`__, 2026-07-04
+
+Added
+^^^^^
+
+- function :cpp:any:`mem::scatter_array::scatter_array`
+- function :cpp:any:`mem::scatter_span::begin`
+- function :cpp:any:`mem::scatter_span::end`
+- function :cpp:any:`mem::scatter_span::length`
+- variable :cpp:any:`mem::scatter_span::m_final_len`
+- variable :cpp:any:`mem::scatter_span::m_spans`
+- variable :cpp:any:`mem::scatter_span::m_start_pos`
+- struct :cpp:any:`mem::scatter_span::position_data`
+- function :cpp:any:`mem::scatter_span::scatter_span`
+- function :cpp:any:`mem::scatter_span::sub_scatter_span`
+- struct :cpp:any:`mem::scatter_span::sub_scatter_span_args`
+- struct :cpp:any:`mem::scatter_span_iterator`
+- concept :cpp:any:`mem::spanable`
+
+Changed
+^^^^^^^
+
+- class :cpp:any:`mem::scatter_array`
+
+  .. code-block:: diff
+
+     - template<typename T, size_t N> class scatter_array
+     + template<spanable First, spanable... Spans> requires ( std::same_as<typename decltype(std::span(std::declval<First&>()))::value_type, typename decltype(std::span(std::declval<Spans&>()))::value_type>&& ...) scatter_array(First& p_first, Spans&&... p_spans)
+     + template<typename T, size_t N> class scatter_array : public mem::scatter_span<T>
+
+- class :cpp:any:`mem::scatter_span`
+
+  .. code-block:: diff
+
+     - class scatter_span
+     + template<typename T> class scatter_span
+
