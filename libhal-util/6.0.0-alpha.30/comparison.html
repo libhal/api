@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>inert drivers &#8212; libhal-util  documentation</title>
+    <title>Comparisons &#8212; libhal-util  documentation</title>
   
   
   
@@ -41,11 +41,11 @@
     <script src="_static/documentation_options.js?v=5929fcd5"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
-    <script>DOCUMENTATION_OPTIONS.pagename = 'inert';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'comparison';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://libhal.github.io/api/libhal-util/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.0.0-alpha.29';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.0.0-alpha.30';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             false;
         </script>
@@ -53,8 +53,8 @@
     <link rel="icon" href="_static/favicon.ico"/>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="interrupts" href="interrupts.html" />
-    <link rel="prev" title="i2c" href="i2c.html" />
+    <link rel="next" title="enum" href="enum.html" />
+    <link rel="prev" title="busy scope" href="busy_scope.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
@@ -261,8 +261,8 @@
 </li>
 
 
-<li class="nav-item current active">
-  <a class="nav-link nav-internal" href="#" aria-current="page">
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="inert.html">
     inert drivers
   </a>
 </li>
@@ -338,8 +338,8 @@
 </li>
 
 
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="comparison.html">
+<li class=" current active">
+  <a class="nav-link dropdown-item nav-internal" href="#" aria-current="page">
     Comparisons
   </a>
 </li>
@@ -508,8 +508,8 @@
 </li>
 
 
-<li class="nav-item current active">
-  <a class="nav-link nav-internal" href="#" aria-current="page">
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="inert.html">
     inert drivers
   </a>
 </li>
@@ -578,8 +578,8 @@
 </li>
 
 
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="comparison.html">
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
     Comparisons
   </a>
 </li>
@@ -688,7 +688,7 @@
         <i class="fa-solid fa-house"></i>
       </a>
     </li>
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">inert drivers</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Comparisons</span></li>
   </ul>
 </nav>
 </div>
@@ -705,64 +705,110 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="inert-drivers">
-<h1>inert drivers<a class="headerlink" href="#inert-drivers" title="Link to this heading">#</a></h1>
-<p>Implementations of libhal interfaces that do nothing and return fixed values.
-They stand in for hardware an application doesn’t have, such as a board without
-a sensor, and make placeholders in demos and resource lists.</p>
-<dl class="cpp class">
-<dt class="sig sig-object cpp" id="_CPPv4N3hal11inert_adc16E">
-<span id="_CPPv3N3hal11inert_adc16E"></span><span id="_CPPv2N3hal11inert_adc16E"></span><span id="hal::inert_adc16"></span><span class="target" id="classhal_1_1inert__adc16"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">inert_adc16</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference external" href="https://libhal.github.io/api/libhal/main/analog.html#_CPPv4N3hal5adc16E" title="(in libhal)"><span class="n"><span class="pre">adc16</span></span></a><a class="headerlink" href="#_CPPv4N3hal11inert_adc16E" title="Link to this definition">#</a><br /></dt>
-<dd><p>A <a class="reference external" href="https://libhal.github.io/api/libhal/main/analog.html#_CPPv4N3hal5adc16E" title="(in libhal)"><code class="docutils literal notranslate"><span class="pre">hal::adc16</span></code></a> that always reads the same value. </p>
-<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">hal</span><span class="o">::</span><span class="n">inert_adc16</span><span class="w"> </span><span class="nf">battery</span><span class="p">(</span><span class="mh">0x8000</span><span class="p">);</span><span class="w">  </span><span class="c1">// always reads half of full scale</span>
-</pre></div>
-</div>
-<div class="breathe-sectiondef docutils container">
-<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+  <section id="comparisons">
+<h1>Comparisons<a class="headerlink" href="#comparisons" title="Link to this heading">#</a></h1>
 <dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N3hal11inert_adc1611inert_adc16EN3hal3u16E">
-<span id="_CPPv3N3hal11inert_adc1611inert_adc16EN3hal3u16E"></span><span id="_CPPv2N3hal11inert_adc1611inert_adc16EN3hal3u16E"></span><span id="hal::inert_adc16::inert_adc16__hal::u16CE"></span><span class="target" id="classhal_1_1inert__adc16_1a52d55610ea241f4fe22ff2736b278ed2"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">explicit</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">inert_adc16</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference external" href="https://libhal.github.io/api/libhal/main/units.html#_CPPv4N3hal3u16E" title="(in libhal)"><span class="n"><span class="pre">u16</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal11inert_adc1611inert_adc16EN3hal3u16E" title="Link to this definition">#</a><br /></dt>
-<dd><p>Read a fixed value. </p>
+<dt class="sig sig-object cpp" id="_CPPv4I0_NSt6size_tEEeqbRKNSt5arrayI1T4sizeEERKNSt4spanI1TEE">
+<span id="_CPPv3I0_NSt6size_tEEeqRKNSt5arrayI1T4sizeEERKNSt4spanI1TEE"></span><span id="_CPPv2I0_NSt6size_tEEeqRKNSt5arrayI1T4sizeEERKNSt4spanI1TEE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">T</span></span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">size</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="group__Comparison_1ga98dfcfa7fa3d5b92388ad215bb6b33c1"></span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">==</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">array</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I0_NSt6size_tEEeqbRKNSt5arrayI1T4sizeEERKNSt4spanI1TEE" title="operator==::T"><span class="n"><span class="pre">T</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I0_NSt6size_tEEeqbRKNSt5arrayI1T4sizeEERKNSt4spanI1TEE" title="operator==::size"><span class="n"><span class="pre">size</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_array</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">span</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I0_NSt6size_tEEeqbRKNSt5arrayI1T4sizeEERKNSt4spanI1TEE" title="operator==::T"><span class="n"><span class="pre">T</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_span</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4I0_NSt6size_tEEeqbRKNSt5arrayI1T4sizeEERKNSt4spanI1TEE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Provides <code class="docutils literal notranslate"><span class="pre">operator==</span></code> between arrays and spans. </p>
 <dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>p_value</strong> – - what <a class="reference external" href="https://libhal.github.io/api/libhal/main/analog.html#_CPPv4N3hal5adc164readEv" title="(in libhal)"><code class="docutils literal notranslate"><span class="pre">read()</span></code></a> returns, 0 to 65,535 </p>
+<dt class="field-odd">Template Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>T</strong> – - element type of array &amp; span </p></li>
+<li><p><strong>size</strong> – - compile time size of the array </p></li>
+</ul>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>p_array</strong> – - array object </p></li>
+<li><p><strong>p_span</strong> – - span object </p></li>
+</ul>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>true - if the two are equal in length and contents </p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>false - if the two are not equal to length or by contents </p>
 </dd>
 </dl>
 </dd></dl>
 
-</div>
-</dd></dl>
-
-<dl class="cpp class">
-<dt class="sig sig-object cpp" id="_CPPv4N3hal11inert_adc24E">
-<span id="_CPPv3N3hal11inert_adc24E"></span><span id="_CPPv2N3hal11inert_adc24E"></span><span id="hal::inert_adc24"></span><span class="target" id="classhal_1_1inert__adc24"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">inert_adc24</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference external" href="https://libhal.github.io/api/libhal/main/analog.html#_CPPv4N3hal5adc24E" title="(in libhal)"><span class="n"><span class="pre">adc24</span></span></a><a class="headerlink" href="#_CPPv4N3hal11inert_adc24E" title="Link to this definition">#</a><br /></dt>
-<dd><p>A <a class="reference external" href="https://libhal.github.io/api/libhal/main/analog.html#_CPPv4N3hal5adc24E" title="(in libhal)"><code class="docutils literal notranslate"><span class="pre">hal::adc24</span></code></a> that always reads the same value. </p>
-<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">hal</span><span class="o">::</span><span class="n">inert_adc24</span><span class="w"> </span><span class="n">load_cell</span><span class="p">(</span><span class="mh">0x80'0000</span><span class="p">);</span><span class="w">  </span><span class="c1">// always reads half of full scale</span>
-</pre></div>
-</div>
-<div class="breathe-sectiondef docutils container">
-<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
 <dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N3hal11inert_adc2411inert_adc24EN3hal3u32E">
-<span id="_CPPv3N3hal11inert_adc2411inert_adc24EN3hal3u32E"></span><span id="_CPPv2N3hal11inert_adc2411inert_adc24EN3hal3u32E"></span><span id="hal::inert_adc24::inert_adc24__hal::u32CE"></span><span class="target" id="classhal_1_1inert__adc24_1adc87f9a8dccaaefebb0525e742736d12"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">explicit</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">inert_adc24</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference external" href="https://libhal.github.io/api/libhal/main/units.html#_CPPv4N3hal3u32E" title="(in libhal)"><span class="n"><span class="pre">u32</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal11inert_adc2411inert_adc24EN3hal3u32E" title="Link to this definition">#</a><br /></dt>
-<dd><p>Read a fixed value. </p>
+<dt class="sig sig-object cpp" id="_CPPv4I0_NSt6size_tEEeqbRKNSt4spanI1TEERKNSt5arrayI1T4sizeEE">
+<span id="_CPPv3I0_NSt6size_tEEeqRKNSt4spanI1TEERKNSt5arrayI1T4sizeEE"></span><span id="_CPPv2I0_NSt6size_tEEeqRKNSt4spanI1TEERKNSt5arrayI1T4sizeEE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">T</span></span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">size</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="group__Comparison_1gac9e59a17be444e3e3d35322328bd913f"></span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">==</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">span</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I0_NSt6size_tEEeqbRKNSt4spanI1TEERKNSt5arrayI1T4sizeEE" title="operator==::T"><span class="n"><span class="pre">T</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_span</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">array</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I0_NSt6size_tEEeqbRKNSt4spanI1TEERKNSt5arrayI1T4sizeEE" title="operator==::T"><span class="n"><span class="pre">T</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I0_NSt6size_tEEeqbRKNSt4spanI1TEERKNSt5arrayI1T4sizeEE" title="operator==::size"><span class="n"><span class="pre">size</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_array</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4I0_NSt6size_tEEeqbRKNSt4spanI1TEERKNSt5arrayI1T4sizeEE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Provides <code class="docutils literal notranslate"><span class="pre">operator==</span></code> between spans and arrays. </p>
 <dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>p_value</strong> – - what <a class="reference external" href="https://libhal.github.io/api/libhal/main/analog.html#_CPPv4N3hal5adc244readEv" title="(in libhal)"><code class="docutils literal notranslate"><span class="pre">read()</span></code></a> returns. Values above <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1inert__adc24_1afb475f61454435a67a24369cc059697b"><span class="std std-ref"><span class="pre">max</span></span></a></code> (2^24 - 1) saturate at it. </p>
+<dt class="field-odd">Template Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>T</strong> – - element type of array &amp; span </p></li>
+<li><p><strong>size</strong> – - compile time size of the array </p></li>
+</ul>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>p_span</strong> – - span object </p></li>
+<li><p><strong>p_array</strong> – - array object </p></li>
+</ul>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>true - if the two are equal in length and contents </p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>false - if the two are not equal to length or by contents </p>
 </dd>
 </dl>
 </dd></dl>
 
-</div>
-<div class="breathe-sectiondef docutils container">
-<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
-<dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N3hal11inert_adc243maxE">
-<span id="_CPPv3N3hal11inert_adc243maxE"></span><span id="_CPPv2N3hal11inert_adc243maxE"></span><span id="hal::inert_adc24::max__hal::u32"></span><span class="target" id="classhal_1_1inert__adc24_1afb475f61454435a67a24369cc059697b"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference external" href="https://libhal.github.io/api/libhal/main/units.html#_CPPv4N3hal3u32E" title="(in libhal)"><span class="n"><span class="pre">u32</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">max</span></span></span><a class="headerlink" href="#_CPPv4N3hal11inert_adc243maxE" title="Link to this definition">#</a><br /></dt>
-<dd><p>The largest value a 24-bit ADC reads. </p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4I0_NSt6size_tEEnebRKNSt5arrayI1T4sizeEERKNSt4spanI1TEE">
+<span id="_CPPv3I0_NSt6size_tEEneRKNSt5arrayI1T4sizeEERKNSt4spanI1TEE"></span><span id="_CPPv2I0_NSt6size_tEEneRKNSt5arrayI1T4sizeEERKNSt4spanI1TEE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">T</span></span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">size</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="group__Comparison_1ga7fb055867c9e61a73265080eeb8951e7"></span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">!=</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">array</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I0_NSt6size_tEEnebRKNSt5arrayI1T4sizeEERKNSt4spanI1TEE" title="operator!=::T"><span class="n"><span class="pre">T</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I0_NSt6size_tEEnebRKNSt5arrayI1T4sizeEERKNSt4spanI1TEE" title="operator!=::size"><span class="n"><span class="pre">size</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_array</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">span</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I0_NSt6size_tEEnebRKNSt5arrayI1T4sizeEERKNSt4spanI1TEE" title="operator!=::T"><span class="n"><span class="pre">T</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_span</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4I0_NSt6size_tEEnebRKNSt5arrayI1T4sizeEERKNSt4spanI1TEE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Provides <code class="docutils literal notranslate"><span class="pre">operator!=</span></code> between arrays and spans. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Template Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>T</strong> – - element type of array &amp; span </p></li>
+<li><p><strong>size</strong> – - compile time size of the array </p></li>
+</ul>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>p_array</strong> – - array object </p></li>
+<li><p><strong>p_span</strong> – - span object </p></li>
+</ul>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>true - if the two are equal in length and contents </p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>false - if the two are not equal to length or by contents </p>
+</dd>
+</dl>
 </dd></dl>
 
-</div>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4I0_NSt6size_tEEnebRKNSt4spanI1TEERKNSt5arrayI1T4sizeEE">
+<span id="_CPPv3I0_NSt6size_tEEneRKNSt4spanI1TEERKNSt5arrayI1T4sizeEE"></span><span id="_CPPv2I0_NSt6size_tEEneRKNSt4spanI1TEERKNSt5arrayI1T4sizeEE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">T</span></span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">size</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="group__Comparison_1gab747bee86b69ff367b26714e1b8cc49b"></span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">!=</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">span</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I0_NSt6size_tEEnebRKNSt4spanI1TEERKNSt5arrayI1T4sizeEE" title="operator!=::T"><span class="n"><span class="pre">T</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_span</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">array</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I0_NSt6size_tEEnebRKNSt4spanI1TEERKNSt5arrayI1T4sizeEE" title="operator!=::T"><span class="n"><span class="pre">T</span></span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I0_NSt6size_tEEnebRKNSt4spanI1TEERKNSt5arrayI1T4sizeEE" title="operator!=::size"><span class="n"><span class="pre">size</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_array</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4I0_NSt6size_tEEnebRKNSt4spanI1TEERKNSt5arrayI1T4sizeEE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Provides <code class="docutils literal notranslate"><span class="pre">operator!=</span></code> between spans and arrays. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Template Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>T</strong> – - element type of array &amp; span </p></li>
+<li><p><strong>size</strong> – - compile time size of the array </p></li>
+</ul>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>p_array</strong> – - array object </p></li>
+<li><p><strong>p_span</strong> – - span object </p></li>
+</ul>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>true - if the two are equal in length and contents </p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>false - if the two are not equal to length or by contents </p>
+</dd>
+</dl>
 </dd></dl>
 
 </section>
@@ -778,20 +824,20 @@ a sensor, and make placeholders in demos and resource lists.</p>
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="i2c.html"
+       href="busy_scope.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">i2c</p>
+        <p class="prev-next-title">busy scope</p>
       </div>
     </a>
     <a class="right-next"
-       href="interrupts.html"
+       href="enum.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">interrupts</p>
+        <p class="prev-next-title">enum</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -814,22 +860,17 @@ a sensor, and make placeholders in demos and resource lists.</p>
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal11inert_adc16E"><code class="docutils literal notranslate"><span class="pre">hal::inert_adc16</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal11inert_adc1611inert_adc16EN3hal3u16E"><code class="docutils literal notranslate"><span class="pre">inert_adc16()</span></code></a></li>
-</ul>
-</li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal11inert_adc24E"><code class="docutils literal notranslate"><span class="pre">hal::inert_adc24</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal11inert_adc2411inert_adc24EN3hal3u32E"><code class="docutils literal notranslate"><span class="pre">inert_adc24()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal11inert_adc243maxE"><code class="docutils literal notranslate"><span class="pre">max</span></code></a></li>
-</ul>
-</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I0_NSt6size_tEEeqbRKNSt5arrayI1T4sizeEERKNSt4spanI1TEE"><code class="docutils literal notranslate"><span class="pre">operator==()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I0_NSt6size_tEEeqbRKNSt4spanI1TEERKNSt5arrayI1T4sizeEE"><code class="docutils literal notranslate"><span class="pre">operator==()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I0_NSt6size_tEEnebRKNSt5arrayI1T4sizeEERKNSt4spanI1TEE"><code class="docutils literal notranslate"><span class="pre">operator!=()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I0_NSt6size_tEEnebRKNSt4spanI1TEERKNSt5arrayI1T4sizeEE"><code class="docutils literal notranslate"><span class="pre">operator!=()</span></code></a></li>
 </ul>
   </nav></div>
 
   <div class="sidebar-secondary-item">
 
   <div class="tocsection sourcelink">
-    <a href="_sources/inert.md.txt">
+    <a href="_sources/comparison.md.txt">
       <i class="fa-solid fa-file-lines"></i> Show Source
     </a>
   </div>
