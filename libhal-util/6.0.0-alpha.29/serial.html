@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>steady clock &#8212; libhal-util  documentation</title>
+    <title>serial &#8212; libhal-util  documentation</title>
   
   
   
@@ -41,11 +41,11 @@
     <script src="_static/documentation_options.js?v=5929fcd5"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
-    <script>DOCUMENTATION_OPTIONS.pagename = 'steady_clock';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'serial';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://libhal.github.io/api/libhal-util/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.0.0-alpha.28';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.0.0-alpha.29';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             false;
         </script>
@@ -53,8 +53,8 @@
     <link rel="icon" href="_static/favicon.ico"/>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="as bytes" href="as_bytes.html" />
-    <link rel="prev" title="spi" href="spi.html" />
+    <link rel="next" title="spi" href="spi.html" />
+    <link rel="prev" title="lambda adapters" href="lambda.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
@@ -289,8 +289,8 @@
 </li>
 
 
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="serial.html">
+<li class=" current active">
+  <a class="nav-link dropdown-item nav-internal" href="#" aria-current="page">
     serial
   </a>
 </li>
@@ -303,8 +303,8 @@
 </li>
 
 
-<li class=" current active">
-  <a class="nav-link dropdown-item nav-internal" href="#" aria-current="page">
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="steady_clock.html">
     steady clock
   </a>
 </li>
@@ -529,8 +529,8 @@
 </li>
 
 
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="serial.html">
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
     serial
   </a>
 </li>
@@ -543,8 +543,8 @@
 </li>
 
 
-<li class="nav-item current active">
-  <a class="nav-link nav-internal" href="#" aria-current="page">
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="steady_clock.html">
     steady clock
   </a>
 </li>
@@ -688,7 +688,7 @@
         <i class="fa-solid fa-house"></i>
       </a>
     </li>
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">steady clock</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">serial</span></li>
   </ul>
 </nav>
 </div>
@@ -705,40 +705,32 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="steady-clock">
-<h1>steady clock<a class="headerlink" href="#steady-clock" title="Link to this heading">#</a></h1>
+  <section id="serial">
+<h1>serial<a class="headerlink" href="#serial" title="Link to this heading">#</a></h1>
 <dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N3hal14deadline_ticksE5hertzN3hal13time_durationE">
-<span id="_CPPv3N3hal14deadline_ticksE5hertzN3hal13time_durationE"></span><span id="_CPPv2N3hal14deadline_ticksE5hertzN3hal13time_durationE"></span><span id="hal::deadline_ticks__hertz.hal::time_durationCE"></span><span class="target" id="steady__clock_8cppm_1a4857ea1858d7e48686d6fdcba7e69d85"></span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference external" href="https://libhal.github.io/api/libhal/main/units.html#_CPPv4N3hal3u64E" title="(in libhal)"><span class="n"><span class="pre">u64</span></span></a><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">deadline_ticks</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">hertz</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_frequency</span></span>, <span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference external" href="https://libhal.github.io/api/libhal/main/units.html#_CPPv4N3hal13time_durationE" title="(in libhal)"><span class="n"><span class="pre">time_duration</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_duration</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal14deadline_ticksE5hertzN3hal13time_durationE" title="Link to this definition">#</a><br /></dt>
-<dd><p>The ticks to add to a steady clock’s uptime for a deadline at least a duration away. </p>
-<p>For code that keeps a timeout as a number of ticks and adds it to <code class="docutils literal notranslate"><span class="pre">uptime()</span></code> each time it starts waiting. The duration is converted to ticks of <code class="docutils literal notranslate"><span class="pre">p_frequency</span></code> with <code class="docutils literal notranslate"><a class="reference internal" href="units.html#group__UnitsUtils_1ga03910019815cc6dbaf8dccd0230226d4"><span class="std std-ref"><span class="pre">hal::cycles_per()</span></span></a></code>, which rounds up, plus one more, since part of the tick in progress has already passed when the deadline is set. So a deadline of <code class="docutils literal notranslate"><span class="pre">uptime()</span></code> plus these ticks is never reached sooner than <code class="docutils literal notranslate"><span class="pre">p_duration</span></code> later.</p>
+<dt class="sig sig-object cpp" id="_CPPv4N3hal5writeERN3hal6serialEN3mem12scatter_spanIKN3hal4byteEEE">
+<span id="_CPPv3N3hal5writeERN3hal6serialEN3mem12scatter_spanIKN3hal4byteEEE"></span><span id="_CPPv2N3hal5writeERN3hal6serialEN3mem12scatter_spanIKN3hal4byteEEE"></span><span id="hal::write__hal::serialR.mem::scatter_span:hal::byteC:"></span><span class="target" id="serial_8cppm_1a59c6cbeb7906804c02be905dbc5193c4"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">write</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference external" href="https://libhal.github.io/api/libhal/main/serial.html#_CPPv4N3hal6serialE" title="(in libhal)"><span class="n"><span class="pre">serial</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_serial</span></span>, <span class="n"><span class="pre">mem</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">scatter_span</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference external" href="https://libhal.github.io/api/libhal/main/units.html#_CPPv4N3hal4byteE" title="(in libhal)"><span class="n"><span class="pre">byte</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_data_out</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal5writeERN3hal6serialEN3mem12scatter_spanIKN3hal4byteEEE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Write bytes to a serial port. </p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>p_frequency</strong> – - the frequency of the steady clock </p></li>
-<li><p><strong>p_duration</strong> – - the least time until the deadline </p></li>
+<li><p><strong>p_serial</strong> – - the serial port that will be written to </p></li>
+<li><p><strong>p_data_out</strong> – - the data to be written out the port </p></li>
 </ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>hal::u64 - the ticks to add to <code class="docutils literal notranslate"><span class="pre">uptime()</span></code>: 1, the next tick, if <code class="docutils literal notranslate"><span class="pre">p_duration</span></code> isn’t positive, and the largest <a class="reference external" href="https://libhal.github.io/api/libhal/main/units.html#_CPPv4N3hal3u64E" title="(in libhal)"><code class="docutils literal notranslate"><span class="pre">hal::u64</span></code></a> if it is 2^32 seconds (about 136 years) or more. </p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N3hal15future_deadlineERN3hal12steady_clockEN3hal13time_durationE">
-<span id="_CPPv3N3hal15future_deadlineERN3hal12steady_clockEN3hal13time_durationE"></span><span id="_CPPv2N3hal15future_deadlineERN3hal12steady_clockEN3hal13time_durationE"></span><span id="hal::future_deadline__hal::steady_clockR.hal::time_duration"></span><span class="target" id="steady__clock_8cppm_1a684f15694edc5b6d321efc2f672f69e2"></span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference external" href="https://libhal.github.io/api/libhal/main/units.html#_CPPv4N3hal3u64E" title="(in libhal)"><span class="n"><span class="pre">u64</span></span></a><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">future_deadline</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference external" href="https://libhal.github.io/api/libhal/main/steady_clock.html#_CPPv4N3hal12steady_clockE" title="(in libhal)"><span class="n"><span class="pre">steady_clock</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_steady_clock</span></span>, <span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference external" href="https://libhal.github.io/api/libhal/main/units.html#_CPPv4N3hal13time_durationE" title="(in libhal)"><span class="n"><span class="pre">time_duration</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_duration</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal15future_deadlineERN3hal12steady_clockEN3hal13time_durationE" title="Link to this definition">#</a><br /></dt>
-<dd><p>Compute a deadline at least a duration from now. </p>
-<p>The deadline is in ticks of <code class="docutils literal notranslate"><span class="pre">p_steady_clock</span></code>: <code class="docutils literal notranslate"><span class="pre">uptime()</span></code> plus <a class="reference internal" href="#_CPPv4N3hal14deadline_ticksE5hertzN3hal13time_durationE" title="hal::deadline_ticks"><code class="docutils literal notranslate"><span class="pre">deadline_ticks()</span></code></a> of the duration. Once <code class="docutils literal notranslate"><span class="pre">uptime()</span></code> reaches it, at least <code class="docutils literal notranslate"><span class="pre">p_duration</span></code> has passed.</p>
+<dt class="sig sig-object cpp" id="_CPPv4N3hal5writeERN3hal6serialENSt11string_viewE">
+<span id="_CPPv3N3hal5writeERN3hal6serialENSt11string_viewE"></span><span id="_CPPv2N3hal5writeERN3hal6serialENSt11string_viewE"></span><span id="hal::write__hal::serialR.std::string_view"></span><span class="target" id="serial_8cppm_1aac05e7e2d685958337d536818503fbbf"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">write</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference external" href="https://libhal.github.io/api/libhal/main/serial.html#_CPPv4N3hal6serialE" title="(in libhal)"><span class="n"><span class="pre">serial</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_serial</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string_view</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_data_out</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal5writeERN3hal6serialENSt11string_viewE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Write std::string_view of const char to a serial port. </p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>p_steady_clock</strong> – - the steady clock to compute the deadline for. The deadline only works with this clock. </p></li>
-<li><p><strong>p_duration</strong> – - the least time until the deadline </p></li>
+<li><p><strong>p_serial</strong> – - the serial port that will be written to </p></li>
+<li><p><strong>p_data_out</strong> – - chars to be written out the port </p></li>
 </ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>hal::u64 - the deadline in ticks of <code class="docutils literal notranslate"><span class="pre">p_steady_clock</span></code>. A duration that isn’t positive gives the next tick. A deadline past what 64 bits can count gives the largest <a class="reference external" href="https://libhal.github.io/api/libhal/main/units.html#_CPPv4N3hal3u64E" title="(in libhal)"><code class="docutils literal notranslate"><span class="pre">hal::u64</span></code></a>, which the clock never reaches. </p>
 </dd>
 </dl>
 </dd></dl>
@@ -756,20 +748,20 @@
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="spi.html"
+       href="lambda.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">spi</p>
+        <p class="prev-next-title">lambda adapters</p>
       </div>
     </a>
     <a class="right-next"
-       href="as_bytes.html"
+       href="spi.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">as bytes</p>
+        <p class="prev-next-title">spi</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -792,15 +784,15 @@
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal14deadline_ticksE5hertzN3hal13time_durationE"><code class="docutils literal notranslate"><span class="pre">deadline_ticks()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal15future_deadlineERN3hal12steady_clockEN3hal13time_durationE"><code class="docutils literal notranslate"><span class="pre">future_deadline()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal5writeERN3hal6serialEN3mem12scatter_spanIKN3hal4byteEEE"><code class="docutils literal notranslate"><span class="pre">write()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal5writeERN3hal6serialENSt11string_viewE"><code class="docutils literal notranslate"><span class="pre">write()</span></code></a></li>
 </ul>
   </nav></div>
 
   <div class="sidebar-secondary-item">
 
   <div class="tocsection sourcelink">
-    <a href="_sources/steady_clock.md.txt">
+    <a href="_sources/serial.md.txt">
       <i class="fa-solid fa-file-lines"></i> Show Source
     </a>
   </div>
