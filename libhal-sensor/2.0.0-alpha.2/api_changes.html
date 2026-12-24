@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>TMP102 temperature sensor &#8212; libhal-sensor  documentation</title>
+    <title>API changes &#8212; libhal-sensor  documentation</title>
   
   
   
@@ -41,11 +41,11 @@
     <script src="_static/documentation_options.js?v=5929fcd5"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
-    <script>DOCUMENTATION_OPTIONS.pagename = 'tmp102';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'api_changes';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://libhal.github.io/api/libhal-sensor/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.0.0-alpha.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.0.0-alpha.2';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             false;
         </script>
@@ -53,8 +53,8 @@
     <link rel="icon" href="_static/favicon.ico"/>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="AS5600 magnetic rotary encoder" href="as5600.html" />
-    <link rel="prev" title="API changes" href="api_changes.html" />
+    <link rel="next" title="TMP102 temperature sensor" href="tmp102.html" />
+    <link rel="prev" title="libhal-sensor v2 API documentation" href="index.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
@@ -240,15 +240,15 @@
 <nav>
   <ul class="bd-navbar-elements navbar-nav">
     
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="api_changes.html">
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
     API changes
   </a>
 </li>
 
 
-<li class="nav-item current active">
-  <a class="nav-link nav-internal" href="#" aria-current="page">
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="tmp102.html">
     TMP102 temperature sensor
   </a>
 </li>
@@ -372,15 +372,15 @@
 <nav>
   <ul class="bd-navbar-elements navbar-nav">
     
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="api_changes.html">
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
     API changes
   </a>
 </li>
 
 
-<li class="nav-item current active">
-  <a class="nav-link nav-internal" href="#" aria-current="page">
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="tmp102.html">
     TMP102 temperature sensor
   </a>
 </li>
@@ -468,7 +468,7 @@
         <i class="fa-solid fa-house"></i>
       </a>
     </li>
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">TMP102 temperature sensor</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">API changes</span></li>
   </ul>
 </nav>
 </div>
@@ -485,73 +485,20 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="tmp102-temperature-sensor">
-<h1>TMP102 temperature sensor<a class="headerlink" href="#tmp102-temperature-sensor" title="Link to this heading">#</a></h1>
-<dl class="cpp class">
-<dt class="sig sig-object cpp" id="_CPPv4N3hal6sensor6tmp102E">
-<span id="_CPPv3N3hal6sensor6tmp102E"></span><span id="_CPPv2N3hal6sensor6tmp102E"></span><span id="hal::sensor::tmp102"></span><span class="target" id="classhal_1_1sensor_1_1tmp102"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">tmp102</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference external" href="https://libhal.github.io/api/libhal/main/sensors.html#_CPPv4N3hal18temperature_sensorE" title="(in libhal)"><span class="n"><span class="pre">temperature_sensor</span></span></a><a class="headerlink" href="#_CPPv4N3hal6sensor6tmp102E" title="Link to this definition">#</a><br /></dt>
-<dd><p>TMP102 driver: digital temperature sensor on I2C. </p>
-<p>The TMP102 measures from -40 °C to 125 °C in 0.0625 °C steps. This driver keeps it in shutdown mode, where it draws less than 1 µA, and starts one conversion for each <code class="docutils literal notranslate"><span class="pre">read()</span></code>.</p>
-<p>Usage:</p>
-<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">hal</span><span class="o">::</span><span class="n">sensor</span><span class="o">::</span><span class="n">tmp102</span><span class="w"> </span><span class="nf">tmp</span><span class="p">(</span><span class="n">i2c</span><span class="p">);</span>
-<span class="k">auto</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">temperature</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tmp</span><span class="p">.</span><span class="n">read</span><span class="p">();</span><span class="w">  </span><span class="c1">// hal::nanokelvin</span>
-</pre></div>
-</div>
-<p><code class="docutils literal notranslate"><span class="pre">read()</span></code> waits for the conversion with <code class="docutils literal notranslate"><span class="pre">hal::sleep_for()</span></code>, so a waiter provider must be set.</p>
-<p>Datasheet: <a class="reference external" href="https://www.ti.com/lit/ds/symlink/tmp102.pdf">https://www.ti.com/lit/ds/symlink/tmp102.pdf</a></p>
-<div class="breathe-sectiondef docutils container">
-<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N3hal6sensor6tmp1026tmp102EN3hal3refIN3hal3i2cEEEN3hal4byteE">
-<span id="_CPPv3N3hal6sensor6tmp1026tmp102EN3hal3refIN3hal3i2cEEEN3hal4byteE"></span><span id="_CPPv2N3hal6sensor6tmp1026tmp102EN3hal3refIN3hal3i2cEEEN3hal4byteE"></span><span id="hal::sensor::tmp102::tmp102__hal::ref:hal::i2c:.hal::byte"></span><span class="target" id="classhal_1_1sensor_1_1tmp102_1a5a99aafb26736e00ed4e2dcbd0b8694f"></span><span class="k"><span class="pre">explicit</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">tmp102</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">ref</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference external" href="https://libhal.github.io/api/libhal/main/i2c.html#_CPPv4N3hal3i2cE" title="(in libhal)"><span class="n"><span class="pre">i2c</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_i2c</span></span>, <span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference external" href="https://libhal.github.io/api/libhal/main/units.html#_CPPv4N3hal4byteE" title="(in libhal)"><span class="n"><span class="pre">byte</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_address</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal6sensor6tmp10214address_groundE" title="hal::sensor::tmp102::address_ground"><span class="n"><span class="pre">address_ground</span></span></a><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal6sensor6tmp1026tmp102EN3hal3refIN3hal3i2cEEEN3hal4byteE" title="Link to this definition">#</a><br /></dt>
-<dd><p>Create a driver for a TMP102 and put it in shutdown mode. </p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>p_i2c</strong> – - the bus the sensor is on. It must outlive the driver. </p></li>
-<li><p><strong>p_address</strong> – - the 7-bit address set by the ADD0 pin, one of the <code class="docutils literal notranslate"><span class="pre">address_*</span></code> constants </p></li>
+  <section id="api-changes">
+<h1>API changes<a class="headerlink" href="#api-changes" title="Link to this heading">#</a></h1>
+<p>This version starts a new API, so this page lists the whole API.
+Members are in the docs of each class.</p>
+<section id="api">
+<h2>API<a class="headerlink" href="#api" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>class <a class="reference internal" href="as5600.html#_CPPv4N3hal6sensor6as5600E" title="hal::sensor::as5600"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::sensor::as5600</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="icm20948.html#_CPPv4N3hal6sensor8icm20948E" title="hal::sensor::icm20948"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::sensor::icm20948</span></code></a></p></li>
+<li><p>struct <code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::sensor::icm20948_register</span></code></p></li>
+<li><p>class <a class="reference internal" href="mpu6050.html#_CPPv4N3hal6sensor7mpu6050E" title="hal::sensor::mpu6050"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::sensor::mpu6050</span></code></a></p></li>
+<li><p>class <a class="reference internal" href="tmp102.html#_CPPv4N3hal6sensor6tmp102E" title="hal::sensor::tmp102"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::sensor::tmp102</span></code></a></p></li>
 </ul>
-</dd>
-<dt class="field-even">Throws<span class="colon">:</span></dt>
-<dd class="field-even"><ul class="simple">
-<li><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">hal</span><span class="p">::</span><a class="reference external" href="https://libhal.github.io/api/libhal/main/error.html#_CPPv4N3hal14no_such_deviceE" title="(in libhal)"><span class="n">no_such_device</span></a></span></span> – - if the sensor doesn’t acknowledge its address. </p></li>
-<li><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">hal</span><span class="p">::</span><a class="reference external" href="https://libhal.github.io/api/libhal/main/error.html#_CPPv4N3hal8io_errorE" title="(in libhal)"><span class="n">io_error</span></a></span></span> – - on an I2C bus error. </p></li>
-<li><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">hal</span><span class="p">::</span><a class="reference external" href="https://libhal.github.io/api/libhal/main/error.html#_CPPv4N3hal9timed_outE" title="(in libhal)"><span class="n">timed_out</span></a></span></span> – - if the transaction doesn’t finish in time. </p></li>
-</ul>
-</dd>
-</dl>
-</dd></dl>
-
-</div>
-<div class="breathe-sectiondef docutils container">
-<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
-<dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N3hal6sensor6tmp10214address_groundE">
-<span id="_CPPv3N3hal6sensor6tmp10214address_groundE"></span><span id="_CPPv2N3hal6sensor6tmp10214address_groundE"></span><span id="hal::sensor::tmp102::address_ground__hal::byte"></span><span class="target" id="classhal_1_1sensor_1_1tmp102_1ac6a0f8663ebbce05b8e0f824bd9f331a"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference external" href="https://libhal.github.io/api/libhal/main/units.html#_CPPv4N3hal4byteE" title="(in libhal)"><span class="n"><span class="pre">byte</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">address_ground</span></span></span><a class="headerlink" href="#_CPPv4N3hal6sensor6tmp10214address_groundE" title="Link to this definition">#</a><br /></dt>
-<dd><p>Address with the ADD0 pin tied to ground. </p>
-</dd></dl>
-
-<dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N3hal6sensor6tmp10220address_voltage_highE">
-<span id="_CPPv3N3hal6sensor6tmp10220address_voltage_highE"></span><span id="_CPPv2N3hal6sensor6tmp10220address_voltage_highE"></span><span id="hal::sensor::tmp102::address_voltage_high__hal::byte"></span><span class="target" id="classhal_1_1sensor_1_1tmp102_1ae852a39e8528364f3d03a61f51b3b238"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference external" href="https://libhal.github.io/api/libhal/main/units.html#_CPPv4N3hal4byteE" title="(in libhal)"><span class="n"><span class="pre">byte</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">address_voltage_high</span></span></span><a class="headerlink" href="#_CPPv4N3hal6sensor6tmp10220address_voltage_highE" title="Link to this definition">#</a><br /></dt>
-<dd><p>Address with the ADD0 pin tied to V+. </p>
-</dd></dl>
-
-<dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N3hal6sensor6tmp10211address_sdaE">
-<span id="_CPPv3N3hal6sensor6tmp10211address_sdaE"></span><span id="_CPPv2N3hal6sensor6tmp10211address_sdaE"></span><span id="hal::sensor::tmp102::address_sda__hal::byte"></span><span class="target" id="classhal_1_1sensor_1_1tmp102_1a2ead6927349c7cf9a9ca200e2995e398"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference external" href="https://libhal.github.io/api/libhal/main/units.html#_CPPv4N3hal4byteE" title="(in libhal)"><span class="n"><span class="pre">byte</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">address_sda</span></span></span><a class="headerlink" href="#_CPPv4N3hal6sensor6tmp10211address_sdaE" title="Link to this definition">#</a><br /></dt>
-<dd><p>Address with the ADD0 pin tied to SDA. </p>
-</dd></dl>
-
-<dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N3hal6sensor6tmp10211address_sclE">
-<span id="_CPPv3N3hal6sensor6tmp10211address_sclE"></span><span id="_CPPv2N3hal6sensor6tmp10211address_sclE"></span><span id="hal::sensor::tmp102::address_scl__hal::byte"></span><span class="target" id="classhal_1_1sensor_1_1tmp102_1a692adcb518f5ae9c5e8d87362642dd0d"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference external" href="https://libhal.github.io/api/libhal/main/units.html#_CPPv4N3hal4byteE" title="(in libhal)"><span class="n"><span class="pre">byte</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">address_scl</span></span></span><a class="headerlink" href="#_CPPv4N3hal6sensor6tmp10211address_sclE" title="Link to this definition">#</a><br /></dt>
-<dd><p>Address with the ADD0 pin tied to SCL. </p>
-</dd></dl>
-
-</div>
-</dd></dl>
-
+</section>
 </section>
 
 
@@ -565,20 +512,20 @@
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="api_changes.html"
+       href="index.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">API changes</p>
+        <p class="prev-next-title">libhal-sensor v2 API documentation</p>
       </div>
     </a>
     <a class="right-next"
-       href="as5600.html"
+       href="tmp102.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">AS5600 magnetic rotary encoder</p>
+        <p class="prev-next-title">TMP102 temperature sensor</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -601,21 +548,14 @@
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal6sensor6tmp102E"><code class="docutils literal notranslate"><span class="pre">hal::sensor::tmp102</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal6sensor6tmp1026tmp102EN3hal3refIN3hal3i2cEEEN3hal4byteE"><code class="docutils literal notranslate"><span class="pre">tmp102()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal6sensor6tmp10214address_groundE"><code class="docutils literal notranslate"><span class="pre">address_ground</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal6sensor6tmp10220address_voltage_highE"><code class="docutils literal notranslate"><span class="pre">address_voltage_high</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal6sensor6tmp10211address_sdaE"><code class="docutils literal notranslate"><span class="pre">address_sda</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal6sensor6tmp10211address_sclE"><code class="docutils literal notranslate"><span class="pre">address_scl</span></code></a></li>
-</ul>
-</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#api">API</a></li>
 </ul>
   </nav></div>
 
   <div class="sidebar-secondary-item">
 
   <div class="tocsection sourcelink">
-    <a href="_sources/tmp102.md.txt">
+    <a href="_sources/api_changes.rst.txt">
       <i class="fa-solid fa-file-lines"></i> Show Source
     </a>
   </div>
