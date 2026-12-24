@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>subscription &#8212; libhal  documentation</title>
+    <title>gpio &#8212; libhal  documentation</title>
   
   
   
@@ -41,11 +41,11 @@
     <script src="_static/documentation_options.js?v=5929fcd5"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
-    <script>DOCUMENTATION_OPTIONS.pagename = 'subscription';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'gpio';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://libhal.github.io/api/libhal/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '5.0.0-alpha.43';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '5.0.0-alpha.44';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             false;
         </script>
@@ -53,8 +53,8 @@
     <link rel="icon" href="_static/favicon.ico"/>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="waiter" href="waiter.html" />
-    <link rel="prev" title="memory" href="memory.html" />
+    <link rel="next" title="i2c" href="i2c.html" />
+    <link rel="prev" title="can" href="can.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
@@ -261,8 +261,8 @@
 </li>
 
 
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="gpio.html">
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
     gpio
   </a>
 </li>
@@ -373,8 +373,8 @@
 </li>
 
 
-<li class=" current active">
-  <a class="nav-link dropdown-item nav-internal" href="#" aria-current="page">
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="subscription.html">
     subscription
   </a>
 </li>
@@ -543,8 +543,8 @@
 </li>
 
 
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="gpio.html">
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
     gpio
   </a>
 </li>
@@ -648,8 +648,8 @@
 </li>
 
 
-<li class="nav-item current active">
-  <a class="nav-link nav-internal" href="#" aria-current="page">
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="subscription.html">
     subscription
   </a>
 </li>
@@ -758,7 +758,7 @@
         <i class="fa-solid fa-house"></i>
       </a>
     </li>
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">subscription</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">gpio</span></li>
   </ul>
 </nav>
 </div>
@@ -775,116 +775,84 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="subscription">
-<h1>subscription<a class="headerlink" href="#subscription" title="Link to this heading">#</a></h1>
-<p>An interrupt source can retain a callback long after the registration call
-returns. The registration therefore needs a lifetime of its own: it must end
-before either the callback or the source is destroyed. <a class="reference internal" href="#_CPPv4N3hal12subscriptionE" title="hal::subscription"><code class="docutils literal notranslate"><span class="pre">hal::subscription</span></code></a>
-represents that registration and unregisters the callback when destroyed or
-reset. Storing the returned handle keeps the callback registered; discarding it
-unregisters immediately.</p>
-<p>The handle stores a pointer to the source and a function that unregisters from
-that source. Moving it transfers responsibility for unregistering and leaves
-the old handle empty. The cleanup function must be <code class="docutils literal notranslate"><span class="pre">noexcept</span></code> because it runs
-from the destructor. This gives different callback interfaces the same small,
-move-only handle without allocating a separate registration object.</p>
-<p>The callback APIs using this handle allow one subscriber per source and reject a
-second registration with <a class="reference internal" href="#_CPPv4N3hal17subscription_busyE" title="hal::subscription_busy"><code class="docutils literal notranslate"><span class="pre">hal::subscription_busy</span></code></a>. Reset the existing handle
-before subscribing again. Registration and cleanup happen outside interrupt
-context; the source implementation must make removal safe with respect to its
-interrupt handler.</p>
-<p>In a composite object, declare subscription members after the callbacks and
-state they use, so subscriptions are destroyed first. Register only after that
-state is ready. The source must outlive the handle, and the callback must remain
-alive until the registration ends. These lifetime and source contracts are what
-make automatic cleanup work.</p>
+  <section id="gpio">
+<h1>gpio<a class="headerlink" href="#gpio" title="Link to this heading">#</a></h1>
 <dl class="cpp class">
-<dt class="sig sig-object cpp" id="_CPPv4N3hal12subscriptionE">
-<span id="_CPPv3N3hal12subscriptionE"></span><span id="_CPPv2N3hal12subscriptionE"></span><span id="hal::subscription"></span><span class="target" id="classhal_1_1subscription"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">subscription</span></span></span><a class="headerlink" href="#_CPPv4N3hal12subscriptionE" title="Link to this definition">#</a><br /></dt>
-<dd><p>Ends a callback registration when destroyed. </p>
-<p>Move-only, two pointers. Every single-subscriber callback API returns this type, so a composite listening to several sources stores plain <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1subscription"><span class="std std-ref"><span class="pre">hal::subscription</span></span></a></code> members. Declare them after the callbacks and state they reach, so they are destroyed first.</p>
-<p>A subscription can be empty: default constructed, moved from, or <a class="reference internal" href="#classhal_1_1subscription_1a96ac77600b2cfb626751e091cd404737"><span class="std std-ref">reset()</span></a>. An empty subscription is registered with nothing. That lets a member be assigned in the constructor body, where the callback can safely start running once everything it uses is set up:</p>
-<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">motor_controller</span><span class="p">(</span><span class="n">hal</span><span class="o">::</span><span class="n">can_interrupt</span><span class="o">&amp;</span><span class="w"> </span><span class="n">p_interrupt</span><span class="w"> </span><span class="p">[[</span><span class="na">clang</span><span class="p">::</span><span class="na">lifetimebound</span><span class="p">]])</span>
-<span class="p">{</span>
-<span class="w">  </span><span class="n">configure</span><span class="p">();</span><span class="w">  </span><span class="c1">// whatever the callback relies on</span>
-<span class="w">  </span><span class="n">m_subscription</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p_interrupt</span><span class="p">.</span><span class="n">on_receive</span><span class="p">(</span><span class="o">*</span><span class="k">this</span><span class="p">,</span><span class="w"> </span><span class="n">filter</span><span class="p">);</span><span class="w">  </span><span class="c1">// subscribe last</span>
-<span class="p">}</span>
-</pre></div>
-</div>
-<p>To subscribe to the same source again, <a class="reference internal" href="#classhal_1_1subscription_1a96ac77600b2cfb626751e091cd404737"><span class="std std-ref">reset()</span></a> first. Assignment evaluates its right side first, which subscribes while the old subscription still holds the source’s only slot and throws <a class="reference internal" href="#structhal_1_1subscription__busy"><span class="std std-ref">hal::subscription_busy</span></a>.</p>
-<p>Never assign, <a class="reference internal" href="#classhal_1_1subscription_1a96ac77600b2cfb626751e091cd404737"><span class="std std-ref">reset()</span></a> or destroy a subscription from an interrupt service routine: each of them unregisters a callback.</p>
-<p>A source creates one with make&lt;Unsubscribe&gt;(source), where Unsubscribe is a constant callable (member function pointer or captureless lambda) invoked as Unsubscribe(source). It must be noexcept: it runs from a destructor. </p>
+<dt class="sig sig-object cpp" id="_CPPv4N3hal9input_pinE">
+<span id="_CPPv3N3hal9input_pinE"></span><span id="_CPPv2N3hal9input_pinE"></span><span id="hal::input_pin"></span><span class="target" id="classhal_1_1input__pin"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">input_pin</span></span></span><a class="headerlink" href="#_CPPv4N3hal9input_pinE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Digital input pin hardware abstraction interface. </p>
+<p>Use this to read a pin and determine if the voltage on it is HIGH or LOW. </p>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
 <dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N3hal12subscription12subscriptionEv">
-<span id="_CPPv3N3hal12subscription12subscriptionEv"></span><span id="_CPPv2N3hal12subscription12subscriptionEv"></span><span id="hal::subscription::subscriptionCE"></span><span class="target" id="classhal_1_1subscription_1a84f0a17425bfa9d09693ac76cf32279d"></span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">subscription</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">default</span></span><a class="headerlink" href="#_CPPv4N3hal12subscription12subscriptionEv" title="Link to this definition">#</a><br /></dt>
-<dd><p>Create an empty subscription, registered with nothing. </p>
-</dd></dl>
-
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N3hal12subscription12subscriptionERR12subscription">
-<span id="_CPPv3N3hal12subscription12subscriptionERR12subscription"></span><span id="_CPPv2N3hal12subscription12subscriptionERR12subscription"></span><span id="hal::subscription::subscription__subscriptionRR"></span><span class="target" id="classhal_1_1subscription_1a85d98f95b28903cd75dda5a4f172d2f8"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">subscription</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hal12subscription12subscriptionERR12subscription" title="hal::subscription::subscription"><span class="n"><span class="pre">subscription</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_other</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hal12subscription12subscriptionERR12subscription" title="Link to this definition">#</a><br /></dt>
-<dd><p>Take over another subscription. </p>
+<dt class="sig sig-object cpp" id="_CPPv4N3hal9input_pin9configureERK12pin_settings">
+<span id="_CPPv3N3hal9input_pin9configureERK12pin_settings"></span><span id="_CPPv2N3hal9input_pin9configureERK12pin_settings"></span><span id="hal::input_pin::configure__pin_settingsCR"></span><span class="target" id="classhal_1_1input__pin_1a796b676a14107225f26c247d7eec89da"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">configure</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hal12pin_settingsE" title="hal::pin_settings"><span class="n"><span class="pre">pin_settings</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_settings</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal9input_pin9configureERK12pin_settings" title="Link to this definition">#</a><br /></dt>
+<dd><p>Configure the input pin to match the settings supplied. </p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>p_other</strong> – - subscription that is left empty </p>
+<dd class="field-odd"><p><strong>p_settings</strong> – - settings to apply to input pin </p>
+</dd>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">hal</span><span class="p">::</span><a class="reference internal" href="error.html#_CPPv4N3hal23operation_not_supportedE" title="hal::operation_not_supported"><span class="n">operation_not_supported</span></a></span></span> – - if the settings could not be achieved. </p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N3hal12subscriptionaSERR12subscription">
-<span id="_CPPv3N3hal12subscriptionaSERR12subscription"></span><span id="_CPPv2N3hal12subscriptionaSERR12subscription"></span><span id="hal::subscription::assign-operator__subscriptionRR"></span><span class="target" id="classhal_1_1subscription_1a4e03a33aa968fe5588f94bdf6d17a84b"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal12subscriptionE" title="hal::subscription"><span class="n"><span class="pre">subscription</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">=</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hal12subscriptionE" title="hal::subscription"><span class="n"><span class="pre">subscription</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_other</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hal12subscriptionaSERR12subscription" title="Link to this definition">#</a><br /></dt>
-<dd><p>End this subscription, then take over another one. </p>
+<dt class="sig sig-object cpp" id="_CPPv4N3hal9input_pin5levelEv">
+<span id="_CPPv3N3hal9input_pin5levelEv"></span><span id="_CPPv2N3hal9input_pin5levelEv"></span><span id="hal::input_pin::level"></span><span class="target" id="classhal_1_1input__pin_1a792935ee4701b06815dd4320d1952179"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">level</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal9input_pin5levelEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Read the state of the input pin. </p>
 <dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>p_other</strong> – - subscription that is left empty </p>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>subscription&amp; - this subscription </p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N3hal12subscriptionD0Ev">
-<span id="_CPPv3N3hal12subscriptionD0Ev"></span><span id="_CPPv2N3hal12subscriptionD0Ev"></span><span id="hal::subscription::~subscription"></span><span class="target" id="classhal_1_1subscription_1ac39ffce60f804b5d208c717742f459ff"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">~subscription</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal12subscriptionD0Ev" title="Link to this definition">#</a><br /></dt>
-<dd><p>Unregister the callback from its source. </p>
-</dd></dl>
-
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N3hal12subscription5resetEv">
-<span id="_CPPv3N3hal12subscription5resetEv"></span><span id="_CPPv2N3hal12subscription5resetEv"></span><span id="hal::subscription::reset"></span><span class="target" id="classhal_1_1subscription_1a96ac77600b2cfb626751e091cd404737"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">reset</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hal12subscription5resetEv" title="Link to this definition">#</a><br /></dt>
-<dd><p>Unregister the callback from its source, leaving this subscription empty. </p>
-</dd></dl>
-
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4NK3hal12subscriptioncvbEv">
-<span id="_CPPv3NK3hal12subscriptioncvbEv"></span><span id="_CPPv2NK3hal12subscriptioncvbEv"></span><span id="hal::subscription::castto-b-operatorC"></span><span class="target" id="classhal_1_1subscription_1a6449ef1b181b25f9405d8b9ffd4b65f7"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">explicit</span></span><span class="w"> </span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="w"> </span><span class="kt"><span class="pre">bool</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4NK3hal12subscriptioncvbEv" title="Link to this definition">#</a><br /></dt>
-<dd><dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>true - if this subscription is registered with a source </p>
+<dd class="field-odd"><p>bool - true indicates HIGH voltage level and false indicates LOW voltage level </p>
 </dd>
 </dl>
 </dd></dl>
 
 </div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal10output_pinE">
+<span id="_CPPv3N3hal10output_pinE"></span><span id="_CPPv2N3hal10output_pinE"></span><span id="hal::output_pin"></span><span class="target" id="classhal_1_1output__pin"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">output_pin</span></span></span><a class="headerlink" href="#_CPPv4N3hal10output_pinE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Digital output pin hardware abstraction. </p>
+<p>Use this to drive a pin HIGH or LOW in order to send a control signal or turn off or on an LED.</p>
+<p>Implementations of this interface can be backed by external devices such as I/O expanders or other micro-controllers. </p>
 <div class="breathe-sectiondef docutils container">
-<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-functions">Public Static Functions</p>
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
 <dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4I_Da0EN3hal12subscription4makeE12subscriptionR6Source">
-<span id="_CPPv3I_Da0EN3hal12subscription4makeER6Source"></span><span id="_CPPv2I_Da0EN3hal12subscription4makeER6Source"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">auto</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Unsubscribe</span></span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Source</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="classhal_1_1subscription_1af421f24a1bcec448efb02b9286cc107b"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal12subscriptionE" title="hal::subscription"><span class="n"><span class="pre">subscription</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">make</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4I_Da0EN3hal12subscription4makeE12subscriptionR6Source" title="hal::subscription::make::Source"><span class="n"><span class="pre">Source</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_source</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4I_Da0EN3hal12subscription4makeE12subscriptionR6Source" title="Link to this definition">#</a><br /></dt>
-<dd><p>Create a subscription that calls Unsubscribe(p_source) when it ends. </p>
+<dt class="sig sig-object cpp" id="_CPPv4N3hal10output_pin9configureERK12pin_settings">
+<span id="_CPPv3N3hal10output_pin9configureERK12pin_settings"></span><span id="_CPPv2N3hal10output_pin9configureERK12pin_settings"></span><span id="hal::output_pin::configure__pin_settingsCR"></span><span class="target" id="classhal_1_1output__pin_1a006556c86afb925c6b8bcc4008c10b27"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">configure</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hal12pin_settingsE" title="hal::pin_settings"><span class="n"><span class="pre">pin_settings</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_settings</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal10output_pin9configureERK12pin_settings" title="Link to this definition">#</a><br /></dt>
+<dd><p>Configure the output pin to match the settings supplied. </p>
 <dl class="field-list simple">
-<dt class="field-odd">Template Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>Unsubscribe</strong> – - noexcept callable invoked as Unsubscribe(source) </p>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_settings</strong> – - settings to apply to output pin </p>
 </dd>
-<dt class="field-even">Parameters<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>p_source</strong> – - the callback source this subscription belongs to </p>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">hal</span><span class="p">::</span><a class="reference internal" href="error.html#_CPPv4N3hal23operation_not_supportedE" title="hal::operation_not_supported"><span class="n">operation_not_supported</span></a></span></span> – - if the settings could not be achieved. </p>
 </dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal10output_pin5levelEb">
+<span id="_CPPv3N3hal10output_pin5levelEb"></span><span id="_CPPv2N3hal10output_pin5levelEb"></span><span id="hal::output_pin::level__b"></span><span class="target" id="classhal_1_1output__pin_1aafbc164adf98a905ffe1b04f2ee5b2f6"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">level</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_high</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal10output_pin5levelEb" title="Link to this definition">#</a><br /></dt>
+<dd><p>Set the state of the pin. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_high</strong> – - if true then the pin state is set to HIGH voltage. If false, the pin state is set to LOW voltage. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal10output_pin5levelEv">
+<span id="_CPPv3N3hal10output_pin5levelEv"></span><span id="_CPPv2N3hal10output_pin5levelEv"></span><span id="hal::output_pin::level"></span><span class="target" id="classhal_1_1output__pin_1aed4e95ad6c2ecacd3108bae6d7713f1b"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">level</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal10output_pin5levelEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Read the current state of the output pin. </p>
+<p>If the pin is configured as open_drain, then the pin’s state matches the state of the pin externally. Otherwise, the state of the pin matches the last state set by the <a class="reference internal" href="#classhal_1_1output__pin_1aafbc164adf98a905ffe1b04f2ee5b2f6"><span class="std std-ref">level</span></a> setter API.</p>
+<dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>subscription - the new registration handle </p>
+<dd class="field-odd"><p>True when the pin is high; false when it is low. </p>
 </dd>
 </dl>
 </dd></dl>
@@ -893,30 +861,30 @@ make automatic cleanup work.</p>
 </dd></dl>
 
 <dl class="cpp struct">
-<dt class="sig sig-object cpp" id="_CPPv4N3hal17subscription_busyE">
-<span id="_CPPv3N3hal17subscription_busyE"></span><span id="_CPPv2N3hal17subscription_busyE"></span><span id="hal::subscription_busy"></span><span class="target" id="structhal_1_1subscription__busy"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">subscription_busy</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference internal" href="error.html#_CPPv4N3hal9exceptionE" title="hal::exception"><span class="n"><span class="pre">exception</span></span></a><a class="headerlink" href="#_CPPv4N3hal17subscription_busyE" title="Link to this definition">#</a><br /></dt>
-<dd><p>Thrown when subscribing to a source that already has a subscriber. </p>
+<dt class="sig sig-object cpp" id="_CPPv4N3hal12pin_settingsE">
+<span id="_CPPv3N3hal12pin_settingsE"></span><span id="_CPPv2N3hal12pin_settingsE"></span><span id="hal::pin_settings"></span><span class="target" id="structhal_1_1pin__settings"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pin_settings</span></span></span><a class="headerlink" href="#_CPPv4N3hal12pin_settingsE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Generic settings for input/output pins. </p>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
 <dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N3hal17subscription_busy17subscription_busyEPKv">
-<span id="_CPPv3N3hal17subscription_busy17subscription_busyEPKv"></span><span id="_CPPv2N3hal17subscription_busy17subscription_busyEPKv"></span><span id="hal::subscription_busy::subscription_busy__voidCP"></span><span class="target" id="structhal_1_1subscription__busy_1aac7e7d2ef91bfd09418fd87955a370b3"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">explicit</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">subscription_busy</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">p_instance</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal17subscription_busy17subscription_busyEPKv" title="Link to this definition">#</a><br /></dt>
-<dd><p>Construct a new <a class="reference internal" href="#structhal_1_1subscription__busy"><span class="std std-ref">subscription_busy</span></a> exception. </p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>p_instance</strong> – - the driver that already has a subscriber </p>
-</dd>
-</dl>
+<dt class="sig sig-object cpp" id="_CPPv4NK3hal12pin_settingseqERK12pin_settings">
+<span id="_CPPv3NK3hal12pin_settingseqERK12pin_settings"></span><span id="_CPPv2NK3hal12pin_settingseqERK12pin_settings"></span><span id="hal::pin_settings::eq-operator__pin_settingsCRC"></span><span class="target" id="structhal_1_1pin__settings_1a4ae60d45bcc2b4d391d2063d1981afd8"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">==</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hal12pin_settingsE" title="hal::pin_settings"><span class="n"><span class="pre">pin_settings</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="p"><span class="pre">&amp;</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">default</span></span><a class="headerlink" href="#_CPPv4NK3hal12pin_settingseqERK12pin_settings" title="Link to this definition">#</a><br /></dt>
+<dd><p>Enables default equality comparison. </p>
 </dd></dl>
 
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4NK3hal17subscription_busy4whatEv">
-<span id="_CPPv3NK3hal17subscription_busy4whatEv"></span><span id="_CPPv2NK3hal17subscription_busy4whatEv"></span><span id="hal::subscription_busy::whatC"></span><span class="target" id="structhal_1_1subscription__busy_1acc64b896b3a2659b47f2adb38013f73d"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">what</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><span class="w"> </span><span class="k"><span class="pre">final</span></span><a class="headerlink" href="#_CPPv4NK3hal17subscription_busy4whatEv" title="Link to this definition">#</a><br /></dt>
-<dd><dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>char const* - “hal::subscription_busy” </p>
-</dd>
-</dl>
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal12pin_settings8resistorE">
+<span id="_CPPv3N3hal12pin_settings8resistorE"></span><span id="_CPPv2N3hal12pin_settings8resistorE"></span><span id="hal::pin_settings::resistor__pin_resistor"></span><span class="target" id="structhal_1_1pin__settings_1af078552f28743e6d58b3d6661953b491"></span><a class="reference internal" href="units.html#_CPPv4N3hal12pin_resistorE" title="hal::pin_resistor"><span class="n"><span class="pre">pin_resistor</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">resistor</span></span></span><a class="headerlink" href="#_CPPv4N3hal12pin_settings8resistorE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Pull resistor for an input pin. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal12pin_settings10open_drainE">
+<span id="_CPPv3N3hal12pin_settings10open_drainE"></span><span id="_CPPv2N3hal12pin_settings10open_drainE"></span><span id="hal::pin_settings::open_drain__b"></span><span class="target" id="structhal_1_1pin__settings_1a697f836cc8f5c0740412e86a89ff13b1"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">open_drain</span></span></span><a class="headerlink" href="#_CPPv4N3hal12pin_settings10open_drainE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Set to true to configure the pin to be in open drain mode. </p>
 </dd></dl>
 
 </div>
@@ -935,20 +903,20 @@ make automatic cleanup work.</p>
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="memory.html"
+       href="can.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">memory</p>
+        <p class="prev-next-title">can</p>
       </div>
     </a>
     <a class="right-next"
-       href="waiter.html"
+       href="i2c.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">waiter</p>
+        <p class="prev-next-title">i2c</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -971,19 +939,21 @@ make automatic cleanup work.</p>
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal12subscriptionE"><code class="docutils literal notranslate"><span class="pre">hal::subscription</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal12subscription12subscriptionEv"><code class="docutils literal notranslate"><span class="pre">subscription()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal12subscription12subscriptionERR12subscription"><code class="docutils literal notranslate"><span class="pre">subscription()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal12subscriptionaSERR12subscription"><code class="docutils literal notranslate"><span class="pre">operator=()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal12subscriptionD0Ev"><code class="docutils literal notranslate"><span class="pre">~subscription()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal12subscription5resetEv"><code class="docutils literal notranslate"><span class="pre">reset()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hal12subscriptioncvbEv"><code class="docutils literal notranslate"><span class="pre">operator</span> <span class="pre">bool()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I_Da0EN3hal12subscription4makeE12subscriptionR6Source"><code class="docutils literal notranslate"><span class="pre">make()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal9input_pinE"><code class="docutils literal notranslate"><span class="pre">hal::input_pin</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal9input_pin9configureERK12pin_settings"><code class="docutils literal notranslate"><span class="pre">configure()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal9input_pin5levelEv"><code class="docutils literal notranslate"><span class="pre">level()</span></code></a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal17subscription_busyE"><code class="docutils literal notranslate"><span class="pre">hal::subscription_busy</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal17subscription_busy17subscription_busyEPKv"><code class="docutils literal notranslate"><span class="pre">subscription_busy()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hal17subscription_busy4whatEv"><code class="docutils literal notranslate"><span class="pre">what()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal10output_pinE"><code class="docutils literal notranslate"><span class="pre">hal::output_pin</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal10output_pin9configureERK12pin_settings"><code class="docutils literal notranslate"><span class="pre">configure()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal10output_pin5levelEb"><code class="docutils literal notranslate"><span class="pre">level()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal10output_pin5levelEv"><code class="docutils literal notranslate"><span class="pre">level()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal12pin_settingsE"><code class="docutils literal notranslate"><span class="pre">hal::pin_settings</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NK3hal12pin_settingseqERK12pin_settings"><code class="docutils literal notranslate"><span class="pre">operator==()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal12pin_settings8resistorE"><code class="docutils literal notranslate"><span class="pre">resistor</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal12pin_settings10open_drainE"><code class="docutils literal notranslate"><span class="pre">open_drain</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -992,7 +962,7 @@ make automatic cleanup work.</p>
   <div class="sidebar-secondary-item">
 
   <div class="tocsection sourcelink">
-    <a href="_sources/subscription.md.txt">
+    <a href="_sources/gpio.md.txt">
       <i class="fa-solid fa-file-lines"></i> Show Source
     </a>
   </div>

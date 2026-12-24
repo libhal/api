@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>functional &#8212; libhal  documentation</title>
+    <title>memory copier &#8212; libhal  documentation</title>
   
   
   
@@ -41,11 +41,11 @@
     <script src="_static/documentation_options.js?v=5929fcd5"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
-    <script>DOCUMENTATION_OPTIONS.pagename = 'functional';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'memory_copier';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://libhal.github.io/api/libhal/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '5.0.0-alpha.43';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '5.0.0-alpha.44';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             false;
         </script>
@@ -53,8 +53,8 @@
     <link rel="icon" href="_static/favicon.ico"/>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="units" href="units.html" />
-    <link rel="prev" title="error" href="error.html" />
+    <link rel="next" title="motor" href="motor.html" />
+    <link rel="prev" title="interrupts" href="interrupts.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
@@ -289,8 +289,8 @@
 </li>
 
 
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="memory_copier.html">
+<li class=" current active">
+  <a class="nav-link dropdown-item nav-internal" href="#" aria-current="page">
     memory copier
   </a>
 </li>
@@ -408,8 +408,8 @@
 </li>
 
 
-<li class=" current active">
-  <a class="nav-link dropdown-item nav-internal" href="#" aria-current="page">
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="functional.html">
     functional
   </a>
 </li>
@@ -564,8 +564,8 @@
 </li>
 
 
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="memory_copier.html">
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
     memory copier
   </a>
 </li>
@@ -683,8 +683,8 @@
 </li>
 
 
-<li class="nav-item current active">
-  <a class="nav-link nav-internal" href="#" aria-current="page">
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="functional.html">
     functional
   </a>
 </li>
@@ -758,7 +758,7 @@
         <i class="fa-solid fa-house"></i>
       </a>
     </li>
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">functional</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">memory copier</span></li>
   </ul>
 </nav>
 </div>
@@ -775,41 +775,55 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="functional">
-<h1>functional<a class="headerlink" href="#functional" title="Link to this heading">#</a></h1>
-<dl class="cpp concept">
-<dt class="sig sig-object cpp" id="_CPPv4I00EN3hal8callableE">
-<span id="_CPPv3I00EN3hal8callableE"></span><span id="_CPPv2I00EN3hal8callableE"></span><span class="target" id="concepthal_1_1callable"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Callable</span></span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Signature</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="k"><span class="pre">concept</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">callable</span></span></span><a class="headerlink" href="#_CPPv4I00EN3hal8callableE" title="Link to this definition">#</a><br /></dt>
-<dd><p>Satisfied when <code class="docutils literal notranslate"><span class="pre">Callable</span></code> can be called the way <code class="docutils literal notranslate"><span class="pre">Signature</span></code> says. </p>
-<p><code class="docutils literal notranslate"><span class="pre">Signature</span></code> is a function type, written like the one <code class="docutils literal notranslate"><span class="pre">hal::callback</span></code> or <code class="docutils literal notranslate"><span class="pre">std::function</span></code> takes:</p>
-<p><ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">bool()</span></code> takes no arguments and returns exactly <code class="docutils literal notranslate"><span class="pre">bool</span></code>.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">void(hal::u32)</span></code> takes a <code class="docutils literal notranslate"><a class="reference internal" href="units.html#namespacehal_1ad394e0b8f9412b5d429f3074be651920"><span class="std std-ref"><span class="pre">hal::u32</span></span></a></code> and returns nothing.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">void()</span> <span class="pre">noexcept</span></code> also must not throw, for example to be safe to call from an interrupt.</p></li>
-</ul>
-</p>
-<p>The return type must match exactly: a callable returning <code class="docutils literal notranslate"><span class="pre">int</span></code> or <code class="docutils literal notranslate"><a class="reference internal" href="units.html#namespacehal_1ad394e0b8f9412b5d429f3074be651920"><span class="std std-ref"><span class="pre">hal::u32</span></span></a></code> doesn’t satisfy <code class="docutils literal notranslate"><span class="pre">callable&lt;F,</span> <span class="pre">bool()&gt;</span></code>. The arguments only have to be passable, so the usual conversions of a function call apply to them.</p>
-<p>Exact means exact across targets too. <code class="docutils literal notranslate"><a class="reference internal" href="units.html#namespacehal_1ad394e0b8f9412b5d429f3074be651920"><span class="std std-ref"><span class="pre">hal::u32</span></span></a></code> is <code class="docutils literal notranslate"><span class="pre">unsigned</span> <span class="pre">int</span></code> on some targets and <code class="docutils literal notranslate"><span class="pre">unsigned</span> <span class="pre">long</span></code> on others (arm-none-eabi GCC), so a lambda that returns the literal <code class="docutils literal notranslate"><span class="pre">5U</span></code> doesn’t satisfy <code class="docutils literal notranslate"><span class="pre">callable&lt;F,</span> <a class="reference internal" href="units.html#namespacehal_1ad394e0b8f9412b5d429f3074be651920"><span class="std std-ref"><span class="pre">hal::u32()</span></span></a><span class="pre">&gt;</span></code> everywhere. Return <code class="docutils literal notranslate"><a class="reference internal" href="units.html#namespacehal_1ad394e0b8f9412b5d429f3074be651920"><span class="std std-ref"><span class="pre">hal::u32</span></span></a><span class="pre">{</span> <span class="pre">5</span> <span class="pre">}</span></code>, or give the lambda <code class="docutils literal notranslate"><span class="pre">-&gt;</span> <a class="reference internal" href="units.html#namespacehal_1ad394e0b8f9412b5d429f3074be651920"><span class="std std-ref"><span class="pre">hal::u32</span></span></a></code>.</p>
-<p>It’s checked as a call through an lvalue (<code class="docutils literal notranslate"><span class="pre">Callable&amp;</span></code>), the way a function calls a callable parameter by name.</p>
-<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="kt">void</span><span class="w"> </span><span class="nf">each_tick</span><span class="p">(</span><span class="n">hal</span><span class="o">::</span><span class="n">callable</span><span class="o">&lt;</span><span class="kt">void</span><span class="p">(</span><span class="n">hal</span><span class="o">::</span><span class="n">u32</span><span class="p">)</span><span class="o">&gt;</span><span class="w"> </span><span class="k">auto</span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">p_handler</span><span class="p">);</span>
-
-<span class="n">hal</span><span class="o">::</span><span class="n">u32</span><span class="w"> </span><span class="nf">total</span><span class="p">(</span><span class="n">hal</span><span class="o">::</span><span class="n">callable</span><span class="o">&lt;</span><span class="kt">bool</span><span class="p">()</span><span class="o">&gt;</span><span class="w"> </span><span class="k">auto</span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">p_finished</span><span class="p">);</span>
-</pre></div>
-</div>
+  <section id="memory-copier">
+<h1>memory copier<a class="headerlink" href="#memory-copier" title="Link to this heading">#</a></h1>
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal13memory_copierE">
+<span id="_CPPv3N3hal13memory_copierE"></span><span id="_CPPv2N3hal13memory_copierE"></span><span id="hal::memory_copier"></span><span class="target" id="classhal_1_1memory__copier"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">memory_copier</span></span></span><a class="headerlink" href="#_CPPv4N3hal13memory_copierE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Copies and fills memory, typically with a DMA controller. </p>
+<p>Use this to move large blocks of memory, such as a frame buffer or a block of storage, without the CPU copying each byte. Implementations backed by hardware usually sleep the calling context on its waiter while the copy runs, so other contexts can use the CPU. An implementation that copies with the CPU, using <code class="docutils literal notranslate"><span class="pre">std::memcpy</span></code>, is also valid, for platforms without copy hardware and for tests.</p>
+<p>Only memory to memory transfers are covered. Moving data between memory and a peripheral needs that peripheral’s data register and request line, which only the platform’s own drivers know, so those transfers stay in platform libraries. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal13memory_copier4copyEN3mem12scatter_spanIK4byteEEN3mem12scatter_spanI4byteEE">
+<span id="_CPPv3N3hal13memory_copier4copyEN3mem12scatter_spanIK4byteEEN3mem12scatter_spanI4byteEE"></span><span id="_CPPv2N3hal13memory_copier4copyEN3mem12scatter_spanIK4byteEEN3mem12scatter_spanI4byteEE"></span><span id="hal::memory_copier::copy__mem::scatter_span:byteC:.mem::scatter_span:byte:"></span><span class="target" id="classhal_1_1memory__copier_1ae3941d0bfb4d89a7dad399bd7ec07ea6"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">copy</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">mem</span></span><span class="p"><span class="pre">::</span></span><a class="reference external" href="https://libhal.github.io/api/scatter_span/main/api/scatter_span.html#_CPPv4I0EN3mem12scatter_spanE" title="(in scatter_span)"><span class="n"><span class="pre">scatter_span</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="units.html#_CPPv4N3hal4byteE" title="hal::byte"><span class="n"><span class="pre">byte</span></span></a><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_source</span></span>, <span class="n"><span class="pre">mem</span></span><span class="p"><span class="pre">::</span></span><a class="reference external" href="https://libhal.github.io/api/scatter_span/main/api/scatter_span.html#_CPPv4I0EN3mem12scatter_spanE" title="(in scatter_span)"><span class="n"><span class="pre">scatter_span</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="units.html#_CPPv4N3hal4byteE" title="hal::byte"><span class="n"><span class="pre">byte</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_destination</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal13memory_copier4copyEN3mem12scatter_spanIK4byteEEN3mem12scatter_spanI4byteEE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Copy bytes from one block of memory to another. </p>
+<p>Copies <code class="docutils literal notranslate"><span class="pre">min(p_source.length(),</span> <span class="pre">p_destination.length())</span></code> bytes, in order, across the chunks of both scatter spans. Blocks the calling context until the copy is done.</p>
+<p>If the source and destination overlap, the contents of the destination are unspecified afterwards.</p>
 <dl class="field-list simple">
-<dt class="field-odd">tparam Callable<span class="colon">:</span></dt>
-<dd class="field-odd"><p>- the type to check, such as a lambda’s type </p>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>p_source</strong> – - the bytes to copy </p></li>
+<li><p><strong>p_destination</strong> – - where the bytes go </p></li>
+</ul>
 </dd>
-<dt class="field-even">tparam Signature<span class="colon">:</span></dt>
-<dd class="field-even"><p>- the function type it must be callable as </p>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">hal</span><span class="p">::</span><a class="reference internal" href="error.html#_CPPv4N3hal8io_errorE" title="hal::io_error"><span class="n">io_error</span></a></span></span> – - the copy hardware reported a transfer error </p>
 </dd>
 </dl>
 </dd></dl>
 
-<dl class="cpp concept">
-<dt class="sig sig-object cpp" id="_CPPv4I00DpEN3hal19invocable_returningE">
-<span id="_CPPv3I00DpEN3hal19invocable_returningE"></span><span id="_CPPv2I00DpEN3hal19invocable_returningE"></span><span class="target" id="concepthal_1_1invocable__returning"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Callable</span></span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Result</span></span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="sig-name descname"><span class="n"><span class="pre">Args</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="k"><span class="pre">concept</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">invocable_returning</span></span></span><a class="headerlink" href="#_CPPv4I00DpEN3hal19invocable_returningE" title="Link to this definition">#</a><br /></dt>
-<dd></dd></dl>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal13memory_copier4fillEN3mem12scatter_spanI4byteEE4byte">
+<span id="_CPPv3N3hal13memory_copier4fillEN3mem12scatter_spanI4byteEE4byte"></span><span id="_CPPv2N3hal13memory_copier4fillEN3mem12scatter_spanI4byteEE4byte"></span><span id="hal::memory_copier::fill__mem::scatter_span:byte:.byte"></span><span class="target" id="classhal_1_1memory__copier_1a455946cc82b520493c2585aab8d9dfdf"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fill</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">mem</span></span><span class="p"><span class="pre">::</span></span><a class="reference external" href="https://libhal.github.io/api/scatter_span/main/api/scatter_span.html#_CPPv4I0EN3mem12scatter_spanE" title="(in scatter_span)"><span class="n"><span class="pre">scatter_span</span></span></a><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="units.html#_CPPv4N3hal4byteE" title="hal::byte"><span class="n"><span class="pre">byte</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_destination</span></span>, <a class="reference internal" href="units.html#_CPPv4N3hal4byteE" title="hal::byte"><span class="n"><span class="pre">byte</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal13memory_copier4fillEN3mem12scatter_spanI4byteEE4byte" title="Link to this definition">#</a><br /></dt>
+<dd><p>Set every byte of a block of memory to one value. </p>
+<p>Blocks the calling context until every byte is written.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>p_destination</strong> – - the bytes to set </p></li>
+<li><p><strong>p_value</strong> – - the value to set them to </p></li>
+</ul>
+</dd>
+<dt class="field-even">Throws<span class="colon">:</span></dt>
+<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">hal</span><span class="p">::</span><a class="reference internal" href="error.html#_CPPv4N3hal8io_errorE" title="hal::io_error"><span class="n">io_error</span></a></span></span> – - the copy hardware reported a transfer error </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+</dd></dl>
 
 </section>
 
@@ -824,20 +838,20 @@
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="error.html"
+       href="interrupts.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">error</p>
+        <p class="prev-next-title">interrupts</p>
       </div>
     </a>
     <a class="right-next"
-       href="units.html"
+       href="motor.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">units</p>
+        <p class="prev-next-title">motor</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -860,15 +874,18 @@
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I00EN3hal8callableE"><code class="docutils literal notranslate"><span class="pre">callable</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I00DpEN3hal19invocable_returningE"><code class="docutils literal notranslate"><span class="pre">invocable_returning</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal13memory_copierE"><code class="docutils literal notranslate"><span class="pre">hal::memory_copier</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal13memory_copier4copyEN3mem12scatter_spanIK4byteEEN3mem12scatter_spanI4byteEE"><code class="docutils literal notranslate"><span class="pre">copy()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal13memory_copier4fillEN3mem12scatter_spanI4byteEE4byte"><code class="docutils literal notranslate"><span class="pre">fill()</span></code></a></li>
+</ul>
+</li>
 </ul>
   </nav></div>
 
   <div class="sidebar-secondary-item">
 
   <div class="tocsection sourcelink">
-    <a href="_sources/functional.md.txt">
+    <a href="_sources/memory_copier.md.txt">
       <i class="fa-solid fa-file-lines"></i> Show Source
     </a>
   </div>
