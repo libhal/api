@@ -236,6 +236,13 @@
 <nav>
   <ul class="bd-navbar-elements navbar-nav">
     
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api_changes.html">
+    API changes
+  </a>
+</li>
+
+
 <li class="nav-item current active">
   <a class="nav-link nav-internal" href="index.html">
     API
@@ -340,6 +347,13 @@
 <nav>
   <ul class="bd-navbar-elements navbar-nav">
     
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api_changes.html">
+    API changes
+  </a>
+</li>
+
+
 <li class="nav-item current active">
   <a class="nav-link nav-internal" href="index.html">
     API
@@ -487,6 +501,47 @@
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>p_spans</strong> – Initializer list of <code class="docutils literal notranslate"><span class="pre">std::span&lt;T&gt;</span></code> chunks, in logical order. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3mem12scatter_span12scatter_spanENSt16initializer_listINSt14remove_const_tI1TEEEERRNSt4spanI1TEE">
+<span id="_CPPv3N3mem12scatter_span12scatter_spanENSt16initializer_listINSt14remove_const_tI1TEEEERRNSt4spanI1TEE"></span><span id="_CPPv2N3mem12scatter_span12scatter_spanENSt16initializer_listINSt14remove_const_tI1TEEEERRNSt4spanI1TEE"></span><span id="mem::scatter_span::scatter_span__std::initializer_list:std::remove_const_t:T::.std::span:T:RRCE"></span><span class="target" id="classmem_1_1scatter__span_1ab34ba17439ad76f099970cd0bc735843"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">scatter_span</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">initializer_list</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">remove_const_t</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I0EN3mem12scatter_spanE" title="mem::scatter_span::T"><span class="n"><span class="pre">T</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_elements</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">span</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I0EN3mem12scatter_spanE" title="mem::scatter_span::T"><span class="n"><span class="pre">T</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_chunk</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="p"><span class="pre">}</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3mem12scatter_span12scatter_spanENSt16initializer_listINSt14remove_const_tI1TEEEERRNSt4spanI1TEE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Constructs a <a class="reference internal" href="#classmem_1_1scatter__span"><span class="std std-ref">scatter_span</span></a> from a brace-enclosed list of elements. </p>
+<p>For short, fixed data at the call site, which then needs no array of its own. Only for a constant <code class="docutils literal notranslate"><span class="pre">T</span></code>, since the elements can’t be changed.</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="kt">void</span><span class="w"> </span><span class="nf">send</span><span class="p">(</span><span class="n">mem</span><span class="o">::</span><span class="n">scatter_span</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="kt">uint8_t</span><span class="w"> </span><span class="k">const</span><span class="o">&gt;</span><span class="w"> </span><span class="n">payload</span><span class="p">);</span>
+
+<span class="n">send</span><span class="p">({</span><span class="w"> </span><span class="mh">0x01</span><span class="p">,</span><span class="w"> </span><span class="mh">0x80</span><span class="w"> </span><span class="p">});</span>
+</pre></div>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>p_elements</strong> – The elements, viewed as one chunk. </p></li>
+<li><p><strong>p_chunk</strong> – Leave this out. It holds the chunk’s span, and lasts for as long as the list does: until the end of the full expression. </p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4I0EN3mem12scatter_span12scatter_spanER1URRNSt4spanI1TEE">
+<span id="_CPPv3I0EN3mem12scatter_span12scatter_spanER1URRNSt4spanI1TEE"></span><span id="_CPPv2I0EN3mem12scatter_span12scatter_spanER1URRNSt4spanI1TEE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">typename</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">U</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="classmem_1_1scatter__span_1a9d582fbf8ee0720435cf03748951112b"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">scatter_span</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4I0EN3mem12scatter_span12scatter_spanER1URRNSt4spanI1TEE" title="mem::scatter_span::scatter_span::U"><span class="n"><span class="pre">U</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_element</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">span</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I0EN3mem12scatter_spanE" title="mem::scatter_span::T"><span class="n"><span class="pre">T</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_chunk</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="p"><span class="pre">}</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4I0EN3mem12scatter_span12scatter_spanER1URRNSt4spanI1TEE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Constructs a <a class="reference internal" href="#classmem_1_1scatter__span"><span class="std std-ref">scatter_span</span></a> that points at a single object. </p>
+<p>Doesn’t copy the object, so a function can also write to it.</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="kt">void</span><span class="w"> </span><span class="nf">receive</span><span class="p">(</span><span class="n">mem</span><span class="o">::</span><span class="n">scatter_span</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="kt">uint8_t</span><span class="o">&gt;</span><span class="w"> </span><span class="n">buffer</span><span class="p">);</span>
+
+<span class="n">std</span><span class="o">::</span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="n">receive</span><span class="p">(</span><span class="n">status</span><span class="p">);</span>
+</pre></div>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>p_element</strong> – The object. It must be a <code class="docutils literal notranslate"><span class="pre">T</span></code> exactly: other types aren’t converted, since that would point at a copy. </p></li>
+<li><p><strong>p_chunk</strong> – Leave this out. It holds the chunk’s span, and lasts until the end of the full expression. </p></li>
+</ul>
 </dd>
 </dl>
 </dd></dl>
@@ -1071,6 +1126,8 @@
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I0EN3mem12scatter_spanE"><code class="docutils literal notranslate"><span class="pre">mem::scatter_span</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3mem12scatter_span12scatter_spanENSt4spanIKNSt4spanI1TEEEE"><code class="docutils literal notranslate"><span class="pre">scatter_span()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3mem12scatter_span12scatter_spanENSt16initializer_listINSt4spanI1TEEEE"><code class="docutils literal notranslate"><span class="pre">scatter_span()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3mem12scatter_span12scatter_spanENSt16initializer_listINSt14remove_const_tI1TEEEERRNSt4spanI1TEE"><code class="docutils literal notranslate"><span class="pre">scatter_span()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I0EN3mem12scatter_span12scatter_spanER1URRNSt4spanI1TEE"><code class="docutils literal notranslate"><span class="pre">scatter_span()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3mem12scatter_span12scatter_spanEv"><code class="docutils literal notranslate"><span class="pre">scatter_span()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NKR3mem12scatter_span5beginEv"><code class="docutils literal notranslate"><span class="pre">begin()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4NKO3mem12scatter_span5beginEv"><code class="docutils literal notranslate"><span class="pre">begin()</span></code></a></li>
