@@ -1,4 +1,31 @@
 API changes
 ===========
 
-No recent commit changed the public API.
+The newest commits that changed the public API, newest first.
+
+v2 Use the serial port's signals as pins (#23)
+----------------------------------------------
+
+Commit `c686e98 <https://github.com/libhal/libhal-mac/commit/c686e986209837e0bad2ada25cf0db537431fde0>`__, 2026-12-24
+
+Added
+^^^^^
+
+- class :cpp:any:`hal::mac::serial::input_pin`
+- enum :cpp:any:`hal::mac::serial::input_signal`
+- class :cpp:any:`hal::mac::serial::output_pin`
+- enum :cpp:any:`hal::mac::serial::output_signal`
+
+
+v2 Add the waiter and port the steady clock (#18)
+-------------------------------------------------
+
+Commit `8f0a3a9 <https://github.com/libhal/libhal-mac/commit/8f0a3a945f4b58215f0b44a2d0c8290cabc4ab41>`__, 2026-12-24
+
+Added
+^^^^^
+
+- function :cpp:any:`hal::mac::install_waiter_provider`
+- class :cpp:any:`hal::mac::steady_clock`
+- class :cpp:any:`hal::mac::thread_waiter`
+

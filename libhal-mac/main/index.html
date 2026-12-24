@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>libhal-mac API documentation &#8212; libhal-mac  documentation</title>
+    <title>libhal-mac v2 API documentation &#8212; libhal-mac  documentation</title>
   
   
   
@@ -30,7 +30,6 @@
 <link href="_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
-    <link rel="stylesheet" type="text/css" href="_static/extra.css?v=e42c4877" />
     <link rel="stylesheet" type="text/css" href="_static/extra.css?v=e42c4877" />
   
   <!-- So that users can add custom icons -->
@@ -145,6 +144,11 @@
     aria-label="Site Navigation"
   ></p>
   <ul class="bd-navbar-elements navbar-nav">
+    <li class="nav-item">
+      <a class="nav-link nav-external" href="https://libhal.github.io/api/">
+        All API docs
+      </a>
+    </li>
     <li class="nav-item dropdown">
       <button
         class="btn dropdown-toggle nav-item"
@@ -243,8 +247,22 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="api/index.html">
-    API
+  <a class="nav-link nav-internal" href="serial.html">
+    Serial port
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="waiter.html">
+    Waiter
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="steady_clock.html">
+    Steady clock
   </a>
 </li>
 
@@ -356,8 +374,22 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="api/index.html">
-    API
+  <a class="nav-link nav-internal" href="serial.html">
+    Serial port
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="waiter.html">
+    Waiter
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="steady_clock.html">
+    Steady clock
   </a>
 </li>
 
@@ -399,56 +431,31 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="libhal-mac-api-documentation">
-<h1>libhal-mac API documentation<a class="headerlink" href="#libhal-mac-api-documentation" title="Link to this heading">#</a></h1>
+  <section id="libhal-mac-v2-api-documentation">
+<h1>libhal-mac v2 API documentation<a class="headerlink" href="#libhal-mac-v2-api-documentation" title="Link to this heading">#</a></h1>
 <div class="toctree-wrapper compound">
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="api_changes.html">API changes</a></li>
 </ul>
 </div>
-<a class="reference internal image-reference" href="_images/logo.png"><img alt="libhal logo" class="align-center" src="_images/logo.png" width="200" />
-</a>
-<p><strong>Welcome to libhal-mac API documentation</strong></p>
-<p>Libhal interface implementations for macOS.</p>
+<p>This reference covers the v2 drivers for running libhal 5 applications on
+macOS. Import <code class="docutils literal notranslate"><span class="pre">hal.mac</span></code> to use them.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><th class="stub"><p>Serial</p></th>
+<td><p><a class="reference internal" href="serial.html"><span class="doc">Serial port</span></a></p></td>
+</tr>
+<tr class="row-even"><th class="stub"><p>Time</p></th>
+<td><p><a class="reference internal" href="waiter.html"><span class="doc">Waiter</span></a>, <a class="reference internal" href="steady_clock.html"><span class="doc">Steady clock</span></a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
 <div class="toctree-wrapper compound">
-<p aria-level="2" class="caption" role="heading"><span class="caption-text">libhal-mac Docs</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="api/index.html">API</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="api/serial.html">serial</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="api/serial.html#_CPPv4N2v114console_serialE"><code class="docutils literal notranslate"><span class="pre">v1::console_serial</span></code></a><ul>
-<li class="toctree-l4"><a class="reference internal" href="api/serial.html#_CPPv4N2v114console_serial14console_serialEN3hal2v521strong_ptr_only_tokenENSt3pmr21polymorphic_allocatorIEEN3hal5usizeE"><code class="docutils literal notranslate"><span class="pre">console_serial()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/serial.html#_CPPv4N2v114console_serialD0Ev"><code class="docutils literal notranslate"><span class="pre">~console_serial()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/serial.html#_CPPv4N2v114console_serial6createENSt3pmr21polymorphic_allocatorIEEN3hal5usizeE"><code class="docutils literal notranslate"><span class="pre">create()</span></code></a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="api/serial.html#_CPPv4N2v16serialE"><code class="docutils literal notranslate"><span class="pre">v1::serial</span></code></a><ul>
-<li class="toctree-l4"><a class="reference internal" href="api/serial.html#_CPPv4N2v16serial6serialEN3hal2v521strong_ptr_only_tokenENSt3pmr21polymorphic_allocatorIEENSt11string_viewE5usizeRKN3hal2v56serial8settingsE"><code class="docutils literal notranslate"><span class="pre">serial()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/serial.html#_CPPv4N2v16serialD0Ev"><code class="docutils literal notranslate"><span class="pre">~serial()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/serial.html#_CPPv4N2v16serial7set_dtrEb"><code class="docutils literal notranslate"><span class="pre">set_dtr()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/serial.html#_CPPv4N2v16serial7set_rtsEb"><code class="docutils literal notranslate"><span class="pre">set_rts()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/serial.html#_CPPv4N2v16serial19set_control_signalsEbb"><code class="docutils literal notranslate"><span class="pre">set_control_signals()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/serial.html#_CPPv4N2v16serial6createENSt3pmr21polymorphic_allocatorIEENSt11string_viewE5usizeRKN3hal2v56serial8settingsE"><code class="docutils literal notranslate"><span class="pre">create()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/serial.html#_CPPv4N2v16serial15control_signalsE"><code class="docutils literal notranslate"><span class="pre">v1::serial::control_signals</span></code></a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="api/steady_clock.html">steady_clock</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="api/steady_clock.html#_CPPv4N2v112steady_clockE"><code class="docutils literal notranslate"><span class="pre">v1::steady_clock</span></code></a><ul>
-<li class="toctree-l4"><a class="reference internal" href="api/steady_clock.html#_CPPv4N2v112steady_clock12steady_clockEN3hal2v521strong_ptr_only_tokenE"><code class="docutils literal notranslate"><span class="pre">steady_clock()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/steady_clock.html#_CPPv4N2v112steady_clock6createENSt3pmr21polymorphic_allocatorIEE"><code class="docutils literal notranslate"><span class="pre">create()</span></code></a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="api/steady_clock.html#_CPPv4N2v119legacy_steady_clockE"><code class="docutils literal notranslate"><span class="pre">v1::legacy_steady_clock</span></code></a><ul>
-<li class="toctree-l4"><a class="reference internal" href="api/steady_clock.html#_CPPv4N2v119legacy_steady_clock19legacy_steady_clockEN3hal2v521strong_ptr_only_tokenE"><code class="docutils literal notranslate"><span class="pre">legacy_steady_clock()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="api/steady_clock.html#_CPPv4N2v119legacy_steady_clock6createENSt3pmr21polymorphic_allocatorIEE"><code class="docutils literal notranslate"><span class="pre">create()</span></code></a></li>
-</ul>
-</li>
-</ul>
-</li>
-</ul>
-</li>
-</ul>
 </div>
 </section>
 

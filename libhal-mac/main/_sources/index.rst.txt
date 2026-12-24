@@ -1,5 +1,5 @@
-libhal-mac API documentation
-============================
+libhal-mac v2 API documentation
+===============================
 
 .. toctree::
    :maxdepth: 1
@@ -7,17 +7,24 @@ libhal-mac API documentation
    api_changes
 
 
-.. image:: _static/logo.png
-  :width: 200
-  :align: center
-  :alt: libhal logo
+This reference covers the v2 drivers for running libhal 5 applications on
+macOS. Import ``hal.mac`` to use them.
 
-**Welcome to libhal-mac API documentation**
+.. list-table::
+   :widths: 30 70
+   :header-rows: 0
+   :stub-columns: 1
 
-Libhal interface implementations for macOS.
+   * - Serial
+     - :doc:`Serial port <serial>`
+   * - Time
+     - :doc:`Waiter <waiter>`, :doc:`Steady clock <steady_clock>`
 
 .. toctree::
-  :caption: libhal-mac Docs
-  :maxdepth: 5
+   :hidden:
+   :maxdepth: 1
+   :caption: Drivers
 
-  api/index
+   serial
+   waiter
+   steady_clock
