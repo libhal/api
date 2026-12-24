@@ -1,0 +1,15 @@
+API changes
+===========
+
+Changes to the public API since 0.3.0.
+
+Changed
+-------
+
+- function :cpp:any:`mem::scatter_span::scatter_span`
+
+  .. code-block:: diff
+
+     + constexpr constexpr scatter_span(std::initializer_list<std::remove_const_t<T>> p_elements, std::span<T>&& p_chunk = {})
+     + template<typename U> requires std::same_as<std::remove_const_t<U>, std::remove_const_t<T>> and std::convertible_to<U*, T*> constexpr constexpr scatter_span(U& p_element, std::span<T>&& p_chunk = {})
+
