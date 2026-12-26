@@ -3,6 +3,24 @@ API changes
 
 The newest commits that changed the public API, newest first.
 
+v2 Name the CAN pin pairs with TX first (#338)
+----------------------------------------------
+
+Commit `fc5d00a <https://github.com/libhal/libhal-arm-mcu/commit/fc5d00a0cc36d430008d6419a07192a7a3bef604>`__, 2026-12-26
+
+Added
+^^^^^
+
+- enumerator :cpp:any:`hal::stm32f1::can_pins::pa12_pa11`
+- enumerator :cpp:any:`hal::stm32f1::can_pins::pd1_pd0`
+
+Removed
+^^^^^^^
+
+- enumerator ``hal::stm32f1::can_pins::pa11_pa12``
+- enumerator ``hal::stm32f1::can_pins::pd0_pd1``
+
+
 v2 Add hal::cortex\_m::connect\_stdio() to use a serial port for stdio (#322)
 -----------------------------------------------------------------------------
 
@@ -413,17 +431,4 @@ Removed
 
 - function ``hal::stm32f1::odr_mask``
 - function ``hal::stm32f1::odr_register``
-
-
-v2 Count timer wraps with hal::basic\_lap\_counter (#288)
----------------------------------------------------------
-
-Commit `86e9419 <https://github.com/libhal/libhal-arm-mcu/commit/86e941932dc3efc93ba557fb9dd5a2dab7347928>`__, 2026-11-29
-
-Removed
-^^^^^^^
-
-- struct ``hal::stm32_generic::counter_reading``
-- function ``hal::stm32_generic::counter_ticks``
-- enum ``hal::stm32_generic::pending_wrap``
 
