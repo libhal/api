@@ -561,6 +561,12 @@ something else, you can’t debug your program anymore.</p></li>
 </tbody>
 </table>
 </div>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">spi3</span></code>:</strong> of the STM32F103 chips, only those with at least 256 KB of flash
+memory have it. An STM32F103C8 doesn’t.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">usart3</span></code> and <code class="docutils literal notranslate"><span class="pre">i2c2</span></code></strong> use the same pins, so a program can only use one of
+them.</p></li>
+</ul>
 </section>
 <section id="pins-that-you-choose">
 <h2>Pins that you choose<a class="headerlink" href="#pins-that-you-choose" title="Link to this heading">#</a></h2>
@@ -646,7 +652,8 @@ PD0 for CAN.</p>
 </tbody>
 </table>
 </div>
-<p>Only larger chips have <code class="docutils literal notranslate"><span class="pre">timer5</span></code> and <code class="docutils literal notranslate"><span class="pre">timer8</span></code>.</p>
+<p>Of the STM32F103 chips, only those with at least 256 KB of flash memory have
+<code class="docutils literal notranslate"><span class="pre">timer5</span></code> and <code class="docutils literal notranslate"><span class="pre">timer8</span></code>.</p>
 <p>Not all pins of a timer work together. If yours don’t, your program doesn’t
 compile, and the error message says why.</p>
 </section>
