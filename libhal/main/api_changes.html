@@ -778,6 +778,33 @@
   <section id="api-changes">
 <h1>API changes<a class="headerlink" href="#api-changes" title="Link to this heading">#</a></h1>
 <p>The newest commits that changed the public API, newest first.</p>
+<section id="v5-return-hal-upercent16-from-hal-adc16-and-remove-hal-adc24-317">
+<h2>v5 Return hal::upercent16 from hal::adc16 and remove hal::adc24 (#317)<a class="headerlink" href="#v5-return-hal-upercent16-from-hal-adc16-and-remove-hal-adc24-317" title="Link to this heading">#</a></h2>
+<p>Commit <a class="reference external" href="https://github.com/libhal/libhal/commit/daa1141147ec361b3276fc81f7b3fdeaa97802d5">daa1141</a>, 2026-12-26</p>
+<section id="changed">
+<h3>Changed<a class="headerlink" href="#changed" title="Link to this heading">#</a></h3>
+<ul>
+<li><p>function <code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::adc16::driver_read</span></code></p>
+<div class="highlight-diff notranslate"><div class="highlight"><pre><span></span><span class="gd">- virtual u16 driver_read() = 0</span>
+<span class="gi">+ virtual upercent16 driver_read() = 0</span>
+</pre></div>
+</div>
+</li>
+<li><p>function <a class="reference internal" href="analog.html#_CPPv4N3hal5adc164readEv" title="hal::adc16::read"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::adc16::read()</span></code></a></p>
+<div class="highlight-diff notranslate"><div class="highlight"><pre><span></span><span class="gd">- u16 read()</span>
+<span class="gi">+ upercent16 read()</span>
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="removed">
+<h3>Removed<a class="headerlink" href="#removed" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>class <code class="docutils literal notranslate"><span class="pre">hal::adc24</span></code></p></li>
+</ul>
+</section>
+</section>
 <section id="v5-add-hal-pressure-sensor-310">
 <h2>v5 Add hal::pressure_sensor (#310)<a class="headerlink" href="#v5-add-hal-pressure-sensor-310" title="Link to this heading">#</a></h2>
 <p>Commit <a class="reference external" href="https://github.com/libhal/libhal/commit/952edd713507adbebc4ae08d7e41b3bc978a0f8a">952edd7</a>, 2026-12-22</p>
@@ -831,8 +858,8 @@
 <li><p>class <a class="reference internal" href="spi.html#_CPPv4N3hal15spi_bus_channelE" title="hal::spi_bus_channel"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::spi_bus_channel</span></code></a></p></li>
 </ul>
 </section>
-<section id="removed">
-<h3>Removed<a class="headerlink" href="#removed" title="Link to this heading">#</a></h3>
+<section id="id5">
+<h3>Removed<a class="headerlink" href="#id5" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>function <code class="docutils literal notranslate"><span class="pre">hal::spi_bus_manager_base::acquire_channel</span></code></p></li>
 <li><p>class <code class="docutils literal notranslate"><span class="pre">hal::spi_bus_manager_base::channel</span></code></p></li>
@@ -842,8 +869,8 @@
 <section id="v5-make-dac16-write-take-a-hal-upercent16-298">
 <h2>v5: Make dac16::write() take a hal::upercent16 (#298)<a class="headerlink" href="#v5-make-dac16-write-take-a-hal-upercent16-298" title="Link to this heading">#</a></h2>
 <p>Commit <a class="reference external" href="https://github.com/libhal/libhal/commit/533f64b976603a47933e0ffdf70add0f513a4cea">533f64b</a>, 2026-12-13</p>
-<section id="changed">
-<h3>Changed<a class="headerlink" href="#changed" title="Link to this heading">#</a></h3>
+<section id="id6">
+<h3>Changed<a class="headerlink" href="#id6" title="Link to this heading">#</a></h3>
 <ul>
 <li><p>function <code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::dac16::driver_write</span></code></p>
 <div class="highlight-diff notranslate"><div class="highlight"><pre><span></span><span class="gd">- virtual void driver_write(u16 p_percentage) = 0</span>
@@ -863,8 +890,8 @@
 <section id="v5-add-velocity-motor-interface-294">
 <h2>v5: Add velocity_motor interface (#294)<a class="headerlink" href="#v5-add-velocity-motor-interface-294" title="Link to this heading">#</a></h2>
 <p>Commit <a class="reference external" href="https://github.com/libhal/libhal/commit/e1a4633d5dda87794a2fc9e015007a6189dc8c04">e1a4633</a>, 2026-12-13</p>
-<section id="id5">
-<h3>Added<a class="headerlink" href="#id5" title="Link to this heading">#</a></h3>
+<section id="id7">
+<h3>Added<a class="headerlink" href="#id7" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>class <a class="reference internal" href="motor.html#_CPPv4N3hal14velocity_motorE" title="hal::velocity_motor"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::velocity_motor</span></code></a></p></li>
 </ul>
@@ -873,8 +900,8 @@
 <section id="v5-integer-temperature-readings-in-nanokelvin-293">
 <h2>v5: Integer temperature readings in nanokelvin (#293)<a class="headerlink" href="#v5-integer-temperature-readings-in-nanokelvin-293" title="Link to this heading">#</a></h2>
 <p>Commit <a class="reference external" href="https://github.com/libhal/libhal/commit/527d633a3117e5d09e9b785f1f98c28f679b5d93">527d633</a>, 2026-12-10</p>
-<section id="id6">
-<h3>Added<a class="headerlink" href="#id6" title="Link to this heading">#</a></h3>
+<section id="id8">
+<h3>Added<a class="headerlink" href="#id8" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>typedef <a class="reference internal" href="units.html#_CPPv4N3hal10nanokelvinE" title="hal::nanokelvin"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::nanokelvin</span></code></a></p></li>
 <li><p>function <a class="reference internal" href="units.html#_CPPv4I_21sensor_conversion_repEN3hal10to_celsiusE14quantity_pointIN2si14degree_CelsiusEN2si9ice_pointE3RepE10nanokelvin" title="hal::to_celsius"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::to_celsius()</span></code></a></p></li>
@@ -882,8 +909,8 @@
 <li><p>function <a class="reference internal" href="units.html#_CPPv4I_21sensor_conversion_repEN3hal14to_millikelvinE8quantityIN2si5milliIN2si6kelvinEEE3RepE10nanokelvin" title="hal::to_millikelvin"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::to_millikelvin()</span></code></a></p></li>
 </ul>
 </section>
-<section id="id7">
-<h3>Changed<a class="headerlink" href="#id7" title="Link to this heading">#</a></h3>
+<section id="id9">
+<h3>Changed<a class="headerlink" href="#id9" title="Link to this heading">#</a></h3>
 <ul>
 <li><p>function <code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::temperature_sensor::driver_read</span></code></p>
 <div class="highlight-diff notranslate"><div class="highlight"><pre><span></span><span class="gd">- virtual kelvin driver_read() = 0</span>
@@ -903,8 +930,8 @@
 <section id="v5-integer-servo-positions-velocities-and-torques-291">
 <h2>v5: Integer servo positions, velocities and torques (#291)<a class="headerlink" href="#v5-integer-servo-positions-velocities-and-torques-291" title="Link to this heading">#</a></h2>
 <p>Commit <a class="reference external" href="https://github.com/libhal/libhal/commit/83be12e80442049c22ae4949265cf4c28ed5a9e4">83be12e</a>, 2026-12-10</p>
-<section id="id8">
-<h3>Added<a class="headerlink" href="#id8" title="Link to this heading">#</a></h3>
+<section id="id10">
+<h3>Added<a class="headerlink" href="#id10" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>typedef <a class="reference internal" href="units.html#_CPPv4N3hal12microdegreesE" title="hal::microdegrees"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::microdegrees</span></code></a></p></li>
 <li><p>typedef <a class="reference internal" href="units.html#_CPPv4N3hal18micronewton_metersE" title="hal::micronewton_meters"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::micronewton_meters</span></code></a></p></li>
@@ -913,8 +940,8 @@
 <li><p>function <a class="reference internal" href="units.html#_CPPv4I_21sensor_conversion_repEN3hal16to_newton_metersE8quantityIXmlN2si6newtonEN2si5metreEE3RepE18micronewton_meters" title="hal::to_newton_meters"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::to_newton_meters()</span></code></a></p></li>
 </ul>
 </section>
-<section id="id9">
-<h3>Changed<a class="headerlink" href="#id9" title="Link to this heading">#</a></h3>
+<section id="id11">
+<h3>Changed<a class="headerlink" href="#id11" title="Link to this heading">#</a></h3>
 <ul>
 <li><p>function <code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::basic_servo::driver_position</span></code></p>
 <div class="highlight-diff notranslate"><div class="highlight"><pre><span></span><span class="gd">- virtual void driver_position(revolutions p_target_position) = 0</span>
@@ -1031,142 +1058,6 @@
 </ul>
 </section>
 </section>
-<section id="v5-integer-sensor-readings-in-micro-units-290">
-<h2>v5: Integer sensor readings in micro units (#290)<a class="headerlink" href="#v5-integer-sensor-readings-in-micro-units-290" title="Link to this heading">#</a></h2>
-<p>Commit <a class="reference external" href="https://github.com/libhal/libhal/commit/251c0ce530c8dc92c21afa53f3df65737460c6f7">251c0ce</a>, 2026-12-09</p>
-<section id="id10">
-<h3>Added<a class="headerlink" href="#id10" title="Link to this heading">#</a></h3>
-<ul class="simple">
-<li><p>typedef <a class="reference internal" href="units.html#_CPPv4N3hal13micro_gravityE" title="hal::micro_gravity"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::micro_gravity</span></code></a></p></li>
-<li><p>typedef <a class="reference internal" href="units.html#_CPPv4N3hal12microamperesE" title="hal::microamperes"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::microamperes</span></code></a></p></li>
-<li><p>typedef <a class="reference internal" href="units.html#_CPPv4N3hal23microdegrees_per_secondE" title="hal::microdegrees_per_second"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::microdegrees_per_second</span></code></a></p></li>
-<li><p>typedef <a class="reference internal" href="units.html#_CPPv4N3hal11micrometersE" title="hal::micrometers"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::micrometers</span></code></a></p></li>
-<li><p>typedef <a class="reference internal" href="units.html#_CPPv4N3hal10microvoltsE" title="hal::microvolts"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::microvolts</span></code></a></p></li>
-<li><p>typedef <a class="reference internal" href="units.html#_CPPv4N3hal10nanoteslasE" title="hal::nanoteslas"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::nanoteslas</span></code></a></p></li>
-<li><p>concept <a class="reference internal" href="units.html#_CPPv4I0EN3hal21sensor_conversion_repE" title="hal::sensor_conversion_rep"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::sensor_conversion_rep</span></code></a></p></li>
-<li><p>struct <a class="reference internal" href="units.html#_CPPv4N3hal16standard_gravityE" title="hal::standard_gravity"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::standard_gravity</span></code></a></p></li>
-<li><p>function <a class="reference internal" href="units.html#_CPPv4I_21sensor_conversion_repEN3hal10to_amperesE8quantityIN2si6ampereE3RepE12microamperes" title="hal::to_amperes"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::to_amperes()</span></code></a></p></li>
-<li><p>function <a class="reference internal" href="units.html#_CPPv4I_21sensor_conversion_repEN3hal21to_degrees_per_secondE8quantityIXdvN7angular6degreeEN2si6secondEE3RepE23microdegrees_per_second" title="hal::to_degrees_per_second"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::to_degrees_per_second()</span></code></a></p></li>
-<li><p>function <a class="reference internal" href="units.html#_CPPv4I_21sensor_conversion_repEN3hal10to_gravityE8quantityI16standard_gravity3RepE13micro_gravity" title="hal::to_gravity"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::to_gravity()</span></code></a></p></li>
-<li><p>function <a class="reference internal" href="units.html#_CPPv4I_21sensor_conversion_repEN3hal9to_metersE8quantityIN2si5metreE3RepE11micrometers" title="hal::to_meters"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::to_meters()</span></code></a></p></li>
-<li><p>function <a class="reference internal" href="units.html#_CPPv4I_21sensor_conversion_repEN3hal28to_meters_per_second_squaredE8quantityIXdvN2si5metreEcl6squareN2si6secondEEE3RepE13micro_gravity" title="hal::to_meters_per_second_squared"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::to_meters_per_second_squared()</span></code></a></p></li>
-<li><p>function <a class="reference internal" href="units.html#_CPPv4I_21sensor_conversion_repEN3hal14to_microteslasE8quantityIN2si5microIN2si5teslaEEE3RepE10nanoteslas" title="hal::to_microteslas"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::to_microteslas()</span></code></a></p></li>
-<li><p>function <a class="reference internal" href="units.html#_CPPv4I_21sensor_conversion_repEN3hal16to_milli_gravityE8quantityIN2si5milliI16standard_gravityEE3RepE13micro_gravity" title="hal::to_milli_gravity"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::to_milli_gravity()</span></code></a></p></li>
-<li><p>function <a class="reference internal" href="units.html#_CPPv4I_21sensor_conversion_repEN3hal15to_milliamperesE8quantityIN2si5milliIN2si6ampereEEE3RepE12microamperes" title="hal::to_milliamperes"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::to_milliamperes()</span></code></a></p></li>
-<li><p>function <a class="reference internal" href="units.html#_CPPv4I_21sensor_conversion_repEN3hal14to_millimetersE8quantityIN2si5milliIN2si5metreEEE3RepE11micrometers" title="hal::to_millimeters"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::to_millimeters()</span></code></a></p></li>
-<li><p>function <a class="reference internal" href="units.html#_CPPv4I_21sensor_conversion_repEN3hal13to_millivoltsE8quantityIN2si5milliIN2si4voltEEE3RepE10microvolts" title="hal::to_millivolts"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::to_millivolts()</span></code></a></p></li>
-<li><p>function <a class="reference internal" href="units.html#_CPPv4I_21sensor_conversion_repEN3hal6to_rpmE8quantityIXdvN7angular10revolutionEN2si6minuteEE3RepE23microdegrees_per_second" title="hal::to_rpm"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::to_rpm()</span></code></a></p></li>
-<li><p>function <a class="reference internal" href="units.html#_CPPv4I_21sensor_conversion_repEN3hal8to_voltsE8quantityIN2si4voltE3RepE10microvolts" title="hal::to_volts"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::to_volts()</span></code></a></p></li>
-</ul>
-</section>
-<section id="id11">
-<h3>Changed<a class="headerlink" href="#id11" title="Link to this heading">#</a></h3>
-<ul>
-<li><p>variable <a class="reference internal" href="sensors.html#_CPPv4N3hal13accelerometer6read_t1xE" title="hal::accelerometer::read_t::x"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::accelerometer::read_t::x</span></code></a></p>
-<div class="highlight-diff notranslate"><div class="highlight"><pre><span></span><span class="gd">- acceleration x</span>
-<span class="gi">+ micro_gravity x</span>
-</pre></div>
-</div>
-</li>
-<li><p>variable <a class="reference internal" href="sensors.html#_CPPv4N3hal13accelerometer6read_t1yE" title="hal::accelerometer::read_t::y"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::accelerometer::read_t::y</span></code></a></p>
-<div class="highlight-diff notranslate"><div class="highlight"><pre><span></span><span class="gd">- acceleration y</span>
-<span class="gi">+ micro_gravity y</span>
-</pre></div>
-</div>
-</li>
-<li><p>variable <a class="reference internal" href="sensors.html#_CPPv4N3hal13accelerometer6read_t1zE" title="hal::accelerometer::read_t::z"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::accelerometer::read_t::z</span></code></a></p>
-<div class="highlight-diff notranslate"><div class="highlight"><pre><span></span><span class="gd">- acceleration z</span>
-<span class="gi">+ micro_gravity z</span>
-</pre></div>
-</div>
-</li>
-<li><p>function <code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::angular_velocity_sensor::driver_read</span></code></p>
-<div class="highlight-diff notranslate"><div class="highlight"><pre><span></span><span class="gd">- virtual angular_velocity driver_read() = 0</span>
-<span class="gi">+ virtual microdegrees_per_second driver_read() = 0</span>
-</pre></div>
-</div>
-</li>
-<li><p>function <a class="reference internal" href="sensors.html#_CPPv4N3hal23angular_velocity_sensor4readEv" title="hal::angular_velocity_sensor::read"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::angular_velocity_sensor::read()</span></code></a></p>
-<div class="highlight-diff notranslate"><div class="highlight"><pre><span></span><span class="gd">- angular_velocity read()</span>
-<span class="gi">+ microdegrees_per_second read()</span>
-</pre></div>
-</div>
-</li>
-<li><p>function <code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::current_sensor::driver_read</span></code></p>
-<div class="highlight-diff notranslate"><div class="highlight"><pre><span></span><span class="gd">- virtual amperes driver_read() = 0</span>
-<span class="gi">+ virtual microamperes driver_read() = 0</span>
-</pre></div>
-</div>
-</li>
-<li><p>function <a class="reference internal" href="sensors.html#_CPPv4N3hal14current_sensor4readEv" title="hal::current_sensor::read"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::current_sensor::read()</span></code></a></p>
-<div class="highlight-diff notranslate"><div class="highlight"><pre><span></span><span class="gd">- amperes read()</span>
-<span class="gi">+ microamperes read()</span>
-</pre></div>
-</div>
-</li>
-<li><p>function <code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::distance_sensor::driver_read</span></code></p>
-<div class="highlight-diff notranslate"><div class="highlight"><pre><span></span><span class="gd">- virtual meters driver_read() = 0</span>
-<span class="gi">+ virtual micrometers driver_read() = 0</span>
-</pre></div>
-</div>
-</li>
-<li><p>function <a class="reference internal" href="sensors.html#_CPPv4N3hal15distance_sensor4readEv" title="hal::distance_sensor::read"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::distance_sensor::read()</span></code></a></p>
-<div class="highlight-diff notranslate"><div class="highlight"><pre><span></span><span class="gd">- meters read()</span>
-<span class="gi">+ micrometers read()</span>
-</pre></div>
-</div>
-</li>
-<li><p>variable <a class="reference internal" href="sensors.html#_CPPv4N3hal9gyroscope6read_t1xE" title="hal::gyroscope::read_t::x"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::gyroscope::read_t::x</span></code></a></p>
-<div class="highlight-diff notranslate"><div class="highlight"><pre><span></span><span class="gd">- angular_velocity x</span>
-<span class="gi">+ microdegrees_per_second x</span>
-</pre></div>
-</div>
-</li>
-<li><p>variable <a class="reference internal" href="sensors.html#_CPPv4N3hal9gyroscope6read_t1yE" title="hal::gyroscope::read_t::y"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::gyroscope::read_t::y</span></code></a></p>
-<div class="highlight-diff notranslate"><div class="highlight"><pre><span></span><span class="gd">- angular_velocity y</span>
-<span class="gi">+ microdegrees_per_second y</span>
-</pre></div>
-</div>
-</li>
-<li><p>variable <a class="reference internal" href="sensors.html#_CPPv4N3hal9gyroscope6read_t1zE" title="hal::gyroscope::read_t::z"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::gyroscope::read_t::z</span></code></a></p>
-<div class="highlight-diff notranslate"><div class="highlight"><pre><span></span><span class="gd">- angular_velocity z</span>
-<span class="gi">+ microdegrees_per_second z</span>
-</pre></div>
-</div>
-</li>
-<li><p>variable <a class="reference internal" href="sensors.html#_CPPv4N3hal12magnetometer6read_t1xE" title="hal::magnetometer::read_t::x"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::magnetometer::read_t::x</span></code></a></p>
-<div class="highlight-diff notranslate"><div class="highlight"><pre><span></span><span class="gd">- teslas x</span>
-<span class="gi">+ nanoteslas x</span>
-</pre></div>
-</div>
-</li>
-<li><p>variable <a class="reference internal" href="sensors.html#_CPPv4N3hal12magnetometer6read_t1yE" title="hal::magnetometer::read_t::y"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::magnetometer::read_t::y</span></code></a></p>
-<div class="highlight-diff notranslate"><div class="highlight"><pre><span></span><span class="gd">- teslas y</span>
-<span class="gi">+ nanoteslas y</span>
-</pre></div>
-</div>
-</li>
-<li><p>variable <a class="reference internal" href="sensors.html#_CPPv4N3hal12magnetometer6read_t1zE" title="hal::magnetometer::read_t::z"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::magnetometer::read_t::z</span></code></a></p>
-<div class="highlight-diff notranslate"><div class="highlight"><pre><span></span><span class="gd">- teslas z</span>
-<span class="gi">+ nanoteslas z</span>
-</pre></div>
-</div>
-</li>
-<li><p>function <code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::volt_sensor::driver_read</span></code></p>
-<div class="highlight-diff notranslate"><div class="highlight"><pre><span></span><span class="gd">- virtual volts driver_read() = 0</span>
-<span class="gi">+ virtual microvolts driver_read() = 0</span>
-</pre></div>
-</div>
-</li>
-<li><p>function <a class="reference internal" href="sensors.html#_CPPv4N3hal11volt_sensor4readEv" title="hal::volt_sensor::read"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::volt_sensor::read()</span></code></a></p>
-<div class="highlight-diff notranslate"><div class="highlight"><pre><span></span><span class="gd">- volts read()</span>
-<span class="gi">+ microvolts read()</span>
-</pre></div>
-</div>
-</li>
-</ul>
-</section>
-</section>
 </section>
 
 
@@ -1216,6 +1107,11 @@
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v5-return-hal-upercent16-from-hal-adc16-and-remove-hal-adc24-317">v5 Return hal::upercent16 from hal::adc16 and remove hal::adc24 (#317)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#changed">Changed</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#removed">Removed</a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v5-add-hal-pressure-sensor-310">v5 Add hal::pressure_sensor (#310)</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#added">Added</a></li>
 </ul>
@@ -1234,28 +1130,23 @@
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v5-construct-spi-channels-from-the-bus-manager-305">v5 Construct SPI channels from the bus manager (#305)</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">Added</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#removed">Removed</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">Removed</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v5-make-dac16-write-take-a-hal-upercent16-298">v5: Make dac16::write() take a hal::upercent16 (#298)</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#changed">Changed</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">Changed</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v5-add-velocity-motor-interface-294">v5: Add velocity_motor interface (#294)</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">Added</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">Added</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v5-integer-temperature-readings-in-nanokelvin-293">v5: Integer temperature readings in nanokelvin (#293)</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">Added</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">Changed</a></li>
-</ul>
-</li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v5-integer-servo-positions-velocities-and-torques-291">v5: Integer servo positions, velocities and torques (#291)</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">Added</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">Changed</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v5-integer-sensor-readings-in-micro-units-290">v5: Integer sensor readings in micro units (#290)</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v5-integer-servo-positions-velocities-and-torques-291">v5: Integer servo positions, velocities and torques (#291)</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">Added</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">Changed</a></li>
 </ul>
