@@ -3,6 +3,34 @@ API changes
 
 The newest commits that changed the public API, newest first.
 
+v5 Return hal::upercent16 from hal::adc16 and remove hal::adc24 (#317)
+----------------------------------------------------------------------
+
+Commit `daa1141 <https://github.com/libhal/libhal/commit/daa1141147ec361b3276fc81f7b3fdeaa97802d5>`__, 2026-12-26
+
+Changed
+^^^^^^^
+
+- function :cpp:any:`hal::adc16::driver_read`
+
+  .. code-block:: diff
+
+     - virtual u16 driver_read() = 0
+     + virtual upercent16 driver_read() = 0
+
+- function :cpp:any:`hal::adc16::read`
+
+  .. code-block:: diff
+
+     - u16 read()
+     + upercent16 read()
+
+Removed
+^^^^^^^
+
+- class ``hal::adc24``
+
+
 v5 Add hal::pressure\_sensor (#310)
 -----------------------------------
 
@@ -279,156 +307,4 @@ Changed
 
      - void velocity(rpm p_target_velocity)
      + void velocity(microdegrees_per_second p_target_velocity)
-
-
-v5: Integer sensor readings in micro units (#290)
--------------------------------------------------
-
-Commit `251c0ce <https://github.com/libhal/libhal/commit/251c0ce530c8dc92c21afa53f3df65737460c6f7>`__, 2026-12-09
-
-Added
-^^^^^
-
-- typedef :cpp:any:`hal::micro_gravity`
-- typedef :cpp:any:`hal::microamperes`
-- typedef :cpp:any:`hal::microdegrees_per_second`
-- typedef :cpp:any:`hal::micrometers`
-- typedef :cpp:any:`hal::microvolts`
-- typedef :cpp:any:`hal::nanoteslas`
-- concept :cpp:any:`hal::sensor_conversion_rep`
-- struct :cpp:any:`hal::standard_gravity`
-- function :cpp:any:`hal::to_amperes`
-- function :cpp:any:`hal::to_degrees_per_second`
-- function :cpp:any:`hal::to_gravity`
-- function :cpp:any:`hal::to_meters`
-- function :cpp:any:`hal::to_meters_per_second_squared`
-- function :cpp:any:`hal::to_microteslas`
-- function :cpp:any:`hal::to_milli_gravity`
-- function :cpp:any:`hal::to_milliamperes`
-- function :cpp:any:`hal::to_millimeters`
-- function :cpp:any:`hal::to_millivolts`
-- function :cpp:any:`hal::to_rpm`
-- function :cpp:any:`hal::to_volts`
-
-Changed
-^^^^^^^
-
-- variable :cpp:any:`hal::accelerometer::read_t::x`
-
-  .. code-block:: diff
-
-     - acceleration x
-     + micro_gravity x
-
-- variable :cpp:any:`hal::accelerometer::read_t::y`
-
-  .. code-block:: diff
-
-     - acceleration y
-     + micro_gravity y
-
-- variable :cpp:any:`hal::accelerometer::read_t::z`
-
-  .. code-block:: diff
-
-     - acceleration z
-     + micro_gravity z
-
-- function :cpp:any:`hal::angular_velocity_sensor::driver_read`
-
-  .. code-block:: diff
-
-     - virtual angular_velocity driver_read() = 0
-     + virtual microdegrees_per_second driver_read() = 0
-
-- function :cpp:any:`hal::angular_velocity_sensor::read`
-
-  .. code-block:: diff
-
-     - angular_velocity read()
-     + microdegrees_per_second read()
-
-- function :cpp:any:`hal::current_sensor::driver_read`
-
-  .. code-block:: diff
-
-     - virtual amperes driver_read() = 0
-     + virtual microamperes driver_read() = 0
-
-- function :cpp:any:`hal::current_sensor::read`
-
-  .. code-block:: diff
-
-     - amperes read()
-     + microamperes read()
-
-- function :cpp:any:`hal::distance_sensor::driver_read`
-
-  .. code-block:: diff
-
-     - virtual meters driver_read() = 0
-     + virtual micrometers driver_read() = 0
-
-- function :cpp:any:`hal::distance_sensor::read`
-
-  .. code-block:: diff
-
-     - meters read()
-     + micrometers read()
-
-- variable :cpp:any:`hal::gyroscope::read_t::x`
-
-  .. code-block:: diff
-
-     - angular_velocity x
-     + microdegrees_per_second x
-
-- variable :cpp:any:`hal::gyroscope::read_t::y`
-
-  .. code-block:: diff
-
-     - angular_velocity y
-     + microdegrees_per_second y
-
-- variable :cpp:any:`hal::gyroscope::read_t::z`
-
-  .. code-block:: diff
-
-     - angular_velocity z
-     + microdegrees_per_second z
-
-- variable :cpp:any:`hal::magnetometer::read_t::x`
-
-  .. code-block:: diff
-
-     - teslas x
-     + nanoteslas x
-
-- variable :cpp:any:`hal::magnetometer::read_t::y`
-
-  .. code-block:: diff
-
-     - teslas y
-     + nanoteslas y
-
-- variable :cpp:any:`hal::magnetometer::read_t::z`
-
-  .. code-block:: diff
-
-     - teslas z
-     + nanoteslas z
-
-- function :cpp:any:`hal::volt_sensor::driver_read`
-
-  .. code-block:: diff
-
-     - virtual volts driver_read() = 0
-     + virtual microvolts driver_read() = 0
-
-- function :cpp:any:`hal::volt_sensor::read`
-
-  .. code-block:: diff
-
-     - volts read()
-     + microvolts read()
 

@@ -782,53 +782,31 @@
 <span id="_CPPv3N3hal5adc16E"></span><span id="_CPPv2N3hal5adc16E"></span><span id="hal::adc16"></span><span class="target" id="classhal_1_1adc16"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">adc16</span></span></span><a class="headerlink" href="#_CPPv4N3hal5adc16E" title="Link to this definition">#</a><br /></dt>
 <dd><p>16-bit Analog to Digital Converter (ADC) hardware abstraction interface. </p>
 <p>Use this interface for devices and peripherals that can convert analog voltage signals into a digital number.</p>
-<p>ADC peripheral only know the proportion of a voltage signal relative to a Vss (negative reference) and a Vcc (positive reference) and thus cannot describe the voltage directly.</p>
-<p>This interface is meant for ADCs of 16-bits and below. Most common ADCs fall into this category. </p>
+<p>An ADC only knows the proportion of a voltage between Vss (negative reference) and Vcc (positive reference), and not the voltage itself. A reading is therefore a percentage.</p>
+<p>This interface is meant for ADCs of 16-bits and below. Most common ADCs fall into this category.</p>
+<p>Usage:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="c1">// A knob that sets the brightness of an LED</span>
+<span class="n">led</span><span class="p">.</span><span class="n">duty_cycle</span><span class="p">(</span><span class="n">knob</span><span class="p">.</span><span class="n">read</span><span class="p">());</span>
+</pre></div>
+</div>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N3hal5adc164readEv">
-<span id="_CPPv3N3hal5adc164readEv"></span><span id="_CPPv2N3hal5adc164readEv"></span><span id="hal::adc16::read"></span><span class="target" id="classhal_1_1adc16_1abde21efcca2163c4b9879e4f23a1fc43"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="units.html#_CPPv4N3hal3u16E" title="hal::u16"><span class="n"><span class="pre">u16</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">read</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal5adc164readEv" title="Link to this definition">#</a><br /></dt>
+<span id="_CPPv3N3hal5adc164readEv"></span><span id="_CPPv2N3hal5adc164readEv"></span><span id="hal::adc16::read"></span><span class="target" id="classhal_1_1adc16_1a13bebfec3e7dd97640b35d83bc5e2bd5"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="units.html#_CPPv4N3hal10upercent16E" title="hal::upercent16"><span class="n"><span class="pre">upercent16</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">read</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal5adc164readEv" title="Link to this definition">#</a><br /></dt>
 <dd><p>Sample the analog to digital converter and return the result. </p>
-<p>Is guaranteed by the implementing driver to be between 0 and 65535 (0xFFFF). The value representing the voltage measured by the ADC from Vss (negative reference) to Vcc (positive reference).</p>
-<p>For example, if Vss is 0V (gnd) and Vcc is 5V then a value of 32767 (0x7FFF) (half of 65535) would mean a measured voltage of 2.5V.</p>
-<p>In the case where there ADC’s resolution is below 16-bits, the implementation is required to perform bit upscaling via bit duplications.</p>
-<p>For example consider an 8-bit ADC returning a sample of 0x5A. This would be upscaled to 0x5A5A by shifting the value to the MSB of the <a class="reference internal" href="units.html#namespacehal_1a5410a25dc754add531f63876e471687b"><span class="std std-ref">u16</span></a>, then duplicating the bits to lower 8-bits. This can be done with any bit width ADC.</p>
-<p>For a 10-bit ADC the bit pattern in the <a class="reference internal" href="units.html#namespacehal_1a5410a25dc754add531f63876e471687b"><span class="std std-ref">u16</span></a> value would look like the following if we denote each bit of the 10-bit ADC with aX where X is the sampled bit’s value.</p>
+<p>The reading is proportional to the voltage: 0% is Vss (negative reference) and 100% is Vcc (positive reference). With Vss at 0 V and Vcc at 5 V, a reading of 50% means 2.5 V.</p>
+<p><code class="docutils literal notranslate"><span class="pre">value()</span></code> gives the reading as an integer from 0 to 65535 (0xFFFF), for calculations such as an average.</p>
+<p>If the ADC’s resolution is below 16 bits, the implementation is required to upscale the sample by duplicating its bits. For example, a sample of 0x5A from an 8-bit ADC becomes 0x5A5A: the sample is shifted to the most significant bits of the <a class="reference internal" href="units.html#namespacehal_1a5410a25dc754add531f63876e471687b"><span class="std std-ref">u16</span></a>, then its bits are repeated in the lower bits.</p>
+<p>For a 10-bit ADC, where aX is bit X of the sample, the <a class="reference internal" href="units.html#namespacehal_1a5410a25dc754add531f63876e471687b"><span class="std std-ref">u16</span></a> is:</p>
 <div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="n">u16</span><span class="w"> </span><span class="n">content</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="n">a9</span><span class="w"> </span><span class="n">a8</span><span class="w"> </span><span class="n">a7</span><span class="w"> </span><span class="n">a6</span><span class="w"> </span><span class="n">a5</span><span class="w"> </span><span class="n">a4</span><span class="w"> </span><span class="n">a3</span><span class="w"> </span><span class="n">a2</span><span class="w"> </span><span class="n">a1</span><span class="w"> </span><span class="n">a0</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">a9</span><span class="w"> </span><span class="n">a8</span><span class="w"> </span><span class="n">a7</span><span class="w"> </span><span class="n">a6</span><span class="w"> </span><span class="n">a5</span><span class="w"> </span><span class="n">a4</span><span class="w"> </span><span class="p">]</span>
 <span class="w">       </span><span class="n">bits</span><span class="w"> </span><span class="o">=</span><span class="w">   </span><span class="mi">15</span><span class="w"> </span><span class="mi">14</span><span class="w"> </span><span class="mi">13</span><span class="w"> </span><span class="mi">12</span><span class="w"> </span><span class="mi">11</span><span class="w"> </span><span class="mi">10</span><span class="w">  </span><span class="mi">9</span><span class="w">  </span><span class="mi">8</span><span class="w">  </span><span class="mi">7</span><span class="w">  </span><span class="mi">6</span><span class="w"> </span><span class="o">|</span><span class="w">  </span><span class="mi">5</span><span class="w">  </span><span class="mi">4</span><span class="w">  </span><span class="mi">3</span><span class="w">  </span><span class="mi">2</span><span class="w">  </span><span class="mi">1</span><span class="w">  </span><span class="mi">0</span>
 </pre></div>
 </div>
-<p>Using this upscaling method is fast, reduces proportionality distortion and ensures that an ADC sample of 0 results in a <a class="reference internal" href="units.html#namespacehal_1a5410a25dc754add531f63876e471687b"><span class="std std-ref">u16</span></a> value of zero and a sample of all 1s, the maximum adc sample value, will return as 0xFFFF (the maximum value for a <a class="reference internal" href="units.html#namespacehal_1a5410a25dc754add531f63876e471687b"><span class="std std-ref">u16</span></a> integer).</p>
+<p>Using this upscaling method is fast, reduces proportionality distortion and ensures that a sample of 0 results in 0% and a sample of all 1s, the maximum sample of the ADC, results in 100%.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference internal" href="units.html#namespacehal_1a5410a25dc754add531f63876e471687b"><span class="std std-ref">u16</span></a> - the sampled adc value upscaled to <a class="reference internal" href="units.html#namespacehal_1a5410a25dc754add531f63876e471687b"><span class="std std-ref">u16</span></a></p>
-</dd>
-</dl>
-</dd></dl>
-
-</div>
-</dd></dl>
-
-<dl class="cpp class">
-<dt class="sig sig-object cpp" id="_CPPv4N3hal5adc24E">
-<span id="_CPPv3N3hal5adc24E"></span><span id="_CPPv2N3hal5adc24E"></span><span id="hal::adc24"></span><span class="target" id="classhal_1_1adc24"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">adc24</span></span></span><a class="headerlink" href="#_CPPv4N3hal5adc24E" title="Link to this definition">#</a><br /></dt>
-<dd><p>24-bit Analog to Digital Converter (ADC) hardware abstraction interface. </p>
-<p>Use this interface for devices and peripherals that can convert analog voltage signals into a digital number.</p>
-<p>ADC peripheral only know the proportion of a voltage signal relative to a Vss (negative reference) and a Vcc (positive reference) and thus cannot describe the voltage directly.</p>
-<p>This interface is meant for ADCs with precision of 17-bits to 24-bits. This is interface is meant for high precision ADCs </p>
-<div class="breathe-sectiondef docutils container">
-<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N3hal5adc244readEv">
-<span id="_CPPv3N3hal5adc244readEv"></span><span id="_CPPv2N3hal5adc244readEv"></span><span id="hal::adc24::read"></span><span class="target" id="classhal_1_1adc24_1af4c54fac502bf6ea08df743389ac7c59"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><a class="reference internal" href="units.html#_CPPv4N3hal3u32E" title="hal::u32"><span class="n"><span class="pre">u32</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">read</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal5adc244readEv" title="Link to this definition">#</a><br /></dt>
-<dd><p>Sample the analog to digital converter and return the result. </p>
-<p>Is guaranteed by the implementing driver to be between 0 and 16777215. The value representing the voltage measured by the ADC from Vss (negative reference) to Vcc (positive reference).</p>
-<p>For example, if Vss is 0V (gnd) and Vcc is 5V then a value of 8388607 (half of 16777215) would mean a measured voltage of 2.5V.</p>
-<p>See <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1adc16"><span class="std std-ref"><span class="pre">hal::adc16</span></span></a></code> for details about how ADCs with precision below 24 are upscaled to match the necessary precision.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference internal" href="units.html#namespacehal_1ad394e0b8f9412b5d429f3074be651920"><span class="std std-ref">u32</span></a> - the sampled adc value upscaled to 24-bits </p>
+<dd class="field-odd"><p><a class="reference internal" href="units.html#namespacehal_1a77fc15e1660351fa4a921793200ac55b"><span class="std std-ref">upercent16</span></a> - the sampled voltage, as a percentage of the range from Vss to Vcc </p>
 </dd>
 </dl>
 </dd></dl>
@@ -1230,10 +1208,6 @@
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal5adc16E"><code class="docutils literal notranslate"><span class="pre">hal::adc16</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal5adc164readEv"><code class="docutils literal notranslate"><span class="pre">read()</span></code></a></li>
-</ul>
-</li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal5adc24E"><code class="docutils literal notranslate"><span class="pre">hal::adc24</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal5adc244readEv"><code class="docutils literal notranslate"><span class="pre">read()</span></code></a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal5dac16E"><code class="docutils literal notranslate"><span class="pre">hal::dac16</span></code></a><ul class="nav section-nav flex-column">
