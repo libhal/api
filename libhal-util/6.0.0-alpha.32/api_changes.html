@@ -45,7 +45,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://libhal.github.io/api/libhal-util/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.0.0-alpha.30';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.0.0-alpha.32';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             false;
         </script>
@@ -748,11 +748,9 @@ Members are in the docs of each class.</p>
 <li><p>concept <a class="reference internal" href="i2c.html#_CPPv4I0EN3hal21i2c_stretching_deviceE" title="hal::i2c_stretching_device"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::i2c_stretching_device</span></code></a></p></li>
 <li><p>function <a class="reference internal" href="i2c.html#_CPPv4I_NSt17unsigned_integralEEN3hal22i2c_transaction_clocksE5CountN3hal5usizeEN3hal5usizeE" title="hal::i2c_transaction_clocks"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::i2c_transaction_clocks()</span></code></a></p></li>
 <li><p>class <a class="reference internal" href="inert.html#_CPPv4N3hal11inert_adc16E" title="hal::inert_adc16"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::inert_adc16</span></code></a></p></li>
-<li><p>class <a class="reference internal" href="inert.html#_CPPv4N3hal11inert_adc24E" title="hal::inert_adc24"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::inert_adc24</span></code></a></p></li>
 <li><p>struct <a class="reference internal" href="lambda.html#_CPPv4I00EN3hal17input_pin_lambdasE" title="hal::input_pin_lambdas"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::input_pin_lambdas</span></code></a></p></li>
 <li><p>class <a class="reference internal" href="lambda.html#_CPPv4I0EN3hal20lambda_accelerometerE" title="hal::lambda_accelerometer"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::lambda_accelerometer</span></code></a></p></li>
 <li><p>class <a class="reference internal" href="lambda.html#_CPPv4I0EN3hal12lambda_adc16E" title="hal::lambda_adc16"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::lambda_adc16</span></code></a></p></li>
-<li><p>class <a class="reference internal" href="lambda.html#_CPPv4I0EN3hal12lambda_adc24E" title="hal::lambda_adc24"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::lambda_adc24</span></code></a></p></li>
 <li><p>class <a class="reference internal" href="lambda.html#_CPPv4I0EN3hal30lambda_angular_velocity_sensorE" title="hal::lambda_angular_velocity_sensor"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::lambda_angular_velocity_sensor</span></code></a></p></li>
 <li><p>class <a class="reference internal" href="lambda.html#_CPPv4I0EN3hal21lambda_current_sensorE" title="hal::lambda_current_sensor"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::lambda_current_sensor</span></code></a></p></li>
 <li><p>class <a class="reference internal" href="lambda.html#_CPPv4I0EN3hal12lambda_dac16E" title="hal::lambda_dac16"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::lambda_dac16</span></code></a></p></li>
@@ -777,9 +775,10 @@ Members are in the docs of each class.</p>
 <li><p>class <a class="reference internal" href="overflow_counter.html#_CPPv4I_NSt6size_tEEN3hal16overflow_counterE" title="hal::overflow_counter"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::overflow_counter</span></code></a></p></li>
 <li><p>function <a class="reference internal" href="i2c.html#_CPPv4N3hal5probeERN3hal3i2cEN3hal4byteE" title="hal::probe"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::probe()</span></code></a></p></li>
 <li><p>struct <a class="reference internal" href="lambda.html#_CPPv4I000EN3hal13pwm16_lambdasE" title="hal::pwm16_lambdas"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::pwm16_lambdas</span></code></a></p></li>
-<li><p>struct <a class="reference internal" href="rescale.html#_CPPv4I0EN3hal5rangeE" title="hal::range"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::range</span></code></a></p></li>
+<li><p>struct <a class="reference internal" href="rescale.html#_CPPv4I_10rescalableEN3hal5rangeE" title="hal::range"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::range</span></code></a></p></li>
 <li><p>function <a class="reference internal" href="i2c.html#_CPPv4N3hal4readERN3hal3i2cEN3hal4byteEN3mem12scatter_spanIN3hal4byteEEE" title="hal::read"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::read()</span></code></a></p></li>
-<li><p>function <a class="reference internal" href="rescale.html#_CPPv4I00EN3hal7rescaleE9rescale_tI3Out2InEN3hal5scaleI2InEE5rangeI9rescale_tI3Out2InEE" title="hal::rescale"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::rescale()</span></code></a></p></li>
+<li><p>concept <code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::rescalable</span></code></p></li>
+<li><p>function <a class="reference internal" href="rescale.html#_CPPv4I0_10rescalableEN3hal7rescaleE9rescale_tI3Out2InEN3hal5scaleI2InEE5rangeI9rescale_tI3Out2InEE" title="hal::rescale"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::rescale()</span></code></a></p></li>
 <li><p>typedef <a class="reference internal" href="rescale.html#_CPPv4I00EN3hal9rescale_tE" title="hal::rescale_t"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::rescale_t</span></code></a></p></li>
 <li><p>class <a class="reference internal" href="i2c.html#_CPPv4N3hal12retrying_i2cE" title="hal::retrying_i2c"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::retrying_i2c</span></code></a></p></li>
 <li><p>struct <a class="reference internal" href="i2c.html#_CPPv4N3hal21retrying_i2c_settingsE" title="hal::retrying_i2c_settings"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::retrying_i2c_settings</span></code></a></p></li>

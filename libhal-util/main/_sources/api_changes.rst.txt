@@ -3,6 +3,64 @@ API changes
 
 The newest commits that changed the public API, newest first.
 
+v6 Use percentages in the ADC stand-ins and remove the adc24 ones (#181)
+------------------------------------------------------------------------
+
+Commit `5823c95 <https://github.com/libhal/libhal-util/commit/5823c9553af1b0132ac75664973aaced776f4a21>`__, 2026-12-27
+
+Changed
+^^^^^^^
+
+- function :cpp:any:`hal::inert_adc16::inert_adc16`
+
+  .. code-block:: diff
+
+     - explicit constexpr constexpr inert_adc16(hal::u16 p_value)
+     + explicit constexpr constexpr inert_adc16(hal::upercent16 p_value)
+
+- class :cpp:any:`hal::lambda_adc16`
+
+  .. code-block:: diff
+
+     - template<class Read> requires hal::callable<Read, hal::u16()> class lambda_adc16 final : public hal::adc16
+     + template<class Read> requires hal::callable<Read, hal::upercent16()> class lambda_adc16 final : public hal::adc16
+
+Removed
+^^^^^^^
+
+- class ``hal::inert_adc24``
+- class ``hal::lambda_adc24``
+
+
+v6 Let hal::rescale() take a percentage (#180)
+----------------------------------------------
+
+Commit `273be56 <https://github.com/libhal/libhal-util/commit/273be569accf3b33b27acc3a6b91026ba930f9f7>`__, 2026-12-27
+
+Added
+^^^^^
+
+- concept :cpp:any:`hal::rescalable`
+
+Changed
+^^^^^^^
+
+- struct :cpp:any:`hal::range`
+
+  .. code-block:: diff
+
+     - template<class T> struct range
+     + template<rescalable T> struct range
+
+- function :cpp:any:`hal::rescale`
+
+  .. code-block:: diff
+
+     - template<class Out = void, class In> requires ((std::integral<rescale_t<Out, In>> and (sizeof(rescale_t<Out, In>) <= 4)) or std::floating_point<rescale_t<Out, In>>) constexpr rescale_t<Out, In> rescale(hal::scale<In> p_scale, range<rescale_t<Out, In>> p_to)
+     + template<class Out = void, rescalable In> constexpr rescale_t<Out, In> rescale(hal::scale<In> p_scale, range<rescale_t<Out, In>> p_to)
+     + template<class Out = void, rescalable T> constexpr rescale_t<Out, T> rescale(hal::upercent<T> p_percent, range<rescale_t<Out, T>> p_to)
+
+
 v6 Remove hal::print() (#176)
 -----------------------------
 
@@ -125,27 +183,4 @@ Added
 ^^^^^
 
 - class :cpp:any:`hal::bit_bang_spi`
-
-
-v6: Add hal::bit\_bang\_i2c (#148)
-----------------------------------
-
-Commit `39a398b <https://github.com/libhal/libhal-util/commit/39a398b8f84eb9af7a39b86811225ef6a0f109ca>`__, 2026-12-12
-
-Added
-^^^^^
-
-- class :cpp:any:`hal::bit_bang_i2c`
-
-
-v6 Publish module APIs separately from stable docs (#144)
----------------------------------------------------------
-
-Commit `7aef365 <https://github.com/libhal/libhal-util/commit/7aef365ddd8a5c0cb889d179d4eea2ee19ac0470>`__, 2026-12-04
-
-Removed
-^^^^^^^
-
-- class ``hal::thread_safe_i2c_storage``
-- class ``hal::thread_safe_i2c_storage<hal::i2c>``
 
