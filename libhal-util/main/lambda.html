@@ -711,12 +711,12 @@
 <dt class="sig sig-object cpp" id="_CPPv4I0EN3hal12lambda_adc16E">
 <span id="_CPPv3I0EN3hal12lambda_adc16E"></span><span id="_CPPv2I0EN3hal12lambda_adc16E"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Read</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="classhal_1_1lambda__adc16"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">lambda_adc16</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference external" href="https://libhal.github.io/api/libhal/main/analog.html#_CPPv4N3hal5adc16E" title="(in libhal)"><span class="n"><span class="pre">adc16</span></span></a><a class="headerlink" href="#_CPPv4I0EN3hal12lambda_adc16E" title="Link to this definition">#</a><br /></dt>
 <dd><p>A <a class="reference external" href="https://libhal.github.io/api/libhal/main/analog.html#_CPPv4N3hal5adc16E" title="(in libhal)"><code class="docutils literal notranslate"><span class="pre">hal::adc16</span></code></a> whose <a class="reference external" href="https://libhal.github.io/api/libhal/main/analog.html#_CPPv4N3hal5adc164readEv" title="(in libhal)"><code class="docutils literal notranslate"><span class="pre">read()</span></code></a> calls a callable. </p>
-<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">hal</span><span class="o">::</span><span class="n">lambda_adc16</span><span class="w"> </span><span class="n">adc</span><span class="p">([]</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">hal</span><span class="o">::</span><span class="n">u16</span><span class="p">{</span><span class="w"> </span><span class="mh">0x8000</span><span class="w"> </span><span class="p">};</span><span class="w"> </span><span class="p">});</span>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">hal</span><span class="o">::</span><span class="n">lambda_adc16</span><span class="w"> </span><span class="nf">adc</span><span class="p">([]</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">hal</span><span class="o">::</span><span class="n">upercent16</span><span class="p">(</span><span class="mf">0.5f</span><span class="p">);</span><span class="w"> </span><span class="p">});</span>
 </pre></div>
 </div>
 <dl class="field-list simple">
 <dt class="field-odd">Template Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>Read</strong> – - callable as <a class="reference external" href="https://libhal.github.io/api/libhal/main/units.html#_CPPv4N3hal3u16E" title="(in libhal)"><code class="docutils literal notranslate"><span class="pre">hal::u16()</span></code></a>; returns the sample, upscaled to 16 bits </p>
+<dd class="field-odd"><p><strong>Read</strong> – - callable as <a class="reference external" href="https://libhal.github.io/api/libhal/main/units.html#_CPPv4N3hal10upercent16E" title="(in libhal)"><code class="docutils literal notranslate"><span class="pre">hal::upercent16()</span></code></a>; returns the sample, upscaled to 16 bits </p>
 </dd>
 </dl>
 <div class="breathe-sectiondef docutils container">
@@ -729,43 +729,6 @@
 <dd class="field-odd"><p><strong>p_read</strong> – - called by every <a class="reference external" href="https://libhal.github.io/api/libhal/main/analog.html#_CPPv4N3hal5adc164readEv" title="(in libhal)"><code class="docutils literal notranslate"><span class="pre">read()</span></code></a></p>
 </dd>
 </dl>
-</dd></dl>
-
-</div>
-</dd></dl>
-
-<dl class="cpp class">
-<dt class="sig sig-object cpp" id="_CPPv4I0EN3hal12lambda_adc24E">
-<span id="_CPPv3I0EN3hal12lambda_adc24E"></span><span id="_CPPv2I0EN3hal12lambda_adc24E"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Read</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="classhal_1_1lambda__adc24"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">lambda_adc24</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference external" href="https://libhal.github.io/api/libhal/main/analog.html#_CPPv4N3hal5adc24E" title="(in libhal)"><span class="n"><span class="pre">adc24</span></span></a><a class="headerlink" href="#_CPPv4I0EN3hal12lambda_adc24E" title="Link to this definition">#</a><br /></dt>
-<dd><p>A <a class="reference external" href="https://libhal.github.io/api/libhal/main/analog.html#_CPPv4N3hal5adc24E" title="(in libhal)"><code class="docutils literal notranslate"><span class="pre">hal::adc24</span></code></a> whose <a class="reference external" href="https://libhal.github.io/api/libhal/main/analog.html#_CPPv4N3hal5adc244readEv" title="(in libhal)"><code class="docutils literal notranslate"><span class="pre">read()</span></code></a> calls a callable. </p>
-<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">hal</span><span class="o">::</span><span class="n">lambda_adc24</span><span class="w"> </span><span class="n">adc</span><span class="p">([]</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">hal</span><span class="o">::</span><span class="n">u32</span><span class="p">{</span><span class="w"> </span><span class="mh">0x80'0000</span><span class="w"> </span><span class="p">};</span><span class="w"> </span><span class="p">});</span>
-</pre></div>
-</div>
-<p><a class="reference external" href="https://libhal.github.io/api/libhal/main/analog.html#_CPPv4N3hal5adc244readEv" title="(in libhal)"><code class="docutils literal notranslate"><span class="pre">hal::adc24::read()</span></code></a> promises at most 2^24 - 1, so larger values saturate at <code class="docutils literal notranslate"><a class="reference internal" href="#classhal_1_1lambda__adc24_1a6e28b21089ffb400e035241eda36f5c8"><span class="std std-ref"><span class="pre">max</span></span></a></code>.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Template Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>Read</strong> – - callable as <a class="reference external" href="https://libhal.github.io/api/libhal/main/units.html#_CPPv4N3hal3u32E" title="(in libhal)"><code class="docutils literal notranslate"><span class="pre">hal::u32()</span></code></a>; returns the sample, upscaled to 24 bits </p>
-</dd>
-</dl>
-<div class="breathe-sectiondef docutils container">
-<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
-<dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N3hal12lambda_adc2412lambda_adc24E4Read">
-<span id="_CPPv3N3hal12lambda_adc2412lambda_adc24E4Read"></span><span id="_CPPv2N3hal12lambda_adc2412lambda_adc24E4Read"></span><span id="hal::lambda_adc24::lambda_adc24__ReadCE"></span><span class="target" id="classhal_1_1lambda__adc24_1aad73e5ec6f46328e3ad22ccc13f59e16"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">explicit</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">lambda_adc24</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4I0EN3hal12lambda_adc24E" title="hal::lambda_adc24::Read"><span class="n"><span class="pre">Read</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_read</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal12lambda_adc2412lambda_adc24E4Read" title="Link to this definition">#</a><br /></dt>
-<dd><dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>p_read</strong> – - called by every <a class="reference external" href="https://libhal.github.io/api/libhal/main/analog.html#_CPPv4N3hal5adc244readEv" title="(in libhal)"><code class="docutils literal notranslate"><span class="pre">read()</span></code></a></p>
-</dd>
-</dl>
-</dd></dl>
-
-</div>
-<div class="breathe-sectiondef docutils container">
-<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
-<dl class="cpp var">
-<dt class="sig sig-object cpp" id="_CPPv4N3hal12lambda_adc243maxE">
-<span id="_CPPv3N3hal12lambda_adc243maxE"></span><span id="_CPPv2N3hal12lambda_adc243maxE"></span><span id="hal::lambda_adc24::max__hal::u32"></span><span class="target" id="classhal_1_1lambda__adc24_1a6e28b21089ffb400e035241eda36f5c8"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference external" href="https://libhal.github.io/api/libhal/main/units.html#_CPPv4N3hal3u32E" title="(in libhal)"><span class="n"><span class="pre">u32</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">max</span></span></span><a class="headerlink" href="#_CPPv4N3hal12lambda_adc243maxE" title="Link to this definition">#</a><br /></dt>
-<dd><p>The largest value a 24-bit ADC reads. </p>
 </dd></dl>
 
 </div>
@@ -1500,11 +1463,6 @@
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I0EN3hal12lambda_adc16E"><code class="docutils literal notranslate"><span class="pre">hal::lambda_adc16</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal12lambda_adc1612lambda_adc16E4Read"><code class="docutils literal notranslate"><span class="pre">lambda_adc16()</span></code></a></li>
-</ul>
-</li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I0EN3hal12lambda_adc24E"><code class="docutils literal notranslate"><span class="pre">hal::lambda_adc24</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal12lambda_adc2412lambda_adc24E4Read"><code class="docutils literal notranslate"><span class="pre">lambda_adc24()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal12lambda_adc243maxE"><code class="docutils literal notranslate"><span class="pre">max</span></code></a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I0EN3hal12lambda_dac16E"><code class="docutils literal notranslate"><span class="pre">hal::lambda_dac16</span></code></a><ul class="nav section-nav flex-column">
