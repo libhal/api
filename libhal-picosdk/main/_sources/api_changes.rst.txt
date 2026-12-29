@@ -1,0 +1,220 @@
+API changes
+===========
+
+The newest commits that changed the public API, newest first.
+
+RP2040 (#10)
+------------
+
+Commit `6230d17 <https://github.com/libhal/libhal-picosdk/commit/6230d1779a83fe2795eae838e53d4d6bffc95ba8>`__, 2026-11-07
+
+Removed
+^^^^^^^
+
+- struct ``hal::rp::nonstandard::adc16_pack``
+
+
+Merge pull request #4 from libhal/picochanges
+---------------------------------------------
+
+Commit `917caf1 <https://github.com/libhal/libhal-picosdk/commit/917caf14b5279dc030b9411053f3d3e76ab49ee6>`__, 2026-05-13
+
+Removed
+^^^^^^^
+
+- function ``hal::acquire_adc``
+- function ``hal::acquire_can_bus_manager``
+- function ``hal::acquire_can_extended_identifier_filter``
+- function ``hal::acquire_can_extended_mask_filter``
+- function ``hal::acquire_can_identifier_filter``
+- function ``hal::acquire_can_interrupt``
+- function ``hal::acquire_can_mask_filter``
+- function ``hal::acquire_can_transceiver``
+- function ``hal::acquire_input_pin``
+- function ``hal::acquire_output_pin``
+- function ``hal::acquire_usb_bulk_endpoint``
+- function ``hal::acquire_usb_control_endpoint``
+- function ``hal::acquire_usb_interrupt_endpoint``
+- function ``hal::cortex_m::initialize_bss_section``
+- function ``hal::cortex_m::initialize_data_section``
+- class ``hal::cortex_m::systick_timer``
+- function ``hal::get_exception_allocator``
+- class ``hal::lpc40::adc``
+- class ``hal::lpc40::can``
+- struct ``hal::lpc40::clock_tree``
+- function ``hal::lpc40::configure_clocks``
+- class ``hal::lpc40::dac``
+- variable ``hal::lpc40::default_peripheral_divider``
+- struct ``hal::lpc40::dma``
+- enum ``hal::lpc40::dma_burst_size``
+- variable ``hal::lpc40::dma_channel_count``
+- enum ``hal::lpc40::dma_channel_select``
+- variable ``hal::lpc40::dma_max_transfer_size``
+- enum ``hal::lpc40::dma_peripheral``
+- variable ``hal::lpc40::dma_reg_address``
+- class ``hal::lpc40::dma_spi``
+- enum ``hal::lpc40::dma_transfer_type``
+- enum ``hal::lpc40::dma_transfer_width``
+- enum ``hal::lpc40::flash_configuration``
+- function ``hal::lpc40::get_frequency``
+- class ``hal::lpc40::i2c``
+- function ``hal::lpc40::initialize_interrupts``
+- class ``hal::lpc40::input_pin``
+- class ``hal::lpc40::interrupt_pin``
+- variable ``hal::lpc40::irc_frequency``
+- enum ``hal::lpc40::irq``
+- function ``hal::lpc40::is_on``
+- function ``hal::lpc40::maximum``
+- class ``hal::lpc40::output_pin``
+- enum ``hal::lpc40::peripheral``
+- class ``hal::lpc40::pin``
+- function ``hal::lpc40::power_off``
+- function ``hal::lpc40::power_on``
+- class ``hal::lpc40::pwm``
+- function ``hal::lpc40::set_dma_lock``
+- function ``hal::lpc40::setup_dma_transfer``
+- class ``hal::lpc40::spi``
+- enum ``hal::lpc40::spifi_clock_source``
+- class ``hal::lpc40::stream_dac_u16``
+- class ``hal::lpc40::stream_dac_u8``
+- class ``hal::lpc40::uart``
+- enum ``hal::lpc40::usb_clock_source``
+- enum ``hal::lpc40::usb_divider``
+- function ``hal::lpc40::using_external_oscillator``
+- function ``hal::set_exception_allocator``
+- struct ``hal::stm32_generic::encoder_channels``
+- class ``hal::stm32_generic::i2c``
+- class ``hal::stm32_generic::pwm``
+- struct ``hal::stm32_generic::pwm_channel_info``
+- class ``hal::stm32_generic::pwm_group_frequency``
+- struct ``hal::stm32_generic::pwm_timer_frequency``
+- class ``hal::stm32_generic::quadrature_encoder``
+- class ``hal::stm32_generic::spi``
+- class ``hal::stm32_generic::timer``
+- class ``hal::stm32_generic::uart``
+- class ``hal::stm32_generic::zero_copy_usart``
+- function ``hal::stm32f1::acquire_adc``
+- function ``hal::stm32f1::acquire_can_bus_manager``
+- function ``hal::stm32f1::acquire_can_extended_identifier_filter``
+- function ``hal::stm32f1::acquire_can_extended_mask_filter``
+- function ``hal::stm32f1::acquire_can_identifier_filter``
+- function ``hal::stm32f1::acquire_can_interrupt``
+- function ``hal::stm32f1::acquire_can_mask_filter``
+- function ``hal::stm32f1::acquire_can_transceiver``
+- function ``hal::stm32f1::acquire_input_pin``
+- function ``hal::stm32f1::acquire_output_pin``
+- function ``hal::stm32f1::acquire_usb_bulk_endpoint``
+- function ``hal::stm32f1::acquire_usb_control_endpoint``
+- function ``hal::stm32f1::acquire_usb_interrupt_endpoint``
+- function ``hal::stm32f1::activate_mco_pa8``
+- class ``hal::stm32f1::adc``
+- enum ``hal::stm32f1::adc_divider``
+- class ``hal::stm32f1::adc_manager``
+- enum ``hal::stm32f1::adc_pins``
+- class ``hal::stm32f1::advanced_timer``
+- class ``hal::stm32f1::advanced_timer_manager``
+- variable ``hal::stm32f1::ahb_bus``
+- enum ``hal::stm32f1::ahb_divider``
+- variable ``hal::stm32f1::apb1_bus``
+- variable ``hal::stm32f1::apb2_bus``
+- enum ``hal::stm32f1::apb_divider``
+- variable ``hal::stm32f1::beyond_bus``
+- variable ``hal::stm32f1::bus_id_offset``
+- class ``hal::stm32f1::can``
+- enum ``hal::stm32f1::can_fifo``
+- struct ``hal::stm32f1::can_filter_resource``
+- class ``hal::stm32f1::can_peripheral_manager``
+- class ``hal::stm32f1::can_peripheral_manager_v2``
+- enum ``hal::stm32f1::can_pins``
+- enum ``hal::stm32f1::can_self_test``
+- struct ``hal::stm32f1::clock_tree``
+- function ``hal::stm32f1::configure_clocks``
+- variable ``hal::stm32f1::flash_clock``
+- function ``hal::stm32f1::frequency``
+- class ``hal::stm32f1::general_purpose_timer``
+- class ``hal::stm32f1::general_purpose_timer_manager``
+- function ``hal::stm32f1::get_pwm_timer_type``
+- class ``hal::stm32f1::gpio``
+- class ``hal::stm32f1::gpio_manager``
+- class ``hal::stm32f1::independent_watchdog``
+- function ``hal::stm32f1::initialize_interrupts``
+- class ``hal::stm32f1::input_pin``
+- variable ``hal::stm32f1::internal_high_speed_oscillator``
+- variable ``hal::stm32f1::internal_low_speed_oscillator``
+- enum ``hal::stm32f1::irq``
+- variable ``hal::stm32f1::max_dma_length``
+- function ``hal::stm32f1::maximum_speed_using_internal_oscillator``
+- enum ``hal::stm32f1::mco_source``
+- class ``hal::stm32f1::output_pin``
+- enum ``hal::stm32f1::peripheral``
+- struct ``hal::stm32f1::pin_select``
+- enum ``hal::stm32f1::pll_multiply``
+- enum ``hal::stm32f1::pll_source``
+- class ``hal::stm32f1::pwm``
+- class ``hal::stm32f1::pwm16_channel``
+- class ``hal::stm32f1::pwm_group_frequency``
+- function ``hal::stm32f1::release_jtag_pins``
+- function ``hal::stm32f1::reset_mco_pa8``
+- enum ``hal::stm32f1::rtc_source``
+- class ``hal::stm32f1::spi``
+- enum ``hal::stm32f1::system_clock_select``
+- class ``hal::stm32f1::timer``
+- enum ``hal::stm32f1::timer10_pin``
+- enum ``hal::stm32f1::timer11_pin``
+- enum ``hal::stm32f1::timer12_pin``
+- enum ``hal::stm32f1::timer13_pin``
+- enum ``hal::stm32f1::timer14_pin``
+- enum ``hal::stm32f1::timer1_pin``
+- enum ``hal::stm32f1::timer2_pin``
+- enum ``hal::stm32f1::timer3_pin``
+- enum ``hal::stm32f1::timer4_pin``
+- enum ``hal::stm32f1::timer5_pin``
+- enum ``hal::stm32f1::timer8_pin``
+- enum ``hal::stm32f1::timer9_pin``
+- struct ``hal::stm32f1::timer_manager_data``
+- enum ``hal::stm32f1::timer_pins``
+- class ``hal::stm32f1::uart``
+- class ``hal::stm32f1::usart``
+- class ``hal::stm32f1::usart_manager``
+- class ``hal::stm32f1::usb``
+- struct ``hal::stm32f1::usb_bulk_endpoint_pair``
+- enum ``hal::stm32f1::usb_divider``
+- struct ``hal::stm32f1::usb_interrupt_endpoint_pair``
+- variable ``hal::stm32f1::watchdog_clock_rate``
+- enum ``hal::stm32f4110::irq``
+- enum ``hal::stm32f4110::peripheral``
+- enum ``hal::stm32f411::adc_divider``
+- variable ``hal::stm32f411::ahb1_bus``
+- variable ``hal::stm32f411::ahb2_bus``
+- variable ``hal::stm32f411::ahb3_bus``
+- enum ``hal::stm32f411::ahb_divider``
+- variable ``hal::stm32f411::apb1_bus``
+- variable ``hal::stm32f411::apb2_bus``
+- enum ``hal::stm32f411::apb_divider``
+- variable ``hal::stm32f411::beyond``
+- variable ``hal::stm32f411::bus_id_offset``
+- struct ``hal::stm32f411::clock_tree``
+- function ``hal::stm32f411::configure_clocks``
+- enum ``hal::stm32f411::dma``
+- function ``hal::stm32f411::frequency``
+- class ``hal::stm32f411::i2c_manager``
+- class ``hal::stm32f411::i2c_manager_impl``
+- enum ``hal::stm32f411::i2s_source``
+- function ``hal::stm32f411::initialize_interrupts``
+- class ``hal::stm32f411::input_pin``
+- variable ``hal::stm32f411::internal_high_speed_oscillator``
+- variable ``hal::stm32f411::internal_low_speed_oscillator``
+- enum ``hal::stm32f411::irq``
+- variable ``hal::stm32f411::max_dma_length``
+- function ``hal::stm32f411::maximum_speed_using_internal_oscillator``
+- class ``hal::stm32f411::output_pin``
+- enum ``hal::stm32f411::peripheral``
+- class ``hal::stm32f411::pin``
+- enum ``hal::stm32f411::pll_source``
+- enum ``hal::stm32f411::rtc_source``
+- function ``hal::stm32f411::set_dma_memory_transfer``
+- class ``hal::stm32f411::spi``
+- enum ``hal::stm32f411::system_clock_select``
+- class ``hal::stm32f411::uart``
+- variable ``hal::stm32f411::watchdog_clock_rate``
+
