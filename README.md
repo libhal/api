@@ -7,6 +7,7 @@ versions.
 
 ```plaintext
 .
+├── 404.html
 ├── LICENSE
 ├── README.md
 ├── libhal
@@ -32,6 +33,9 @@ Doxygen and Sphinx. The `switcher.json` file is used to provide a mapping from
 "version" to a URL which will appear on a drop down in the rendered
 documentation. The URL for the switcher MUST be absolute and is hard coded at
 documentation build time.
+
+`404.html` is the "page not found" page of this site. The main docs have the same
+page, in the [libhal.github.io repo](https://github.com/libhal/libhal.github.io).
 
 ## 🚀 Adding API doc support for a package
 
