@@ -1,0 +1,227 @@
+API changes
+===========
+
+The newest commits that changed the public API, newest first.
+
+Fixup clang tidy (#74)
+----------------------
+
+Commit `40d8fbc <https://github.com/libhal/strong_ptr/commit/40d8fbc14e07ad99766544600816044f94b911e6>`__, 2026-08-04
+
+Added
+^^^^^
+
+- variable :cpp:any:`v1::unsafe_assume_static`
+
+
+Add make\_strong\_ptr overload for std::pmr::polymorphic\_allocator (#70)
+-------------------------------------------------------------------------
+
+Commit `7a36e10 <https://github.com/libhal/strong_ptr/commit/7a36e107dd4ebaad4d1982eaad6ec497dc20da58>`__, 2026-05-28
+
+Added
+^^^^^
+
+- function :cpp:any:`v1::enable_strong_from_this::memory_resource`
+
+Changed
+^^^^^^^
+
+- function :cpp:any:`v1::make_strong_ptr`
+
+  .. code-block:: diff
+
+     + template<class T, typename... Args> constexpr strong_ptr<T> make_strong_ptr(std::pmr::polymorphic_allocator<> p_memory_resource, Args&&... p_args)
+
+
+Improve build infrastructure and add project templates (#59)
+------------------------------------------------------------
+
+Commit `39ff940 <https://github.com/libhal/strong_ptr/commit/39ff94028d04dfd34b834bf23690363f43fc09c5>`__, 2026-02-07
+
+Removed
+^^^^^^^
+
+- function ``v1::enable_strong_from_this::enable_strong_from_this``
+- function ``v1::enable_strong_from_this::operator=``
+- function ``v1::enable_strong_from_this::~enable_strong_from_this``
+
+
+Add clang-tidy checks (#51)
+---------------------------
+
+Commit `b4fe0e0 <https://github.com/libhal/strong_ptr/commit/b4fe0e06a4a19e221acc7c3cd6c32608d60d9a13>`__, 2026-02-04
+
+Changed
+^^^^^^^
+
+- struct :cpp:any:`v1::monotonic_allocator_base`
+
+  .. code-block:: diff
+
+     - class monotonic_allocator_base : public std::pmr::memory_resource
+     + struct monotonic_allocator_base : public std::pmr::memory_resource
+
+
+Add make\_monotonic\_allocator (#50)
+------------------------------------
+
+Commit `72e0bde <https://github.com/libhal/strong_ptr/commit/72e0bde8e0b03583940473ab062b72c3c5b3bd06>`__, 2026-01-30
+
+Added
+^^^^^
+
+- function :cpp:any:`v1::make_monotonic_allocator`
+- variable :cpp:any:`v1::monotonic_allocator::m_base`
+- variable :cpp:any:`v1::monotonic_allocator::m_storage`
+- function ``v1::monotonic_allocator::operator std::pmr::memory_resource*``
+- function ``v1::monotonic_allocator::operator std::pmr::polymorphic_allocator<T>``
+- function ``v1::monotonic_allocator::operator*``
+- function ``v1::monotonic_allocator::operator->``
+- function :cpp:any:`v1::monotonic_allocator::resource`
+
+Changed
+^^^^^^^
+
+- struct :cpp:any:`v1::monotonic_allocator`
+
+  .. code-block:: diff
+
+     - template<size_t MemorySize> class monotonic_allocator : public v1::monotonic_allocator_base
+     + template<size_t MemorySize> struct monotonic_allocator
+
+
+Add smart pointer aliases (#48)
+-------------------------------
+
+Commit `3880c94 <https://github.com/libhal/strong_ptr/commit/3880c941b06841ab0cd4d2c8c8f76f0d10d5bc14>`__, 2026-01-29
+
+Added
+^^^^^
+
+- typedef :cpp:any:`v1::optional_ptr::element_type`
+- typedef :cpp:any:`v1::optional_ptr::weak_type`
+- typedef :cpp:any:`v1::strong_ptr::weak_type`
+
+Changed
+^^^^^^^
+
+- typedef :cpp:any:`v1::strong_ptr::element_type`
+
+  .. code-block:: diff
+
+     - using element_type = T
+     + using element_type = std::remove_extent_t<T>
+
+- typedef :cpp:any:`v1::weak_ptr::element_type`
+
+  .. code-block:: diff
+
+     - using element_type = T
+     + using element_type = std::remove_extent_t<T>
+
+
+Add \`strong\_ptr::get\_allocator()\` (#41)
+-------------------------------------------
+
+Commit `51e638d <https://github.com/libhal/strong_ptr/commit/51e638d1e6a006130a187a897f45c793690ce63f>`__, 2025-12-22
+
+Added
+^^^^^
+
+- function :cpp:any:`v1::strong_ptr::get_allocator`
+
+
+Add monotonic\_allocator (#32)
+------------------------------
+
+Commit `520fd50 <https://github.com/libhal/strong_ptr/commit/520fd50e149a748efa28b0b4406196636343ba18>`__, 2025-12-12
+
+Added
+^^^^^
+
+- class :cpp:any:`v1::monotonic_allocator`
+- class :cpp:any:`v1::monotonic_allocator_base`
+
+Changed
+^^^^^^^
+
+- function :cpp:any:`v1::exception::exception`
+
+  .. code-block:: diff
+
+     - constexpr constexpr exception(std::errc p_error_code)
+     + exception(std::errc p_error_code)
+
+- function :cpp:any:`v1::nullptr_access::nullptr_access`
+
+  .. code-block:: diff
+
+     - constexpr constexpr nullptr_access()
+     + nullptr_access()
+
+- function :cpp:any:`v1::out_of_range::out_of_range`
+
+  .. code-block:: diff
+
+     - constexpr constexpr out_of_range(info p_info)
+     + out_of_range(info p_info)
+
+
+Move to non-atomic integers (#25)
+---------------------------------
+
+Commit `dfe2339 <https://github.com/libhal/strong_ptr/commit/dfe233983e5ed89328f4a8dcb14a01fa1aace6f5>`__, 2025-11-26
+
+Added
+^^^^^
+
+- function :cpp:any:`v1::ref_info::ref_info`
+
+Changed
+^^^^^^^
+
+- function :cpp:any:`v1::make_strong_ptr`
+
+  .. code-block:: diff
+
+     - template<class T, typename... Args> constexpr strong_ptr<T> make_strong_ptr(std::pmr::polymorphic_allocator<> p_alloc, Args&&... p_args)
+     + template<class T, typename... Args> constexpr strong_ptr<T> make_strong_ptr(std::pmr::memory_resource* p_memory_resource, Args&&... p_args)
+
+- function :cpp:any:`v1::rc::rc`
+
+  .. code-block:: diff
+
+     - template<typename... Args> constexpr constexpr rc(std::pmr::polymorphic_allocator<> p_alloc, Args&&... args)
+     + template<typename... Args> constexpr constexpr rc(std::pmr::memory_resource* p_alloc, Args&&... args)
+
+- variable :cpp:any:`v1::ref_info::allocator`
+
+  .. code-block:: diff
+
+     - std::pmr::polymorphic_allocator allocator
+     + std::pmr::memory_resource* allocator
+
+
+Support cortex m0, m0+ m1 by removing atomics (#24)
+---------------------------------------------------
+
+Commit `e3a9e63 <https://github.com/libhal/strong_ptr/commit/e3a9e6383924568a8cb9a1902652ed6b9ba1d742>`__, 2025-11-25
+
+Changed
+^^^^^^^
+
+- variable :cpp:any:`v1::ref_info::strong_count`
+
+  .. code-block:: diff
+
+     - std::atomic<int> strong_count
+     + int strong_count
+
+- variable :cpp:any:`v1::ref_info::weak_count`
+
+  .. code-block:: diff
+
+     - std::atomic<int> weak_count
+     + int weak_count
+
