@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<!--
+  GitHub Pages shows this page for every address in /api/ that doesn't exist.
+  The main docs have the same page, in 404.html of the libhal.github.io repo. If
+  you change one, please change the other.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found - libhal</title>
+  <link rel="icon" href="/api/logo.png">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --background: #fff;
+      --text: #222;
+      --faint: #6b6b6b;
+      --card: #f4f6f7;
+      --sda: #0097a7;
+      --scl: #e06c00;
+      --error: #c62828;
+      --outline: transparent;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #1e2129;
+        --text: #e6e6e6;
+        --faint: #a5a9b4;
+        --card: #2b2f3a;
+        --sda: #26c6da;
+        --scl: #ffa040;
+        --error: #ff8a80;
+        --outline: #e6e6e6;
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      background: var(--background);
+      color: var(--text);
+      font: 1rem/1.5 system-ui, sans-serif;
+      margin: 0;
+    }
+
+    main {
+      margin: 0 auto;
+      max-width: 58rem;
+      padding: 8vh 1.5rem 3rem;
+    }
+
+    a { color: inherit; }
+    code { font-family: ui-monospace, monospace; }
+
+    /* The heading, the logo and what it says */
+    .controller {
+      align-items: center;
+      display: grid;
+      gap: 1.5rem;
+      grid-template-columns: 1fr 9rem 1fr;
+    }
+
+    h1 { font-size: 1.25rem; line-height: 1.2; margin: 0; text-align: right; }
+    h1 span { color: var(--scl); display: block; font-size: 4.5rem; line-height: 1; }
+
+    .logo {
+      display: block;
+      /* The logo's black outline is hard to see on a dark background. */
+      filter: drop-shadow(1px 0 var(--outline)) drop-shadow(-1px 0 var(--outline))
+        drop-shadow(0 1px var(--outline)) drop-shadow(0 -1px var(--outline));
+      height: auto;
+      position: relative;
+      width: 100%;
+      z-index: 1;
+    }
+
+    .speech {
+      background: var(--card);
+      border-radius: 1rem;
+      margin: 0;
+      padding: .8rem 1rem;
+      position: relative;
+      text-wrap: balance;
+    }
+
+    .speech::before {
+      border: .6rem solid transparent;
+      border-left-width: 0;
+      border-right-color: var(--card);
+      content: "";
+      left: -.6rem;
+      position: absolute;
+      top: calc(50% - .6rem);
+    }
+
+    /* The bus: SDA and SCL, with one device in each column */
+    .bus {
+      --gap: 1.25rem;
+      --column: calc((100% - 2 * var(--gap)) / 3);
+      display: grid;
+      gap: var(--gap);
+      grid-template-columns: repeat(3, 1fr);
+      list-style: none;
+      margin: .5rem 0 2rem;
+      padding: 5.5rem 0 0;
+      position: relative;
+    }
+
+    .wire { background: var(--color); position: absolute; }
+    .sda { --color: var(--sda); }
+    .scl { --color: var(--scl); }
+
+    .bus > .sda { height: 3px; left: calc(var(--column) / 2 - 1rem); right: calc(var(--column) / 2 + 1rem); top: 2rem; }
+    .bus > .scl { height: 3px; left: calc(var(--column) / 2 + 1rem); right: calc(var(--column) / 2 - 1rem); top: 3.25rem; }
+    /* These two start behind the logo, so that they reach its pins. */
+    .bus > .from-logo { height: 4rem; left: calc(50% - 1rem - 1.5px); right: auto; top: -2rem; width: 3px; }
+    .bus > .from-logo.scl { height: 5.25rem; left: calc(50% + 1rem - 1.5px); }
+
+    .device { position: relative; }
+
+    /* A device's two wires, with a dot where each one connects to the bus */
+    .device::before,
+    .device::after {
+      --dot: 5px;
+      background:
+        radial-gradient(circle at 50% var(--dot), var(--color) var(--dot), transparent calc(var(--dot) + .5px)),
+        linear-gradient(var(--color), var(--color)) 50% var(--dot) / 3px 100% no-repeat;
+      content: "";
+      height: calc(3.5rem + 3.5px);
+      left: calc(50% - 1rem - 5px);
+      position: absolute;
+      top: calc(-3.5rem - 3.5px);
+      width: 10px;
+    }
+
+    .device::before { --color: var(--sda); }
+    .device::after { --color: var(--scl); height: calc(2.25rem + 3.5px); left: calc(50% + 1rem - 5px); top: calc(-2.25rem - 3.5px); }
+
+    .device > * {
+      background: var(--card);
+      border: 2px solid var(--faint);
+      border-radius: .5rem;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      justify-content: center;
+      min-height: 6rem;
+      padding: .75rem;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .device strong { font-size: 1.1rem; overflow-wrap: anywhere; }
+    .device small { color: var(--faint); font-size: .85rem; }
+    .device a:hover, .device a:focus-visible { border-color: var(--sda); outline: 2px solid var(--sda); }
+
+    .missing > * { background: none; border-style: dashed; }
+    /* The name of the error always fits on one line. */
+    .missing > * { container-type: inline-size; }
+    .missing small { color: var(--error); font-size: min(.85rem, 5.3cqi); white-space: nowrap; }
+
+    /* The question that the logo sends to the missing page */
+    .question {
+      animation: ask 2.2s ease-in-out both;
+      background: var(--sda);
+      border-radius: 50%;
+      box-shadow: 0 0 .8rem .2rem var(--sda);
+      height: .9rem;
+      margin: calc(-.45rem + 1.5px) 0 0 -.45rem;
+      position: absolute;
+      width: .9rem;
+      z-index: 1;
+    }
+
+    @keyframes ask {
+      0% { left: calc(50% - 1rem); opacity: 0; top: 0; }
+      10% { opacity: 1; }
+      25% { left: calc(50% - 1rem); top: 2rem; }
+      70% { left: calc(var(--column) / 2 - 1rem); top: 2rem; }
+      90% { opacity: 1; }
+      100% { left: calc(var(--column) / 2 - 1rem); opacity: 0; top: 5.5rem; }
+    }
+
+    /* Then the socket and the logo shake, because nothing answers. */
+    .missing > * { animation: shake .5s 2.1s; }
+    .logo { animation: shake .5s 2.4s; }
+
+    @keyframes shake {
+      20%, 60% { transform: translateX(-5px) rotate(-1.5deg); }
+      40%, 80% { transform: translateX(5px) rotate(1.5deg); }
+    }
+
+    button {
+      background: none;
+      border: 2px solid var(--faint);
+      border-radius: 2rem;
+      color: inherit;
+      cursor: pointer;
+      display: block;
+      font: inherit;
+      margin: 0 auto;
+      padding: .4rem 1.2rem;
+    }
+
+    button:hover, button:focus-visible { border-color: var(--sda); outline: 2px solid var(--sda); }
+
+    /* On a phone, the bus goes down the left side. */
+    @media (max-width: 52rem) {
+      main { max-width: 36rem; padding-top: 2rem; }
+      .controller { gap: 1rem 1.5rem; grid-template-columns: 6.5rem 1fr; }
+      h1 { grid-column: 1 / -1; text-align: left; }
+
+      .bus { gap: 1rem; grid-template-columns: 1fr; padding: 1.5rem 0 0 5.5rem; }
+      .bus > .sda, .bus > .scl { bottom: 4rem; height: auto; left: 2rem; right: auto; top: -2rem; width: 3px; }
+      .bus > .scl { bottom: 2.75rem; left: 3.25rem; }
+      .bus > .from-logo { display: none; }
+
+      .device::before,
+      .device::after {
+        background:
+          radial-gradient(circle at var(--dot) 50%, var(--color) var(--dot), transparent calc(var(--dot) + .5px)),
+          linear-gradient(var(--color), var(--color)) var(--dot) 50% / 100% 3px no-repeat;
+        height: 10px;
+        left: calc(-3.5rem - 3.5px);
+        top: calc(2rem - 5px);
+        width: calc(3.5rem + 3.5px);
+      }
+
+      .device::after { left: calc(-2.25rem - 3.5px); top: calc(3.25rem - 5px); width: calc(2.25rem + 3.5px); }
+
+      .question { margin: -.45rem 0 0 calc(-.45rem + 1.5px); }
+
+      @keyframes ask {
+        0% { left: 2rem; opacity: 0; top: 0; }
+        10% { opacity: 1; }
+        55% { left: 2rem; top: 3.5rem; }
+        90% { opacity: 1; }
+        100% { left: 5.5rem; opacity: 0; top: 3.5rem; }
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .question { display: none; }
+      .missing > *, .logo { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="controller">
+      <h1><span>404</span> Page not found</h1>
+      <img class="logo" src="/latest/assets/logo.png" alt="The libhal logo, a chip" width="1530" height="2072">
+      <p class="speech" id="speech" role="status">Are you sure that's the right address? All I get is a NACK.</p>
+    </div>
+
+    <ul class="bus" id="bus">
+      <li class="wire sda" aria-hidden="true"></li>
+      <li class="wire scl" aria-hidden="true"></li>
+      <li class="wire sda from-logo" aria-hidden="true"></li>
+      <li class="wire scl from-logo" aria-hidden="true"></li>
+      <li class="question" aria-hidden="true"></li>
+      <li class="device missing">
+        <div><strong><code id="address">This page</code></strong><small><code>hal::no_such_file_or_directory</code></small></div>
+      </li>
+      <li class="device">
+        <a href="/latest/"><strong>📖 Docs</strong><small>Guides, hardware and rules</small></a>
+      </li>
+      <li class="device">
+        <a href="/api/"><strong>🧩 API docs</strong><small>Every class and function</small></a>
+      </li>
+    </ul>
+
+    <button id="again" type="button">Ask again</button>
+  </main>
+
+  <script>
+    // What the logo says after each click. The last one is what it says first.
+    const answers = [
+      "I asked again. Still no answer.",
+      "The bus works fine. That page just isn't on it.",
+      "I'm sorry, Dave. I'm afraid I can't find that page.",
+      "Are you sure that's the right address? All I get is a NACK.",
+    ];
+    let next = 0;
+
+    // Get these now, because the browser forgets animations that have finished.
+    const animations = document.getAnimations();
+
+    const path = window.location.pathname;
+    const longest = 40;
+    document.getElementById("address").textContent =
+      path.length > longest ? path.slice(0, longest) + "…" : path;
+
+    document.getElementById("again").addEventListener("click", () => {
+      document.getElementById("speech").textContent = answers[next];
+      next = (next + 1) % answers.length;
+
+      for (const animation of animations) {
+        animation.cancel();
+        animation.play();
+      }
+    });
+  </script>
+</body>
+</html>
