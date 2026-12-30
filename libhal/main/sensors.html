@@ -1097,7 +1097,7 @@
 <dt class="sig sig-object cpp" id="_CPPv4N3hal15rotation_sensorE">
 <span id="_CPPv3N3hal15rotation_sensorE"></span><span id="_CPPv2N3hal15rotation_sensorE"></span><span id="hal::rotation_sensor"></span><span class="target" id="classhal_1_1rotation__sensor"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">rotation_sensor</span></span></span><a class="headerlink" href="#_CPPv4N3hal15rotation_sensorE" title="Link to this definition">#</a><br /></dt>
 <dd><p>Rotation measuring hardware abstraction interface. </p>
-<p>A rotation sensor reports its position as a count, and its scale as how many counts make how many turns. Counts are exact and keep all of the sensor’s resolution, however far it turns. Converting them, to revolutions as a <code class="docutils literal notranslate"><span class="pre">float</span></code> with <code class="docutils literal notranslate"><a class="reference internal" href="#namespacehal_1aa7ad220d6839bc12ea09768925db35eb"><span class="std std-ref"><span class="pre">hal::to_revolutions()</span></span></a></code> or to anything else, is left to the application, which knows what precision it needs.</p>
+<p>A rotation sensor reports its position as a count, and its scale as how many counts make how many turns. Counts are exact and keep all of the sensor’s resolution, however far it turns. <code class="docutils literal notranslate"><a class="reference internal" href="#namespacehal_1a7551d9cfcd6c399a9a31d8327224a9b9"><span class="std std-ref"><span class="pre">hal::to_microdegrees()</span></span></a></code> converts a count to an angle.</p>
 <p>Examples of rotary encoder are:</p>
 <p><ul class="simple">
 <li><p>Rotary Potentiometers</p></li>
@@ -1210,10 +1210,19 @@
 </dd></dl>
 
 <dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N3hal14to_revolutionsE3i6414rotation_scale">
-<span id="_CPPv3N3hal14to_revolutionsE3i6414rotation_scale"></span><span id="_CPPv2N3hal14to_revolutionsE3i6414rotation_scale"></span><span id="hal::to_revolutions__i64.rotation_scaleCE"></span><span class="target" id="namespacehal_1aa7ad220d6839bc12ea09768925db35eb"></span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="units.html#_CPPv4N3hal11revolutionsE" title="hal::revolutions"><span class="n"><span class="pre">revolutions</span></span></a><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">to_revolutions</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="units.html#_CPPv4N3hal3i64E" title="hal::i64"><span class="n"><span class="pre">i64</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_position</span></span>, <a class="reference internal" href="#_CPPv4N3hal14rotation_scaleE" title="hal::rotation_scale"><span class="n"><span class="pre">rotation_scale</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_scale</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal14to_revolutionsE3i6414rotation_scale" title="Link to this definition">#</a><br /></dt>
-<dd><p>Convert a rotation sensor’s count to revolutions. </p>
-<p>A <code class="docutils literal notranslate"><span class="pre">float</span></code> keeps 24 bits, so past 16,777,216 counts the result loses whole counts; keep the count for anything that must stay exact, such as odometry.</p>
+<dt class="sig sig-object cpp" id="_CPPv4N3hal15to_microdegreesE3i6414rotation_scale">
+<span id="_CPPv3N3hal15to_microdegreesE3i6414rotation_scale"></span><span id="_CPPv2N3hal15to_microdegreesE3i6414rotation_scale"></span><span id="hal::to_microdegrees__i64.rotation_scaleCE"></span><span class="target" id="namespacehal_1a7551d9cfcd6c399a9a31d8327224a9b9"></span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="units.html#_CPPv4N3hal12microdegreesE" title="hal::microdegrees"><span class="n"><span class="pre">microdegrees</span></span></a><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">to_microdegrees</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="units.html#_CPPv4N3hal3i64E" title="hal::i64"><span class="n"><span class="pre">i64</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_position</span></span>, <a class="reference internal" href="#_CPPv4N3hal14rotation_scaleE" title="hal::rotation_scale"><span class="n"><span class="pre">rotation_scale</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_scale</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal15to_microdegreesE3i6414rotation_scale" title="Link to this definition">#</a><br /></dt>
+<dd><p>Convert a rotation sensor’s count to an angle. </p>
+<p>The angle includes every full turn: 2.5 turns are 900 degrees. It rounds to the nearest microdegree. <code class="docutils literal notranslate"><span class="pre">hal::servo::position()</span></code> takes the same type, so a servo can follow a knob:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">auto</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">scale</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">knob</span><span class="p">.</span><span class="n">scale</span><span class="p">();</span>
+<span class="k">auto</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">angle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hal</span><span class="o">::</span><span class="n">to_microdegrees</span><span class="p">(</span><span class="n">knob</span><span class="p">.</span><span class="n">read</span><span class="p">(),</span><span class="w"> </span><span class="n">scale</span><span class="p">);</span>
+<span class="n">servo</span><span class="p">.</span><span class="n">position</span><span class="p">(</span><span class="n">angle</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>To get the number of turns as a <code class="docutils literal notranslate"><span class="pre">float</span></code>, convert the unit:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">auto</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">turns</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">angle</span><span class="p">.</span><span class="n">in</span><span class="o">&lt;</span><span class="kt">float</span><span class="o">&gt;</span><span class="p">(</span><span class="n">mp_units</span><span class="o">::</span><span class="n">angular</span><span class="o">::</span><span class="n">revolution</span><span class="p">);</span>
+</pre></div>
+</div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -1222,7 +1231,7 @@
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>revolutions - the position in turns </p>
+<dd class="field-even"><p>microdegrees - the angle from the sensor’s zero </p>
 </dd>
 </dl>
 </dd></dl>
@@ -1340,7 +1349,7 @@
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal11volt_sensor4readEv"><code class="docutils literal notranslate"><span class="pre">read()</span></code></a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal14to_revolutionsE3i6414rotation_scale"><code class="docutils literal notranslate"><span class="pre">to_revolutions()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal15to_microdegreesE3i6414rotation_scale"><code class="docutils literal notranslate"><span class="pre">to_microdegrees()</span></code></a></li>
 </ul>
   </nav></div>
 

@@ -3,6 +3,22 @@ API changes
 
 The newest commits that changed the public API, newest first.
 
+v5 Replace to\_revolutions() with to\_microdegrees() (#328)
+-----------------------------------------------------------
+
+Commit `20d92a8 <https://github.com/libhal/libhal/commit/20d92a845af2e2247868ae04b17d6aca6ca5edec>`__, 2026-12-30
+
+Added
+^^^^^
+
+- function :cpp:any:`hal::to_microdegrees`
+
+Removed
+^^^^^^^
+
+- function ``hal::to_revolutions``
+
+
 v5 Return hal::upercent16 from hal::adc16 and remove hal::adc24 (#317)
 ----------------------------------------------------------------------
 
@@ -159,152 +175,4 @@ Changed
 
      - kelvin read()
      + nanokelvin read()
-
-
-v5: Integer servo positions, velocities and torques (#291)
-----------------------------------------------------------
-
-Commit `83be12e <https://github.com/libhal/libhal/commit/83be12e80442049c22ae4949265cf4c28ed5a9e4>`__, 2026-12-10
-
-Added
-^^^^^
-
-- typedef :cpp:any:`hal::microdegrees`
-- typedef :cpp:any:`hal::micronewton_meters`
-- function :cpp:any:`hal::to_degrees`
-- function :cpp:any:`hal::to_millinewton_meters`
-- function :cpp:any:`hal::to_newton_meters`
-
-Changed
-^^^^^^^
-
-- function :cpp:any:`hal::basic_servo::driver_position`
-
-  .. code-block:: diff
-
-     - virtual void driver_position(revolutions p_target_position) = 0
-     + virtual void driver_position(microdegrees p_target_position) = 0
-
-- function :cpp:any:`hal::basic_servo::position`
-
-  .. code-block:: diff
-
-     - void position(revolutions p_target_position)
-     + void position(microdegrees p_target_position)
-
-- variable :cpp:any:`hal::basic_servo::position_range_t::max`
-
-  .. code-block:: diff
-
-     - revolutions max
-     + microdegrees max
-
-- variable :cpp:any:`hal::basic_servo::position_range_t::min`
-
-  .. code-block:: diff
-
-     - revolutions min
-     + microdegrees min
-
-- function :cpp:any:`hal::feedback_servo::driver_position`
-
-  .. code-block:: diff
-
-     - virtual revolutions driver_position() = 0
-     - virtual void driver_position(revolutions p_target_position) = 0
-     + virtual microdegrees driver_position() = 0
-     + virtual void driver_position(microdegrees p_target_position) = 0
-
-- function :cpp:any:`hal::feedback_servo::position`
-
-  .. code-block:: diff
-
-     - revolutions position()
-     - void position(revolutions p_target_position)
-     + microdegrees position()
-     + void position(microdegrees p_target_position)
-
-- variable :cpp:any:`hal::torque_servo::range_t::max`
-
-  .. code-block:: diff
-
-     - newton_meter max
-     + micronewton_meters max
-
-- variable :cpp:any:`hal::torque_servo::settings::torque`
-
-  .. code-block:: diff
-
-     - newton_meter torque
-     + micronewton_meters torque
-
-- variable :cpp:any:`hal::torque_servo::status_t::torque`
-
-  .. code-block:: diff
-
-     - newton_meter torque
-     + micronewton_meters torque
-
-- variable :cpp:any:`hal::velocity_servo::range_t::max`
-
-  .. code-block:: diff
-
-     - rpm max
-     + microdegrees_per_second max
-
-- variable :cpp:any:`hal::velocity_servo::settings::velocity`
-
-  .. code-block:: diff
-
-     - rpm velocity
-     + microdegrees_per_second velocity
-
-- variable :cpp:any:`hal::velocity_servo::status_t::velocity`
-
-  .. code-block:: diff
-
-     - rpm velocity
-     + microdegrees_per_second velocity
-
-- function :cpp:any:`hal::veltor_servo::driver_velocity`
-
-  .. code-block:: diff
-
-     - virtual void driver_velocity(rpm p_target_velocity) = 0
-     + virtual void driver_velocity(microdegrees_per_second p_target_velocity) = 0
-
-- variable :cpp:any:`hal::veltor_servo::settings::torque`
-
-  .. code-block:: diff
-
-     - newton_meter torque
-     + micronewton_meters torque
-
-- variable :cpp:any:`hal::veltor_servo::settings::velocity`
-
-  .. code-block:: diff
-
-     - rpm velocity
-     + microdegrees_per_second velocity
-
-- variable :cpp:any:`hal::veltor_servo::status_t::torque`
-
-  .. code-block:: diff
-
-     - newton_meter torque
-     + micronewton_meters torque
-
-- variable :cpp:any:`hal::veltor_servo::status_t::velocity`
-
-  .. code-block:: diff
-
-     - rpm velocity
-     + microdegrees_per_second velocity
-
-- function :cpp:any:`hal::veltor_servo::velocity`
-
-  .. code-block:: diff
-
-     - void velocity(rpm p_target_velocity)
-     + void velocity(microdegrees_per_second p_target_velocity)
 
