@@ -3,6 +3,28 @@ API changes
 
 The newest commits that changed the public API, newest first.
 
+v5 Remove the unused float unit types (#327)
+--------------------------------------------
+
+Commit `04d6af2 <https://github.com/libhal/libhal/commit/04d6af24eb1cc83821e1e66e407854216f8d7a01>`__, 2026-12-30
+
+Removed
+^^^^^^^
+
+- typedef ``hal::acceleration``
+- typedef ``hal::amperes``
+- typedef ``hal::angular_velocity``
+- typedef ``hal::common_rep_t``
+- typedef ``hal::kelvin``
+- typedef ``hal::meters``
+- typedef ``hal::newton_meter``
+- typedef ``hal::revolutions``
+- typedef ``hal::rpm``
+- typedef ``hal::teslas``
+- typedef ``hal::velocity``
+- typedef ``hal::volts``
+
+
 v5 Replace to\_revolutions() with to\_microdegrees() (#328)
 -----------------------------------------------------------
 
@@ -144,35 +166,4 @@ Added
 ^^^^^
 
 - class :cpp:any:`hal::velocity_motor`
-
-
-v5: Integer temperature readings in nanokelvin (#293)
------------------------------------------------------
-
-Commit `527d633 <https://github.com/libhal/libhal/commit/527d633a3117e5d09e9b785f1f98c28f679b5d93>`__, 2026-12-10
-
-Added
-^^^^^
-
-- typedef :cpp:any:`hal::nanokelvin`
-- function :cpp:any:`hal::to_celsius`
-- function :cpp:any:`hal::to_kelvin`
-- function :cpp:any:`hal::to_millikelvin`
-
-Changed
-^^^^^^^
-
-- function :cpp:any:`hal::temperature_sensor::driver_read`
-
-  .. code-block:: diff
-
-     - virtual kelvin driver_read() = 0
-     + virtual nanokelvin driver_read() = 0
-
-- function :cpp:any:`hal::temperature_sensor::read`
-
-  .. code-block:: diff
-
-     - kelvin read()
-     + nanokelvin read()
 
