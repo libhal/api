@@ -779,11 +779,61 @@
   <section id="api-changes">
 <h1>API changes<a class="headerlink" href="#api-changes" title="Link to this heading">#</a></h1>
 <p>The newest commits that changed the public API, newest first.</p>
+<section id="v5-add-deadlines-to-waiters-and-rename-block-to-wait-316">
+<h2>v5 Add deadlines to waiters and rename block() to wait() (#316)<a class="headerlink" href="#v5-add-deadlines-to-waiters-and-rename-block-to-wait-316" title="Link to this heading">#</a></h2>
+<p>Commit <a class="reference external" href="https://github.com/libhal/libhal/commit/6a01d74b0d02f2a2deb57f5946367c8d837d1eb4">6a01d74</a>, 2026-12-30</p>
+<section id="added">
+<h3>Added<a class="headerlink" href="#added" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>function <a class="reference internal" href="waiter.html#_CPPv4N3hal8notifier5scope3nowEv" title="hal::notifier::scope::now"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::notifier::scope::now()</span></code></a></p></li>
+<li><p>function <a class="reference internal" href="waiter.html#_CPPv4N3hal8notifier5scope4waitEv" title="hal::notifier::scope::wait"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::notifier::scope::wait()</span></code></a></p></li>
+<li><p>function <a class="reference internal" href="waiter.html#_CPPv4N3hal8notifier5scope8wait_forE13time_duration" title="hal::notifier::scope::wait_for"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::notifier::scope::wait_for()</span></code></a></p></li>
+<li><p>function <a class="reference internal" href="waiter.html#_CPPv4N3hal8notifier5scope10wait_untilEN6waiter10time_pointE" title="hal::notifier::scope::wait_until"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::notifier::scope::wait_until()</span></code></a></p></li>
+<li><p>function <a class="reference internal" href="waiter.html#_CPPv4N3hal6waiter5clearEv" title="hal::waiter::clear"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::waiter::clear()</span></code></a></p></li>
+<li><p>function <code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::waiter::driver_clear</span></code></p></li>
+<li><p>function <code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::waiter::driver_now</span></code></p></li>
+<li><p>function <code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::waiter::driver_sleep_for</span></code></p></li>
+<li><p>function <code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::waiter::driver_wait</span></code></p></li>
+<li><p>function <code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::waiter::driver_wait_until</span></code></p></li>
+<li><p>function <a class="reference internal" href="waiter.html#_CPPv4N3hal6waiter3nowEv" title="hal::waiter::now"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::waiter::now()</span></code></a></p></li>
+<li><p>function <a class="reference internal" href="waiter.html#_CPPv4N3hal6waiter9sleep_forE13time_duration" title="hal::waiter::sleep_for"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::waiter::sleep_for()</span></code></a></p></li>
+<li><p>typedef <a class="reference internal" href="waiter.html#_CPPv4N3hal6waiter10time_pointE" title="hal::waiter::time_point"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::waiter::time_point</span></code></a></p></li>
+<li><p>function <a class="reference internal" href="waiter.html#_CPPv4N3hal6waiter4waitEv" title="hal::waiter::wait"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::waiter::wait()</span></code></a></p></li>
+<li><p>function <a class="reference internal" href="waiter.html#_CPPv4N3hal6waiter8wait_forE13time_duration" title="hal::waiter::wait_for"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::waiter::wait_for()</span></code></a></p></li>
+<li><p>function <a class="reference internal" href="waiter.html#_CPPv4N3hal6waiter10wait_untilE10time_point" title="hal::waiter::wait_until"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::waiter::wait_until()</span></code></a></p></li>
+</ul>
+</section>
+<section id="changed">
+<h3>Changed<a class="headerlink" href="#changed" title="Link to this heading">#</a></h3>
+<ul>
+<li><p>function <a class="reference internal" href="waiter.html#_CPPv4N3hal14current_waiterEv" title="hal::current_waiter"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::current_waiter()</span></code></a></p>
+<div class="highlight-diff notranslate"><div class="highlight"><pre><span></span><span class="gd">- blocking_waiter&amp; current_waiter()</span>
+<span class="gi">+ waiter&amp; current_waiter()</span>
+</pre></div>
+</div>
+</li>
+<li><p>typedef <a class="reference internal" href="waiter.html#_CPPv4N3hal15waiter_providerE" title="hal::waiter_provider"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::waiter_provider</span></code></a></p>
+<div class="highlight-diff notranslate"><div class="highlight"><pre><span></span><span class="gd">- using waiter_provider = blocking_waiter&amp;(*)()</span>
+<span class="gi">+ using waiter_provider = waiter&amp;(*)()</span>
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="removed">
+<h3>Removed<a class="headerlink" href="#removed" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>class <code class="docutils literal notranslate"><span class="pre">hal::blocking_waiter</span></code></p></li>
+<li><p>function <code class="docutils literal notranslate"><span class="pre">hal::notifier::scope::block</span></code></p></li>
+<li><p>function <code class="docutils literal notranslate"><span class="pre">hal::notifier::scope::block_for</span></code></p></li>
+</ul>
+</section>
+</section>
 <section id="v5-remove-the-unused-float-unit-types-327">
 <h2>v5 Remove the unused float unit types (#327)<a class="headerlink" href="#v5-remove-the-unused-float-unit-types-327" title="Link to this heading">#</a></h2>
 <p>Commit <a class="reference external" href="https://github.com/libhal/libhal/commit/04d6af24eb1cc83821e1e66e407854216f8d7a01">04d6af2</a>, 2026-12-30</p>
-<section id="removed">
-<h3>Removed<a class="headerlink" href="#removed" title="Link to this heading">#</a></h3>
+<section id="id1">
+<h3>Removed<a class="headerlink" href="#id1" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>typedef <code class="docutils literal notranslate"><span class="pre">hal::acceleration</span></code></p></li>
 <li><p>typedef <code class="docutils literal notranslate"><span class="pre">hal::amperes</span></code></p></li>
@@ -803,14 +853,14 @@
 <section id="v5-replace-to-revolutions-with-to-microdegrees-328">
 <h2>v5 Replace to_revolutions() with to_microdegrees() (#328)<a class="headerlink" href="#v5-replace-to-revolutions-with-to-microdegrees-328" title="Link to this heading">#</a></h2>
 <p>Commit <a class="reference external" href="https://github.com/libhal/libhal/commit/20d92a845af2e2247868ae04b17d6aca6ca5edec">20d92a8</a>, 2026-12-30</p>
-<section id="added">
-<h3>Added<a class="headerlink" href="#added" title="Link to this heading">#</a></h3>
+<section id="id2">
+<h3>Added<a class="headerlink" href="#id2" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>function <a class="reference internal" href="sensors.html#_CPPv4N3hal15to_microdegreesE3i6414rotation_scale" title="hal::to_microdegrees"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::to_microdegrees()</span></code></a></p></li>
 </ul>
 </section>
-<section id="id1">
-<h3>Removed<a class="headerlink" href="#id1" title="Link to this heading">#</a></h3>
+<section id="id3">
+<h3>Removed<a class="headerlink" href="#id3" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>function <code class="docutils literal notranslate"><span class="pre">hal::to_revolutions</span></code></p></li>
 </ul>
@@ -819,8 +869,8 @@
 <section id="v5-return-hal-upercent16-from-hal-adc16-and-remove-hal-adc24-317">
 <h2>v5 Return hal::upercent16 from hal::adc16 and remove hal::adc24 (#317)<a class="headerlink" href="#v5-return-hal-upercent16-from-hal-adc16-and-remove-hal-adc24-317" title="Link to this heading">#</a></h2>
 <p>Commit <a class="reference external" href="https://github.com/libhal/libhal/commit/daa1141147ec361b3276fc81f7b3fdeaa97802d5">daa1141</a>, 2026-12-26</p>
-<section id="changed">
-<h3>Changed<a class="headerlink" href="#changed" title="Link to this heading">#</a></h3>
+<section id="id4">
+<h3>Changed<a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
 <ul>
 <li><p>function <code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::adc16::driver_read</span></code></p>
 <div class="highlight-diff notranslate"><div class="highlight"><pre><span></span><span class="gd">- virtual u16 driver_read() = 0</span>
@@ -836,8 +886,8 @@
 </li>
 </ul>
 </section>
-<section id="id2">
-<h3>Removed<a class="headerlink" href="#id2" title="Link to this heading">#</a></h3>
+<section id="id5">
+<h3>Removed<a class="headerlink" href="#id5" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>class <code class="docutils literal notranslate"><span class="pre">hal::adc24</span></code></p></li>
 </ul>
@@ -846,8 +896,8 @@
 <section id="v5-add-hal-pressure-sensor-310">
 <h2>v5 Add hal::pressure_sensor (#310)<a class="headerlink" href="#v5-add-hal-pressure-sensor-310" title="Link to this heading">#</a></h2>
 <p>Commit <a class="reference external" href="https://github.com/libhal/libhal/commit/952edd713507adbebc4ae08d7e41b3bc978a0f8a">952edd7</a>, 2026-12-22</p>
-<section id="id3">
-<h3>Added<a class="headerlink" href="#id3" title="Link to this heading">#</a></h3>
+<section id="id6">
+<h3>Added<a class="headerlink" href="#id6" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>typedef <a class="reference internal" href="units.html#_CPPv4N3hal12micropascalsE" title="hal::micropascals"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::micropascals</span></code></a></p></li>
 <li><p>class <a class="reference internal" href="sensors.html#_CPPv4N3hal15pressure_sensorE" title="hal::pressure_sensor"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::pressure_sensor</span></code></a></p></li>
@@ -859,8 +909,8 @@
 <section id="v5-add-hal-static-span-311">
 <h2>v5 Add hal::static_span (#311)<a class="headerlink" href="#v5-add-hal-static-span-311" title="Link to this heading">#</a></h2>
 <p>Commit <a class="reference external" href="https://github.com/libhal/libhal/commit/fab129ec3792c7b9b013de1e9a77e2257e902333">fab129e</a>, 2026-12-22</p>
-<section id="id4">
-<h3>Added<a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
+<section id="id7">
+<h3>Added<a class="headerlink" href="#id7" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>class <a class="reference internal" href="lifetime.html#_CPPv4I0EN3hal11static_spanE" title="hal::static_span"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::static_span</span></code></a></p></li>
 </ul>
@@ -869,8 +919,8 @@
 <section id="v5-add-hal-zero-celsius-309">
 <h2>v5 Add hal::zero_celsius (#309)<a class="headerlink" href="#v5-add-hal-zero-celsius-309" title="Link to this heading">#</a></h2>
 <p>Commit <a class="reference external" href="https://github.com/libhal/libhal/commit/072e01491581c7981c01e0eed158f8295977d855">072e014</a>, 2026-12-19</p>
-<section id="id5">
-<h3>Added<a class="headerlink" href="#id5" title="Link to this heading">#</a></h3>
+<section id="id8">
+<h3>Added<a class="headerlink" href="#id8" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>variable <a class="reference internal" href="units.html#_CPPv4N3hal12zero_celsiusE" title="hal::zero_celsius"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::zero_celsius</span></code></a></p></li>
 </ul>
@@ -879,8 +929,8 @@
 <section id="v5-add-stream-adc16-and-stream-dac16-307">
 <h2>v5 Add stream_adc16 and stream_dac16 (#307)<a class="headerlink" href="#v5-add-stream-adc16-and-stream-dac16-307" title="Link to this heading">#</a></h2>
 <p>Commit <a class="reference external" href="https://github.com/libhal/libhal/commit/a828a5e9b48ec40feacef12194daafc240b20c17">a828a5e</a>, 2026-12-17</p>
-<section id="id6">
-<h3>Added<a class="headerlink" href="#id6" title="Link to this heading">#</a></h3>
+<section id="id9">
+<h3>Added<a class="headerlink" href="#id9" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>class <a class="reference internal" href="analog.html#_CPPv4N3hal12stream_adc16E" title="hal::stream_adc16"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::stream_adc16</span></code></a></p></li>
 <li><p>class <a class="reference internal" href="analog.html#_CPPv4N3hal12stream_dac16E" title="hal::stream_dac16"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::stream_dac16</span></code></a></p></li>
@@ -890,14 +940,14 @@
 <section id="v5-construct-spi-channels-from-the-bus-manager-305">
 <h2>v5 Construct SPI channels from the bus manager (#305)<a class="headerlink" href="#v5-construct-spi-channels-from-the-bus-manager-305" title="Link to this heading">#</a></h2>
 <p>Commit <a class="reference external" href="https://github.com/libhal/libhal/commit/1e49615e105345fb61e34debd3302c6ca80f4253">1e49615</a>, 2026-12-17</p>
-<section id="id7">
-<h3>Added<a class="headerlink" href="#id7" title="Link to this heading">#</a></h3>
+<section id="id10">
+<h3>Added<a class="headerlink" href="#id10" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>class <a class="reference internal" href="spi.html#_CPPv4N3hal15spi_bus_channelE" title="hal::spi_bus_channel"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::spi_bus_channel</span></code></a></p></li>
 </ul>
 </section>
-<section id="id8">
-<h3>Removed<a class="headerlink" href="#id8" title="Link to this heading">#</a></h3>
+<section id="id11">
+<h3>Removed<a class="headerlink" href="#id11" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>function <code class="docutils literal notranslate"><span class="pre">hal::spi_bus_manager_base::acquire_channel</span></code></p></li>
 <li><p>class <code class="docutils literal notranslate"><span class="pre">hal::spi_bus_manager_base::channel</span></code></p></li>
@@ -907,8 +957,8 @@
 <section id="v5-make-dac16-write-take-a-hal-upercent16-298">
 <h2>v5: Make dac16::write() take a hal::upercent16 (#298)<a class="headerlink" href="#v5-make-dac16-write-take-a-hal-upercent16-298" title="Link to this heading">#</a></h2>
 <p>Commit <a class="reference external" href="https://github.com/libhal/libhal/commit/533f64b976603a47933e0ffdf70add0f513a4cea">533f64b</a>, 2026-12-13</p>
-<section id="id9">
-<h3>Changed<a class="headerlink" href="#id9" title="Link to this heading">#</a></h3>
+<section id="id12">
+<h3>Changed<a class="headerlink" href="#id12" title="Link to this heading">#</a></h3>
 <ul>
 <li><p>function <code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::dac16::driver_write</span></code></p>
 <div class="highlight-diff notranslate"><div class="highlight"><pre><span></span><span class="gd">- virtual void driver_write(u16 p_percentage) = 0</span>
@@ -922,16 +972,6 @@
 </pre></div>
 </div>
 </li>
-</ul>
-</section>
-</section>
-<section id="v5-add-velocity-motor-interface-294">
-<h2>v5: Add velocity_motor interface (#294)<a class="headerlink" href="#v5-add-velocity-motor-interface-294" title="Link to this heading">#</a></h2>
-<p>Commit <a class="reference external" href="https://github.com/libhal/libhal/commit/e1a4633d5dda87794a2fc9e015007a6189dc8c04">e1a4633</a>, 2026-12-13</p>
-<section id="id10">
-<h3>Added<a class="headerlink" href="#id10" title="Link to this heading">#</a></h3>
-<ul class="simple">
-<li><p>class <a class="reference internal" href="motor.html#_CPPv4N3hal14velocity_motorE" title="hal::velocity_motor"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::velocity_motor</span></code></a></p></li>
 </ul>
 </section>
 </section>
@@ -984,47 +1024,49 @@
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v5-remove-the-unused-float-unit-types-327">v5 Remove the unused float unit types (#327)</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v5-add-deadlines-to-waiters-and-rename-block-to-wait-316">v5 Add deadlines to waiters and rename block() to wait() (#316)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#added">Added</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#changed">Changed</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#removed">Removed</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v5-replace-to-revolutions-with-to-microdegrees-328">v5 Replace to_revolutions() with to_microdegrees() (#328)</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#added">Added</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v5-remove-the-unused-float-unit-types-327">v5 Remove the unused float unit types (#327)</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Removed</a></li>
 </ul>
 </li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v5-replace-to-revolutions-with-to-microdegrees-328">v5 Replace to_revolutions() with to_microdegrees() (#328)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Added</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">Removed</a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v5-return-hal-upercent16-from-hal-adc16-and-remove-hal-adc24-317">v5 Return hal::upercent16 from hal::adc16 and remove hal::adc24 (#317)</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#changed">Changed</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Removed</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">Changed</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">Removed</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v5-add-hal-pressure-sensor-310">v5 Add hal::pressure_sensor (#310)</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">Added</a></li>
-</ul>
-</li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v5-add-hal-static-span-311">v5 Add hal::static_span (#311)</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">Added</a></li>
-</ul>
-</li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v5-add-hal-zero-celsius-309">v5 Add hal::zero_celsius (#309)</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">Added</a></li>
-</ul>
-</li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v5-add-stream-adc16-and-stream-dac16-307">v5 Add stream_adc16 and stream_dac16 (#307)</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">Added</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v5-construct-spi-channels-from-the-bus-manager-305">v5 Construct SPI channels from the bus manager (#305)</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v5-add-hal-static-span-311">v5 Add hal::static_span (#311)</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">Added</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">Removed</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v5-add-hal-zero-celsius-309">v5 Add hal::zero_celsius (#309)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">Added</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v5-add-stream-adc16-and-stream-dac16-307">v5 Add stream_adc16 and stream_dac16 (#307)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">Added</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v5-construct-spi-channels-from-the-bus-manager-305">v5 Construct SPI channels from the bus manager (#305)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">Added</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">Removed</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v5-make-dac16-write-take-a-hal-upercent16-298">v5: Make dac16::write() take a hal::upercent16 (#298)</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">Changed</a></li>
-</ul>
-</li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v5-add-velocity-motor-interface-294">v5: Add velocity_motor interface (#294)</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">Added</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id12">Changed</a></li>
 </ul>
 </li>
 </ul>
