@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>to array &#8212; libhal-util  documentation</title>
+    <title>inert drivers &#8212; libhal-util  documentation</title>
   
   
   
@@ -41,11 +41,11 @@
     <script src="_static/documentation_options.js?v=5929fcd5"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
-    <script>DOCUMENTATION_OPTIONS.pagename = 'to_array';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'inert';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.26.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://libhal.github.io/api/libhal-util/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.0.0-alpha.34';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.0.0-alpha.35';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             false;
         </script>
@@ -53,8 +53,8 @@
     <link rel="icon" href="_static/favicon.ico"/>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="Units" href="units.html" />
-    <link rel="prev" title="rescale" href="rescale.html" />
+    <link rel="next" title="interrupts" href="interrupts.html" />
+    <link rel="prev" title="i2c" href="i2c.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
@@ -262,8 +262,8 @@
 </li>
 
 
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="inert.html">
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
     inert drivers
   </a>
 </li>
@@ -374,8 +374,8 @@
 </li>
 
 
-<li class=" current active">
-  <a class="nav-link dropdown-item nav-internal" href="#" aria-current="page">
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="to_array.html">
     to array
   </a>
 </li>
@@ -509,8 +509,8 @@
 </li>
 
 
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="inert.html">
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
     inert drivers
   </a>
 </li>
@@ -614,8 +614,8 @@
 </li>
 
 
-<li class="nav-item current active">
-  <a class="nav-link nav-internal" href="#" aria-current="page">
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="to_array.html">
     to array
   </a>
 </li>
@@ -689,7 +689,7 @@
         <i class="fa-solid fa-house"></i>
       </a>
     </li>
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">to array</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">inert drivers</span></li>
   </ul>
 </nav>
 </div>
@@ -706,24 +706,59 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="to-array">
-<h1>to array<a class="headerlink" href="#to-array" title="Link to this heading">#</a></h1>
+  <section id="inert-drivers">
+<h1>inert drivers<a class="headerlink" href="#inert-drivers" title="Link to this heading">#</a></h1>
+<p>Implementations of libhal interfaces that control no hardware. Inputs return a
+fixed value, and outputs only remember what they were set to. They stand in for
+hardware an application doesn’t have, such as a board without a sensor, and make
+placeholders in demos and resource lists.</p>
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal11inert_adc16E">
+<span id="_CPPv3N3hal11inert_adc16E"></span><span id="_CPPv2N3hal11inert_adc16E"></span><span id="hal::inert_adc16"></span><span class="target" id="classhal_1_1inert__adc16"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">inert_adc16</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference external" href="https://libhal.github.io/api/libhal/main/analog.html#_CPPv4N3hal5adc16E" title="(in libhal)"><span class="n"><span class="pre">adc16</span></span></a><a class="headerlink" href="#_CPPv4N3hal11inert_adc16E" title="Link to this definition">#</a><br /></dt>
+<dd><p>A <a class="reference external" href="https://libhal.github.io/api/libhal/main/analog.html#_CPPv4N3hal5adc16E" title="(in libhal)"><code class="docutils literal notranslate"><span class="pre">hal::adc16</span></code></a> that always reads the same value. </p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">hal</span><span class="o">::</span><span class="n">inert_adc16</span><span class="w"> </span><span class="nf">battery</span><span class="p">(</span><span class="mf">0.5f</span><span class="p">);</span><span class="w">  </span><span class="c1">// always reads 50%</span>
+</pre></div>
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
 <dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4I_NSt6size_tEEN3hal8to_arrayENSt5arrayIcXpl1NL1EEEENSt11string_viewE">
-<span id="_CPPv3I_NSt6size_tEEN3hal8to_arrayENSt11string_viewE"></span><span id="_CPPv2I_NSt6size_tEEN3hal8to_arrayENSt11string_viewE"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">N</span></span></span><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="to__array_8cppm_1a53e348f3342f58f2e7718fd5d0856a86"></span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">array</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">char</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I_NSt6size_tEEN3hal8to_arrayENSt5arrayIcXpl1NL1EEEENSt11string_viewE" title="hal::to_array::N"><span class="n"><span class="pre">N</span></span></a><span class="w"> </span><span class="o"><span class="pre">+</span></span><span class="w"> </span><span class="m"><span class="pre">1</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">to_array</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string_view</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_view</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4I_NSt6size_tEEN3hal8to_arrayENSt5arrayIcXpl1NL1EEEENSt11string_viewE" title="Link to this definition">#</a><br /></dt>
-<dd><p>Convert a string_view into a std::array of N number of characters. </p>
-<p>Will always ensure that the array is null terminated</p>
+<dt class="sig sig-object cpp" id="_CPPv4N3hal11inert_adc1611inert_adc16EN3hal10upercent16E">
+<span id="_CPPv3N3hal11inert_adc1611inert_adc16EN3hal10upercent16E"></span><span id="_CPPv2N3hal11inert_adc1611inert_adc16EN3hal10upercent16E"></span><span id="hal::inert_adc16::inert_adc16__hal::upercent16CE"></span><span class="target" id="classhal_1_1inert__adc16_1a30ffe7f6c4993d9f8c0218dd721833c4"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">explicit</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">inert_adc16</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference external" href="https://libhal.github.io/api/libhal/main/units.html#_CPPv4N3hal10upercent16E" title="(in libhal)"><span class="n"><span class="pre">upercent16</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal11inert_adc1611inert_adc16EN3hal10upercent16E" title="Link to this definition">#</a><br /></dt>
+<dd><p>Read a fixed value. </p>
 <dl class="field-list simple">
-<dt class="field-odd">Template Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>N</strong> – - Size of the array </p>
-</dd>
-<dt class="field-even">Parameters<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>p_view</strong> – - string to be placed into a char array </p>
-</dd>
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>constexpr std::array&lt;char, N + 1&gt; - the char array object </p>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_value</strong> – - what <a class="reference external" href="https://libhal.github.io/api/libhal/main/analog.html#_CPPv4N3hal5adc164readEv" title="(in libhal)"><code class="docutils literal notranslate"><span class="pre">read()</span></code></a> returns </p>
 </dd>
 </dl>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal16inert_output_pinE">
+<span id="_CPPv3N3hal16inert_output_pinE"></span><span id="_CPPv2N3hal16inert_output_pinE"></span><span id="hal::inert_output_pin"></span><span class="target" id="classhal_1_1inert__output__pin"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">inert_output_pin</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference external" href="https://libhal.github.io/api/libhal/main/gpio.html#_CPPv4N3hal10output_pinE" title="(in libhal)"><span class="n"><span class="pre">output_pin</span></span></a><a class="headerlink" href="#_CPPv4N3hal16inert_output_pinE" title="Link to this definition">#</a><br /></dt>
+<dd><p>A <a class="reference external" href="https://libhal.github.io/api/libhal/main/gpio.html#_CPPv4N3hal10output_pinE" title="(in libhal)"><code class="docutils literal notranslate"><span class="pre">hal::output_pin</span></code></a> that controls nothing. </p>
+<p><a class="reference external" href="https://libhal.github.io/api/libhal/main/gpio.html#_CPPv4N3hal10output_pin5levelEv" title="(in libhal)"><code class="docutils literal notranslate"><span class="pre">level()</span></code></a> returns the last level that was set, as the interface promises. <a class="reference external" href="https://libhal.github.io/api/libhal/main/gpio.html#_CPPv4N3hal10output_pin9configureERK12pin_settings" title="(in libhal)"><code class="docutils literal notranslate"><span class="pre">configure()</span></code></a> accepts every setting and does nothing. <a class="reference external" href="https://libhal.github.io/api/libhal/main/gpio.html#_CPPv4N3hal10output_pin5levelEv" title="(in libhal)"><code class="docutils literal notranslate"><span class="pre">level(bool)</span></code></a> changes the pin level</p>
+<p>For example, it can replace the status LED of a board that has none, or whose pin driver isn’t written yet:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">hal</span><span class="o">::</span><span class="n">inert_output_pin</span><span class="w"> </span><span class="n">led</span><span class="p">;</span>
+<span class="n">led</span><span class="p">.</span><span class="n">level</span><span class="p">(</span><span class="nb">true</span><span class="p">);</span>
+</pre></div>
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal16inert_output_pin16inert_output_pinEb">
+<span id="_CPPv3N3hal16inert_output_pin16inert_output_pinEb"></span><span id="_CPPv2N3hal16inert_output_pin16inert_output_pinEb"></span><span id="hal::inert_output_pin::inert_output_pin__bCE"></span><span class="target" id="classhal_1_1inert__output__pin_1ae7b6f5ab2b1e2fd7c4cf1a264b77326a"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">inert_output_pin</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_initial_level</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">false</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal16inert_output_pin16inert_output_pinEb" title="Link to this definition">#</a><br /></dt>
+<dd><p>Construct inert output pin. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_initial_level</strong> – - the initial output pin level state </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
 </dd></dl>
 
 </section>
@@ -739,20 +774,20 @@
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="rescale.html"
+       href="i2c.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">rescale</p>
+        <p class="prev-next-title">i2c</p>
       </div>
     </a>
     <a class="right-next"
-       href="units.html"
+       href="interrupts.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Units</p>
+        <p class="prev-next-title">interrupts</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -775,14 +810,21 @@
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I_NSt6size_tEEN3hal8to_arrayENSt5arrayIcXpl1NL1EEEENSt11string_viewE"><code class="docutils literal notranslate"><span class="pre">to_array()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal11inert_adc16E"><code class="docutils literal notranslate"><span class="pre">hal::inert_adc16</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal11inert_adc1611inert_adc16EN3hal10upercent16E"><code class="docutils literal notranslate"><span class="pre">inert_adc16()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal16inert_output_pinE"><code class="docutils literal notranslate"><span class="pre">hal::inert_output_pin</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal16inert_output_pin16inert_output_pinEb"><code class="docutils literal notranslate"><span class="pre">inert_output_pin()</span></code></a></li>
+</ul>
+</li>
 </ul>
   </nav></div>
 
   <div class="sidebar-secondary-item">
 
   <div class="tocsection sourcelink">
-    <a href="_sources/to_array.md.txt">
+    <a href="_sources/inert.md.txt">
       <i class="fa-solid fa-file-lines"></i> Show Source
     </a>
   </div>
