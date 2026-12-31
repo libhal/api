@@ -489,11 +489,28 @@
   <section id="api-changes">
 <h1>API changes<a class="headerlink" href="#api-changes" title="Link to this heading">#</a></h1>
 <p>The newest commits that changed the public API, newest first.</p>
+<section id="v2-add-the-i2c-limits-of-each-sensor-63">
+<h2>v2 Add the I2C limits of each sensor (#63)<a class="headerlink" href="#v2-add-the-i2c-limits-of-each-sensor-63" title="Link to this heading">#</a></h2>
+<p>Commit <a class="reference external" href="https://github.com/libhal/libhal-sensor/commit/e884cca3106bf49bacb27d4a4c0b5824c2b6aa66">e884cca</a>, 2026-12-31</p>
+<section id="added">
+<h3>Added<a class="headerlink" href="#added" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>variable <a class="reference internal" href="as5600.html#_CPPv4N3hal6sensor6as560014max_clock_rateE" title="hal::sensor::as5600::max_clock_rate"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::sensor::as5600::max_clock_rate</span></code></a></p></li>
+<li><p>variable <a class="reference internal" href="as5600.html#_CPPv4N3hal6sensor6as560017max_clock_stretchE" title="hal::sensor::as5600::max_clock_stretch"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::sensor::as5600::max_clock_stretch</span></code></a></p></li>
+<li><p>variable <a class="reference internal" href="icm20948.html#_CPPv4N3hal6sensor8icm2094814max_clock_rateE" title="hal::sensor::icm20948::max_clock_rate"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::sensor::icm20948::max_clock_rate</span></code></a></p></li>
+<li><p>variable <a class="reference internal" href="icm20948.html#_CPPv4N3hal6sensor8icm2094817max_clock_stretchE" title="hal::sensor::icm20948::max_clock_stretch"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::sensor::icm20948::max_clock_stretch</span></code></a></p></li>
+<li><p>variable <a class="reference internal" href="mpu6050.html#_CPPv4N3hal6sensor7mpu605014max_clock_rateE" title="hal::sensor::mpu6050::max_clock_rate"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::sensor::mpu6050::max_clock_rate</span></code></a></p></li>
+<li><p>variable <a class="reference internal" href="mpu6050.html#_CPPv4N3hal6sensor7mpu605017max_clock_stretchE" title="hal::sensor::mpu6050::max_clock_stretch"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::sensor::mpu6050::max_clock_stretch</span></code></a></p></li>
+<li><p>variable <a class="reference internal" href="tmp102.html#_CPPv4N3hal6sensor6tmp10214max_clock_rateE" title="hal::sensor::tmp102::max_clock_rate"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::sensor::tmp102::max_clock_rate</span></code></a></p></li>
+<li><p>variable <a class="reference internal" href="tmp102.html#_CPPv4N3hal6sensor6tmp10217max_clock_stretchE" title="hal::sensor::tmp102::max_clock_stretch"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::sensor::tmp102::max_clock_stretch</span></code></a></p></li>
+</ul>
+</section>
+</section>
 <section id="v2-port-the-icm-20948-imu-46">
 <h2>v2 Port the ICM-20948 IMU (#46)<a class="headerlink" href="#v2-port-the-icm-20948-imu-46" title="Link to this heading">#</a></h2>
 <p>Commit <a class="reference external" href="https://github.com/libhal/libhal-sensor/commit/776a70c969dd2727c353f1d5015d726e29667658">776a70c</a>, 2026-12-12</p>
-<section id="added">
-<h3>Added<a class="headerlink" href="#added" title="Link to this heading">#</a></h3>
+<section id="id1">
+<h3>Added<a class="headerlink" href="#id1" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>class <a class="reference internal" href="icm20948.html#_CPPv4N3hal6sensor8icm20948E" title="hal::sensor::icm20948"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::sensor::icm20948</span></code></a></p></li>
 <li><p>struct <code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::sensor::icm20948_register</span></code></p></li>
@@ -503,8 +520,8 @@
 <section id="v2-port-the-mpu-6050-accelerometer-and-gyroscope-43">
 <h2>v2 Port the MPU-6050 accelerometer and gyroscope (#43)<a class="headerlink" href="#v2-port-the-mpu-6050-accelerometer-and-gyroscope-43" title="Link to this heading">#</a></h2>
 <p>Commit <a class="reference external" href="https://github.com/libhal/libhal-sensor/commit/562618a026141ed770cac1c70125796b7d6be6fc">562618a</a>, 2026-12-12</p>
-<section id="id1">
-<h3>Added<a class="headerlink" href="#id1" title="Link to this heading">#</a></h3>
+<section id="id2">
+<h3>Added<a class="headerlink" href="#id2" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>class <a class="reference internal" href="mpu6050.html#_CPPv4N3hal6sensor7mpu6050E" title="hal::sensor::mpu6050"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::sensor::mpu6050</span></code></a></p></li>
 </ul>
@@ -513,8 +530,8 @@
 <section id="v2-port-the-as5600-magnetic-encoder-42">
 <h2>v2 Port the AS5600 magnetic encoder (#42)<a class="headerlink" href="#v2-port-the-as5600-magnetic-encoder-42" title="Link to this heading">#</a></h2>
 <p>Commit <a class="reference external" href="https://github.com/libhal/libhal-sensor/commit/461c8ff446d286b78d23f61952750d70dc76ba14">461c8ff</a>, 2026-12-11</p>
-<section id="id2">
-<h3>Added<a class="headerlink" href="#id2" title="Link to this heading">#</a></h3>
+<section id="id3">
+<h3>Added<a class="headerlink" href="#id3" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>class <a class="reference internal" href="as5600.html#_CPPv4N3hal6sensor6as5600E" title="hal::sensor::as5600"><code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::sensor::as5600</span></code></a></p></li>
 </ul>
@@ -569,29 +586,24 @@
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v2-port-the-icm-20948-imu-46">v2 Port the ICM-20948 IMU (#46)</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v2-add-the-i2c-limits-of-each-sensor-63">v2 Add the I2C limits of each sensor (#63)</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#added">Added</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v2-port-the-mpu-6050-accelerometer-and-gyroscope-43">v2 Port the MPU-6050 accelerometer and gyroscope (#43)</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v2-port-the-icm-20948-imu-46">v2 Port the ICM-20948 IMU (#46)</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Added</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v2-port-the-as5600-magnetic-encoder-42">v2 Port the AS5600 magnetic encoder (#42)</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v2-port-the-mpu-6050-accelerometer-and-gyroscope-43">v2 Port the MPU-6050 accelerometer and gyroscope (#43)</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Added</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v2-port-the-as5600-magnetic-encoder-42">v2 Port the AS5600 magnetic encoder (#42)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">Added</a></li>
 </ul>
 </li>
 </ul>
   </nav></div>
-
-  <div class="sidebar-secondary-item">
-
-  <div class="tocsection sourcelink">
-    <a href="_sources/api_changes.rst.txt">
-      <i class="fa-solid fa-file-lines"></i> Show Source
-    </a>
-  </div>
-</div>
 
 </div></div>
               
