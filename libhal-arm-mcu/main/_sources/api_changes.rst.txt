@@ -3,6 +3,34 @@ API changes
 
 The newest commits that changed the public API, newest first.
 
+v2 Give wfi\_waiter a clock for deadlines (#362)
+------------------------------------------------
+
+Commit `84f0c5f <https://github.com/libhal/libhal-arm-mcu/commit/84f0c5f537a8f9e4de73eaa933d74035f9a383a1>`__, 2026-12-31
+
+Added
+^^^^^
+
+- class :cpp:any:`hal::cortex_m::tick_period`
+
+Changed
+^^^^^^^
+
+- class :cpp:any:`hal::cortex_m::wfi_waiter`
+
+  .. code-block:: diff
+
+     - class wfi_waiter final : public hal::blocking_waiter
+     + class wfi_waiter final : public hal::waiter
+
+- function :cpp:any:`hal::cortex_m::wfi_waiter::wfi_waiter`
+
+  .. code-block:: diff
+
+     - explicit wfi_waiter(hal::ref<hal::timed_interrupt> p_timer)
+     + explicit wfi_waiter(hal::ref<hal::timed_interrupt> p_timer, hal::ref<hal::steady_clock> p_clock)
+
+
 v2 Name the CAN pin pairs with TX first (#338)
 ----------------------------------------------
 
@@ -419,16 +447,4 @@ Removed
 - function ``hal::stm32f1::timers_message``
 - function ``hal::stm32f1::write_remap``
 - variable ``hal::stm32f1::written_swj_config``
-
-
-v2 Fix three STM32F1 pin configuration bugs (#291)
---------------------------------------------------
-
-Commit `881cd23 <https://github.com/libhal/libhal-arm-mcu/commit/881cd238899c27bbb2f9d461a5e17176e1fcde4a>`__, 2026-12-01
-
-Removed
-^^^^^^^
-
-- function ``hal::stm32f1::odr_mask``
-- function ``hal::stm32f1::odr_register``
 
