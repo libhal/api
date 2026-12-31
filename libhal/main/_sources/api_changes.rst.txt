@@ -3,6 +3,56 @@ API changes
 
 The newest commits that changed the public API, newest first.
 
+v5 Add deadlines to waiters and rename block() to wait() (#316)
+---------------------------------------------------------------
+
+Commit `6a01d74 <https://github.com/libhal/libhal/commit/6a01d74b0d02f2a2deb57f5946367c8d837d1eb4>`__, 2026-12-30
+
+Added
+^^^^^
+
+- function :cpp:any:`hal::notifier::scope::now`
+- function :cpp:any:`hal::notifier::scope::wait`
+- function :cpp:any:`hal::notifier::scope::wait_for`
+- function :cpp:any:`hal::notifier::scope::wait_until`
+- function :cpp:any:`hal::waiter::clear`
+- function :cpp:any:`hal::waiter::driver_clear`
+- function :cpp:any:`hal::waiter::driver_now`
+- function :cpp:any:`hal::waiter::driver_sleep_for`
+- function :cpp:any:`hal::waiter::driver_wait`
+- function :cpp:any:`hal::waiter::driver_wait_until`
+- function :cpp:any:`hal::waiter::now`
+- function :cpp:any:`hal::waiter::sleep_for`
+- typedef :cpp:any:`hal::waiter::time_point`
+- function :cpp:any:`hal::waiter::wait`
+- function :cpp:any:`hal::waiter::wait_for`
+- function :cpp:any:`hal::waiter::wait_until`
+
+Changed
+^^^^^^^
+
+- function :cpp:any:`hal::current_waiter`
+
+  .. code-block:: diff
+
+     - blocking_waiter& current_waiter()
+     + waiter& current_waiter()
+
+- typedef :cpp:any:`hal::waiter_provider`
+
+  .. code-block:: diff
+
+     - using waiter_provider = blocking_waiter&(*)()
+     + using waiter_provider = waiter&(*)()
+
+Removed
+^^^^^^^
+
+- class ``hal::blocking_waiter``
+- function ``hal::notifier::scope::block``
+- function ``hal::notifier::scope::block_for``
+
+
 v5 Remove the unused float unit types (#327)
 --------------------------------------------
 
@@ -155,15 +205,4 @@ Changed
 
      - void write(u16 p_percentage)
      + void write(upercent16 p_level)
-
-
-v5: Add velocity\_motor interface (#294)
-----------------------------------------
-
-Commit `e1a4633 <https://github.com/libhal/libhal/commit/e1a4633d5dda87794a2fc9e015007a6189dc8c04>`__, 2026-12-13
-
-Added
-^^^^^
-
-- class :cpp:any:`hal::velocity_motor`
 
