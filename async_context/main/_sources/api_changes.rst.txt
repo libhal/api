@@ -1,0 +1,381 @@
+API changes
+===========
+
+The newest commits that changed the public API, newest first.
+
+Hoist promise's future\_base\* owner, delete per-T cancel indirection (#109)
+----------------------------------------------------------------------------
+
+Commit `2bbdb89 <https://github.com/libhal/async_context/commit/2bbdb89b6d88697fde805849488ff1e60bf51b5b>`__, 2026-09-03
+
+Added
+^^^^^
+
+- variable :cpp:any:`v0::promise_base::m_owner`
+- function :cpp:any:`v0::promise_base::unhandled_exception`
+
+Removed
+^^^^^^^
+
+- function ``v0::promise::cancel_promise``
+- function ``v0::promise::unhandled_exception``
+- typedef ``v0::promise_base::cancellation_fn``
+- variable ``v0::promise_base::m_cancel``
+- variable ``v0::promise_return_base::m_owner``
+- variable ``v0::promise_return_base<void>::m_owner``
+
+
+Split ~future\_base() into inline fast path + out-of-line slow path (#108)
+--------------------------------------------------------------------------
+
+Commit `66424a3 <https://github.com/libhal/async_context/commit/66424a3a387bddccc8c625b9bc5c687aa74f1f8d>`__, 2026-08-30
+
+Added
+^^^^^
+
+- function :cpp:any:`v0::future_base::destroy_slow`
+
+
+Split future<T> into future\_base + future<T> (#107)
+----------------------------------------------------
+
+Commit `257ced3 <https://github.com/libhal/async_context/commit/257ced347c7ef211fc70da8b801f024818a9a4e8>`__, 2026-08-24
+
+Added
+^^^^^
+
+- class :cpp:any:`v0::future_base`
+- variable :cpp:any:`v0::promise_return_base::m_owner`
+- variable ``v0::promise_return_base<void>::m_owner``
+
+Changed
+^^^^^^^
+
+- class :cpp:any:`v0::future`
+
+  .. code-block:: diff
+
+     - template<typename T> class future
+     + template<typename T> class future : public v0::future_base
+
+- function :cpp:any:`v0::future::awaiter::await_suspend`
+
+  .. code-block:: diff
+
+     - template<typename U> std::coroutine_handle await_suspend(std::coroutine_handle<promise<U>> p_calling_coroutine) noexcept
+     + std::coroutine_handle await_suspend(std::coroutine_handle<> p_calling_coroutine) noexcept
+
+- function :cpp:any:`v0::future::future`
+
+  .. code-block:: diff
+
+     - future()
+     + constexpr constexpr future() noexcept
+
+Removed
+^^^^^^^
+
+- struct ``v0::cancelled_state``
+- function ``v0::future::cancel``
+- struct ``v0::future::cancelled``
+- function ``v0::future::done``
+- typedef ``v0::future::handle_type``
+- function ``v0::future::has_value``
+- function ``v0::future::is_cancelled``
+- function ``v0::future::resume``
+- typedef ``v0::future_state``
+- variable ``v0::promise_return_base::m_future_state``
+- variable ``v0::promise_return_base<void>::m_future_state``
+
+
+Fix stack word alignment on x86\_64 builds (#98)
+------------------------------------------------
+
+Commit `6a54f8e <https://github.com/libhal/async_context/commit/6a54f8ee67899a64083da73f0e3e286385852e01>`__, 2026-04-24
+
+Added
+^^^^^
+
+- variable :cpp:any:`v0::stack_word::data`
+
+Changed
+^^^^^^^
+
+- struct :cpp:any:`v0::stack_word`
+
+  .. code-block:: diff
+
+     - using stack_word = std::uintptr_t
+     + struct stack_word
+
+
+Support awaiting futures across different contexts (#94)
+--------------------------------------------------------
+
+Commit `aacd328 <https://github.com/libhal/async_context/commit/aacd3289dd36d28b122e76c1aa54f0e05b56976d>`__, 2026-04-19
+
+Changed
+^^^^^^^
+
+- function :cpp:any:`v0::mutex::guard::guard`
+
+  .. code-block:: diff
+
+     - guard(mutex* p_access, context* p_context)
+
+Removed
+^^^^^^^
+
+- function ``v0::context_listener::from``
+
+
+Add guard to use pointers, add signal-based I/O, and rename listener API (#92)
+------------------------------------------------------------------------------
+
+Commit `b77238a <https://github.com/libhal/async_context/commit/b77238a4c6a80d5377771f7ffd7ddeb986f57dbe>`__, 2026-04-19
+
+Added
+^^^^^
+
+- enumerator :cpp:any:`v0::blocked_by::signal`
+- function :cpp:any:`v0::context::block_by_signal`
+- function :cpp:any:`v0::context::clear_listener`
+- typedef :cpp:any:`v0::context::io_setup`
+- function :cpp:any:`v0::context::set_listener`
+- struct :cpp:any:`v0::context_listener`
+- function :cpp:any:`v0::future::cancelled::cancelled`
+- variable :cpp:any:`v0::future::cancelled::future_address`
+- function :cpp:any:`v0::future::cancelled::what`
+- function :cpp:any:`v0::future::is_cancelled`
+- class :cpp:any:`v0::mutex`
+
+Changed
+^^^^^^^
+
+- function :cpp:any:`v0::context::block_by_sync`
+
+  .. code-block:: diff
+
+     - constexpr std::suspend_always block_by_sync(context* p_blocker) noexcept
+     + constexpr std::suspend_always block_by_sync(context const& p_blocker) noexcept
+
+- function :cpp:any:`v0::context::context`
+
+  .. code-block:: diff
+
+     - context(context&& p_other) noexcept
+     + context(context&& p_other) noexcept = delete
+
+- function ``v0::context::operator=``
+
+  .. code-block:: diff
+
+     - context& operator=(context&& p_other) noexcept
+     + context& operator=(context&& p_other) noexcept = delete
+
+- function :cpp:any:`v0::context::state`
+
+  .. code-block:: diff
+
+     - constexpr auto state() const noexcept
+     + constexpr blocked_by state() const noexcept
+
+- function :cpp:any:`v0::future::awaiter::await_resume`
+
+  .. code-block:: diff
+
+     - constexpr monostate_or<T>& await_resume() const
+     + constexpr monostate_or<T>&& await_resume() const
+
+- struct :cpp:any:`v0::future::cancelled`
+
+  .. code-block:: diff
+
+     - constexpr bool cancelled()
+     + struct cancelled : public std::exception
+
+- function :cpp:any:`v0::run_until_done`
+
+  .. code-block:: diff
+
+     - template<clock Clock> void run_until_done(Clock& p_clock, std::invocable<typename Clock::time_point> auto&& p_sleep_until, async::unblock_listener&& p_listener, context_derived auto&... p_tasks)
+     + template<clock Clock> void run_until_done(Clock& p_clock, std::invocable<typename Clock::time_point> auto&& p_sleep_until, async::context_listener&& p_listener, context_derived auto&... p_tasks)
+
+- function :cpp:any:`v0::run_until_done_impl`
+
+  .. code-block:: diff
+
+     - template<clock Clock> void run_until_done_impl(Clock& p_clock, std::invocable<typename Clock::time_point> auto&& p_sleep_until, async::unblock_listener* p_listener, context_derived auto&... p_tasks)
+     + template<clock Clock> void run_until_done_impl(Clock& p_clock, std::invocable<typename Clock::time_point> auto&& p_sleep_until, async::context_listener* p_listener, context_derived auto&... p_tasks)
+
+- function :cpp:any:`v0::scheduled_context::scheduled_context`
+
+  .. code-block:: diff
+
+     - scheduled_context(async::context& p_ctx, async::unblock_listener* p_listener, Clock const& p_clock)
+     + scheduled_context(async::context& p_ctx, async::context_listener* p_listener, Clock const& p_clock)
+
+Removed
+^^^^^^^
+
+- enumerator ``v0::blocked_by::external``
+- enumerator ``v0::blocked_by::io``
+- function ``v0::context::block_by_external``
+- function ``v0::context::block_by_io``
+- function ``v0::context::clear_unblock_listener``
+- function ``v0::context::get_blocker``
+- function ``v0::context::on_unblock``
+- class ``v0::exclusive_access``
+- struct ``v0::io``
+- struct ``v0::operation_cancelled``
+- struct ``v0::sync``
+- struct ``v0::unblock_listener``
+
+
+Add support for operation stacking (#89)
+----------------------------------------
+
+Commit `37ac9ca <https://github.com/libhal/async_context/commit/37ac9cae1503c2f96e986c21a97a16ccd98e945a>`__, 2026-04-01
+
+Added
+^^^^^
+
+- function :cpp:any:`v0::future::cancelled`
+- variable :cpp:any:`v0::operation_cancelled::future_address`
+- function :cpp:any:`v0::operation_cancelled::operation_cancelled`
+- function :cpp:any:`v0::operation_cancelled::what`
+
+Changed
+^^^^^^^
+
+- function ``v0::future::operator co_await``
+
+  .. code-block:: diff
+
+     + constexpr awaiter operator co_await() noexcept = delete
+
+- struct :cpp:any:`v0::operation_cancelled`
+
+  .. code-block:: diff
+
+     - class operation_cancelled : public std::exception
+     + struct operation_cancelled : public std::exception
+
+
+Re-organize modules & rename uptr to stack\_word (#85)
+------------------------------------------------------
+
+Commit `0c8af22 <https://github.com/libhal/async_context/commit/0c8af22ac509c8cbe974fbdbcca0197283f4fb7a>`__, 2026-03-28
+
+Added
+^^^^^
+
+- typedef :cpp:any:`v0::stack_word`
+
+Changed
+^^^^^^^
+
+- enum :cpp:any:`v0::blocked_by`
+
+  .. code-block:: diff
+
+     - enum blocked_by : u8
+     + enum blocked_by : std::uint8_t
+
+- function :cpp:any:`v0::context::context`
+
+  .. code-block:: diff
+
+     - context(std::span<uptr> p_stack)
+     + context(std::span<stack_word> p_stack)
+
+- function :cpp:any:`v0::context::initialize_stack_memory`
+
+  .. code-block:: diff
+
+     - constexpr void initialize_stack_memory(std::span<uptr> p_stack_memory)
+     + constexpr void initialize_stack_memory(std::span<stack_word> p_stack_memory)
+
+- function :cpp:any:`v0::proxy_context::initialize_stack_memory`
+
+  .. code-block:: diff
+
+     - constexpr void initialize_stack_memory(std::span<uptr> p_stack_memory) = delete
+     + constexpr void initialize_stack_memory(std::span<stack_word> p_stack_memory) = delete
+
+Removed
+^^^^^^^
+
+- typedef ``v0::byte``
+- typedef ``v0::u8``
+- typedef ``v0::uptr``
+- typedef ``v0::usize``
+
+
+Document scheduled\_context constructor and methods (#84)
+---------------------------------------------------------
+
+Commit `5cd5f1e <https://github.com/libhal/async_context/commit/5cd5f1e672906abdc66c556c7ed9d53f26b546a6>`__, 2026-03-26
+
+Changed
+^^^^^^^
+
+- function :cpp:any:`v0::scheduled_context::refresh`
+
+  .. code-block:: diff
+
+     + void refresh(Clock const& p_clock, time_point& p_soonest_time)
+
+- function :cpp:any:`v0::scheduled_context::resume`
+
+  .. code-block:: diff
+
+     - void resume(Clock const& p_clock)
+     + void resume(Clock const& p_clock, time_point& p_soonest_time)
+
+Removed
+^^^^^^^
+
+- function ``v0::scheduled_context::assign``
+- function ``v0::scheduled_context::operator<``
+
+
+Add \`run\_until\_done\` scheduling algorithm (#83)
+---------------------------------------------------
+
+Commit `7e6571d <https://github.com/libhal/async_context/commit/7e6571d3058848b49580a61eef8f7ecdb9415162>`__, 2026-03-20
+
+Added
+^^^^^
+
+- struct :cpp:any:`v0::chrono_clock_adapter`
+- concept :cpp:any:`v0::clock`
+- concept :cpp:any:`v0::context_derived`
+- function :cpp:any:`v0::run_until_done`
+- function :cpp:any:`v0::run_until_done_impl`
+- struct :cpp:any:`v0::scheduled_context`
+
+Changed
+^^^^^^^
+
+- function :cpp:any:`v0::inplace_context::inplace_context`
+
+  .. code-block:: diff
+
+     - inplace_context(inplace_context&&)
+     + inplace_context(inplace_context&&) = delete
+
+- function ``v0::inplace_context::operator=``
+
+  .. code-block:: diff
+
+     - inplace_context& operator=(inplace_context&&)
+     + inplace_context& operator=(inplace_context&&) = delete
+
+- function :cpp:any:`v0::unblock_listener::on_unblock`
+
+  .. code-block:: diff
+
+     - virtual void on_unblock(context const& p_context) noexcept = 0
+     + virtual void on_unblock(context& p_context) noexcept = 0
+
