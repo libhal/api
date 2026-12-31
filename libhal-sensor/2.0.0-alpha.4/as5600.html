@@ -45,7 +45,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.26.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://libhal.github.io/api/libhal-sensor/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.0.0-alpha.3';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.0.0-alpha.4';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             false;
         </script>
@@ -496,7 +496,7 @@
 <p>Usage:</p>
 <div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">hal</span><span class="o">::</span><span class="n">sensor</span><span class="o">::</span><span class="n">as5600</span><span class="w"> </span><span class="nf">encoder</span><span class="p">(</span><span class="n">i2c</span><span class="p">);</span>
 <span class="k">auto</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">encoder</span><span class="p">.</span><span class="n">read</span><span class="p">();</span><span class="w">  </span><span class="c1">// 0 to 4,095</span>
-<span class="k">auto</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">turns</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hal</span><span class="o">::</span><span class="n">to_revolutions</span><span class="p">(</span><span class="n">count</span><span class="p">,</span><span class="w"> </span><span class="n">encoder</span><span class="p">.</span><span class="n">scale</span><span class="p">());</span>
+<span class="k">auto</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">angle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hal</span><span class="o">::</span><span class="n">to_microdegrees</span><span class="p">(</span><span class="n">count</span><span class="p">,</span><span class="w"> </span><span class="n">encoder</span><span class="p">.</span><span class="n">scale</span><span class="p">());</span>
 </pre></div>
 </div>
 <p><a class="reference external" href="https://libhal.github.io/api/libhal/main/sensors.html#_CPPv4N3hal15rotation_sensor4readEv" title="(in libhal)"><code class="docutils literal notranslate"><span class="pre">read()</span></code></a> returns the RAW ANGLE register. The chip’s start, stop and angular range settings and its hysteresis only change the ANGLE register and the OUT pin, so this driver doesn’t use them, and the scale is always 4,096 counts per turn.</p>
