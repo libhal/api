@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Steady clock &#8212; libhal-mac  documentation</title>
+    <title>Waiter &#8212; libhal-mac  documentation</title>
   
   
   
@@ -41,11 +41,11 @@
     <script src="_static/documentation_options.js?v=5929fcd5"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
-    <script>DOCUMENTATION_OPTIONS.pagename = 'steady_clock';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'waiter';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.26.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://libhal.github.io/api/libhal-mac/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.0.0-alpha.2';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.0.0-alpha.3';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             false;
         </script>
@@ -53,7 +53,8 @@
     <link rel="icon" href="_static/favicon.ico"/>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="prev" title="Waiter" href="waiter.html" />
+    <link rel="next" title="Steady clock" href="steady_clock.html" />
+    <link rel="prev" title="Serial port" href="serial.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
@@ -254,15 +255,15 @@
 </li>
 
 
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="waiter.html">
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
     Waiter
   </a>
 </li>
 
 
-<li class="nav-item current active">
-  <a class="nav-link nav-internal" href="#" aria-current="page">
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="steady_clock.html">
     Steady clock
   </a>
 </li>
@@ -379,15 +380,15 @@
 </li>
 
 
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="waiter.html">
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
     Waiter
   </a>
 </li>
 
 
-<li class="nav-item current active">
-  <a class="nav-link nav-internal" href="#" aria-current="page">
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="steady_clock.html">
     Steady clock
   </a>
 </li>
@@ -454,7 +455,7 @@
         <i class="fa-solid fa-house"></i>
       </a>
     </li>
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Steady clock</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Waiter</span></li>
   </ul>
 </nav>
 </div>
@@ -471,20 +472,26 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="steady-clock">
-<h1>Steady clock<a class="headerlink" href="#steady-clock" title="Link to this heading">#</a></h1>
-<dl class="cpp class">
-<dt class="sig sig-object cpp" id="_CPPv4N3hal3mac12steady_clockE">
-<span id="_CPPv3N3hal3mac12steady_clockE"></span><span id="_CPPv2N3hal3mac12steady_clockE"></span><span id="hal::mac::steady_clock"></span><span class="target" id="classhal_1_1mac_1_1steady__clock"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">steady_clock</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference external" href="https://libhal.github.io/api/libhal/main/steady_clock.html#_CPPv4N3hal12steady_clockE" title="(in libhal)"><span class="n"><span class="pre">steady_clock</span></span></a><a class="headerlink" href="#_CPPv4N3hal3mac12steady_clockE" title="Link to this definition">#</a><br /></dt>
-<dd><p>macOS’s steady clock, for drivers that take a <a class="reference external" href="https://libhal.github.io/api/libhal/main/steady_clock.html#_CPPv4N3hal12steady_clockE" title="(in libhal)"><code class="docutils literal notranslate"><span class="pre">hal::steady_clock</span></code></a></p>
-<p>Counts nanoseconds from when this object was made.</p>
-<p>Usage:</p>
-<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">hal</span><span class="o">::</span><span class="n">mac</span><span class="o">::</span><span class="n">steady_clock</span><span class="w"> </span><span class="n">clock</span><span class="p">;</span>
-<span class="k">auto</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">start</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">clock</span><span class="p">.</span><span class="n">uptime</span><span class="p">();</span>
-<span class="c1">// ... do something ...</span>
-<span class="k">auto</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">nanoseconds</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">clock</span><span class="p">.</span><span class="n">uptime</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">start</span><span class="p">;</span>
+  <section id="waiter">
+<h1>Waiter<a class="headerlink" href="#waiter" title="Link to this heading">#</a></h1>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal3mac23install_waiter_providerEv">
+<span id="_CPPv3N3hal3mac23install_waiter_providerEv"></span><span id="_CPPv2N3hal3mac23install_waiter_providerEv"></span><span id="hal::mac::install_waiter_provider"></span><span class="target" id="waiter_8cppm_1a670d5abc3d20abfe8a28f86bf2b0eea2"></span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference external" href="https://libhal.github.io/api/libhal/main/waiter.html#_CPPv4N3hal15waiter_providerE" title="(in libhal)"><span class="n"><span class="pre">waiter_provider</span></span></a><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">mac</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">install_waiter_provider</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">noexcept</span></span><a class="headerlink" href="#_CPPv4N3hal3mac23install_waiter_providerEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Let <a class="reference external" href="https://libhal.github.io/api/libhal/main/waiter.html#_CPPv4N3hal9sleep_forE13time_duration" title="(in libhal)"><code class="docutils literal notranslate"><span class="pre">hal::sleep_for()</span></code></a> and drivers wait on macOS. </p>
+<p>Call it once at the start of <code class="docutils literal notranslate"><span class="pre">main()</span></code>, before anything waits and before making any threads:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="n">hal</span><span class="o">::</span><span class="n">mac</span><span class="o">::</span><span class="n">install_waiter_provider</span><span class="p">();</span>
+<span class="w">  </span><span class="n">hal</span><span class="o">::</span><span class="n">sleep_for</span><span class="p">(</span><span class="mi">500</span><span class="n">ms</span><span class="p">);</span>
+<span class="p">}</span>
 </pre></div>
 </div>
+<p>Every thread gets a waiter of its own, so threads can wait at the same time.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>hal::waiter_provider - the provider that was installed before, or nullptr if there was none </p>
+</dd>
+</dl>
 </dd></dl>
 
 </section>
@@ -500,13 +507,22 @@
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="waiter.html"
+       href="serial.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Waiter</p>
+        <p class="prev-next-title">Serial port</p>
       </div>
+    </a>
+    <a class="right-next"
+       href="steady_clock.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Steady clock</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
     </a>
 </div>
                 </footer>
@@ -527,14 +543,14 @@
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3mac12steady_clockE"><code class="docutils literal notranslate"><span class="pre">hal::mac::steady_clock</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal3mac23install_waiter_providerEv"><code class="docutils literal notranslate"><span class="pre">install_waiter_provider()</span></code></a></li>
 </ul>
   </nav></div>
 
   <div class="sidebar-secondary-item">
 
   <div class="tocsection sourcelink">
-    <a href="_sources/steady_clock.md.txt">
+    <a href="_sources/waiter.md.txt">
       <i class="fa-solid fa-file-lines"></i> Show Source
     </a>
   </div>
