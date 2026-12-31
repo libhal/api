@@ -708,9 +708,10 @@
                   
   <section id="inert-drivers">
 <h1>inert drivers<a class="headerlink" href="#inert-drivers" title="Link to this heading">#</a></h1>
-<p>Implementations of libhal interfaces that do nothing and return fixed values.
-They stand in for hardware an application doesn’t have, such as a board without
-a sensor, and make placeholders in demos and resource lists.</p>
+<p>Implementations of libhal interfaces that control no hardware. Inputs return a
+fixed value, and outputs only remember what they were set to. They stand in for
+hardware an application doesn’t have, such as a board without a sensor, and make
+placeholders in demos and resource lists.</p>
 <dl class="cpp class">
 <dt class="sig sig-object cpp" id="_CPPv4N3hal11inert_adc16E">
 <span id="_CPPv3N3hal11inert_adc16E"></span><span id="_CPPv2N3hal11inert_adc16E"></span><span id="hal::inert_adc16"></span><span class="target" id="classhal_1_1inert__adc16"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">inert_adc16</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference external" href="https://libhal.github.io/api/libhal/main/analog.html#_CPPv4N3hal5adc16E" title="(in libhal)"><span class="n"><span class="pre">adc16</span></span></a><a class="headerlink" href="#_CPPv4N3hal11inert_adc16E" title="Link to this definition">#</a><br /></dt>
@@ -727,6 +728,32 @@ a sensor, and make placeholders in demos and resource lists.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>p_value</strong> – - what <a class="reference external" href="https://libhal.github.io/api/libhal/main/analog.html#_CPPv4N3hal5adc164readEv" title="(in libhal)"><code class="docutils literal notranslate"><span class="pre">read()</span></code></a> returns </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal16inert_output_pinE">
+<span id="_CPPv3N3hal16inert_output_pinE"></span><span id="_CPPv2N3hal16inert_output_pinE"></span><span id="hal::inert_output_pin"></span><span class="target" id="classhal_1_1inert__output__pin"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">inert_output_pin</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference external" href="https://libhal.github.io/api/libhal/main/gpio.html#_CPPv4N3hal10output_pinE" title="(in libhal)"><span class="n"><span class="pre">output_pin</span></span></a><a class="headerlink" href="#_CPPv4N3hal16inert_output_pinE" title="Link to this definition">#</a><br /></dt>
+<dd><p>A <a class="reference external" href="https://libhal.github.io/api/libhal/main/gpio.html#_CPPv4N3hal10output_pinE" title="(in libhal)"><code class="docutils literal notranslate"><span class="pre">hal::output_pin</span></code></a> that controls nothing. </p>
+<p><a class="reference external" href="https://libhal.github.io/api/libhal/main/gpio.html#_CPPv4N3hal10output_pin5levelEv" title="(in libhal)"><code class="docutils literal notranslate"><span class="pre">level()</span></code></a> returns the last level that was set, as the interface promises. <a class="reference external" href="https://libhal.github.io/api/libhal/main/gpio.html#_CPPv4N3hal10output_pin9configureERK12pin_settings" title="(in libhal)"><code class="docutils literal notranslate"><span class="pre">configure()</span></code></a> accepts every setting and does nothing. <a class="reference external" href="https://libhal.github.io/api/libhal/main/gpio.html#_CPPv4N3hal10output_pin5levelEv" title="(in libhal)"><code class="docutils literal notranslate"><span class="pre">level(bool)</span></code></a> changes the pin level</p>
+<p>For example, it can replace the status LED of a board that has none, or whose pin driver isn’t written yet:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">hal</span><span class="o">::</span><span class="n">inert_output_pin</span><span class="w"> </span><span class="n">led</span><span class="p">;</span>
+<span class="n">led</span><span class="p">.</span><span class="n">level</span><span class="p">(</span><span class="nb">true</span><span class="p">);</span>
+</pre></div>
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal16inert_output_pin16inert_output_pinEb">
+<span id="_CPPv3N3hal16inert_output_pin16inert_output_pinEb"></span><span id="_CPPv2N3hal16inert_output_pin16inert_output_pinEb"></span><span id="hal::inert_output_pin::inert_output_pin__bCE"></span><span class="target" id="classhal_1_1inert__output__pin_1ae7b6f5ab2b1e2fd7c4cf1a264b77326a"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">inert_output_pin</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_initial_level</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">false</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal16inert_output_pin16inert_output_pinEb" title="Link to this definition">#</a><br /></dt>
+<dd><p>Construct inert output pin. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_initial_level</strong> – - the initial output pin level state </p>
 </dd>
 </dl>
 </dd></dl>
@@ -785,6 +812,10 @@ a sensor, and make placeholders in demos and resource lists.</p>
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal11inert_adc16E"><code class="docutils literal notranslate"><span class="pre">hal::inert_adc16</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal11inert_adc1611inert_adc16EN3hal10upercent16E"><code class="docutils literal notranslate"><span class="pre">inert_adc16()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal16inert_output_pinE"><code class="docutils literal notranslate"><span class="pre">hal::inert_output_pin</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal16inert_output_pin16inert_output_pinEb"><code class="docutils literal notranslate"><span class="pre">inert_output_pin()</span></code></a></li>
 </ul>
 </li>
 </ul>

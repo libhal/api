@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>busy scope &#8212; libhal-util  documentation</title>
+    <title>inert drivers &#8212; libhal-util  documentation</title>
   
   
   
@@ -41,11 +41,11 @@
     <script src="_static/documentation_options.js?v=5929fcd5"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
-    <script>DOCUMENTATION_OPTIONS.pagename = 'busy_scope';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'inert';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.26.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://libhal.github.io/api/libhal-util/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.0.0-alpha.33';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.0.0-alpha.35';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             false;
         </script>
@@ -53,8 +53,8 @@
     <link rel="icon" href="_static/favicon.ico"/>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="Comparisons" href="comparison.html" />
-    <link rel="prev" title="bit ranges" href="bit_ranges.html" />
+    <link rel="next" title="interrupts" href="interrupts.html" />
+    <link rel="prev" title="i2c" href="i2c.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
@@ -262,8 +262,8 @@
 </li>
 
 
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="inert.html">
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
     inert drivers
   </a>
 </li>
@@ -332,8 +332,8 @@
 </li>
 
 
-<li class=" current active">
-  <a class="nav-link dropdown-item nav-internal" href="#" aria-current="page">
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="busy_scope.html">
     busy scope
   </a>
 </li>
@@ -509,8 +509,8 @@
 </li>
 
 
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="inert.html">
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
     inert drivers
   </a>
 </li>
@@ -572,8 +572,8 @@
 </li>
 
 
-<li class="nav-item current active">
-  <a class="nav-link nav-internal" href="#" aria-current="page">
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="busy_scope.html">
     busy scope
   </a>
 </li>
@@ -689,7 +689,7 @@
         <i class="fa-solid fa-house"></i>
       </a>
     </li>
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">busy scope</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">inert drivers</span></li>
   </ul>
 </nav>
 </div>
@@ -706,37 +706,56 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="busy-scope">
-<h1>busy scope<a class="headerlink" href="#busy-scope" title="Link to this heading">#</a></h1>
+  <section id="inert-drivers">
+<h1>inert drivers<a class="headerlink" href="#inert-drivers" title="Link to this heading">#</a></h1>
+<p>Implementations of libhal interfaces that control no hardware. Inputs return a
+fixed value, and outputs only remember what they were set to. They stand in for
+hardware an application doesn’t have, such as a board without a sensor, and make
+placeholders in demos and resource lists.</p>
 <dl class="cpp class">
-<dt class="sig sig-object cpp" id="_CPPv4N3hal10busy_scopeE">
-<span id="_CPPv3N3hal10busy_scopeE"></span><span id="_CPPv2N3hal10busy_scopeE"></span><span id="hal::busy_scope"></span><span class="target" id="classhal_1_1busy__scope"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">busy_scope</span></span></span><a class="headerlink" href="#_CPPv4N3hal10busy_scopeE" title="Link to this definition">#</a><br /></dt>
-<dd><p>Marks a driver busy for its lifetime, so that an overlapping call throws instead of interfering. </p>
-<p>Construct one at the start of an operation that must not overlap with another on the same driver, such as a transaction started from an interrupt while another context’s transaction is running. The destructor clears the mark, even if the operation throws. To make callers wait instead, use a lock.</p>
-<p>Only use it on platforms with atomic support, where <code class="docutils literal notranslate"><span class="pre">std::atomic_flag</span></code> compiles to atomic instructions. On a core without them, such as a Cortex-M0+, <code class="docutils literal notranslate"><span class="pre">test_and_set()</span></code> becomes a library call that the toolchain may not provide, and linking fails. So platform libraries, which know their target, can use it, and device libraries, which must build for every target, can’t. </p>
+<dt class="sig sig-object cpp" id="_CPPv4N3hal11inert_adc16E">
+<span id="_CPPv3N3hal11inert_adc16E"></span><span id="_CPPv2N3hal11inert_adc16E"></span><span id="hal::inert_adc16"></span><span class="target" id="classhal_1_1inert__adc16"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">inert_adc16</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference external" href="https://libhal.github.io/api/libhal/main/analog.html#_CPPv4N3hal5adc16E" title="(in libhal)"><span class="n"><span class="pre">adc16</span></span></a><a class="headerlink" href="#_CPPv4N3hal11inert_adc16E" title="Link to this definition">#</a><br /></dt>
+<dd><p>A <a class="reference external" href="https://libhal.github.io/api/libhal/main/analog.html#_CPPv4N3hal5adc16E" title="(in libhal)"><code class="docutils literal notranslate"><span class="pre">hal::adc16</span></code></a> that always reads the same value. </p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">hal</span><span class="o">::</span><span class="n">inert_adc16</span><span class="w"> </span><span class="nf">battery</span><span class="p">(</span><span class="mf">0.5f</span><span class="p">);</span><span class="w">  </span><span class="c1">// always reads 50%</span>
+</pre></div>
+</div>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
 <dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N3hal10busy_scope10busy_scopeERNSt11atomic_flagEPKv">
-<span id="_CPPv3N3hal10busy_scope10busy_scopeERNSt11atomic_flagEPKv"></span><span id="_CPPv2N3hal10busy_scope10busy_scopeERNSt11atomic_flagEPKv"></span><span id="hal::busy_scope::busy_scope__std::atomic_flagR.voidCP"></span><span class="target" id="classhal_1_1busy__scope_1a7e0b7f3f510346729e070c787a8e2ee9"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">busy_scope</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">atomic_flag</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">p_busy</span></span>, <span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">p_instance</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal10busy_scope10busy_scopeERNSt11atomic_flagEPKv" title="Link to this definition">#</a><br /></dt>
-<dd><p>Mark the driver busy. </p>
+<dt class="sig sig-object cpp" id="_CPPv4N3hal11inert_adc1611inert_adc16EN3hal10upercent16E">
+<span id="_CPPv3N3hal11inert_adc1611inert_adc16EN3hal10upercent16E"></span><span id="_CPPv2N3hal11inert_adc1611inert_adc16EN3hal10upercent16E"></span><span id="hal::inert_adc16::inert_adc16__hal::upercent16CE"></span><span class="target" id="classhal_1_1inert__adc16_1a30ffe7f6c4993d9f8c0218dd721833c4"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">explicit</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">inert_adc16</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference external" href="https://libhal.github.io/api/libhal/main/units.html#_CPPv4N3hal10upercent16E" title="(in libhal)"><span class="n"><span class="pre">upercent16</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal11inert_adc1611inert_adc16EN3hal10upercent16E" title="Link to this definition">#</a><br /></dt>
+<dd><p>Read a fixed value. </p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>p_busy</strong> – - the driver’s busy flag </p></li>
-<li><p><strong>p_instance</strong> – - the driver, reported by the exception </p></li>
-</ul>
-</dd>
-<dt class="field-even">Throws<span class="colon">:</span></dt>
-<dd class="field-even"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">hal</span><span class="p">::</span><a class="reference external" href="https://libhal.github.io/api/libhal/main/error.html#_CPPv4N3hal23device_or_resource_busyE" title="(in libhal)"><span class="n">device_or_resource_busy</span></a></span></span> – - if <code class="docutils literal notranslate"><span class="pre">p_busy</span></code> is already set: another operation on the driver is in progress </p>
+<dd class="field-odd"><p><strong>p_value</strong> – - what <a class="reference external" href="https://libhal.github.io/api/libhal/main/analog.html#_CPPv4N3hal5adc164readEv" title="(in libhal)"><code class="docutils literal notranslate"><span class="pre">read()</span></code></a> returns </p>
 </dd>
 </dl>
 </dd></dl>
 
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal16inert_output_pinE">
+<span id="_CPPv3N3hal16inert_output_pinE"></span><span id="_CPPv2N3hal16inert_output_pinE"></span><span id="hal::inert_output_pin"></span><span class="target" id="classhal_1_1inert__output__pin"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">inert_output_pin</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span><a class="reference external" href="https://libhal.github.io/api/libhal/main/gpio.html#_CPPv4N3hal10output_pinE" title="(in libhal)"><span class="n"><span class="pre">output_pin</span></span></a><a class="headerlink" href="#_CPPv4N3hal16inert_output_pinE" title="Link to this definition">#</a><br /></dt>
+<dd><p>A <a class="reference external" href="https://libhal.github.io/api/libhal/main/gpio.html#_CPPv4N3hal10output_pinE" title="(in libhal)"><code class="docutils literal notranslate"><span class="pre">hal::output_pin</span></code></a> that controls nothing. </p>
+<p><a class="reference external" href="https://libhal.github.io/api/libhal/main/gpio.html#_CPPv4N3hal10output_pin5levelEv" title="(in libhal)"><code class="docutils literal notranslate"><span class="pre">level()</span></code></a> returns the last level that was set, as the interface promises. <a class="reference external" href="https://libhal.github.io/api/libhal/main/gpio.html#_CPPv4N3hal10output_pin9configureERK12pin_settings" title="(in libhal)"><code class="docutils literal notranslate"><span class="pre">configure()</span></code></a> accepts every setting and does nothing. <a class="reference external" href="https://libhal.github.io/api/libhal/main/gpio.html#_CPPv4N3hal10output_pin5levelEv" title="(in libhal)"><code class="docutils literal notranslate"><span class="pre">level(bool)</span></code></a> changes the pin level</p>
+<p>For example, it can replace the status LED of a board that has none, or whose pin driver isn’t written yet:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">hal</span><span class="o">::</span><span class="n">inert_output_pin</span><span class="w"> </span><span class="n">led</span><span class="p">;</span>
+<span class="n">led</span><span class="p">.</span><span class="n">level</span><span class="p">(</span><span class="nb">true</span><span class="p">);</span>
+</pre></div>
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
 <dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N3hal10busy_scopeD0Ev">
-<span id="_CPPv3N3hal10busy_scopeD0Ev"></span><span id="_CPPv2N3hal10busy_scopeD0Ev"></span><span id="hal::busy_scope::~busy_scope"></span><span class="target" id="classhal_1_1busy__scope_1a85e5951d8c9f6f2ddd64ce170439663b"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">~busy_scope</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal10busy_scopeD0Ev" title="Link to this definition">#</a><br /></dt>
-<dd><p>Clear the driver’s busy flag. </p>
+<dt class="sig sig-object cpp" id="_CPPv4N3hal16inert_output_pin16inert_output_pinEb">
+<span id="_CPPv3N3hal16inert_output_pin16inert_output_pinEb"></span><span id="_CPPv2N3hal16inert_output_pin16inert_output_pinEb"></span><span id="hal::inert_output_pin::inert_output_pin__bCE"></span><span class="target" id="classhal_1_1inert__output__pin_1ae7b6f5ab2b1e2fd7c4cf1a264b77326a"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">inert_output_pin</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_initial_level</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">false</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal16inert_output_pin16inert_output_pinEb" title="Link to this definition">#</a><br /></dt>
+<dd><p>Construct inert output pin. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_initial_level</strong> – - the initial output pin level state </p>
+</dd>
+</dl>
 </dd></dl>
 
 </div>
@@ -755,20 +774,20 @@
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="bit_ranges.html"
+       href="i2c.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">bit ranges</p>
+        <p class="prev-next-title">i2c</p>
       </div>
     </a>
     <a class="right-next"
-       href="comparison.html"
+       href="interrupts.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Comparisons</p>
+        <p class="prev-next-title">interrupts</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -791,9 +810,12 @@
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal10busy_scopeE"><code class="docutils literal notranslate"><span class="pre">hal::busy_scope</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal10busy_scope10busy_scopeERNSt11atomic_flagEPKv"><code class="docutils literal notranslate"><span class="pre">busy_scope()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal10busy_scopeD0Ev"><code class="docutils literal notranslate"><span class="pre">~busy_scope()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal11inert_adc16E"><code class="docutils literal notranslate"><span class="pre">hal::inert_adc16</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal11inert_adc1611inert_adc16EN3hal10upercent16E"><code class="docutils literal notranslate"><span class="pre">inert_adc16()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal16inert_output_pinE"><code class="docutils literal notranslate"><span class="pre">hal::inert_output_pin</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal16inert_output_pin16inert_output_pinEb"><code class="docutils literal notranslate"><span class="pre">inert_output_pin()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -802,7 +824,7 @@
   <div class="sidebar-secondary-item">
 
   <div class="tocsection sourcelink">
-    <a href="_sources/busy_scope.md.txt">
+    <a href="_sources/inert.md.txt">
       <i class="fa-solid fa-file-lines"></i> Show Source
     </a>
   </div>
