@@ -3,6 +3,29 @@ API changes
 
 The newest commits that changed the public API, newest first.
 
+v5 Add to\_millicelsius() (#330)
+--------------------------------
+
+Commit `8ba66e5 <https://github.com/libhal/libhal/commit/8ba66e528816c234786f2d084770c9125a4dd64e>`__, 2026-12-31
+
+Added
+^^^^^
+
+- function :cpp:any:`hal::to_millicelsius`
+
+
+v5 Add celsius() and celsius\_difference() (#329)
+-------------------------------------------------
+
+Commit `69519b8 <https://github.com/libhal/libhal/commit/69519b8a0913db0a5801a05c741fdcc90a873c00>`__, 2026-12-31
+
+Added
+^^^^^
+
+- function :cpp:any:`hal::celsius`
+- function :cpp:any:`hal::celsius_difference`
+
+
 v5 Add deadlines to waiters and rename block() to wait() (#316)
 ---------------------------------------------------------------
 
@@ -165,44 +188,4 @@ Added
 
 - class :cpp:any:`hal::stream_adc16`
 - class :cpp:any:`hal::stream_dac16`
-
-
-v5 Construct SPI channels from the bus manager (#305)
------------------------------------------------------
-
-Commit `1e49615 <https://github.com/libhal/libhal/commit/1e49615e105345fb61e34debd3302c6ca80f4253>`__, 2026-12-17
-
-Added
-^^^^^
-
-- class :cpp:any:`hal::spi_bus_channel`
-
-Removed
-^^^^^^^
-
-- function ``hal::spi_bus_manager_base::acquire_channel``
-- class ``hal::spi_bus_manager_base::channel``
-
-
-v5: Make dac16::write() take a hal::upercent16 (#298)
------------------------------------------------------
-
-Commit `533f64b <https://github.com/libhal/libhal/commit/533f64b976603a47933e0ffdf70add0f513a4cea>`__, 2026-12-13
-
-Changed
-^^^^^^^
-
-- function :cpp:any:`hal::dac16::driver_write`
-
-  .. code-block:: diff
-
-     - virtual void driver_write(u16 p_percentage) = 0
-     + virtual void driver_write(upercent16 p_level) = 0
-
-- function :cpp:any:`hal::dac16::write`
-
-  .. code-block:: diff
-
-     - void write(u16 p_percentage)
-     + void write(upercent16 p_level)
 
