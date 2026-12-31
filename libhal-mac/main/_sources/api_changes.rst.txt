@@ -3,6 +3,29 @@ API changes
 
 The newest commits that changed the public API, newest first.
 
+v2 Support deadlines in the thread waiter (#32)
+-----------------------------------------------
+
+Commit `a4821d2 <https://github.com/libhal/libhal-mac/commit/a4821d20ce4fe5fc40db71d72e11d0397f187e03>`__, 2026-12-31
+
+Changed
+^^^^^^^
+
+- class :cpp:any:`hal::mac::thread_waiter`
+
+  .. code-block:: diff
+
+     - class thread_waiter final : public hal::blocking_waiter
+     + class thread_waiter final : public hal::waiter
+
+- function :cpp:any:`hal::mac::thread_waiter::current`
+
+  .. code-block:: diff
+
+     - static hal::blocking_waiter& current()
+     + static hal::waiter& current()
+
+
 v2 Use the serial port's signals as pins (#23)
 ----------------------------------------------
 

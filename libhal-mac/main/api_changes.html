@@ -475,6 +475,27 @@
   <section id="api-changes">
 <h1>API changes<a class="headerlink" href="#api-changes" title="Link to this heading">#</a></h1>
 <p>The newest commits that changed the public API, newest first.</p>
+<section id="v2-support-deadlines-in-the-thread-waiter-32">
+<h2>v2 Support deadlines in the thread waiter (#32)<a class="headerlink" href="#v2-support-deadlines-in-the-thread-waiter-32" title="Link to this heading">#</a></h2>
+<p>Commit <a class="reference external" href="https://github.com/libhal/libhal-mac/commit/a4821d20ce4fe5fc40db71d72e11d0397f187e03">a4821d2</a>, 2026-12-31</p>
+<section id="changed">
+<h3>Changed<a class="headerlink" href="#changed" title="Link to this heading">#</a></h3>
+<ul>
+<li><p>class <code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::mac::thread_waiter</span></code></p>
+<div class="highlight-diff notranslate"><div class="highlight"><pre><span></span><span class="gd">- class thread_waiter final : public hal::blocking_waiter</span>
+<span class="gi">+ class thread_waiter final : public hal::waiter</span>
+</pre></div>
+</div>
+</li>
+<li><p>function <code class="xref cpp cpp-any docutils literal notranslate"><span class="pre">hal::mac::thread_waiter::current</span></code></p>
+<div class="highlight-diff notranslate"><div class="highlight"><pre><span></span><span class="gd">- static hal::blocking_waiter&amp; current()</span>
+<span class="gi">+ static hal::waiter&amp; current()</span>
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+</section>
 <section id="v2-use-the-serial-port-s-signals-as-pins-23">
 <h2>v2 Use the serial port’s signals as pins (#23)<a class="headerlink" href="#v2-use-the-serial-port-s-signals-as-pins-23" title="Link to this heading">#</a></h2>
 <p>Commit <a class="reference external" href="https://github.com/libhal/libhal-mac/commit/c686e986209837e0bad2ada25cf0db537431fde0">c686e98</a>, 2026-12-24</p>
@@ -549,6 +570,10 @@
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v2-support-deadlines-in-the-thread-waiter-32">v2 Support deadlines in the thread waiter (#32)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#changed">Changed</a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v2-use-the-serial-port-s-signals-as-pins-23">v2 Use the serial port’s signals as pins (#23)</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#added">Added</a></li>
 </ul>
