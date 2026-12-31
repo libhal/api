@@ -978,19 +978,95 @@ run time is slow on 32-bit microcontrollers.</p>
 <dl class="cpp type">
 <dt class="sig sig-object cpp" id="_CPPv4N3hal10nanokelvinE">
 <span id="_CPPv3N3hal10nanokelvinE"></span><span id="_CPPv2N3hal10nanokelvinE"></span><span class="target" id="namespacehal_1a8779c802f6921781598898e992051fe4"></span><span class="k"><span class="pre">using</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">nanokelvin</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">quantity</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">si</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">nano</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">si</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">kelvin</span></span><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal3i64E" title="hal::i64"><span class="n"><span class="pre">i64</span></span></a><span class="p"><span class="pre">&gt;</span></span><a class="headerlink" href="#_CPPv4N3hal10nanokelvinE" title="Link to this definition">#</a><br /></dt>
-<dd><p>Temperature in whole nanokelvin, counted from absolute zero: 0 °C is 273,150,000,000 nK, and the largest value is about 9.2 billion K. Kelvin is an offset unit in mp-units, so construct one with <code class="docutils literal notranslate"><span class="pre">mp_units::delta&lt;si::nano&lt;si::kelvin&gt;&gt;(value)</span></code>, not <code class="docutils literal notranslate"><span class="pre">value</span> <span class="pre">*</span> <span class="pre">unit</span></code>. </p>
+<dd><p>Temperature in whole nanokelvin, counted from absolute zero: 0 °C is 273,150,000,000 nK, and the largest value is about 9.2 billion K. Kelvin is an offset unit in mp-units, so <code class="docutils literal notranslate"><span class="pre">value</span> <span class="pre">*</span> <span class="pre">unit</span></code> doesn’t work. Construct one with <code class="docutils literal notranslate"><a class="reference internal" href="#namespacehal_1aa8e1867c2ed0857b3bb60be8c21a0ee8"><span class="std std-ref"><span class="pre">hal::celsius()</span></span></a></code>, or with <code class="docutils literal notranslate"><span class="pre">mp_units::delta&lt;si::nano&lt;si::kelvin&gt;&gt;()</span></code>. </p>
 </dd></dl>
 
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N3hal12zero_celsiusE">
 <span id="_CPPv3N3hal12zero_celsiusE"></span><span id="_CPPv2N3hal12zero_celsiusE"></span><span id="hal::zero_celsius__nanokelvin"></span><span class="target" id="namespacehal_1a8230394c9983dc0ddcf0d2ac88eee983"></span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal10nanokelvinE" title="hal::nanokelvin"><span class="n"><span class="pre">nanokelvin</span></span></a><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">zero_celsius</span></span></span><a class="headerlink" href="#_CPPv4N3hal12zero_celsiusE" title="Link to this definition">#</a><br /></dt>
 <dd><p>0 °C as a temperature reading: 273,150,000,000 nK </p>
-<p>Add it to a difference in degrees Celsius to get a reading:</p>
-<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">mp_units</span><span class="o">::</span><span class="nn">si</span><span class="o">::</span><span class="nn">unit_symbols</span><span class="p">;</span>
-<span class="k">constexpr</span><span class="w"> </span><span class="n">hal</span><span class="o">::</span><span class="n">nanokelvin</span><span class="w"> </span><span class="n">one_degree</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mp_units</span><span class="o">::</span><span class="n">delta</span><span class="o">&lt;</span><span class="n">deg_C</span><span class="o">&gt;</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
-<span class="k">return</span><span class="w"> </span><span class="n">hal</span><span class="o">::</span><span class="n">zero_celsius</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">degrees</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">one_degree</span><span class="p">);</span>
+<p><code class="docutils literal notranslate"><a class="reference internal" href="#namespacehal_1aa8e1867c2ed0857b3bb60be8c21a0ee8"><span class="std std-ref"><span class="pre">hal::celsius()</span></span></a></code> makes a reading from any other temperature. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7celsiusENSt8integralE">
+<span id="_CPPv3N3hal7celsiusENSt8integralE"></span><span id="_CPPv2N3hal7celsiusENSt8integralE"></span><span id="hal::celsius__std::integralCE"></span><span class="target" id="namespacehal_1aa8e1867c2ed0857b3bb60be8c21a0ee8"></span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal10nanokelvinE" title="hal::nanokelvin"><span class="n"><span class="pre">nanokelvin</span></span></a><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">celsius</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">integral</span></span><span class="w"> </span><span class="k"><span class="pre">auto</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_degrees</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal7celsiusENSt8integralE" title="Link to this definition">#</a><br /></dt>
+<dd><p>A temperature in degrees Celsius as a temperature reading. </p>
+<p>Compare it with a reading, or return it from a driver:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">sensor</span><span class="p">.</span><span class="n">read</span><span class="p">()</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">hal</span><span class="o">::</span><span class="n">celsius</span><span class="p">(</span><span class="mi">30</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">fan</span><span class="p">.</span><span class="n">level</span><span class="p">(</span><span class="nb">true</span><span class="p">);</span>
+<span class="p">}</span>
 </pre></div>
 </div>
+<p><code class="docutils literal notranslate"><a class="reference internal" href="#namespacehal_1aee99b1d41b01ad7a1d01d9295e438fb1"><span class="std std-ref"><span class="pre">hal::to_celsius()</span></span></a></code> converts a reading back. Use <code class="docutils literal notranslate"><a class="reference internal" href="#namespacehal_1a88151f1074f3c3bd6ba589d4585895ca"><span class="std std-ref"><span class="pre">hal::celsius_difference()</span></span></a></code> for how much warmer or colder something is.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_degrees</strong> – - whole degrees Celsius, up to about ±8.9 billion </p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>the temperature in nanokelvin, counted from absolute zero </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal7celsiusEd">
+<span id="_CPPv3N3hal7celsiusEd"></span><span id="_CPPv2N3hal7celsiusEd"></span><span id="hal::celsius__double"></span><span class="target" id="namespacehal_1a929e7ec38f978dc261af14ae162bea0b"></span><span class="k"><span class="pre">consteval</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal10nanokelvinE" title="hal::nanokelvin"><span class="n"><span class="pre">nanokelvin</span></span></a><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">celsius</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_degrees</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal7celsiusEd" title="Link to this definition">#</a><br /></dt>
+<dd><p>A temperature with a fraction of a degree as a temperature reading. </p>
+<p>Only takes constants. The compiler calculates the result, so the program does no floating point math:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">sensor</span><span class="p">.</span><span class="n">read</span><span class="p">()</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">hal</span><span class="o">::</span><span class="n">celsius</span><span class="p">(</span><span class="mf">37.5</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">fan</span><span class="p">.</span><span class="n">level</span><span class="p">(</span><span class="nb">true</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_degrees</strong> – - degrees Celsius, up to about ±8.9 billion </p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>the temperature, rounded to the nearest nanokelvin </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal18celsius_differenceENSt8integralE">
+<span id="_CPPv3N3hal18celsius_differenceENSt8integralE"></span><span id="_CPPv2N3hal18celsius_differenceENSt8integralE"></span><span id="hal::celsius_difference__std::integralCE"></span><span class="target" id="namespacehal_1a88151f1074f3c3bd6ba589d4585895ca"></span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal10nanokelvinE" title="hal::nanokelvin"><span class="n"><span class="pre">nanokelvin</span></span></a><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">celsius_difference</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">integral</span></span><span class="w"> </span><span class="k"><span class="pre">auto</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_degrees</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal18celsius_differenceENSt8integralE" title="Link to this definition">#</a><br /></dt>
+<dd><p>A difference between two temperatures, in degrees Celsius. </p>
+<p>Add it to a temperature, or subtract it from one. A difference of 1 °C is 1 K, so this doesn’t add the 273.15 K between 0 °C and absolute zero. Use <code class="docutils literal notranslate"><a class="reference internal" href="#namespacehal_1aa8e1867c2ed0857b3bb60be8c21a0ee8"><span class="std std-ref"><span class="pre">hal::celsius()</span></span></a></code> for a temperature.</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="c1">// Turn the fan off once it's 5 °C colder than the limit</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">sensor</span><span class="p">.</span><span class="n">read</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="p">(</span><span class="n">limit</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">hal</span><span class="o">::</span><span class="n">celsius_difference</span><span class="p">(</span><span class="mi">5</span><span class="p">)))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">fan</span><span class="p">.</span><span class="n">level</span><span class="p">(</span><span class="nb">false</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_degrees</strong> – - whole degrees Celsius, up to about ±9.2 billion </p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>the difference in nanokelvin </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3hal18celsius_differenceEd">
+<span id="_CPPv3N3hal18celsius_differenceEd"></span><span id="_CPPv2N3hal18celsius_differenceEd"></span><span id="hal::celsius_difference__double"></span><span class="target" id="namespacehal_1a0bb214400f6f79c7291f03e39b081b80"></span><span class="k"><span class="pre">consteval</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal10nanokelvinE" title="hal::nanokelvin"><span class="n"><span class="pre">nanokelvin</span></span></a><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">celsius_difference</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">p_degrees</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3hal18celsius_differenceEd" title="Link to this definition">#</a><br /></dt>
+<dd><p>A difference between two temperatures, with a fraction of a degree. </p>
+<p>Only takes constants. The compiler calculates the result, so the program does no floating point math. A driver can multiply the step of its sensor by a raw reading:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">constexpr</span><span class="w"> </span><span class="n">hal</span><span class="o">::</span><span class="n">nanokelvin</span><span class="w"> </span><span class="n">step</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hal</span><span class="o">::</span><span class="n">celsius_difference</span><span class="p">(</span><span class="mf">0.0625</span><span class="p">);</span>
+<span class="k">return</span><span class="w"> </span><span class="n">hal</span><span class="o">::</span><span class="n">zero_celsius</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">raw</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">step</span><span class="p">);</span>
+</pre></div>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p_degrees</strong> – - degrees Celsius, up to about ±9.2 billion </p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>the difference, rounded to the nearest nanokelvin </p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="cpp struct">
@@ -1356,6 +1432,29 @@ fraction:</p>
 </dd>
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><p>the temperature in degrees Celsius </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4I_21sensor_conversion_repEN3hal15to_millicelsiusE3Rep10nanokelvin">
+<span id="_CPPv3I_21sensor_conversion_repEN3hal15to_millicelsiusE10nanokelvin"></span><span id="_CPPv2I_21sensor_conversion_repEN3hal15to_millicelsiusE10nanokelvin"></span><span class="k"><span class="pre">template</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4I0EN3hal21sensor_conversion_repE" title="hal::sensor_conversion_rep"><span class="n"><span class="pre">sensor_conversion_rep</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Rep</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3hal3i64E" title="hal::i64"><span class="n"><span class="pre">i64</span></span></a><span class="p"><span class="pre">&gt;</span></span><br /><span class="target" id="namespacehal_1a000cf238345880e4a54f047c575dfbda"></span><span class="k"><span class="pre">constexpr</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4I_21sensor_conversion_repEN3hal15to_millicelsiusE3Rep10nanokelvin" title="hal::to_millicelsius::Rep"><span class="n"><span class="pre">Rep</span></span></a><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">hal</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">to_millicelsius</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3hal10nanokelvinE" title="hal::nanokelvin"><span class="n"><span class="pre">nanokelvin</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">p_temperature</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4I_21sensor_conversion_repEN3hal15to_millicelsiusE3Rep10nanokelvin" title="Link to this definition">#</a><br /></dt>
+<dd><p>A temperature in thousandths of a degree Celsius, as a plain number. </p>
+<p>For printing a fraction of a degree without floating point math:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="c1">// 23.4375 °C is 23,438</span>
+<span class="k">auto</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">temperature</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hal</span><span class="o">::</span><span class="n">to_millicelsius</span><span class="o">&lt;</span><span class="n">hal</span><span class="o">::</span><span class="n">i32</span><span class="o">&gt;</span><span class="p">(</span><span class="n">sensor</span><span class="p">.</span><span class="n">read</span><span class="p">());</span>
+</pre></div>
+</div>
+<p>The result has no unit, unlike that of <code class="docutils literal notranslate"><a class="reference internal" href="#namespacehal_1aee99b1d41b01ad7a1d01d9295e438fb1"><span class="std std-ref"><span class="pre">hal::to_celsius()</span></span></a></code>, so don’t calculate with it. Use the reading for that.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Template Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>Rep</strong> – - <code class="docutils literal notranslate"><a class="reference internal" href="#namespacehal_1a151d495998bf8da3a998d133343aca28"><span class="std std-ref"><span class="pre">hal::i64</span></span></a></code> (the default) and other integers round to the nearest thousandth of a degree; <code class="docutils literal notranslate"><span class="pre">float</span></code> keeps the fraction. A <code class="docutils literal notranslate"><a class="reference internal" href="#namespacehal_1ad2a58ae3469955d5dfb02bd01bf381b8"><span class="std std-ref"><span class="pre">hal::i32</span></span></a></code> is large enough for up to about ±2.1 million °C. </p>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>p_temperature</strong> – - a reading </p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>the temperature in thousandths of a degree Celsius </p>
 </dd>
 </dl>
 </dd></dl>
@@ -1745,6 +1844,10 @@ normalized controls such as duty cycle and motor power.</p>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal12micropascalsE"><code class="docutils literal notranslate"><span class="pre">micropascals</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal10nanokelvinE"><code class="docutils literal notranslate"><span class="pre">nanokelvin</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal12zero_celsiusE"><code class="docutils literal notranslate"><span class="pre">zero_celsius</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7celsiusENSt8integralE"><code class="docutils literal notranslate"><span class="pre">celsius()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal7celsiusEd"><code class="docutils literal notranslate"><span class="pre">celsius()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal18celsius_differenceENSt8integralE"><code class="docutils literal notranslate"><span class="pre">celsius_difference()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal18celsius_differenceEd"><code class="docutils literal notranslate"><span class="pre">celsius_difference()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N3hal16standard_gravityE"><code class="docutils literal notranslate"><span class="pre">standard_gravity</span></code></a></li>
 </ul>
 </li>
@@ -1769,6 +1872,7 @@ normalized controls such as duty cycle and motor power.</p>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I_21sensor_conversion_repEN3hal9to_kelvinE8quantityIN2si6kelvinE3RepE10nanokelvin"><code class="docutils literal notranslate"><span class="pre">to_kelvin()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I_21sensor_conversion_repEN3hal14to_millikelvinE8quantityIN2si5milliIN2si6kelvinEEE3RepE10nanokelvin"><code class="docutils literal notranslate"><span class="pre">to_millikelvin()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I_21sensor_conversion_repEN3hal10to_celsiusE14quantity_pointIN2si14degree_CelsiusEN2si9ice_pointE3RepE10nanokelvin"><code class="docutils literal notranslate"><span class="pre">to_celsius()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I_21sensor_conversion_repEN3hal15to_millicelsiusE3Rep10nanokelvin"><code class="docutils literal notranslate"><span class="pre">to_millicelsius()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4I0EN3hal21sensor_conversion_repE"><code class="docutils literal notranslate"><span class="pre">sensor_conversion_rep</span></code></a></li>
 </ul>
 </li>
