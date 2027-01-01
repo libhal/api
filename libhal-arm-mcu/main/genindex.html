@@ -439,7 +439,7 @@
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="cortex_m/interrupt.html#_CPPv4N3hal8cortex_m17bus_fault_handlerEv">hal::cortex_m::bus_fault_handler (C++ function)</a>
 </li>
-      <li><a href="cortex_m/stdio.html#_CPPv4N3hal8cortex_m13connect_stdioEN3hal10static_refIN3hal6serialEEE">hal::cortex_m::connect_stdio (C++ function)</a>
+      <li><a href="cortex_m/stdio.html#_CPPv4N3hal8cortex_m13connect_stdioEN3hal10static_refIN3hal6serialEEE">hal::cortex_m::connect_stdio (C++ function)</a>, <a href="cortex_m/stdio.html#_CPPv4N3hal8cortex_m13connect_stdioEN3hal10static_refIN3hal6serialEEEN3hal10static_refIN3hal16serial_interruptEEE">[1]</a>
 </li>
       <li><a href="cortex_m/interrupt.html#_CPPv4N3hal8cortex_m15core_interruptsE">hal::cortex_m::core_interrupts (C++ member)</a>
 </li>
@@ -528,6 +528,8 @@
       <li><a href="cortex_m/interrupt.html#_CPPv4N3hal8cortex_m20is_interrupt_enabledE5irq_t">hal::cortex_m::is_interrupt_enabled (C++ function)</a>, <a href="cortex_m/interrupt.html#_CPPv4N3hal8cortex_m20is_interrupt_enabledE8irq_enum">[1]</a>
 </li>
       <li><a href="cortex_m/interrupt.html#_CPPv4N3hal8cortex_m31memory_management_fault_handlerEv">hal::cortex_m::memory_management_fault_handler (C++ function)</a>
+</li>
+      <li><a href="cortex_m/interrupt.html#_CPPv4N3hal8cortex_m14pend_interruptE5irq_t">hal::cortex_m::pend_interrupt (C++ function)</a>, <a href="cortex_m/interrupt.html#_CPPv4N3hal8cortex_m14pend_interruptE8irq_enum">[1]</a>
 </li>
       <li><a href="cortex_m/system_control.html#_CPPv4N3hal8cortex_m5resetEv">hal::cortex_m::reset (C++ function)</a>
 </li>
@@ -744,6 +746,10 @@
       <li><a href="stm32_generic/uart.html#_CPPv4N3hal13stm32_generic4uart9configureERKN3hal6serial8settingsEN3hal5hertzE">hal::stm32_generic::uart::configure (C++ function)</a>
 </li>
       <li><a href="stm32_generic/uart.html#_CPPv4N3hal13stm32_generic4uart13data_registerEv">hal::stm32_generic::uart::data_register (C++ function)</a>
+</li>
+      <li><a href="stm32_generic/uart.html#_CPPv4N3hal13stm32_generic4uart21handle_idle_interruptEv">hal::stm32_generic::uart::handle_idle_interrupt (C++ function)</a>
+</li>
+      <li><a href="stm32_generic/uart.html#_CPPv4N3hal13stm32_generic4uart14idle_interruptEb">hal::stm32_generic::uart::idle_interrupt (C++ function)</a>, <a href="stm32_generic/uart.html#_CPPv4N3hal13stm32_generic4uart14idle_interruptEv">[1]</a>
 </li>
       <li><a href="stm32_generic/uart.html#_CPPv4NK3hal13stm32_generic4uart14receive_bufferEv">hal::stm32_generic::uart::receive_buffer (C++ function)</a>
 </li>
@@ -998,6 +1004,12 @@
       <li><a href="stm32f1/dma.html#_CPPv4N3hal7stm32f111dma_channel11dma_channelE11claimed_key2u8">hal::stm32f1::dma_channel::dma_channel (C++ function)</a>, <a href="stm32f1/dma.html#_CPPv4N3hal7stm32f111dma_channel11dma_channelE11dma_request">[1]</a>, <a href="stm32f1/dma.html#_CPPv4N3hal7stm32f111dma_channel11dma_channelE11dma_requestN8cortex_m17interrupt_pointerE">[2]</a>
 </li>
       <li><a href="stm32f1/dma.html#_CPPv4NK3hal7stm32f111dma_channel6failedEv">hal::stm32f1::dma_channel::failed (C++ function)</a>
+</li>
+      <li><a href="stm32f1/dma.html#_CPPv4N3hal7stm32f111dma_channel16handle_interruptE11dma_request">hal::stm32f1::dma_channel::handle_interrupt (C++ function)</a>
+</li>
+      <li><a href="stm32f1/dma.html#_CPPv4N3hal7stm32f111dma_channel19interrupt_each_halfEN8cortex_m17interrupt_pointerE">hal::stm32f1::dma_channel::interrupt_each_half (C++ function)</a>
+</li>
+      <li><a href="stm32f1/dma.html#_CPPv4N3hal7stm32f111dma_channel18interrupt_each_lapEv">hal::stm32f1::dma_channel::interrupt_each_lap (C++ function)</a>
 </li>
       <li><a href="stm32f1/dma.html#_CPPv4N3hal7stm32f111dma_channel7receiveERVK3u32NSt4spanI3u16EERN3hal8notifierE">hal::stm32f1::dma_channel::receive (C++ function)</a>, <a href="stm32f1/dma.html#_CPPv4N3hal7stm32f111dma_channel7receiveERVK3u32NSt4spanIN3hal4byteEEERN3hal8notifierE">[1]</a>
 </li>
@@ -1259,12 +1271,12 @@
 </li>
       <li><a href="stm32f1/constants.html#_CPPv4N3hal7stm32f13irq12tim8_trg_comE">hal::stm32f1::irq::tim8_trg_com (C++ enumerator)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="stm32f1/constants.html#_CPPv4N3hal7stm32f13irq18tim8_trg_com_tim14E">hal::stm32f1::irq::tim8_trg_com_tim14 (C++ enumerator)</a>
 </li>
       <li><a href="stm32f1/constants.html#_CPPv4N3hal7stm32f13irq7tim8_upE">hal::stm32f1::irq::tim8_up (C++ enumerator)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="stm32f1/constants.html#_CPPv4N3hal7stm32f13irq13tim8_up_tim13E">hal::stm32f1::irq::tim8_up_tim13 (C++ enumerator)</a>
 </li>
       <li><a href="stm32f1/constants.html#_CPPv4N3hal7stm32f13irq5uart4E">hal::stm32f1::irq::uart4 (C++ enumerator)</a>
@@ -2042,6 +2054,10 @@
       <li><a href="stm32f1/timer.html#_CPPv4N3hal7stm32f19timer_pin5timerE">hal::stm32f1::timer_pin::timer (C++ member)</a>
 </li>
       <li><a href="stm32f1/usart.html#_CPPv4N3hal7stm32f15usartE">hal::stm32f1::usart (C++ class)</a>
+</li>
+      <li><a href="stm32f1/usart.html#_CPPv4N3hal7stm32f15usart9interruptE">hal::stm32f1::usart::interrupt (C++ class)</a>
+</li>
+      <li><a href="stm32f1/usart.html#_CPPv4N3hal7stm32f15usart9interrupt9interruptEN3hal3refI5usartEE">hal::stm32f1::usart::interrupt::interrupt (C++ function)</a>
 </li>
       <li><a href="stm32f1/usart.html#_CPPv4N3hal7stm32f15usart5usartE10peripheralNSt4spanIN3hal4byteEEERKN3hal6serial8settingsE">hal::stm32f1::usart::usart (C++ function)</a>
 </li>
